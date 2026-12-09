@@ -1,0 +1,19 @@
+# Build artifacts & caches
+platforms/*/build/
+platforms/*/upload_*/
+platforms/*/release_asset/
+platforms/*/github_*.log
+platforms/*/epoch_job_start.txt
+platforms/*/github_*.sh
+platforms/*/sanity-check.sh
+
+# Node / WebUI / Orchestrator
+node_modules/
+dist/
+.next/
+.turbo/
+
+# OS & Editor
+.DS_Store
+*.swp
+.vscode/settings.json
