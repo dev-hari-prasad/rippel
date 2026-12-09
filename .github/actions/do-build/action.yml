@@ -33,6 +33,7 @@ runs:
       run: |
         set -o pipefail
         ./github_build.sh '${{ inputs.arch }}' 2>&1 | tee -a github_actions_build_${{ inputs.arch }}.log
+      working-directory: platforms/macos
       shell: bash
 
     - name: Prepare archive of build as artifact
@@ -40,6 +41,7 @@ runs:
       run: |
         set -o pipefail
         ./github_prepare_artifacts.sh '${{ inputs.arch }}' | tee -a github_actions_upload_${{ inputs.arch }}.log
+      working-directory: platforms/macos
       shell: bash
       env:
         GITHUB_TOKEN: ${{ inputs.GITHUB_TOKEN }}
@@ -55,13 +57,13 @@ runs:
       uses: actions/upload-artifact@v4
       with:
         name: github_build_artifact_${{ inputs.arch }}
-        path: upload_part_build/
+        path: platforms/macos/upload_part_build/
         overwrite: true
     - name: Upload logs
       uses: actions/upload-artifact@v4
       with:
         name: github_build_logs_${{ inputs.arch }}
-        path: upload_logs/
+        path: platforms/macos/upload_logs/
         overwrite: true
     - name: Upload disk-image and hash file as artifact after build
       if: ${{ steps.build.outputs.status == 'finished' }}
@@ -69,6 +71,6 @@ runs:
       with:
         name: ${{ steps.bake.outputs.file_name }}
         path: |
-          ${{ steps.bake.outputs.deltas }}
-          ./release_asset/${{ steps.bake.outputs.file_name }}
-          ./${{ steps.bake.outputs.file_name }}.hashes.md
+          platforms/macos/${{ steps.bake.outputs.deltas }}
+          platforms/macos/release_asset/${{ steps.bake.outputs.file_name }}
+          platforms/macos/${{ steps.bake.outputs.file_name }}.hashes.md

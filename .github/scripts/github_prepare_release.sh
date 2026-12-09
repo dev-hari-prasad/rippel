@@ -1,7 +1,7 @@
 #!/bin/bash -eux
 
 _root_dir="$(dirname "$(greadlink -f "$0")")"
-_main_repo="$_root_dir/helium-chromium"
+_main_repo="$(cd "$_root_dir/../../core" && pwd)"
 
 _helium_version=$(python3 "$_main_repo/utils/helium_version.py" --tree "$_main_repo" --platform-tree "$_root_dir" --print)
 

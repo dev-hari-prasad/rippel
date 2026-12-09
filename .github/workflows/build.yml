@@ -36,16 +36,18 @@ jobs:
     if: ${{ inputs.do-release }}
     permissions:
       contents: write
+    defaults:
+      run:
+        working-directory: platforms/macos
     steps:
       - name: Clone repository
         uses: actions/checkout@v4
         with:
-          submodules: true
           fetch-depth: 0
           fetch-tags: true
           persist-credentials: false
-      - name: Copy GitHub specific scripts to git-root folder
-        run: cp -va ./.github/scripts/ ./
+      - name: Copy GitHub specific scripts to platform folder
+        run: cp -va ../../.github/scripts/ ./
       - name: Disable Spotlight
         run: sudo mdutil -a -i off
       - name: Install coreutils

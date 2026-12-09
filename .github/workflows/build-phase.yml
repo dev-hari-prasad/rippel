@@ -3,6 +3,7 @@ name: Build Helium for macOS
 defaults:
   run:
     shell: bash
+    working-directory: platforms/macos
 
 permissions:
   contents: read
@@ -34,7 +35,6 @@ jobs:
       - name: Clone repository
         uses: actions/checkout@v4
         with:
-          submodules: true
           persist-credentials: false
       - uses: ./.github/actions/prepare-environment
       - name: Download resources
@@ -42,6 +42,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: helium_macos_resources_${{ inputs.arch }}
+          path: platforms/macos
       - name: Unpack resources
         if: ${{ !inputs.resume }}
         run: ./github_unpack_resources.sh
@@ -59,11 +60,13 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: github_build_logs_${{ inputs.arch }}
+          path: platforms/macos
       - name: Download build
         if: ${{ inputs.resume }}
         uses: actions/download-artifact@v4
         with:
           name: github_build_artifact_${{ inputs.arch }}
+          path: platforms/macos
       - name: Unpack archive of build
         if: ${{ inputs.resume }}
         run: ./github_unpack_archive.sh

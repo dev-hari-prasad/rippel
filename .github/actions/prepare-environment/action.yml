@@ -6,11 +6,13 @@ runs:
       uses: actions/setup-python@v6
       with:
         python-version: '3.13'
-    - name: Copy GitHub specific scripts to git-root folder
-      run: cp -va ./.github/scripts/ ./ ; date +%s > ./epoch_job_start.txt
+    - name: Copy GitHub specific scripts to platform folder
+      run: cp -va ../../.github/scripts/ ./ ; date +%s > ./epoch_job_start.txt
+      working-directory: platforms/macos
       shell: bash
     - name: Prepare Xcode
       run: ./github_prepare_xcode.sh
+      working-directory: platforms/macos
       shell: bash
     - name: Cleanup Android Related Stuff
       run: sudo rm -rf $ANDROID_HOME
@@ -22,4 +24,5 @@ runs:
       run: |
         set -o pipefail
         ./github_setup_env_toolchain.sh | tee -a github_actions_setup_env_toolchain.log
+      working-directory: platforms/macos
       shell: bash
