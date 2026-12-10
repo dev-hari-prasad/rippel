@@ -256,7 +256,8 @@ helium/core/use-system-python3.patch
 helium/core/lazy-session-restore.patch
 helium/core/enable-back-to-opener.patch
 helium/core/ridiculous-google-compat-exceptions.patch
-helium/core/disable-password-manager.patch
+# Re-enabled for Blink Vault (Chromium native PasswordStore + OSCrypt backend):
+# helium/core/disable-password-manager.patch
 helium/core/web-push-service.patch
 helium/core/ui-density-prefs.patch
 helium/core/pins/pin-state.patch
@@ -372,7 +373,8 @@ helium/ui/enable-fluent-scrollbar.patch
 helium/ui/helium-color-scheme.patch
 helium/ui/improve-flags-webui.patch
 helium/ui/ublock-show-in-settings.patch
-helium/ui/remove-autofill-link-to-password-manager.patch
+# Re-enabled for Blink Vault (native autofill / password manager entrypoints):
+# helium/ui/remove-autofill-link-to-password-manager.patch
 helium/ui/fix-caption-button-bounds.patch
 helium/ui/find-bar.patch
 helium/ui/custom-keyboard-shortcuts-wiring.patch

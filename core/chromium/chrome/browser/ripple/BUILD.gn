@@ -1,0 +1,25 @@
+# Copyright 2026 The Ripple Browser Authors
+# You can use, redistribute, and/or modify this source code under
+# the terms of the GPL-3.0 license that can be found in the LICENSE file.
+
+source_set("ripple") {
+  sources = [
+    "ripple_agent_tab_registry.cc",
+    "ripple_agent_tab_registry.h",
+    "ripple_background_tab_guard.cc",
+    "ripple_background_tab_guard.h",
+    "ripple_local_bridge.cc",
+    "ripple_local_bridge.h",
+    "ripple_password_protection_bridge.cc",
+    "ripple_password_protection_bridge.h",
+    "ripple_viewport_override.cc",
+    "ripple_viewport_override.h",
+  ]
+
+  deps = [
+    "//base",
+    "//content/public/browser",
+    "//ui/gfx/geometry",
+    "//url",
+  ]
+}

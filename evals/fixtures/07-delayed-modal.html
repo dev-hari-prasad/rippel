@@ -1,0 +1,11 @@
+<!doctype html><html><body>
+<div id="root"></div>
+<script>
+  setTimeout(() => {
+    const d = document.createElement('div');
+    d.setAttribute('role', 'dialog');
+    d.innerHTML = '<button>Accept Delayed Modal</button>';
+    document.getElementById('root').appendChild(d);
+  }, 300);
+</script>
+</body></html>

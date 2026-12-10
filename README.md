@@ -1,4 +1,4 @@
-# Cry Browser
+# Ripple Browser
 
 An open-source AI-first browser built on [Helium](https://github.com/imputnet/helium), designed as a browser-native workspace for local coding agents (**Claude Code**, **Antigravity**, **OpenCode**, **Codex**).
 

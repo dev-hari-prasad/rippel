@@ -12,6 +12,7 @@ node_modules/
 dist/
 .next/
 .turbo/
+.ripple/
 
 # OS & Editor
 .DS_Store

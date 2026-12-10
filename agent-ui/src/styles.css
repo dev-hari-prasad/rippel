@@ -1,0 +1,200 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --bg-canvas: #ffffff;
+    --bg-sidebar: #f7f7f8;
+    --bg-surface: #ffffff;
+    --bg-subtle: #f3f4f6;
+    --border-hairline: rgba(15, 23, 42, 0.08);
+    --border-strong: rgba(15, 23, 42, 0.16);
+    --text-primary: #111827;
+    --text-secondary: #4b5563;
+    --text-muted: #9ca3af;
+    --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .dark {
+    color-scheme: dark;
+    --bg-canvas: #16181c;
+    --bg-sidebar: #111215;
+    --bg-surface: #1c1f25;
+    --bg-subtle: #242830;
+    --border-hairline: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.15);
+    --text-primary: #f3f4f6;
+    --text-secondary: #a1a1aa;
+    --text-muted: #71717a;
+  }
+
+  * {
+    box-sizing: border-box;
+    border-color: var(--border-hairline);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  code,
+  kbd,
+  .font-mono {
+    font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, monospace;
+  }
+}
+
+/* Aside / Bencho flat hairline surfaces & spring micro-interactions (no box-shadow) */
+.ripple-composer-shell {
+  background: var(--bg-surface);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  transition: border-color 180ms var(--ease-spring), background-color 180ms ease;
+}
+
+.dark .ripple-composer-shell {
+  background: #1c1f25;
+  border-color: rgba(255, 255, 255, 0.09);
+}
+
+.ripple-composer-shell:focus-within {
+  border-color: rgba(15, 23, 42, 0.24);
+}
+
+.dark .ripple-composer-shell:focus-within {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.ripple-card {
+  background: var(--bg-surface);
+  border: 1px solid rgba(15, 23, 42, 0.085);
+  transition:
+    border-color 180ms var(--ease-spring),
+    background-color 180ms ease,
+    transform 180ms var(--ease-spring);
+}
+
+.dark .ripple-card {
+  background: #1c1f25;
+  border-color: rgba(255, 255, 255, 0.085);
+}
+
+.ripple-card:hover {
+  border-color: rgba(15, 23, 42, 0.16);
+}
+
+.dark .ripple-card:hover {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.ripple-popover:hover {
+  border-color: rgba(15, 23, 42, 0.085);
+}
+
+.dark .ripple-popover:hover {
+  border-color: rgba(255, 255, 255, 0.085);
+}
+
+.bencho-tactile {
+  transition:
+    transform 140ms var(--ease-spring),
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease;
+}
+
+.bencho-tactile:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.12);
+  border-radius: 999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 23, 42, 0.22);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+/* Subtle micro-dot background for sidebar CHATS section */
+.ripple-sidebar-dots {
+  background-image: radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+
+.dark .ripple-sidebar-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.065) 1px, transparent 1px);
+}
+
+@keyframes ripple-chat-pill-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.ripple-chat-pill {
+  animation: ripple-chat-pill-enter 320ms var(--ease-spring) both;
+}
+
+.ripple-chat-pill-title {
+  mask-image: linear-gradient(
+    to right,
+    #000 0,
+    #000 calc(100% - 16px),
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    #000 0,
+    #000 calc(100% - 16px),
+    transparent 100%
+  );
+}
+
+.ripple-title-bar {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 24px,
+    #000 calc(100% - 24px),
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 24px,
+    #000 calc(100% - 24px),
+    transparent 100%
+  );
+  animation: ripple-chat-pill-enter 420ms var(--ease-spring) both;
+}

@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Central adapter layer unifies four coding agents</title><!-- EDIT -->
+<script>if(localStorage.vizTheme==='light')document.documentElement.dataset.theme='light'</script>
+<link rel="preconnect" href="https://rsms.me">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<style>
+/* ───────── engine: do not edit ───────── */
+@property --a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+:root{ /* dark = default */
+  --bg:#09090b; --dot:#27272a; --fg:#fafafa; --muted:#a1a1aa; --faint:#71717a;
+  --line:#27272a; --card:#111113; --zone:rgba(24,24,27,.6);
+  --accent:#60a5fa; --bad:#f87171; --ok:#4ade80; --warn:#fbbf24;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 16px -6px rgba(0,0,0,.5);
+  --e-in:cubic-bezier(.2,.8,.2,1); --e-loop:cubic-bezier(.4,0,.2,1);
+  color-scheme:dark;
+}
+:root[data-theme=light]{
+  --bg:#fafafa; --dot:#d4d4d8; --fg:#09090b; --muted:#71717a; --faint:#a1a1aa;
+  --line:#e4e4e7; --card:#ffffff; --zone:rgba(244,244,245,.6);
+  --accent:#2563eb; --bad:#dc2626; --ok:#16a34a; --warn:#d97706;
+  --shadow:0 1px 2px rgba(9,9,11,.04),0 6px 16px -6px rgba(9,9,11,.08);
+  color-scheme:light;
+}
+html,body,.node,.note,.zone>span,.elabel{transition:background-color .25s var(--e-loop),color .25s var(--e-loop),border-color .25s var(--e-loop)}
+.theme{position:fixed;top:16px;right:16px;z-index:10;display:grid;place-items:center;width:32px;height:32px;border-radius:8px;
+  border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer;font-size:16px;box-shadow:var(--shadow)}
+.theme:hover{color:var(--fg)}
+*{box-sizing:border-box}
+html{font-family:InterVariable,Inter,system-ui,sans-serif;font-feature-settings:'cv01','cv09','cv11','ss03','calt';-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{margin:0;background:var(--bg);color:var(--fg);font-size:14px;line-height:1.5;letter-spacing:-.011em}
+main{max-width:1000px;margin:0 auto;padding:56px 20px 72px}
+h1{font-size:28px;font-weight:600;line-height:1.1;letter-spacing:-.035em;font-variation-settings:'opsz' 32;margin:0 0 10px}
+.tldr{font-size:15px;color:var(--muted);max-width:64ch;margin:0 0 28px}
+.tldr b{color:var(--fg);font-weight:550}
+.label{font-size:11px;font-weight:500;color:var(--faint);margin:28px 0 8px;display:flex;align-items:center;gap:6px}
+.num{font-variant-numeric:tabular-nums}
+
+.canvas{position:relative;width:100%;min-width:960px;border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  background-color:var(--bg);background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:20px 20px;background-position:10px 10px}
+.scroll{overflow-x:auto;border-radius:14px}
+.canvas svg.edges{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+
+.zone{position:absolute;border:1px dashed var(--line);border-radius:12px;background:var(--zone)}
+.zone>span{position:absolute;top:-9px;left:12px;padding:0 6px;background:var(--bg);font-size:11px;font-weight:500;color:var(--faint)}
+
+.node{position:absolute;display:flex;align-items:center;gap:9px;padding:9px 13px 9px 10px;background:var(--card);
+  border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);white-space:nowrap;z-index:2;
+  opacity:0;transform:translateY(6px);animation:in .5s var(--e-in) forwards;animation-delay:calc(var(--i,0)*40ms)}
+.node i{font-size:18px;color:var(--fg);flex:none}
+.node .t{font-size:13px;font-weight:550;letter-spacing:-.01em;line-height:1.25}
+.node .sub{display:block;font-size:11.5px;font-weight:450;color:var(--muted);letter-spacing:-.005em;font-variant-numeric:tabular-nums}
+.node.live{border-color:transparent;
+  background:linear-gradient(var(--card),var(--card)) padding-box,
+             conic-gradient(from var(--a),var(--line) 0 60%,var(--accent) 80%,var(--line) 100%) border-box;
+  animation:in .5s var(--e-in) forwards,spin 3.2s linear infinite;animation-delay:calc(var(--i,0)*40ms),0s}
+.node.live i{color:var(--accent)}
+.node.bad{border-color:color-mix(in srgb,var(--bad) 55%,transparent)} .node.bad i{color:var(--bad)}
+.node.ok{border-color:color-mix(in srgb,var(--ok) 55%,transparent)}  .node.ok i{color:var(--ok)}
+.node.ghost{opacity:.45!important;border-style:dashed;box-shadow:none}
+
+.elabel{position:absolute;transform:translate(-50%,-50%);font-size:11px;font-weight:500;color:var(--muted);background:var(--bg);
+  padding:1px 6px;border-radius:6px;z-index:1;white-space:nowrap;opacity:0;animation:fade .4s var(--e-in) forwards;animation-delay:.45s}
+.elabel.bad{color:var(--bad)} .elabel.ok{color:var(--ok)}
+
+path.base{fill:none;stroke:var(--line);stroke-width:1.5}
+path.flow{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;stroke-dasharray:3 7;animation:march 1s linear infinite;opacity:.85}
+path.base.dashed{stroke-dasharray:4 5}
+.bad path.flow,.bad path.base{stroke:var(--bad)} .ok path.flow{stroke:var(--ok)}
+circle.pkt{fill:var(--accent)} .bad circle.pkt{fill:var(--bad)} .ok circle.pkt{fill:var(--ok)}
+path.draw{animation:draw .7s var(--e-in) forwards}
+
+.notes{display:grid;gap:8px;margin-top:20px}
+.note{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:13.5px}
+.note i{font-size:17px;margin-top:1px;flex:none;color:var(--muted)}
+.note.bad i{color:var(--bad)} .note.ok i{color:var(--ok)} .note.warn i{color:var(--warn)}
+.note code,.tldr code,.card code,.steps code{font:500 12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:color-mix(in srgb,var(--line) 60%,transparent);padding:1px 5px;border-radius:5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:8px}
+.card{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:var(--shadow)}
+.card h3{margin:0 0 6px;font-size:13.5px;font-weight:550;letter-spacing:-.01em;display:flex;align-items:center;gap:7px}
+.card h3 i{font-size:16px;color:var(--accent)}
+.card p,.card li{margin:0;font-size:13px;color:var(--muted);line-height:1.55}
+.card ul{margin:6px 0 0;padding-left:16px;display:grid;gap:5px}
+.steps{display:grid;gap:8px;margin-top:8px}
+.step{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:13px;color:var(--muted)}
+.step .n{flex:none;width:20px;height:20px;border-radius:6px;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent);font-size:11.5px;font-weight:600;display:grid;place-items:center;margin-top:1px;font-variant-numeric:tabular-nums}
+.step b{color:var(--fg);font-weight:550}
+
+@keyframes in{to{opacity:1;transform:none}}
+@keyframes fade{to{opacity:1}}
+@keyframes spin{to{--a:360deg}}
+@keyframes march{to{stroke-dashoffset:-20}}
+@keyframes draw{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;opacity:1!important;transform:none!important}circle.pkt{display:none}}
+</style>
+</head>
+<body>
+<button class="theme" id="theme" aria-label="Toggle theme"><i class="ph ph-sun"></i></button>
+<main>
+
+<!-- ═════════ EDIT: header ═════════ -->
+<h1>Central adapter layer unifies four coding agents</h1>
+<p class="tldr">Like <code>t3code</code>, <code>orchestrator/</code> normalizes four local agent SDKs into one WebSocket stream while <code>agent-ui/</code> stays thin.</p>
+
+<!-- ═════════ EDIT: canvas (duplicate the block for Before / After) ═════════ -->
+<div class="label"><i class="ph ph-plugs-connected"></i>Architecture</div>
+<div class="scroll"><div class="canvas" style="height:400px">
+  <div class="zone" style="left:20px;top:30px;width:270px;height:340px"><span>Local CLIs &amp; SDKs (BYOS)</span></div>
+  <div class="zone" style="left:340px;top:30px;width:340px;height:340px"><span>orchestrator/ (T3-style)</span></div>
+  <div class="zone" style="left:730px;top:30px;width:210px;height:340px"><span>Ripple Browser (Helium)</span></div>
+
+  <div class="node"      id="claude"   style="left:40px; top:60px; --i:0"><i class="ph ph-terminal"></i><div><span class="t">Claude Code</span><span class="sub">@anthropic-ai/claude-agent-sdk</span></div></div>
+  <div class="node"      id="opencode" style="left:40px; top:140px;--i:1"><i class="ph ph-code"></i><div><span class="t">OpenCode</span><span class="sub">@opencode-ai/sdk</span></div></div>
+  <div class="node"      id="codex"    style="left:40px; top:220px;--i:2"><i class="ph ph-cpu"></i><div><span class="t">Codex</span><span class="sub">@openai/codex-sdk</span></div></div>
+  <div class="node"      id="agy"      style="left:40px; top:300px;--i:3"><i class="ph ph-sparkle"></i><div><span class="t">Antigravity</span><span class="sub">google-antigravity SDK</span></div></div>
+
+  <div class="node live" id="adapter"  style="left:360px;top:100px;--i:4"><i class="ph ph-shuffle"></i><div><span class="t">Provider Adapter</span><span class="sub">AgentEvent stream</span></div></div>
+  <div class="node live" id="core"     style="left:530px;top:100px;--i:5"><i class="ph ph-lightning"></i><div><span class="t">Session Router</span><span class="sub">WS + git worktrees</span></div></div>
+  <div class="node"      id="mcp"      style="left:440px;top:240px;--i:6"><i class="ph ph-wrench"></i><div><span class="t">Browser MCP</span><span class="sub">DOM + page tools</span></div></div>
+
+  <div class="node"      id="ui"       style="left:750px;top:100px;--i:7"><i class="ph ph-browser"></i><div><span class="t">agent-ui/</span><span class="sub">WebUI + side panel</span></div></div>
+  <div class="node"      id="cdp"      style="left:750px;top:240px;--i:8"><i class="ph ph-plugs-connected"></i><div><span class="t">CDP Bridge</span><span class="sub">tabs + containers</span></div></div>
+</div></div>
+
+<!-- ═════════ EDIT: notes (max 3) ═════════ -->
+<div class="notes">
+  <div class="note ok"><i class="ph-fill ph-check-circle"></i><div><code>orchestrator/</code> runs out-of-process, reusing local <code>claude</code>, <code>opencode</code>, <code>codex</code>, and <code>agy</code> auth.</div></div>
+  <div class="note"><i class="ph ph-shuffle"></i><div>Each provider adapter maps SDK deltas into one shared <code>AgentEvent</code> union.</div></div>
+  <div class="note"><i class="ph ph-wrench"></i><div><code>Browser MCP</code> exposes Helium tabs and DOM to all four agents via CDP.</div></div>
+</div>
+
+<!-- ═════════ EDIT: detailed breakdown ═════════ -->
+<div class="label"><i class="ph ph-layers"></i>How each layer works</div>
+<div class="grid">
+  <div class="card">
+    <h3><i class="ph ph-terminal"></i>1. Local CLIs &amp; SDKs (BYOS)</h3>
+    <p>No API keys or token billing live in the browser. Each adapter wraps the user's already-logged-in local agent:</p>
+    <ul>
+      <li><b>Claude Code:</b> <code>@anthropic-ai/claude-agent-sdk</code> via <code>query()</code> + <code>stream-json</code> deltas &amp; <code>createSdkMcpServer()</code>.</li>
+      <li><b>OpenCode:</b> <code>@opencode-ai/sdk</code> via <code>createOpencode()</code> + <code>client.event.subscribe()</code> over HTTP + SSE.</li>
+      <li><b>Codex:</b> <code>@openai/codex-sdk</code> / <code>codex app-server</code> over stateful bidirectional <code>JSON-RPC 2.0</code>.</li>
+      <li><b>Antigravity:</b> <code>google-antigravity</code> Python SDK via <code>Agent</code> async streams (<code>thoughts</code>, <code>tool_calls</code>).</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3><i class="ph ph-lightning"></i>2. orchestrator/ (Central Layer)</h3>
+    <p>A local background daemon (T3 Code control-plane pattern) that decouples agent state from Chromium:</p>
+    <ul>
+      <li><b>Provider Adapter:</b> Translates all 4 SDKs into one <code>AgentEvent</code> union (<code>message.delta</code>, <code>tool.call</code>, <code>tool.approval_required</code>, <code>turn.completed</code>).</li>
+      <li><b>Session Router:</b> Tracks threads, assigns isolated <code>git worktree</code> branches per task, and fans out events over WebSocket.</li>
+      <li><b>Browser MCP:</b> Single MCP server exposing <code>get_active_tab</code>, <code>read_dom</code>, <code>console_errors</code>, and <code>screenshot</code> to every agent.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3><i class="ph ph-browser"></i>3. Ripple Browser (Helium Shell)</h3>
+    <p>Stays a thin, fast, de-googled Chromium workspace with vertical tabs, split view, and containers:</p>
+    <ul>
+      <li><b>agent-ui/:</b> React/TypeScript side panel &amp; WebUI talking only to <code>Session Router</code> over <code>WS / RPC</code>.</li>
+      <li><b>CDP Bridge:</b> Streams live tab state, DOM snapshots, and network/console logs to <code>Browser MCP</code>.</li>
+      <li><b>GPL-3.0 boundary:</b> Running <code>orchestrator/</code> out-of-process keeps the agent runtime cleanly separated from Chromium.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="label"><i class="ph ph-arrows-left-right"></i>End-to-end turn flow</div>
+<div class="steps">
+  <div class="step"><span class="n">1</span><div><b>Prompt in <code>agent-ui/</code>:</b> User selects a provider (e.g. Claude Code or Codex) and submits a task; UI sends <code>{ threadId, provider, prompt }</code> over WebSocket.</div></div>
+  <div class="step"><span class="n">2</span><div><b>Route &amp; isolate:</b> <code>Session Router</code> locks or creates a dedicated <code>git worktree</code> for the thread and dispatches to the matching <code>Provider Adapter</code>.</div></div>
+  <div class="step"><span class="n">3</span><div><b>Browser context via MCP:</b> The active CLI/SDK calls <code>Browser MCP</code> tools; <code>CDP Bridge</code> reads the live Helium tab DOM or console errors and returns them.</div></div>
+  <div class="step"><span class="n">4</span><div><b>Unified streaming &amp; approvals:</b> Raw SDK events (<code>stream-json</code> / <code>SSE</code> / <code>JSON-RPC</code>) normalize into <code>AgentEvent</code> frames rendered live in the side panel.</div></div>
+  <div class="step"><span class="n">5</span><div><b>Seamless provider switching:</b> On the next turn in the same thread, the user can switch from Codex to Claude Code — <code>agent-ui/</code> and <code>Browser MCP</code> don't change.</div></div>
+</div>
+
+</main>
+<script>
+/* ═════════ EDIT: edges — [from, to, label?, {flow, state:'bad'|'ok', dashed, side:'h'|'v'}] ═════════
+   Edges are per canvas: key = index of .canvas in document order (0, 1, …). */
+const EDGES = {
+  0: [
+    ['claude', 'adapter', 'stream-json', { flow: true }],
+    ['opencode', 'adapter', 'HTTP + SSE', { flow: true }],
+    ['codex', 'adapter', 'JSON-RPC 2.0', { flow: true }],
+    ['agy', 'adapter', 'async stream', { flow: true }],
+    ['adapter', 'core', 'AgentEvent', { flow: true }],
+    ['core', 'ui', 'WS / RPC', { flow: true }],
+    ['cdp', 'mcp', 'CDP', { flow: true }],
+    ['mcp', 'adapter', 'MCP tools', { dashed: true, side: 'v' }],
+  ],
+};
+
+/* ───────── engine: do not edit ───────── */
+(() => {
+  const tb = document.getElementById('theme'), root = document.documentElement;
+  const sync = () => tb.innerHTML = `<i class="ph ph-${root.dataset.theme === 'light' ? 'moon' : 'sun'}"></i>`;
+  tb.onclick = () => { root.dataset.theme = root.dataset.theme === 'light' ? '' : 'light';
+    localStorage.vizTheme = root.dataset.theme || 'dark'; sync(); }; sync();
+})();
+(() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let uid = 0;
+  const box = (el, c) => { const r = el.getBoundingClientRect(), o = c.getBoundingClientRect();
+    return { x: r.left - o.left, y: r.top - o.top, w: r.width, h: r.height }; };
+
+  function route(a, b, side) {
+    const ac = { x: a.x + a.w / 2, y: a.y + a.h / 2 }, bc = { x: b.x + b.w / 2, y: b.y + b.h / 2 };
+    const dx = bc.x - ac.x, dy = bc.y - ac.y;
+    const h = side ? side === 'h' : Math.abs(dx) >= Math.abs(dy) * 0.8;
+    let p1, p2, k;
+    if (h) { const s = Math.sign(dx) || 1;
+      p1 = { x: s > 0 ? a.x + a.w : a.x, y: ac.y }; p2 = { x: s > 0 ? b.x : b.x + b.w, y: bc.y };
+      k = Math.max(30, Math.abs(p2.x - p1.x) / 2) * s;
+      return `M${p1.x},${p1.y} C${p1.x + k},${p1.y} ${p2.x - k},${p2.y} ${p2.x},${p2.y}`; }
+    const s = Math.sign(dy) || 1;
+    p1 = { x: ac.x, y: s > 0 ? a.y + a.h : a.y }; p2 = { x: bc.x, y: s > 0 ? b.y : b.y + b.h };
+    k = Math.max(24, Math.abs(p2.y - p1.y) / 2) * s;
+    return `M${p1.x},${p1.y} C${p1.x},${p1.y + k} ${p2.x},${p2.y - k} ${p2.x},${p2.y}`;
+  }
+
+  function render(first) {
+    document.querySelectorAll('.canvas').forEach((c, ci) => {
+      c.querySelectorAll('svg.edges,.elabel').forEach(n => n.remove());
+      const svg = document.createElementNS(NS, 'svg'); svg.classList.add('edges');
+      const defs = document.createElementNS(NS, 'defs'); svg.appendChild(defs);
+      ['accent', 'bad', 'ok'].forEach(k => {
+        const m = document.createElementNS(NS, 'marker');
+        Object.entries({ id: `ar-${ci}-${k}`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' })
+          .forEach(([a, v]) => m.setAttribute(a, v));
+        m.innerHTML = `<path d="M1,1.5 L9,5 L1,8.5" fill="none" stroke="var(--${k === 'accent' ? 'faint' : k})" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+        defs.appendChild(m);
+      });
+      c.prepend(svg);
+      (EDGES[ci] || []).forEach(([f, t, label, o = {}], ei) => {
+        const A = c.querySelector('#' + f), B = c.querySelector('#' + t);
+        if (!A || !B) return console.warn('edge: missing node', f, t);
+        const d = route(box(A, c), box(B, c), o.side);
+        const g = document.createElementNS(NS, 'g'); if (o.state) g.classList.add(o.state); svg.appendChild(g);
+        const id = `e${ci}-${ei}-${uid++}`;
+        const base = document.createElementNS(NS, 'path');
+        base.setAttribute('d', d); base.setAttribute('id', id); base.classList.add('base'); if (o.dashed) base.classList.add('dashed');
+        base.setAttribute('marker-end', `url(#ar-${ci}-${o.state || 'accent'})`);
+        g.appendChild(base);
+        const len = base.getTotalLength();
+        if (first && !reduce && !o.dashed) { base.style.strokeDasharray = len; base.style.setProperty('--len', len);
+          base.style.strokeDashoffset = len; base.classList.add('draw'); base.style.animationDelay = (0.25 + ei * 0.08) + 's';
+          base.addEventListener('animationend', () => { base.style.strokeDasharray = ''; base.style.strokeDashoffset = ''; base.classList.remove('draw'); }, { once: true }); }
+        if (o.flow && !reduce) {
+          const fl = base.cloneNode(); fl.removeAttribute('id'); fl.removeAttribute('marker-end');
+          fl.setAttribute('class', 'flow'); fl.style.cssText = ''; g.appendChild(fl);
+          const dur = Math.max(1.6, Math.min(3.2, len / 120));
+          const pk = document.createElementNS(NS, 'circle'); pk.setAttribute('r', 3); pk.classList.add('pkt');
+          const bad = o.state === 'bad';
+          pk.innerHTML =
+            `<animateMotion dur="${dur}s" repeatCount="indefinite" calcMode="spline" keyTimes="0;${bad ? '0.6;1' : '1'}" keyPoints="0;${bad ? '0.55;0.55' : '1'}" keySplines="${bad ? '.4 0 .2 1;0 0 1 1' : '.4 0 .2 1'}" begin="${0.9 + ei * 0.15}s"><mpath href="#${id}"/></animateMotion>` +
+            `<animate attributeName="opacity" dur="${dur}s" repeatCount="indefinite" keyTimes="0;.08;${bad ? '.55;.75' : '.9;1'}" values="0;1;1;0" begin="${0.9 + ei * 0.15}s"/>`;
+          pk.setAttribute('opacity', 0); g.appendChild(pk);
+        }
+        if (label) { const p = base.getPointAtLength(len / 2), l = document.createElement('div');
+          l.className = 'elabel' + (o.state ? ' ' + o.state : ''); l.textContent = label;
+          l.style.left = p.x + 'px'; l.style.top = p.y + 'px'; if (!first) l.style.animation = 'none', l.style.opacity = 1; c.appendChild(l); }
+      });
+    });
+  }
+  const go = () => { render(true); let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => render(false), 80); }); };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(go));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Postback drops when signature check fails</title><!-- EDIT -->
+<script>if(localStorage.vizTheme==='light')document.documentElement.dataset.theme='light'</script>
+<link rel="preconnect" href="https://rsms.me">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<style>
+/* ───────── engine: do not edit ───────── */
+@property --a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+:root{ /* dark = default */
+  --bg:#09090b; --dot:#27272a; --fg:#fafafa; --muted:#a1a1aa; --faint:#71717a;
+  --line:#27272a; --card:#111113; --zone:rgba(24,24,27,.6);
+  --accent:#60a5fa; --bad:#f87171; --ok:#4ade80; --warn:#fbbf24;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 16px -6px rgba(0,0,0,.5);
+  --e-in:cubic-bezier(.2,.8,.2,1); --e-loop:cubic-bezier(.4,0,.2,1);
+  color-scheme:dark;
+}
+:root[data-theme=light]{
+  --bg:#fafafa; --dot:#d4d4d8; --fg:#09090b; --muted:#71717a; --faint:#a1a1aa;
+  --line:#e4e4e7; --card:#ffffff; --zone:rgba(244,244,245,.6);
+  --accent:#2563eb; --bad:#dc2626; --ok:#16a34a; --warn:#d97706;
+  --shadow:0 1px 2px rgba(9,9,11,.04),0 6px 16px -6px rgba(9,9,11,.08);
+  color-scheme:light;
+}
+html,body,.node,.note,.zone>span,.elabel{transition:background-color .25s var(--e-loop),color .25s var(--e-loop),border-color .25s var(--e-loop)}
+.theme{position:fixed;top:16px;right:16px;z-index:10;display:grid;place-items:center;width:32px;height:32px;border-radius:8px;
+  border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer;font-size:16px;box-shadow:var(--shadow)}
+.theme:hover{color:var(--fg)}
+*{box-sizing:border-box}
+html{font-family:InterVariable,Inter,system-ui,sans-serif;font-feature-settings:'cv01','cv09','cv11','ss03','calt';-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{margin:0;background:var(--bg);color:var(--fg);font-size:14px;line-height:1.5;letter-spacing:-.011em}
+main{max-width:1000px;margin:0 auto;padding:56px 20px 72px}
+h1{font-size:28px;font-weight:600;line-height:1.1;letter-spacing:-.035em;font-variation-settings:'opsz' 32;margin:0 0 10px}
+.tldr{font-size:15px;color:var(--muted);max-width:64ch;margin:0 0 28px}
+.tldr b{color:var(--fg);font-weight:550}
+.label{font-size:11px;font-weight:500;color:var(--faint);margin:28px 0 8px;display:flex;align-items:center;gap:6px}
+.num{font-variant-numeric:tabular-nums}
+
+.canvas{position:relative;width:100%;min-width:960px;border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  background-color:var(--bg);background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:20px 20px;background-position:10px 10px}
+.scroll{overflow-x:auto;border-radius:14px}
+.canvas svg.edges{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+
+.zone{position:absolute;border:1px dashed var(--line);border-radius:12px;background:var(--zone)}
+.zone>span{position:absolute;top:-9px;left:12px;padding:0 6px;background:var(--bg);font-size:11px;font-weight:500;color:var(--faint)}
+
+.node{position:absolute;display:flex;align-items:center;gap:9px;padding:9px 13px 9px 10px;background:var(--card);
+  border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);white-space:nowrap;z-index:2;
+  opacity:0;transform:translateY(6px);animation:in .5s var(--e-in) forwards;animation-delay:calc(var(--i,0)*40ms)}
+.node i{font-size:18px;color:var(--fg);flex:none}
+.node .t{font-size:13px;font-weight:550;letter-spacing:-.01em;line-height:1.25}
+.node .sub{display:block;font-size:11.5px;font-weight:450;color:var(--muted);letter-spacing:-.005em;font-variant-numeric:tabular-nums}
+.node.live{border-color:transparent;
+  background:linear-gradient(var(--card),var(--card)) padding-box,
+             conic-gradient(from var(--a),var(--line) 0 60%,var(--accent) 80%,var(--line) 100%) border-box;
+  animation:in .5s var(--e-in) forwards,spin 3.2s linear infinite;animation-delay:calc(var(--i,0)*40ms),0s}
+.node.live i{color:var(--accent)}
+.node.bad{border-color:color-mix(in srgb,var(--bad) 55%,transparent)} .node.bad i{color:var(--bad)}
+.node.ok{border-color:color-mix(in srgb,var(--ok) 55%,transparent)}  .node.ok i{color:var(--ok)}
+.node.ghost{opacity:.45!important;border-style:dashed;box-shadow:none}
+
+.elabel{position:absolute;transform:translate(-50%,-50%);font-size:11px;font-weight:500;color:var(--muted);background:var(--bg);
+  padding:1px 6px;border-radius:6px;z-index:1;white-space:nowrap;opacity:0;animation:fade .4s var(--e-in) forwards;animation-delay:.45s}
+.elabel.bad{color:var(--bad)} .elabel.ok{color:var(--ok)}
+
+path.base{fill:none;stroke:var(--line);stroke-width:1.5}
+path.flow{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;stroke-dasharray:3 7;animation:march 1s linear infinite;opacity:.85}
+path.base.dashed{stroke-dasharray:4 5}
+.bad path.flow,.bad path.base{stroke:var(--bad)} .ok path.flow{stroke:var(--ok)}
+circle.pkt{fill:var(--accent)} .bad circle.pkt{fill:var(--bad)} .ok circle.pkt{fill:var(--ok)}
+path.draw{animation:draw .7s var(--e-in) forwards}
+
+.notes{display:grid;gap:8px;margin-top:20px}
+.note{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:13.5px}
+.note i{font-size:17px;margin-top:1px;flex:none;color:var(--muted)}
+.note.bad i{color:var(--bad)} .note.ok i{color:var(--ok)} .note.warn i{color:var(--warn)}
+.note code,.tldr code{font:500 12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:color-mix(in srgb,var(--line) 60%,transparent);padding:1px 5px;border-radius:5px}
+
+@keyframes in{to{opacity:1;transform:none}}
+@keyframes fade{to{opacity:1}}
+@keyframes spin{to{--a:360deg}}
+@keyframes march{to{stroke-dashoffset:-20}}
+@keyframes draw{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;opacity:1!important;transform:none!important}circle.pkt{display:none}}
+</style>
+</head>
+<body>
+<button class="theme" id="theme" aria-label="Toggle theme"><i class="ph ph-sun"></i></button>
+<main>
+
+<!-- ═════════ EDIT: header ═════════ -->
+<h1>Postback drops when signature check fails</h1>
+<p class="tldr">Network signs with <code>md5(secret+txid)</code> but we verify <code>sha1</code>, so <b>every postback is rejected</b> before it reaches the ledger.</p>
+
+<!-- ═════════ EDIT: canvas (duplicate the block for Before / After) ═════════ -->
+<div class="label"><i class="ph ph-warning-circle"></i>Now</div>
+<div class="scroll"><div class="canvas" style="height:280px">
+  <div class="zone" style="left:20px;top:40px;width:200px;height:200px"><span>3rd party</span></div>
+  <div class="zone" style="left:280px;top:40px;width:660px;height:200px"><span>Our backend</span></div>
+
+  <div class="node live" id="net"   style="left:44px; top:120px;--i:0"><i class="ph ph-webhooks-logo"></i><div><span class="t">Offerwall</span><span class="sub">GET /postback</span></div></div>
+  <div class="node live" id="api"   style="left:320px;top:120px;--i:1"><i class="ph ph-plugs-connected"></i><div><span class="t">postback.ts</span><span class="sub">verifySig()</span></div></div>
+  <div class="node bad"  id="ledger"style="left:600px;top:80px; --i:2"><i class="ph-fill ph-database"></i><div><span class="t">ledger</span><span class="sub num">0 rows / 24h</span></div></div>
+  <div class="node"      id="log"   style="left:600px;top:170px;--i:3"><i class="ph ph-file-text"></i><div><span class="t">error log</span><span class="sub num">4,812 × 401</span></div></div>
+</div></div>
+
+<!-- ═════════ EDIT: notes (max 3) ═════════ -->
+<div class="notes">
+  <div class="note bad"><i class="ph-fill ph-x-circle"></i><div>Mismatch at <code>src/postback.ts:42</code> — hash algo is <code>sha1</code>.</div></div>
+  <div class="note ok"><i class="ph-fill ph-check-circle"></i><div>Switch to <code>md5</code>, then replay the 4,812 logged requests.</div></div>
+</div>
+
+</main>
+<script>
+/* ═════════ EDIT: edges — [from, to, label?, {flow, state:'bad'|'ok', dashed, side:'h'|'v'}] ═════════
+   Edges are per canvas: key = index of .canvas in document order (0, 1, …). */
+const EDGES = {
+  0: [
+    ['net', 'api', 'signed GET', { flow: true }],
+    ['api', 'ledger', 'rejected', { flow: true, state: 'bad' }],
+    ['api', 'log', '401', { flow: true }],
+  ],
+};
+
+/* ───────── engine: do not edit ───────── */
+(() => {
+  const tb = document.getElementById('theme'), root = document.documentElement;
+  const sync = () => tb.innerHTML = `<i class="ph ph-${root.dataset.theme === 'light' ? 'moon' : 'sun'}"></i>`;
+  tb.onclick = () => { root.dataset.theme = root.dataset.theme === 'light' ? '' : 'light';
+    localStorage.vizTheme = root.dataset.theme || 'dark'; sync(); }; sync();
+})();
+(() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let uid = 0;
+  const box = (el, c) => { const r = el.getBoundingClientRect(), o = c.getBoundingClientRect();
+    return { x: r.left - o.left, y: r.top - o.top, w: r.width, h: r.height }; };
+
+  function route(a, b, side) {
+    const ac = { x: a.x + a.w / 2, y: a.y + a.h / 2 }, bc = { x: b.x + b.w / 2, y: b.y + b.h / 2 };
+    const dx = bc.x - ac.x, dy = bc.y - ac.y;
+    const h = side ? side === 'h' : Math.abs(dx) >= Math.abs(dy) * 0.8;
+    let p1, p2, k;
+    if (h) { const s = Math.sign(dx) || 1;
+      p1 = { x: s > 0 ? a.x + a.w : a.x, y: ac.y }; p2 = { x: s > 0 ? b.x : b.x + b.w, y: bc.y };
+      k = Math.max(30, Math.abs(p2.x - p1.x) / 2) * s;
+      return `M${p1.x},${p1.y} C${p1.x + k},${p1.y} ${p2.x - k},${p2.y} ${p2.x},${p2.y}`; }
+    const s = Math.sign(dy) || 1;
+    p1 = { x: ac.x, y: s > 0 ? a.y + a.h : a.y }; p2 = { x: bc.x, y: s > 0 ? b.y : b.y + b.h };
+    k = Math.max(24, Math.abs(p2.y - p1.y) / 2) * s;
+    return `M${p1.x},${p1.y} C${p1.x},${p1.y + k} ${p2.x},${p2.y - k} ${p2.x},${p2.y}`;
+  }
+
+  function render(first) {
+    document.querySelectorAll('.canvas').forEach((c, ci) => {
+      c.querySelectorAll('svg.edges,.elabel').forEach(n => n.remove());
+      const svg = document.createElementNS(NS, 'svg'); svg.classList.add('edges');
+      const defs = document.createElementNS(NS, 'defs'); svg.appendChild(defs);
+      ['accent', 'bad', 'ok'].forEach(k => {
+        const m = document.createElementNS(NS, 'marker');
+        Object.entries({ id: `ar-${ci}-${k}`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' })
+          .forEach(([a, v]) => m.setAttribute(a, v));
+        m.innerHTML = `<path d="M1,1.5 L9,5 L1,8.5" fill="none" stroke="var(--${k === 'accent' ? 'faint' : k})" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+        defs.appendChild(m);
+      });
+      c.prepend(svg);
+      (EDGES[ci] || []).forEach(([f, t, label, o = {}], ei) => {
+        const A = c.querySelector('#' + f), B = c.querySelector('#' + t);
+        if (!A || !B) return console.warn('edge: missing node', f, t);
+        const d = route(box(A, c), box(B, c), o.side);
+        const g = document.createElementNS(NS, 'g'); if (o.state) g.classList.add(o.state); svg.appendChild(g);
+        const id = `e${ci}-${ei}-${uid++}`;
+        const base = document.createElementNS(NS, 'path');
+        base.setAttribute('d', d); base.setAttribute('id', id); base.classList.add('base'); if (o.dashed) base.classList.add('dashed');
+        base.setAttribute('marker-end', `url(#ar-${ci}-${o.state || 'accent'})`);
+        g.appendChild(base);
+        const len = base.getTotalLength();
+        if (first && !reduce && !o.dashed) { base.style.strokeDasharray = len; base.style.setProperty('--len', len);
+          base.style.strokeDashoffset = len; base.classList.add('draw'); base.style.animationDelay = (0.25 + ei * 0.08) + 's';
+          base.addEventListener('animationend', () => { base.style.strokeDasharray = ''; base.style.strokeDashoffset = ''; base.classList.remove('draw'); }, { once: true }); }
+        if (o.flow && !reduce) {
+          const fl = base.cloneNode(); fl.removeAttribute('id'); fl.removeAttribute('marker-end');
+          fl.setAttribute('class', 'flow'); fl.style.cssText = ''; g.appendChild(fl);
+          const dur = Math.max(1.6, Math.min(3.2, len / 120));
+          const pk = document.createElementNS(NS, 'circle'); pk.setAttribute('r', 3); pk.classList.add('pkt');
+          const bad = o.state === 'bad';
+          pk.innerHTML =
+            `<animateMotion dur="${dur}s" repeatCount="indefinite" calcMode="spline" keyTimes="0;${bad ? '0.6;1' : '1'}" keyPoints="0;${bad ? '0.55;0.55' : '1'}" keySplines="${bad ? '.4 0 .2 1;0 0 1 1' : '.4 0 .2 1'}" begin="${0.9 + ei * 0.15}s"><mpath href="#${id}"/></animateMotion>` +
+            `<animate attributeName="opacity" dur="${dur}s" repeatCount="indefinite" keyTimes="0;.08;${bad ? '.55;.75' : '.9;1'}" values="0;1;1;0" begin="${0.9 + ei * 0.15}s"/>`;
+          pk.setAttribute('opacity', 0); g.appendChild(pk);
+        }
+        if (label) { const p = base.getPointAtLength(len / 2), l = document.createElement('div');
+          l.className = 'elabel' + (o.state ? ' ' + o.state : ''); l.textContent = label;
+          l.style.left = p.x + 'px'; l.style.top = p.y + 'px'; if (!first) l.style.animation = 'none', l.style.opacity = 1; c.appendChild(l); }
+      });
+    });
+  }
+  const go = () => { render(true); let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => render(false), 80); }); };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(go));
+})();
+</script>
+</body>
+</html>

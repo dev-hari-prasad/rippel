@@ -1,0 +1,11 @@
+{
+  "name": "ripple-browser",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "typecheck": "npm --prefix orchestrator run typecheck && npm --prefix agent-ui run typecheck",
+    "test": "npm --prefix orchestrator test"
+  }
+}
