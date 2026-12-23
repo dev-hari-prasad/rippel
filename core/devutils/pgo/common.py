@@ -1,7 +1,7 @@
 # Copyright 2026 The Helium Authors
 # You can use, redistribute, and/or modify this source code under
 # the terms of the GPL-3.0 license that can be found in the LICENSE file.
-"""Helpers for running crossbench against a Helium build."""
+"""Helpers for running crossbench against a Ripple build."""
 
 import json
 import os
@@ -25,35 +25,35 @@ def exe(name):
 def browser_path(build_dir):
     """Returns the browser in build_dir"""
     if sys.platform == 'darwin':
-        return build_dir / 'Helium.app'
+        return build_dir / 'Ripple.app'
 
     if sys.platform == 'win32':
         return build_dir / 'chrome.exe'
 
-    return build_dir / 'helium'
+    return build_dir / 'ripple'
 
 
 def write_browser_config(name, build_dir, path):
     """Writes a crossbench browser config for build_dir, and returns its path"""
     # HTTPS_PROXY is for the recorder, and a proxy would load replayed sites live
     flags = {'--ignore-gpu-blocklist': '', '--no-proxy-server': ''}
-    if os.environ.get('HELIUM_PGO_NO_SANDBOX'):
+    if os.environ.get('RIPPLE_PGO_NO_SANDBOX'):
         flags['--no-sandbox'] = ''
 
     config = {
         'flags': {
-            'helium': flags
+            'ripple': flags
         },
         'browsers': {
             name: {
                 'path': str(browser_path(build_dir)),
                 'type': 'chromium',
-                # macOS and Windows report Helium's own version, not Chromium's
+                # macOS and Windows report Ripple's own version, not Chromium's
                 'version': CHROMIUM_VERSION,
                 'driver': {
                     'path': str(build_dir / exe('chromedriver'))
                 },
-                'flags': ['helium'],
+                'flags': ['ripple'],
             },
         },
     }

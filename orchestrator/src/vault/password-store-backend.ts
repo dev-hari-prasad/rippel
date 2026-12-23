@@ -49,7 +49,7 @@ export interface ChromiumPasswordBackend {
 }
 
 /**
- * Reads credential metadata directly from Chromium/Helium's native `Login Data`
+ * Reads credential metadata directly from Chromium/Ripple's native `Login Data`
  * SQLite database (immutable RO URI so the browser DB is never locked) and
  * delegates encrypted secret retrieval/writes to Chromium's PasswordStore /
  * OSRipplept bridge. Blink itself stores zero passwords.

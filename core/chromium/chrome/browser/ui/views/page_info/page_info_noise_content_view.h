@@ -22,7 +22,7 @@ namespace views {
 class ToggleButton;
 }
 
-// Content for the Helium Noise subpage in Page Info.
+// Content for the Ripple Noise subpage in Page Info.
 class PageInfoNoiseContentView : public views::FlexLayoutView,
                                  public PageInfoUI {
  public:

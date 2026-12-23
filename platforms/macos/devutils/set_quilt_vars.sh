@@ -1,4 +1,4 @@
-# Loads helium-chromium's quilt settings and points them at the merged
+# Loads ripple-chromium's quilt settings and points them at the merged
 # platform patch series. Source this, don't run it.
 _quilt_root=$(dirname "$(dirname "$(greadlink -f "${BASH_SOURCE[0]:-${(%):-%x}}")")")
 

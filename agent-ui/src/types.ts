@@ -1,4 +1,4 @@
-export type ProviderId = 'claude-code' | 'opencode' | 'codex' | 'antigravity';
+export type ProviderId = 'ripple' | 'opencode' | 'codex' | 'antigravity';
 
 export type VaultItemType = 'login' | 'card' | 'identity' | 'env_secret';
 export type VaultAccessPolicy = 'always_allow' | 'ask_every_time' | 'never';

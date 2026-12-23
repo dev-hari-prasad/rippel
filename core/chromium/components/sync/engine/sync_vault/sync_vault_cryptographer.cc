@@ -31,9 +31,9 @@ constexpr auto kAlgorithm = crypto::aead::AES_256_GCM_SIV;
 constexpr size_t kNonceBytes = 12;
 constexpr size_t kAuthenticationTagBytes = 16;
 constexpr std::string_view kKeyInfo =
-    "helium-private-sync-v1/object-aead/aes-256-gcm-siv";
+    "ripple-private-sync-v1/object-aead/aes-256-gcm-siv";
 constexpr std::string_view kAssociatedDataPrefix =
-    "helium-private-sync-v1/object/";
+    "ripple-private-sync-v1/object/";
 
 static_assert(kNonceBytes + kAuthenticationTagBytes ==
               kSyncVaultContainerOverheadBytes);

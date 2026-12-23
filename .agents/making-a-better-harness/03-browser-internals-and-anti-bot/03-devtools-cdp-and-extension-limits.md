@@ -1,6 +1,6 @@
 # 03.3 — Why Chrome Extensions & Stock `--remote-debugging-port` Fail
 
-Understanding why both **Chrome extensions** (like *Claude in Chrome*) and **external Playwright/CDP attachers** hit walls explains why Ripple Browser is building a **forked Chromium (Helium)** rather than a Chrome extension.
+Understanding why both **Chrome extensions** (like *Claude in Chrome*) and **external Playwright/CDP attachers** hit walls explains why Ripple Browser is building a **forked Chromium (Ripple)** rather than a Chrome extension.
 
 ---
 
@@ -27,7 +27,7 @@ As `cua-driver`'s browser docs explicitly warn:
 
 ## 3. How Ripple Browser Solves This Properly
 
-Because Ripple Browser owns **Helium (`core/`)**:
+Because Ripple Browser owns **Ripple (`core/`)**:
 1. **No yellow "debugging this browser" infobar:** Attach internal `DevToolsAgentHost` / CDP sessions cleanly in C++ without the external debugger banner.
 2. **Authenticated local bridge instead of wide-open loopback port:** Expose CDP/bridge control over an **authenticated Unix domain socket / per-session token** (or named pipe) owned exclusively by `orchestrator/`, preventing arbitrary local scripts from hijacking browser cookies.
-3. **Full access to user sessions + Helium Containers:** Works seamlessly on signed-in profiles *or* isolated containers without CLI restart hacks.
+3. **Full access to user sessions + Ripple Containers:** Works seamlessly on signed-in profiles *or* isolated containers without CLI restart hacks.

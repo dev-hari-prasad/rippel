@@ -10,7 +10,7 @@ Reference architecture: [`.agents/making-a-better-harness/`](file:///Users/santa
 - [ ] **Append-only JSONL Tree Store:** Persist every thread as a tree of canonical events (`parentId`, `turn_start`, `message.delta`, `tool.call`, `tool.approval_required`, `tool.result`, `browser.signal`, `turn.completed`).
 - [ ] **Git Worktree Manager + Dynamic Port Allocator:**
   - Spin up `.ripple/worktrees/<thread-id>` per coding thread to prevent `.git/index.lock` and file collisions.
-  - Allocate isolated dev-server ports (`4100..4199`) and bind the thread's Helium Container tab to it.
+  - Allocate isolated dev-server ports (`4100..4199`) and bind the thread's Ripple Container tab to it.
 - [ ] **Shadow-Git Checkpoints:** Snapshot worktree state before each turn for 1-click rollback in `agent-ui/`.
 - [ ] **WebSocket / HTTP RPC Server:** Bind to `127.0.0.1` (token-authenticated) for `agent-ui/` and `ripple` CLI clients.
 
@@ -52,5 +52,5 @@ Implement one normalized `ProviderAdapter` interface + `AgentEvent` union across
 ---
 
 ## Exit Criteria
-- [ ] All 4 providers run inside `orchestrator/` against one live Helium tab, sharing `Ripplewright`, worktrees, and `AgentEvent` streaming.
+- [ ] All 4 providers run inside `orchestrator/` against one live Ripple tab, sharing `Ripplewright`, worktrees, and `AgentEvent` streaming.
 - [ ] System prompt + tool overhead stays **≤ 10K tokens** on Ripple Browser's side; background actions never steal user focus.

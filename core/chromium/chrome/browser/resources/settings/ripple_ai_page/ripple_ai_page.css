@@ -1,0 +1,76 @@
+/* Copyright 2026 The Ripple Browser Authors
+ * You can use, redistribute, and/or modify this source code under
+ * the terms of the GPL-3.0 license that can be found in the LICENSE file. */
+
+/* #css_wrapper_metadata_start
+ * #type=style-lit
+ * #import=chrome://resources/cr_elements/cr_shared_style_lit.css.js
+ * #import=chrome://resources/cr_elements/cr_icons_lit.css.js
+ * #import=chrome://resources/cr_elements/md_select_lit.css.js
+ * #import=../settings_shared_lit.css.js
+ * #include=cr-shared-style-lit cr-icons-lit settings-shared-lit md-select-lit
+ * #css_wrapper_metadata_end */
+
+.subheading {
+  padding-top: 16px;
+}
+
+.secondary.error {
+  color: var(--cr-input-error-color);
+}
+
+.row-text {
+  min-width: 0;
+}
+
+.row-text > div {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.default-label {
+  color: var(--cr-secondary-text-color);
+  margin-inline-end: 8px;
+}
+
+#instructions {
+  padding-bottom: 16px;
+  padding-inline: var(--cr-section-padding);
+}
+
+#instructions cr-textarea {
+  width: 100%;
+}
+
+cr-dialog [slot=body] > * + * {
+  margin-top: 16px;
+}
+
+.field-label {
+  color: var(--cr-input-label-color);
+  display: block;
+  font-size: 11px;
+  line-height: 16px;
+  margin-bottom: 4px;
+}
+
+.field-row {
+  align-items: flex-end;
+  display: flex;
+  gap: 12px;
+}
+
+.field-row > * {
+  flex: 1;
+}
+
+cr-dialog .md-select {
+  width: 100%;
+}
+
+.key-note {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+}

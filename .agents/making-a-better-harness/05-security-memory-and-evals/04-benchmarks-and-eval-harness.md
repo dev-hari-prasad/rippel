@@ -21,7 +21,7 @@ Don't guess whether a snapshot change, Blink patch, or adapter tweak helped — 
 
 1. **Deterministic Local Fixture Suite (Fast, Free, CI-runnable):**
    - Host 15–20 local HTML/React fixtures (Shadow DOM forms, nested cross-origin iframes, virtualized tables, `alert()`/`confirm()` dialogs, file uploads/downloads, delayed AJAX modals, `<canvas>` click targets).
-   - Run against **Ripplewright + Helium** on every harness PR, checking:
+   - Run against **Ripplewright + Ripple** on every harness PR, checking:
      - **Pass rate**
      - **Median turns to completion**
      - **Total input/output tokens per pass** (catch snapshot bloat immediately!)

@@ -32,6 +32,11 @@
   * {
     box-sizing: border-box;
     border-color: var(--border-hairline);
+    corner-shape: squircle;
+  }
+
+  .rounded-full {
+    corner-shape: round;
   }
 
   html,

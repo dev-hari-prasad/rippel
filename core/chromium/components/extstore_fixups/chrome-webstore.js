@@ -20,7 +20,7 @@
 
   const replaceDownloadButtonText = (el) => {
     if (el.nodeType === Node.TEXT_NODE) {
-      const replacement = el.nodeValue.replace(CHROME_NAME_REGEX, 'Helium');
+      const replacement = el.nodeValue.replace(CHROME_NAME_REGEX, 'Ripple');
       if (replacement === el.nodeValue) {
         return false;
       }

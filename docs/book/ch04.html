@@ -1,0 +1,236 @@
+<section id="ch04" class="chapter">
+  <header class="chapter-header">
+    <div class="chapter-label">Chapter 04</div>
+    <h1 class="chapter-title">V8: How JavaScript Runs Fast (and Eats RAM)</h1>
+    <p class="chapter-lead">JavaScript was designed in ten days as a dynamically typed scripting language with mutable objects and no integer type. Making it run within a small factor of C++ requires a four-tier compiler pipeline, speculative gambling, and a 4 GB memory cage.</p>
+  </header>
+
+  <p>When a C++ compiler sees <code>point-&gt;x + point-&gt;y</code>, it knows at compile time that <code>point</code> is a struct, <code>x</code> sits at byte offset <code>0</code>, <code>y</code> sits at byte offset <code>8</code>, and both are 64-bit IEEE-754 doubles. The compiler emits two memory loads and one floating-point add. Three machine instructions. Done.</p>
+
+  <p>When V8 sees <code>point.x + point.y</code> in JavaScript, it knows almost nothing. <code>point</code> might be an object literal, a class instance, a Proxy with a trap that triggers a network call, or <code>null</code>. Even if <code>point</code> is a plain object, <code>x</code> might have been deleted two lines ago, or shadowed by a getter on its prototype chain, or stored as a string <code>"42"</code> that turns <code>+</code> from numeric addition into string concatenation. And if <code>point</code> is passed into a function ten thousand times, nothing in the language prevents call #10,001 from passing an object with a completely different layout.</p>
+
+  <p>A naive interpreter solves this by doing hash-table lookups for every property access and type-checking every operand on every instruction. That works, and it is roughly 50 to 100 times slower than C++. Modern web applications—Figma, Google Docs, Linear, or a React bundle running three thousand components—would freeze the main thread if JavaScript ran that slowly. V8's entire architecture exists to close that 100x gap without breaking JavaScript's dynamic rules.</p>
+
+  <div class="callout mental-model">
+    <div class="callout-title">Mental Model</div>
+    <p><strong>V8 is a speculative betting engine.</strong> Instead of compiling for every theoretical thing JavaScript <em>could</em> do, V8 watches what your code <em>actually</em> does at runtime, compiles fast machine code under the bet that those patterns will hold, and plants cheap trapdoors (deoptimizations) to bail out safely if the bet ever loses.</p>
+  </div>
+
+  <h2>The Four-Tier Execution Pipeline</h2>
+
+  <p>You might wonder why V8 does not simply compile every JavaScript file with its strongest optimizing compiler the moment it downloads. Two reasons: startup latency and memory. A heavy optimizing compiler takes milliseconds per function and allocates megabytes of intermediate graph structures. On a typical web page, more than half of the downloaded JavaScript runs once during initialization—or never runs at all. Spending 200 milliseconds optimizing a function that executes once is a net loss.</p>
+
+  <p>V8 solves this trade-off with a four-tier execution pipeline. Code starts cheap and fast-to-launch, and only earns expensive optimization if it proves itself hot.</p>
+
+  <ol>
+    <li><strong>Parser and PreParser:</strong> Before anything executes, V8 parses UTF-8 source bytes into an Abstract Syntax Tree (AST). To avoid burning CPU on unused code, V8 uses <em>lazy parsing</em>: top-level functions that are not immediately invoked are scanned by a fast PreParser that only checks syntax and finds variable scopes, skipping full AST construction until the function is actually called.</li>
+    <li><strong>Ignition (Bytecode Interpreter):</strong> The AST is compiled into compact, register-based bytecode and executed by Ignition. Ignition's bytecode is roughly 25% to 50% smaller than equivalent baseline machine code, which keeps memory down on script-heavy pages. Just as importantly, Ignition is V8's sensor network: as it interprets your code, it records observed object shapes, branch directions, and call targets into a per-function table called the <code>FeedbackVector</code>.</li>
+    <li><strong>Sparkplug (Non-Optimizing Baseline JIT):</strong> Once a function runs a few dozen times, V8 hands its Ignition bytecode straight to Sparkplug. Sparkplug does not build an intermediate representation, does not perform type analysis, and does not optimize. It performs a single linear pass over the bytecode and stamps out native machine code in tens of microseconds. Its sole job is eliminating the interpreter's instruction-dispatch overhead.</li>
+    <li><strong>Maglev (Mid-Tier Fast Optimizing JIT):</strong> For years, V8 had a painful cliff between Sparkplug (fast to compile, modest speed) and TurboFan (slow to compile, peak speed). Maglev fills that gap. Built on a lightweight Static Single Assignment (SSA) control-flow graph, Maglev reads Ignition's <code>FeedbackVector</code>, eliminates redundant type checks, and emits solid optimized machine code in roughly a tenth of the compile time TurboFan needs.</li>
+    <li><strong>TurboFan &amp; Turboshaft (Peak Optimizing JIT):</strong> If a function stays hot—a tight rendering loop, a parser, a physics step—V8 promotes it to its top tier. Historically this was TurboFan's "sea-of-nodes" compiler; modern V8 increasingly lowers optimization phases through <strong>Turboshaft</strong>, a faster control-flow-graph IR that reduces compile times and memory spikes. This tier performs aggressive function inlining, escape analysis (eliminating temporary object allocations entirely), loop peeling, and bounds-check elimination.</li>
+  </ol>
+
+  <figure class="diagram-figure">
+    <svg viewBox="0 0 840 375" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="V8 four-tier compilation pipeline showing Ignition, Sparkplug, Maglev, and TurboFan/Turboshaft with feedback loops and deoptimization bailout">
+      <defs>
+        <marker id="arrow-ch04-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1E4068"/>
+        </marker>
+        <marker id="arrow-ch04-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#4C2D73"/>
+        </marker>
+        <marker id="arrow-ch04-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1F5C44"/>
+        </marker>
+        <marker id="arrow-ch04-terra" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B84417"/>
+        </marker>
+      </defs>
+
+      <!-- Subtle header bar -->
+      <text x="20" y="24" font-size="11" font-weight="600" fill="#78716C" letter-spacing="0.08em">FAST STARTUP, LOW RAM</text>
+      <text x="820" y="24" text-anchor="end" font-size="11" font-weight="600" fill="#4C2D73" letter-spacing="0.08em">PEAK THROUGHPUT, HIGHER COMPILE COST</text>
+      <line x1="20" y1="33" x2="820" y2="33" stroke="#E5E1D8" stroke-width="1"/>
+
+      <!-- Feedback Vector Box (Top) -->
+      <rect x="295" y="48" width="250" height="52" rx="7" fill="#EEF7F3" stroke="#1F5C44" stroke-width="1.25"/>
+      <text x="420" y="69" text-anchor="middle" font-size="13" font-weight="600" fill="#1F5C44">FeedbackVector &amp; Inline Caches</text>
+      <text x="420" y="87" text-anchor="middle" font-size="11" fill="#57534E">Records Maps (shapes), types, call counts</text>
+
+      <!-- Main Pipeline Boxes (y=150..248) -->
+      <!-- 1. JS Source + Parser -->
+      <rect x="18" y="150" width="112" height="92" rx="7" fill="#F3F1EB" stroke="#CFC9BC" stroke-width="1.25"/>
+      <text x="74" y="176" text-anchor="middle" font-size="13" font-weight="600" fill="#1A1918">JS Source</text>
+      <text x="74" y="195" text-anchor="middle" font-size="11" fill="#57534E">Parser /</text>
+      <text x="74" y="210" text-anchor="middle" font-size="11" fill="#57534E">PreParser</text>
+      <text x="74" y="230" text-anchor="middle" font-size="10" fill="#78716C">Lazy AST</text>
+
+      <!-- 2. Ignition -->
+      <rect x="158" y="150" width="142" height="92" rx="7" fill="#EFF4FA" stroke="#1E4068" stroke-width="1.25"/>
+      <text x="229" y="174" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1E4068">1. Ignition</text>
+      <text x="229" y="193" text-anchor="middle" font-size="11" fill="#57534E">Bytecode Interpreter</text>
+      <text x="229" y="211" text-anchor="middle" font-size="10.5" fill="#78716C">Register bytecode</text>
+      <text x="229" y="227" text-anchor="middle" font-size="10.5" fill="#78716C">Collects IC feedback</text>
+
+      <!-- 3. Sparkplug -->
+      <rect x="328" y="150" width="142" height="92" rx="7" fill="#EFF4FA" stroke="#1E4068" stroke-width="1.25"/>
+      <text x="399" y="174" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1E4068">2. Sparkplug</text>
+      <text x="399" y="193" text-anchor="middle" font-size="11" fill="#57534E">Baseline JIT</text>
+      <text x="399" y="211" text-anchor="middle" font-size="10.5" fill="#78716C">No IR, ~50 µs compile</text>
+      <text x="399" y="227" text-anchor="middle" font-size="10.5" fill="#78716C">1:1 bytecode &rarr; native</text>
+
+      <!-- 4. Maglev -->
+      <rect x="498" y="150" width="142" height="92" rx="7" fill="#F5F1FA" stroke="#4C2D73" stroke-width="1.25"/>
+      <text x="569" y="174" text-anchor="middle" font-size="13.5" font-weight="600" fill="#4C2D73">3. Maglev</text>
+      <text x="569" y="193" text-anchor="middle" font-size="11" fill="#57534E">Fast Optimizing JIT</text>
+      <text x="569" y="211" text-anchor="middle" font-size="10.5" fill="#78716C">SSA CFG, ~1 ms</text>
+      <text x="569" y="227" text-anchor="middle" font-size="10.5" fill="#78716C">Speculative guards</text>
+
+      <!-- 5. TurboFan / Turboshaft -->
+      <rect x="668" y="150" width="154" height="92" rx="7" fill="#F5F1FA" stroke="#4C2D73" stroke-width="1.25"/>
+      <text x="745" y="174" text-anchor="middle" font-size="13.5" font-weight="600" fill="#4C2D73">4. TurboFan</text>
+      <text x="745" y="192" text-anchor="middle" font-size="11.5" font-weight="600" fill="#4C2D73">/ Turboshaft</text>
+      <text x="745" y="211" text-anchor="middle" font-size="10.5" fill="#78716C">Peak Opt JIT, 5–20 ms</text>
+      <text x="745" y="227" text-anchor="middle" font-size="10.5" fill="#78716C">Inlining, escape opt</text>
+
+      <!-- Horizontal Tier-Up Arrows -->
+      <line x1="130" y1="196" x2="155" y2="196" stroke="#1E4068" stroke-width="1.5" marker-end="url(#arrow-ch04-blue)"/>
+      <line x1="300" y1="196" x2="325" y2="196" stroke="#1E4068" stroke-width="1.5" marker-end="url(#arrow-ch04-blue)"/>
+      <line x1="470" y1="196" x2="495" y2="196" stroke="#4C2D73" stroke-width="1.5" marker-end="url(#arrow-ch04-purple)"/>
+      <line x1="640" y1="196" x2="665" y2="196" stroke="#4C2D73" stroke-width="1.5" marker-end="url(#arrow-ch04-purple)"/>
+
+      <!-- Feedback arrows: Ignition & Sparkplug write into FeedbackVector -->
+      <path d="M 229 150 L 229 74 L 292 74" fill="none" stroke="#1F5C44" stroke-width="1.35" marker-end="url(#arrow-ch04-green)"/>
+      <text x="218" y="114" text-anchor="end" font-size="10.5" fill="#1F5C44">records</text>
+      <path d="M 399 150 L 399 103" fill="none" stroke="#1F5C44" stroke-width="1.35" marker-end="url(#arrow-ch04-green)"/>
+      <text x="406" y="128" font-size="10.5" fill="#1F5C44">updates</text>
+
+      <!-- FeedbackVector feeds Maglev & TurboFan -->
+      <path d="M 545 74 L 569 74 L 569 147" fill="none" stroke="#1F5C44" stroke-width="1.35" stroke-dasharray="4 3" marker-end="url(#arrow-ch04-green)"/>
+      <path d="M 545 64 L 745 64 L 745 147" fill="none" stroke="#1F5C44" stroke-width="1.35" stroke-dasharray="4 3" marker-end="url(#arrow-ch04-green)"/>
+      <text x="656" y="57" text-anchor="middle" font-size="10.5" fill="#1F5C44">speculative type profile</text>
+
+      <!-- Deoptimization Bailout Path (Bottom) -->
+      <rect x="275" y="294" width="430" height="48" rx="7" fill="#FDF3EF" stroke="#B84417" stroke-width="1.25"/>
+      <text x="490" y="314" text-anchor="middle" font-size="12.5" font-weight="600" fill="#B84417">Deoptimization Bailout (Assumption Violated)</text>
+      <text x="490" y="331" text-anchor="middle" font-size="11" fill="#57534E">Reconstructs Ignition stack frame mid-execution &amp; resumes safely in bytecode</text>
+
+      <!-- Arrows from Maglev and TurboFan into Deopt box, then back to Ignition -->
+      <path d="M 569 242 L 569 291" fill="none" stroke="#B84417" stroke-width="1.5" marker-end="url(#arrow-ch04-terra)"/>
+      <path d="M 745 242 L 745 318 L 708 318" fill="none" stroke="#B84417" stroke-width="1.5" marker-end="url(#arrow-ch04-terra)"/>
+      <path d="M 275 318 L 229 318 L 229 245" fill="none" stroke="#B84417" stroke-width="1.5" marker-end="url(#arrow-ch04-terra)"/>
+      <text x="218" y="292" text-anchor="end" font-size="10.5" font-weight="600" fill="#B84417">fallback</text>
+
+      <!-- Footnote -->
+      <text x="20" y="365" font-size="10.5" fill="#78716C">Note: Background compiler threads compile Maglev and TurboFan/Turboshaft off the main thread; OSR (On-Stack Replacement) can tier up hot loops mid-run.</text>
+    </svg>
+    <figcaption class="diagram-caption"><strong>Figure 4.1 — V8's Four-Tier Execution Pipeline.</strong> Functions begin in Ignition, rapidly step up to Sparkplug to shed interpreter dispatch overhead, and graduate to Maglev or TurboFan/Turboshaft only if execution counters prove they are hot. If a runtime value violates an optimizer's assumption, V8 deoptimizes cleanly back to Ignition.</figcaption>
+  </figure>
+
+  <p>Notice the background compilation detail at the bottom of Figure 4.1: Maglev and TurboFan/Turboshaft do not block the main thread while compiling. V8 hands a snapshot of the bytecode and <code>FeedbackVector</code> to a worker thread pool. While that thread compiles optimized machine code, the main thread keeps running Sparkplug or Ignition without dropping a frame. When the compiled code finishes, V8 swaps the function's entry point—or, if the function is stuck inside a million-iteration loop, performs <strong>On-Stack Replacement (OSR)</strong> to jump into the optimized loop body on the very next iteration.</p>
+
+  <p>And what happens when a speculative bet fails? Suppose TurboFan compiled <code>add(a, b)</code> assuming both arguments are 31-bit signed integers (<strong>Smis</strong>—Small Integers packed directly into a pointer slot without heap allocation). On call #50,000, someone passes a string. A single guard instruction at the top of the optimized function catches the mismatch and triggers a <strong>deoptimization</strong>: V8 reads a side table that maps CPU registers back to Ignition bytecode registers, reconstructs an Ignition stack frame, and resumes execution in the interpreter. No crash, no wrong answer—just a brief stall while V8 updates the <code>FeedbackVector</code> so the next compilation knows strings are possible.</p>
+
+  <h2>Hidden Classes (Maps) and Inline Caches</h2>
+
+  <p>The single biggest trick that makes JavaScript fast is how V8 represents objects in memory. JavaScript has no static <code>struct</code> declarations, yet real-world JavaScript code behaves as if it did: functions almost always construct objects with the same properties in the same order.</p>
+
+  <p>V8 exploits this by attaching a hidden metadata pointer—called a <strong>Map</strong> (historically called a "Hidden Class" or "Shape")—to every JavaScript object on the heap. A Map describes the exact memory layout of an object: which property names exist, at what byte offset each property lives, and whether the property is writable or configurable.</p>
+
+  <p>Consider a simple constructor:</p>
+
+<pre><code>function createPoint(x, y) {
+  const p = {};   // Map M0: {}
+  p.x = x;        // transitions M0 -&gt; M1: { x: offset 0 }
+  p.y = y;        // transitions M1 -&gt; M2: { x: offset 0, y: offset 4 }
+  return p;
+}</code></pre>
+
+  <p>The first time <code>createPoint(10, 20)</code> runs, V8 creates an empty Map <code>M0</code>, then transitions to <code>M1</code> when <code>x</code> is added, then to <code>M2</code> when <code>y</code> is added. The second time <code>createPoint(30, 40)</code> runs, V8 follows the exact same transition chain and lands on the exact same pointer <code>M2</code>. Both objects share Map <code>M2</code>, and their values sit in flat, contiguous memory slots—just like a C++ struct.</p>
+
+  <p>Now watch what happens if another function constructs a point in reverse order: <code>const q = {}; q.y = 20; q.x = 10;</code>. That object walks a <em>different</em> transition chain (<code>M0 &rarr; M3 &rarr; M4</code>) and gets a different Map <code>M4</code> where <code>y</code> is at offset 0 and <code>x</code> is at offset 4. Even though <code>p</code> and <code>q</code> look identical to a human reader, to V8 they are two distinct types.</p>
+
+  <p>This matters because of <strong>Inline Caches (ICs)</strong>. Every property access site in your code—like <code>point.x</code> inside a distance function—has a tiny cache slot in the <code>FeedbackVector</code>:</p>
+
+  <ul>
+    <li><strong>Monomorphic (1 Map seen):</strong> The site has only ever seen Map <code>M2</code>. V8 emits one pointer comparison (<code>if (obj.map != M2) bailout()</code>) followed by a direct memory load at offset 0. One to two CPU cycles.</li>
+    <li><strong>Polymorphic (2 to 4 Maps seen):</strong> The site has seen both <code>M2</code> and <code>M4</code>. V8 emits a short linear chain of Map checks. Still fast, but larger code and more branch mispredictions.</li>
+    <li><strong>Megamorphic (5+ Maps seen):</strong> The site has seen too many shapes—for example, a generic helper passed arbitrary JSON payloads, or objects mutated with <code>delete obj.x</code> (which kicks an object out of fast-property mode into a slow dictionary hash table). V8 gives up caching inline and falls back to a global stub cache or hash lookup, roughly 10x to 50x slower than monomorphic access.</li>
+  </ul>
+
+  <p>That is why seasoned JavaScript performance engineers initialize every field in a constructor in the same order (setting absent fields to <code>null</code> or <code>undefined</code> rather than omitting them) and avoid <code>delete</code> on hot objects. You are keeping your Maps stable so V8's Inline Caches stay monomorphic.</p>
+
+  <h2>Memory, Garbage Collection, and the 4 GB Cage</h2>
+
+  <p>Speed is only half the V8 story. The other half is why a dozen browser tabs can consume four gigabytes of RAM.</p>
+
+  <p>V8 manages its own heap inside each renderer process (one <strong>Isolate</strong> per renderer main thread, plus separate Isolates for Web Workers). That heap is split into two primary regions based on the <strong>generational hypothesis</strong>: in almost all garbage-collected programs, the vast majority of objects die almost immediately after allocation—temporary strings, event objects, React virtual DOM nodes, Promise closures.</p>
+
+  <table class="book-table">
+    <thead>
+      <tr>
+        <th>Heap Region</th>
+        <th>Typical Size</th>
+        <th>Collector Algorithm</th>
+        <th>Pause Profile</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Young Generation</strong> (New Space)</td>
+        <td>1 MB – 16 MB (two semi-spaces)</td>
+        <td><strong>Scavenger</strong> (Cheney's copying GC) / MinorMS</td>
+        <td>Frequent, very short (~0.5 – 2 ms)</td>
+      </tr>
+      <tr>
+        <td><strong>Old Generation</strong> (Old Space)</td>
+        <td>Tens of MB up to ~4 GB cage</td>
+        <td><strong>Orinoco</strong> (Concurrent Mark-Sweep-Compact)</td>
+        <td>Infrequent; mostly off-main-thread, short atomic pauses</td>
+      </tr>
+      <tr>
+        <td><strong>Large Object &amp; Code Spaces</strong></td>
+        <td>Variable (objects &gt; ~128 KB, JIT code)</td>
+        <td>Never moved by Scavenger; swept in Old Gen</td>
+        <td>Avoids expensive copying of big buffers or machine code</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>New objects are bump-pointer allocated in the Young Generation—incrementing a single pointer takes just a few instructions. When the active semi-space fills up, V8 runs a <strong>Minor GC (Scavenger)</strong>. It traces live objects starting from stack roots, copies survivors into the other semi-space, and discards the entire old semi-space in one stroke. Because 90%+ of young objects are already dead, the Scavenger only touches the tiny fraction that survived. Any object that survives two scavenges is promoted to the <strong>Old Generation</strong>.</p>
+
+  <p>Once the Old Generation grows past a dynamic threshold, V8 runs a <strong>Major GC</strong>. Walking hundreds of megabytes of live objects synchronously on the main thread would freeze scrolling for 100+ milliseconds, so V8's <strong>Orinoco</strong> collector does almost all of its work concurrently and incrementally. Background helper threads trace the object graph while JavaScript keeps running (using a write barrier to catch pointer mutations mid-mark), sweep dead pages concurrently, and only pause the main thread briefly to finalize marking and compact fragmented pages.</p>
+
+  <h3>Pointer Compression: Cutting Heap RAM Nearly in Half</h3>
+
+  <p>When browsers moved from 32-bit to 64-bit CPUs, V8 hit an ugly memory regression. Every JavaScript object is packed with pointers: its Map pointer, its properties backing store, its elements array, and references to child objects. Doubling pointer size from 4 bytes to 8 bytes bloated V8 heaps by 35% to 50% overnight—and halved the number of object fields that fit inside CPU L1/L2 cache lines.</p>
+
+  <p>V8's solution is <strong>Pointer Compression</strong>. On 64-bit platforms (including Apple Silicon <code>arm64</code>), V8 reserves a single contiguous <strong>4 GB virtual address cage</strong> for an Isolate's heap and pins the cage's 64-bit base address into a dedicated CPU register (<code>x26</code> on arm64). Inside the heap, every tagged pointer is stored as a 32-bit offset relative to that base register. When V8 loads a field, it simply adds the 32-bit offset to the base register—a single zero-cost addressing mode on modern CPUs—and gets back the full 64-bit address.</p>
+
+  <p>The trade-off is a hard 4 GB ceiling on a single V8 Isolate's heap (which is rarely hit by normal web pages, and ArrayBuffers live outside the cage anyway). In exchange, every tab immediately saves roughly 40% of its V8 heap RAM and gets better CPU cache density.</p>
+
+  <div class="callout numbers">
+    <div class="callout-title">By the Numbers</div>
+    <p><strong>Typical V8 latencies and footprints on Apple Silicon:</strong> Ignition startup bytecode is ~25–50% smaller than baseline JIT code. Sparkplug compiles a function in ~50 µs; Maglev takes ~0.5–1.5 ms; TurboFan/Turboshaft takes ~5–20 ms on background threads. A Young Generation Scavenge pauses the main thread for ~0.5–2 ms. Pointer Compression saves ~35–45% of V8 heap RAM across every renderer Isolate while capping each Isolate heap at 4 GB.</p>
+  </div>
+
+  <h2>The Hidden Tax of DevTools Inspector &amp; CDP</h2>
+
+  <p>There is one more V8 behavior every browser builder—and especially anyone building an AI-automated browser—needs to understand: what happens when you attach the <strong>Chrome DevTools Protocol (CDP)</strong> to a tab.</p>
+
+  <p>When a tab runs without an inspector attached, V8 and Blink operate at full speed. The moment a client attaches via CDP and enables domains, the engine has to start keeping receipts:</p>
+
+  <ul>
+    <li><strong><code>Debugger.enable</code>:</strong> V8 must prepare to pause at any bytecode offset, inspect local variables, and evaluate expressions in arbitrary stack frames. That forces V8 to retain source text, disable certain aggressive inlining and dead-variable eliminations, and deoptimize hot functions whenever a breakpoint or exception-pause mode is active.</li>
+    <li><strong><code>Runtime.enable</code> &amp; Console Retention:</strong> Every <code>console.log(bigObj)</code> call normally drops its reference once logged if no inspector is listening. With <code>Runtime.enable</code> active, V8's <code>V8InspectorSession</code> wraps logged objects in <code>RemoteObject</code> handles stored in an internal object group so the client can inspect them later—keeping entire detached DOM trees or API payloads alive in the Old Generation until the console is cleared or the session detaches.</li>
+    <li><strong><code>DOM.enable</code> &amp; <code>Network.enable</code>:</strong> Blink starts mirroring DOM mutations and buffering network response bodies in memory so the protocol client can query them on demand.</li>
+  </ul>
+
+  <p>Attaching a lightweight CDP session that only calls <code>Page</code>, <code>Input</code>, or targeted <code>Runtime.evaluate</code> with <code>returnByValue: true</code> is cheap. Leaving <code>Debugger</code>, <code>DOM</code>, and unbounded <code>Network</code> buffering enabled across twenty background tabs quietly turns a lean renderer into a memory hog and knocks hot page scripts off their fastest JIT paths.</p>
+
+  <div class="callout fork">
+    <div class="callout-title">In Your Fork</div>
+    <p>In <code>core/flags.gn</code>, Ripple sets <code>v8_symbol_level=0</code> alongside <code>blink_symbol_level=0</code>. That does not change V8's runtime speed, but it strips massive DWARF debug tables out of V8's compiled object files—cutting gigabytes off your local macOS build footprint in <code>platforms/macos/build/</code> and shaving minutes off final linking.</p>
+    <p>On Apple Silicon (<code>arm64</code>), V8 Pointer Compression is enabled by default in Chromium's build configuration, so every renderer tab in Ripple runs inside the 4 GB compressed-pointer cage automatically. Meanwhile, Ripple's orchestrator (<code>orchestrator/</code> and <code>orchestrator-go/</code>) drives browser tabs over multiplexed CDP using <code>Target.setAutoAttach({ flatten: true })</code>. Because CDP domains carry real V8 and Blink overhead, Ripple deliberately keeps its attached surface minimal—avoiding <code>Debugger.enable</code> and heavy DOM mirroring—so agent-controlled tabs stay on Maglev/TurboFan fast paths and do not leak Old Generation heap memory during long multi-step sessions.</p>
+  </div>
+</section>

@@ -11,13 +11,22 @@
 #include "build/build_config.h"
 #include "chrome/browser/browser_process.h"
 #include "chrome/browser/extensions/webstore_install_with_prompt.h"
+#include "chrome/browser/bookmarks/bookmark_model_factory.h"
+#include "chrome/browser/history/history_service_factory.h"
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/profiles/profile_attributes_storage.h"
 #include "chrome/browser/profiles/profile_manager.h"
 #include "chrome/browser/profiles/profiles_state.h"
+#include "chrome/browser/ripple/onboarding/ripple_app_ranker.h"
+#include "chrome/browser/ripple/onboarding/ripple_onboarding_system.h"
+#include "chrome/browser/ripple/onboarding/ripple_onboarding_window.h"
+#include "components/bookmarks/browser/bookmark_model.h"
+#include "components/bookmarks/browser/url_and_title.h"
+#include "components/history/core/browser/history_service.h"
+#include "components/keyed_service/core/service_access_type.h"
 #include "extensions/browser/webstore_install_result.h"
-#include "components/helium_services/pref_names.h"
-#include "components/helium_services/schema.h"
+#include "components/ripple_services/pref_names.h"
+#include "components/ripple_services/schema.h"
 #include "components/prefs/pref_change_registrar.h"
 #include "components/prefs/pref_service.h"
 #include "content/public/browser/web_contents.h"
@@ -39,7 +48,7 @@ OnboardingMessageHandler::OnboardingMessageHandler(
 
   for (const auto [key, _] : GetPreferencesDict()) {
     pref_change_registrar_.Add(
-        prefs::kHeliumPrefPrefix + key,
+        prefs::kRipplePrefPrefix + key,
         base::BindRepeating(&OnboardingMessageHandler::OnPreferencesChanged,
                             base::Unretained(this)));
   }
@@ -53,12 +62,12 @@ base::DictValue OnboardingMessageHandler::GetPreferencesDict() {
   base::DictValue output;
 
   for (const auto& [name, value, _] : values) {
-    if (!base::StartsWith(name, prefs::kHeliumPrefPrefix,
+    if (!base::StartsWith(name, prefs::kRipplePrefPrefix,
                           base::CompareCase::SENSITIVE)) {
       continue;
     }
 
-    output.Set(name.substr(sizeof(prefs::kHeliumPrefPrefix) - 1),
+    output.Set(name.substr(sizeof(prefs::kRipplePrefPrefix) - 1),
                value.Clone());
   }
 
@@ -67,6 +76,7 @@ base::DictValue OnboardingMessageHandler::GetPreferencesDict() {
 
 void OnboardingMessageHandler::OnPreferencesChanged() {
   AllowJavascript();
+  // The event name is defined by the onboarding page (helium-onboarding).
   FireWebUIListener("helium-prefs-changed", GetPreferencesDict());
 }
 
@@ -121,6 +131,35 @@ void OnboardingMessageHandler::RegisterMessages() {
   web_ui()->RegisterMessageCallback(
       "installExtension",
       base::BindRepeating(&OnboardingMessageHandler::HandleInstallExtension,
+                          base::Unretained(this)));
+  web_ui()->RegisterMessageCallback(
+      "getTopSites",
+      base::BindRepeating(&OnboardingMessageHandler::HandleGetTopSites,
+                          base::Unretained(this)));
+  web_ui()->RegisterMessageCallback(
+      "getAgentClis",
+      base::BindRepeating(&OnboardingMessageHandler::HandleGetAgentClis,
+                          base::Unretained(this)));
+  web_ui()->RegisterMessageCallback(
+      "getAppIcons",
+      base::BindRepeating(&OnboardingMessageHandler::HandleGetAppIcons,
+                          base::Unretained(this)));
+  web_ui()->RegisterMessageCallback(
+      "getDefaultBrowserName",
+      base::BindRepeating(
+          &OnboardingMessageHandler::HandleGetDefaultBrowserName,
+          base::Unretained(this)));
+  web_ui()->RegisterMessageCallback(
+      "setLaunchAtLogin",
+      base::BindRepeating(&OnboardingMessageHandler::HandleSetLaunchAtLogin,
+                          base::Unretained(this)));
+  web_ui()->RegisterMessageCallback(
+      "addToDock",
+      base::BindRepeating(&OnboardingMessageHandler::HandleAddToDock,
+                          base::Unretained(this)));
+  web_ui()->RegisterMessageCallback(
+      "finishOnboarding",
+      base::BindRepeating(&OnboardingMessageHandler::HandleFinishOnboarding,
                           base::Unretained(this)));
 #if BUILDFLAG(IS_MAC)
   web_ui()->RegisterMessageCallback(
@@ -273,7 +312,7 @@ void OnboardingMessageHandler::HandleSetPreference(
     return RejectJavascriptCallback(callback_id, "pref is not a string");
   }
 
-  const auto& pref_name = prefs::kHeliumPrefPrefix + args[1].GetString();
+  const auto& pref_name = prefs::kRipplePrefPrefix + args[1].GetString();
   auto* pref = pref_service_->FindPreference(pref_name);
   if (!pref) {
     return RejectJavascriptCallback(callback_id, pref_name + " does not exist");
@@ -289,7 +328,7 @@ void OnboardingMessageHandler::HandleSetPreference(
 }
 
 void OnboardingMessageHandler::HandleAcceptSchema(const base::ListValue&) {
-  helium::AcceptCurrentSchema(*pref_service_);
+  ripple::AcceptCurrentSchema(*pref_service_);
 }
 
 #if BUILDFLAG(IS_MAC)
@@ -299,3 +338,132 @@ void OnboardingMessageHandler::HandleOpenFilesAndFoldersSettings(
       base::mac::SystemSettingsPane::kPrivacySecurity_FilesAndFolders);
 }
 #endif
+
+// Sites the user visits most, for the "Pin the apps you live in" grid. The
+// page asks again once the import finishes, so imported history counts.
+void OnboardingMessageHandler::HandleGetTopSites(const base::ListValue& args) {
+  CHECK_EQ(1U, args.size());
+  std::string callback_id = args[0].GetString();
+
+  history::HistoryService* history = HistoryServiceFactory::GetForProfile(
+      profile_, ServiceAccessType::EXPLICIT_ACCESS);
+  if (!history) {
+    OnTopSites(std::move(callback_id), {});
+    return;
+  }
+
+  // Plenty of pages so the ranker sees each site's spread, not just its
+  // single most visited URL. Without history, OnTopSites still ranks
+  // bookmarks; with neither, the page shows its own popular list.
+  history->QueryMostVisitedURLs(
+      /*result_count=*/500,
+      base::BindOnce(&OnboardingMessageHandler::OnTopSites,
+                     weak_ptr_factory_.GetWeakPtr(), std::move(callback_id)),
+      &history_task_tracker_);
+}
+
+void OnboardingMessageHandler::OnTopSites(std::string callback_id,
+                                          history::MostVisitedURLList urls) {
+  std::vector<ripple::VisitedPage> pages;
+  pages.reserve(urls.size());
+  for (const auto& entry : urls) {
+    pages.push_back({entry.url, entry.visit_count, entry.last_visit_time});
+  }
+
+  std::vector<GURL> bookmarked;
+  bookmarks::BookmarkModel* model =
+      BookmarkModelFactory::GetForBrowserContext(profile_);
+  if (model && model->loaded()) {
+    for (const bookmarks::UrlAndTitle& b : model->GetUniqueUrls()) {
+      bookmarked.push_back(b.url);
+    }
+  }
+
+  // The page names each app from its own table, so no titles are sent (page
+  // titles can carry an inbox's address or a document's name).
+  base::ListValue sites;
+  for (const GURL& app : ripple::RankWebApps(pages, bookmarked,
+                                             base::Time::Now(),
+                                             /*max_apps=*/6)) {
+    sites.Append(base::DictValue().Set("url", app.spec()).Set("title", ""));
+  }
+  AllowJavascript();
+  ResolveJavascriptCallback(base::Value(callback_id), std::move(sites));
+}
+
+void OnboardingMessageHandler::HandleGetAgentClis(
+    const base::ListValue& args) {
+  CHECK_EQ(1U, args.size());
+  ripple::DetectAgentClis(
+      base::BindOnce(&OnboardingMessageHandler::OnAgentClis,
+                     weak_ptr_factory_.GetWeakPtr(), args[0].GetString()));
+}
+
+void OnboardingMessageHandler::OnAgentClis(std::string callback_id,
+                                           base::DictValue clis) {
+  AllowJavascript();
+  ResolveJavascriptCallback(base::Value(callback_id), std::move(clis));
+}
+
+// getAppIcons(callbackId, names: string[], px: number)
+void OnboardingMessageHandler::HandleGetAppIcons(const base::ListValue& args) {
+  CHECK_GE(args.size(), 2U);
+  std::vector<std::string> names;
+  if (args[1].is_list()) {
+    for (const base::Value& name : args[1].GetList()) {
+      if (name.is_string() && names.size() < 32) {
+        names.push_back(name.GetString());
+      }
+    }
+  }
+  const int px = args.size() > 2 && args[2].is_int() ? args[2].GetInt() : 80;
+  ripple::GetAppIcons(
+      std::move(names), px,
+      base::BindOnce(&OnboardingMessageHandler::OnAppIcons,
+                     weak_ptr_factory_.GetWeakPtr(), args[0].GetString()));
+}
+
+void OnboardingMessageHandler::OnAppIcons(std::string callback_id,
+                                          base::DictValue icons) {
+  AllowJavascript();
+  ResolveJavascriptCallback(base::Value(callback_id), std::move(icons));
+}
+
+void OnboardingMessageHandler::HandleGetDefaultBrowserName(
+    const base::ListValue& args) {
+  CHECK_EQ(1U, args.size());
+  AllowJavascript();
+  ResolveJavascriptCallback(
+      base::Value(args[0].GetString()),
+      base::Value(ripple::GetSystemDefaultBrowserName()));
+}
+
+void OnboardingMessageHandler::HandleSetLaunchAtLogin(
+    const base::ListValue& args) {
+  if (args.size() == 1 && args[0].is_bool()) {
+    ripple::SetRippleLaunchAtLogin(args[0].GetBool());
+  }
+}
+
+void OnboardingMessageHandler::HandleAddToDock(const base::ListValue&) {
+  ripple::AddRippleToDock();
+}
+
+void OnboardingMessageHandler::HandleFinishOnboarding(
+    const base::ListValue& args) {
+  ripple::OnboardingChoices choices;
+  if (args.size() == 1 && args[0].is_dict()) {
+    const base::DictValue& payload = args[0].GetDict();
+    if (const base::ListValue* pinned = payload.FindList("pinned")) {
+      for (const auto& url : *pinned) {
+        if (url.is_string()) {
+          choices.pinned.emplace_back(url.GetString());
+        }
+      }
+    }
+    if (const std::string* agent = payload.FindString("agent")) {
+      choices.agent_model = *agent;
+    }
+  }
+  ripple::FinishOnboarding(web_ui()->GetWebContents(), std::move(choices));
+}

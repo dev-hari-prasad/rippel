@@ -1,18 +1,18 @@
 [
   {
     "name": "IDS_SETTINGS_PERFORMANCE_MEMORY_SAVER_MODE_SETTING_DESCRIPTION",
-    "source": "Helium frees up memory from inactive tabs. This gives active tabs and other apps more computer resources and keeps Helium fast. Your inactive tabs automatically become active again when you go back to them.",
-    "message": "Helium идэвхгүй табуудаас санах ойг чөлөөлдөг. Энэ нь идэвхтэй табууд болон бусад програмуудад илүү их нөөц өгч, Helium-ийг хурдан ажиллуулдаг. Та буцаж очиход идэвхгүй табууд автоматаар дахин идэвхждэг."
+    "source": "Ripple frees up memory from inactive tabs. This gives active tabs and other apps more computer resources and keeps Ripple fast. Your inactive tabs automatically become active again when you go back to them.",
+    "message": "Ripple идэвхгүй табуудаас санах ойг чөлөөлдөг. Энэ нь идэвхтэй табууд болон бусад програмуудад илүү их нөөц өгч, Ripple-ийг хурдан ажиллуулдаг. Та буцаж очиход идэвхгүй табууд автоматаар дахин идэвхждэг."
   },
   {
     "name": "IDS_SETTINGS_PERFORMANCE_BATTERY_SAVER_MODE_SETTING_DESCRIPTION",
-    "source": "Helium conserves battery power by limiting background activity and visual effects, such as smooth scrolling and video frame rates.",
-    "message": "Helium батерейны эрчим хүчийг хэмнэхийн тулд ар талын үйл ажиллагаа болон жигд гүйлгэлт, видеоны фрэймийн хурд зэрэг харааны эффектүүдийг хязгаарладаг."
+    "source": "Ripple conserves battery power by limiting background activity and visual effects, such as smooth scrolling and video frame rates.",
+    "message": "Ripple батерейны эрчим хүчийг хэмнэхийн тулд ар талын үйл ажиллагаа болон жигд гүйлгэлт, видеоны фрэймийн хурд зэрэг харааны эффектүүдийг хязгаарладаг."
   },
   {
     "name": "IDS_SETTINGS_PERFORMANCE_PRELOAD_TOGGLE_SUMMARY",
-    "source": "Helium preloads pages which makes browsing and searching faster.",
-    "message": "Helium хуудсуудыг урьдчилан ачаалснаар вэб үзэх болон хайлтыг хурдасгадаг."
+    "source": "Ripple preloads pages which makes browsing and searching faster.",
+    "message": "Ripple хуудсуудыг урьдчилан ачаалснаар вэб үзэх болон хайлтыг хурдасгадаг."
   },
   {
     "name": "IDS_SETTINGS_PERFORMANCE_TAB_DISCARDING_EXCEPTIONS_ADD_DIALOG_HELP",
@@ -31,8 +31,8 @@
   },
   {
     "name": "IDS_IMPORTED_FROM_BOOKMARK_FOLDER",
-    "source": "Imported from <ph name=\"BROWSER_NAME\">$1<ex>Helium</ex></ph>",
-    "message": "<ph name=\"BROWSER_NAME\">$1<ex>Helium</ex></ph>-с импортолсон"
+    "source": "Imported from <ph name=\"BROWSER_NAME\">$1<ex>Ripple</ex></ph>",
+    "message": "<ph name=\"BROWSER_NAME\">$1<ex>Ripple</ex></ph>-с импортолсон"
   },
   {
     "name": "IDS_EXTENSIONS_IMPORTER_LOCK_TITLE",
@@ -45,87 +45,87 @@
     "message": "Өгөгдөл импортлохыг үргэлжлүүлэхийн тулд эхлээд импортлож буй хөтчөө хаана уу."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES",
-    "source": "Helium services",
-    "message": "Helium үйлчилгээнүүд"
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES",
+    "source": "Ripple services",
+    "message": "Ripple үйлчилгээнүүд"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_DESCRIPTION",
-    "source": "Manage what Helium services are allowed in your browser",
-    "message": "Таны хөтөчид зөвшөөрөгдсөн Helium үйлчилгээнүүдийг удирдах"
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_DESCRIPTION",
+    "source": "Manage what Ripple services are allowed in your browser",
+    "message": "Таны хөтөчид зөвшөөрөгдсөн Ripple үйлчилгээнүүдийг удирдах"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SCHEMA_NOTICE_TITLE",
-    "source": "Updates to Helium services:",
-    "message": "Helium үйлчилгээний шинэчлэлтүүд:"
+    "name": "IDS_SETTINGS_RIPPLE_SCHEMA_NOTICE_TITLE",
+    "source": "Updates to Ripple services:",
+    "message": "Ripple үйлчилгээний шинэчлэлтүүд:"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SCHEMA_NOTICE_DESCRIPTION",
+    "name": "IDS_SETTINGS_RIPPLE_SCHEMA_NOTICE_DESCRIPTION",
     "source": "These changes are not active until you dismiss this notice.",
     "message": "Эдгээр өөрчлөлтүүд нь та энэ мэдэгдлийг хаах хүртэл идэвхжихгүй."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SCHEMA_IGNORE",
+    "name": "IDS_SETTINGS_RIPPLE_SCHEMA_IGNORE",
     "source": "Don't notify me again",
     "message": "Дахиж надад мэдэгдэхгүй"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_TOGGLE",
-    "source": "Allow connecting to Helium services",
-    "message": "Helium үйлчилгээнүүдтэй холбогдохыг зөвшөөрөх"
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_TOGGLE",
+    "source": "Allow connecting to Ripple services",
+    "message": "Ripple үйлчилгээнүүдтэй холбогдохыг зөвшөөрөх"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_TOGGLE_DESCRIPTION",
-    "source": "When enabled, Helium will be able to connect to anonymous web services to provide additional functionality. When disabled, additional features will not work.",
-    "message": "Идэвхжүүлсэн үед Helium нэмэлт функц хангахын тулд нэргүй вэб үйлчилгээнүүдтэй холбогдож чадна. Идэвхгүй болгосон үед нэмэлт боломжууд ажиллахгүй."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_TOGGLE_DESCRIPTION",
+    "source": "When enabled, Ripple will be able to connect to anonymous web services to provide additional functionality. When disabled, additional features will not work.",
+    "message": "Идэвхжүүлсэн үед Ripple нэмэлт функц хангахын тулд нэргүй вэб үйлчилгээнүүдтэй холбогдож чадна. Идэвхгүй болгосон үед нэмэлт боломжууд ажиллахгүй."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_OVERRIDE",
-    "source": "Use your own instance of Helium services",
-    "message": "Helium үйлчилгээний өөрийн серверийг ашиглах"
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_OVERRIDE",
+    "source": "Use your own instance of Ripple services",
+    "message": "Ripple үйлчилгээний өөрийн серверийг ашиглах"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_OVERRIDE_DESCRIPTION",
-    "source": "You can host your own instance of Helium services and use it in your browser instead of the default one. HTTPS only.",
-    "message": "Та Helium үйлчилгээний өөрийн серверийг байршуулж, анхдагчийн оронд хөтчдөө ашиглах боломжтой. Зөвхөн HTTPS."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_OVERRIDE_DESCRIPTION",
+    "source": "You can host your own instance of Ripple services and use it in your browser instead of the default one. HTTPS only.",
+    "message": "Та Ripple үйлчилгээний өөрийн серверийг байршуулж, анхдагчийн оронд хөтчдөө ашиглах боломжтой. Зөвхөн HTTPS."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_OVERRIDE_DESCRIPTION_WARNING",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_OVERRIDE_DESCRIPTION_WARNING",
     "source": "Do not use this field unless you know exactly what you are doing. Never paste URLs from other people here, they are trying to steal your data. We are not responsible for any damages caused by using a custom server and will not be able to help you.",
     "message": "Та юу хийж буйгаа сайн мэдэхгүй бол энэ талбарыг бүү ашиглаарай. Бусад хүмүүсийн URL-ийг энд хэзээ ч бүү буулгаарай, тэд таны өгөгдлийг хулгайлахыг оролдож байна. Тусгай сервер ашигласнаас үүдсэн аливаа хохирлын хариуцлагыг бид хүлээхгүй бөгөөд танд туслах боломжгүй."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_OVERRIDE_ARIA_LABEL",
-    "source": "Custom origin URL for Helium services",
-    "message": "Helium үйлчилгээний тусгай серверийн URL"
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_OVERRIDE_ARIA_LABEL",
+    "source": "Custom origin URL for Ripple services",
+    "message": "Ripple үйлчилгээний тусгай серверийн URL"
   },
   {
-    "name": "IDS_APPMENU_TOOLTIP_HELIUM_SERVICES_UPDATE",
-    "source": "Helium services have been updated. Please review the changes.",
-    "message": "Helium үйлчилгээнүүд шинэчлэгдсэн. Өөрчлөлтүүдийг шалгана уу."
+    "name": "IDS_APPMENU_TOOLTIP_RIPPLE_SERVICES_UPDATE",
+    "source": "Ripple services have been updated. Please review the changes.",
+    "message": "Ripple үйлчилгээнүүд шинэчлэгдсэн. Өөрчлөлтүүдийг шалгана уу."
   },
   {
-    "name": "IDS_HELIUM_SERVICES_SCHEMA_MENU_ITEM",
-    "source": "Review Helium services updates",
-    "message": "Helium үйлчилгээний шинэчлэлтүүдийг шалгах"
+    "name": "IDS_RIPPLE_SERVICES_SCHEMA_MENU_ITEM",
+    "source": "Review Ripple services updates",
+    "message": "Ripple үйлчилгээний шинэчлэлтүүдийг шалгах"
   },
   {
-    "name": "IDS_APP_MENU_BUTTON_HELIUM_SERVICES_UPDATE",
+    "name": "IDS_APP_MENU_BUTTON_RIPPLE_SERVICES_UPDATE",
     "source": "Services updated",
     "message": "Үйлчилгээ шинэчлэгдсэн"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_SETUP_PENDING_TEXT",
-    "source": "Helium services are not available until setup is complete to ensure your privacy and consent.",
-    "message": "Таны нууцлал болон зөвшөөрлийг хангахын тулд тохиргоо дуусах хүртэл Helium үйлчилгээнүүд ашиглах боломжгүй."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_SETUP_PENDING_TEXT",
+    "source": "Ripple services are not available until setup is complete to ensure your privacy and consent.",
+    "message": "Таны нууцлал болон зөвшөөрлийг хангахын тулд тохиргоо дуусах хүртэл Ripple үйлчилгээнүүд ашиглах боломжгүй."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_SETUP_PENDING_BUTTON",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_SETUP_PENDING_BUTTON",
     "source": "Complete setup",
     "message": "Тохиргоог дуусгах"
   },
   {
-    "name": "IDS_SEARCH_ENGINE_CHOICE_SETTINGS_SUBTITLE_HELIUM",
+    "name": "IDS_SEARCH_ENGINE_CHOICE_SETTINGS_SUBTITLE_RIPPLE",
     "source": "This list of search engines is shown in random order.",
     "message": "Энэ хайлтын системийн жагсаалт санамсаргүй дарааллаар харуулагдсан."
   },
@@ -150,54 +150,54 @@
     "message": "Ctrl+Shift+C товчлуураар хуудасны холбоосыг хурдан хуулахыг идэвхжүүлэх"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_EXT_PROXY_TOGGLE",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_EXT_PROXY_TOGGLE",
     "source": "Proxy extension downloads and updates",
     "message": "Өргөтгөлийн татан авалт болон шинэчлэлтийг прокси хийх"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_EXT_PROXY_TOGGLE_DESCRIPTION",
-    "source": "When enabled, Helium will proxy extension downloads and updates to protect your privacy. When disabled, downloading and updating extensions will not work.",
-    "message": "Идэвхжүүлсэн үед Helium таны нууцлалыг хамгаалахын тулд өргөтгөлийн татан авалт болон шинэчлэлтийг прокси хийнэ. Идэвхгүй болгосон үед өргөтгөлүүдийг татаж авах болон шинэчлэх боломжгүй болно."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_EXT_PROXY_TOGGLE_DESCRIPTION",
+    "source": "When enabled, Ripple will proxy extension downloads and updates to protect your privacy. When disabled, downloading and updating extensions will not work.",
+    "message": "Идэвхжүүлсэн үед Ripple таны нууцлалыг хамгаалахын тулд өргөтгөлийн татан авалт болон шинэчлэлтийг прокси хийнэ. Идэвхгүй болгосон үед өргөтгөлүүдийг татаж авах болон шинэчлэх боломжгүй болно."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_BANGS_TOGGLE",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_BANGS_TOGGLE",
     "source": "Allow downloading the !bangs list",
     "message": "!bangs жагсаалт татаж авахыг зөвшөөрөх"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_BANGS_TOGGLE_DESCRIPTION",
-    "source": "Helium will fetch a list of bangs that help you browse the Internet faster, such as !w or !gh. When disabled, bangs will not work.",
-    "message": "Helium !w эсвэл !gh гэх мэт интернэтийг хурдан үзэхэд туслах bangs жагсаалтыг татаж авна. Идэвхгүй болгосон үед bangs ажиллахгүй."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_BANGS_TOGGLE_DESCRIPTION",
+    "source": "Ripple will fetch a list of bangs that help you browse the Internet faster, such as !w or !gh. When disabled, bangs will not work.",
+    "message": "Ripple !w эсвэл !gh гэх мэт интернэтийг хурдан үзэхэд туслах bangs жагсаалтыг татаж авна. Идэвхгүй болгосон үед bangs ажиллахгүй."
   },
   {
-    "name": "IDS_SETTINGS_LANGUAGES_DICTIONARY_DOWNLOAD_FAILED_HELP_HELIUM",
-    "source": "Please check that Helium services are enabled (including spell check downloads) and make sure that the firewall is not blocking downloads from Helium servers.",
-    "message": "Helium үйлчилгээнүүд идэвхтэй байгаа эсэхийг (зөв бичих толь бичгийн татан авалтыг оролцуулаад) шалгаж, галт хана Helium серверүүдээс татан авалтыг хаагаагүй эсэхийг баталгаажуулна уу."
+    "name": "IDS_SETTINGS_LANGUAGES_DICTIONARY_DOWNLOAD_FAILED_HELP_RIPPLE",
+    "source": "Please check that Ripple services are enabled (including spell check downloads) and make sure that the firewall is not blocking downloads from Ripple servers.",
+    "message": "Ripple үйлчилгээнүүд идэвхтэй байгаа эсэхийг (зөв бичих толь бичгийн татан авалтыг оролцуулаад) шалгаж, галт хана Ripple серверүүдээс татан авалтыг хаагаагүй эсэхийг баталгаажуулна уу."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_SPELLCHECK_TOGGLE",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_SPELLCHECK_TOGGLE",
     "source": "Allow downloading dictionary files for spell checking",
     "message": "Зөв бичих шалгалтын толь бичгийн файлуудыг татаж авахыг зөвшөөрөх"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_SPELLCHECK_TOGGLE_DESCRIPTION",
-    "source": "Helium will fetch dictionary files used for spell checking when requested. When disabled, spell checking will not work.",
-    "message": "Helium хүсэлтийн дагуу зөв бичих шалгалтад ашигладаг толь бичгийн файлуудыг татаж авна. Идэвхгүй болгосон үед зөв бичих шалгалт ажиллахгүй."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_SPELLCHECK_TOGGLE_DESCRIPTION",
+    "source": "Ripple will fetch dictionary files used for spell checking when requested. When disabled, spell checking will not work.",
+    "message": "Ripple хүсэлтийн дагуу зөв бичих шалгалтад ашигладаг толь бичгийн файлуудыг татаж авна. Идэвхгүй болгосон үед зөв бичих шалгалт ажиллахгүй."
   },
   {
     "name": "IDS_SETTINGS_ABOUT_PAGE_BROWSER_VERSION",
-    "source": "Version <ph name=\"HELIUM_PRODUCT_VERSION\">$1<ex>0.0.0.0</ex></ph> (<ph name=\"PRODUCT_CHANNEL\">$4<ex>Developer Build</ex></ph>, <ph name=\"CHROMIUM_NAME\">$7</ph> <ph name=\"PRODUCT_VERSION\">$2<ex>15.0.865.0</ex></ph><ph name=\"PRODUCT_VERSION_SUFFIX\">$3<ex>-r123456</ex></ph>) <ph name=\"PRODUCT_MODIFIER\">$5</ph> <ph name=\"PRODUCT_VERSION_BITS\">$6</ph>",
-    "message": "Хувилбар <ph name=\"HELIUM_PRODUCT_VERSION\">$1<ex>0.0.0.0</ex></ph> (<ph name=\"PRODUCT_CHANNEL\">$4<ex>Developer Build</ex></ph>, <ph name=\"CHROMIUM_NAME\">$7</ph> <ph name=\"PRODUCT_VERSION\">$2<ex>15.0.865.0</ex></ph><ph name=\"PRODUCT_VERSION_SUFFIX\">$3<ex>-r123456</ex></ph>) <ph name=\"PRODUCT_MODIFIER\">$5</ph> <ph name=\"PRODUCT_VERSION_BITS\">$6</ph>"
+    "source": "Version <ph name=\"RIPPLE_PRODUCT_VERSION\">$1<ex>0.0.0.0</ex></ph> (<ph name=\"PRODUCT_CHANNEL\">$4<ex>Developer Build</ex></ph>, <ph name=\"CHROMIUM_NAME\">$7</ph> <ph name=\"PRODUCT_VERSION\">$2<ex>15.0.865.0</ex></ph><ph name=\"PRODUCT_VERSION_SUFFIX\">$3<ex>-r123456</ex></ph>) <ph name=\"PRODUCT_MODIFIER\">$5</ph> <ph name=\"PRODUCT_VERSION_BITS\">$6</ph>",
+    "message": "Хувилбар <ph name=\"RIPPLE_PRODUCT_VERSION\">$1<ex>0.0.0.0</ex></ph> (<ph name=\"PRODUCT_CHANNEL\">$4<ex>Developer Build</ex></ph>, <ph name=\"CHROMIUM_NAME\">$7</ph> <ph name=\"PRODUCT_VERSION\">$2<ex>15.0.865.0</ex></ph><ph name=\"PRODUCT_VERSION_SUFFIX\">$3<ex>-r123456</ex></ph>) <ph name=\"PRODUCT_MODIFIER\">$5</ph> <ph name=\"PRODUCT_VERSION_BITS\">$6</ph>"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_UBO",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_UBO",
     "source": "Allow downloading filter lists for uBlock Origin",
     "message": "uBlock Origin-д зориулсан шүүлтүүрийн жагсаалт татаж авахыг зөвшөөрөх"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_UBO_DESCRIPTION",
-    "source": "Helium will fetch fresh filter lists for uBlock Origin. All requests to lists are proxied to protect your privacy. When disabled, default filter lists will be loaded from local storage, which are only updated along with Helium. Optional filter lists will be requested without proxying.",
-    "message": "Helium uBlock Origin-д зориулсан шинэ шүүлтүүрийн жагсаалтуудыг татаж авна. Бүх хүсэлтүүд таны нууцлалыг хамгаалахын тулд прокси хийгдэнэ. Идэвхгүй болгосон үед анхдагч шүүлтүүрийн жагсаалтууд локал санах ойгоос ачаалагдах бөгөөд тэдгээр нь зөвхөн Helium-тэй хамт шинэчлэгдэнэ. Нэмэлт шүүлтүүрийн жагсаалтууд прокси хийлгүйгээр хүсэгдэнэ."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_UBO_DESCRIPTION",
+    "source": "Ripple will fetch fresh filter lists for uBlock Origin. All requests to lists are proxied to protect your privacy. When disabled, default filter lists will be loaded from local storage, which are only updated along with Ripple. Optional filter lists will be requested without proxying.",
+    "message": "Ripple uBlock Origin-д зориулсан шинэ шүүлтүүрийн жагсаалтуудыг татаж авна. Бүх хүсэлтүүд таны нууцлалыг хамгаалахын тулд прокси хийгдэнэ. Идэвхгүй болгосон үед анхдагч шүүлтүүрийн жагсаалтууд локал санах ойгоос ачаалагдах бөгөөд тэдгээр нь зөвхөн Ripple-тэй хамт шинэчлэгдэнэ. Нэмэлт шүүлтүүрийн жагсаалтууд прокси хийлгүйгээр хүсэгдэнэ."
   },
   {
     "name": "IDS_SETTINGS_NEW_TAB_NEXT_TO_ACTIVE_BUTTON",
@@ -210,9 +210,9 @@
     "message": "Ctrl+Tab ашиглан табуудыг сүүлд ашигласан дарааллаар сэлгэх"
   },
   {
-    "name": "IDS_COMPONENTS_SVC_STATUS_ERROR_HELIUM_SERVICES",
-    "source": "Component updates are disabled. See Helium services in settings.",
-    "message": "Бүрэлдэхүүн хэсгүүдийн шинэчлэлт идэвхгүй байна. Тохиргоон дахь Helium үйлчилгээнүүдийг үзнэ үү."
+    "name": "IDS_COMPONENTS_SVC_STATUS_ERROR_RIPPLE_SERVICES",
+    "source": "Component updates are disabled. See Ripple services in settings.",
+    "message": "Бүрэлдэхүүн хэсгүүдийн шинэчлэлт идэвхгүй байна. Тохиргоон дахь Ripple үйлчилгээнүүдийг үзнэ үү."
   },
   {
     "name": "IDS_TAB_CXMENU_HIBERNATE",
@@ -225,22 +225,22 @@
     "message": "Сайтын зөвшөөрөл болон контентын тохиргоог удирдах (күүки, попап цонх болон бусад)"
   },
   {
-    "name": "IDS_SETTINGS_ALLOWED_THIRD_PARTY_COOKIES_DESCRIPTION_HELIUM",
+    "name": "IDS_SETTINGS_ALLOWED_THIRD_PARTY_COOKIES_DESCRIPTION_RIPPLE",
     "source": "Affects the sites listed here. Inserting “[*.]” before a domain name creates an exception for the entire domain. For example, adding “[*.]example.com” means that third-party cookies can also be active for second.example.com, because it’s part of example.com.",
     "message": "Энд жагсаасан сайтуудад нөлөөлнө. Домэйн нэрний өмнө «[*.]» оруулснаар бүх домэйнд үл хамаарах дүрэм үүсгэнэ. Жишээлбэл, «[*.]example.com» нэмснээр гуравдагч этгээдийн күүки нь second.example.com дээр ч идэвхтэй байж болно, учир нь энэ нь example.com-ын хэсэг юм."
   },
   {
-    "name": "IDS_SETTINGS_SUGGEST_PREF_DESC_HELIUM",
-    "source": "When you type in the address bar, Helium sends what you type to your default search engine to get suggestions. This is off in Incognito.",
-    "message": "Та хаягийн мөрөнд бичихэд Helium танд санал болгохын тулд бичсэн зүйлийг таны анхдагч хайлтын системд илгээнэ. Энэ нь Нууцлал горимд идэвхгүй байна."
+    "name": "IDS_SETTINGS_SUGGEST_PREF_DESC_RIPPLE",
+    "source": "When you type in the address bar, Ripple sends what you type to your default search engine to get suggestions. This is off in Incognito.",
+    "message": "Та хаягийн мөрөнд бичихэд Ripple танд санал болгохын тулд бичсэн зүйлийг таны анхдагч хайлтын системд илгээнэ. Энэ нь Нууцлал горимд идэвхгүй байна."
   },
   {
-    "name": "IDS_SETTINGS_SUGGEST_PREF_HELIUM",
+    "name": "IDS_SETTINGS_SUGGEST_PREF_RIPPLE",
     "source": "Suggestions from the search engine",
     "message": "Хайлтын системийн саналууд"
   },
   {
-    "name": "IDS_SETTINGS_AUTO_PIN_NEW_TAB_GROUPS_HELIUM",
+    "name": "IDS_SETTINGS_AUTO_PIN_NEW_TAB_GROUPS_RIPPLE",
     "source": "Automatically pin new tab groups to the bookmarks bar",
     "message": "Шинэ таб бүлгүүдийг хавчуурганы мөрөнд автоматаар бэхлэх"
   },
@@ -260,9 +260,9 @@
     "message": "Үндсэн цэс"
   },
   {
-    "name": "IDS_DOWNLOAD_BUBBLE_INTERRUPTED_SUBPAGE_SUMMARY_HELIUM_SERVICES_DISABLED",
-    "source": "Extension downloads are disabled. Enable this feature in Helium services settings and try again.",
-    "message": "Өргөтгөлийн татан авалт идэвхгүй байна. Helium үйлчилгээний тохиргоонд энэ боломжийг идэвхжүүлээд дахин оролдоно уу."
+    "name": "IDS_DOWNLOAD_BUBBLE_INTERRUPTED_SUBPAGE_SUMMARY_RIPPLE_SERVICES_DISABLED",
+    "source": "Extension downloads are disabled. Enable this feature in Ripple services settings and try again.",
+    "message": "Өргөтгөлийн татан авалт идэвхгүй байна. Ripple үйлчилгээний тохиргоонд энэ боломжийг идэвхжүүлээд дахин оролдоно уу."
   },
   {
     "name": "IDS_DOWNLOAD_BUBBLE_INTERRUPTED_EXTENSION_DL_DISABLED",
@@ -275,14 +275,14 @@
     "message": "Ханын зураг солих"
   },
   {
-    "name": "IDS_NEW_TAB_OTR_SUBTITLE_HELIUM",
-    "source": "Helium will not save anything about your browsing in Incognito, but downloads and bookmarks will stick around. Your browsing won't leave any traces on this device, and other users won't be able to see your activity.",
-    "message": "Helium Нууцлал горимд таны вэб үзэлтийн талаар юу ч хадгалахгүй, гэхдээ татан авалтууд болон хавчуургууд хадгалагдана. Таны вэб үзэлт энэ төхөөрөмж дээр ямар ч ул мөр үлдээхгүй бөгөөд бусад хэрэглэгчид таны үйл ажиллагааг харах боломжгүй."
+    "name": "IDS_NEW_TAB_OTR_SUBTITLE_RIPPLE",
+    "source": "Ripple will not save anything about your browsing in Incognito, but downloads and bookmarks will stick around. Your browsing won't leave any traces on this device, and other users won't be able to see your activity.",
+    "message": "Ripple Нууцлал горимд таны вэб үзэлтийн талаар юу ч хадгалахгүй, гэхдээ татан авалтууд болон хавчуургууд хадгалагдана. Таны вэб үзэлт энэ төхөөрөмж дээр ямар ч ул мөр үлдээхгүй бөгөөд бусад хэрэглэгчид таны үйл ажиллагааг харах боломжгүй."
   },
   {
-    "name": "IDS_EXTENSIONS_INSTALL_LOCATION_HELIUM",
-    "source": "Helium component",
-    "message": "Helium бүрэлдэхүүн хэсэг"
+    "name": "IDS_EXTENSIONS_INSTALL_LOCATION_RIPPLE",
+    "source": "Ripple component",
+    "message": "Ripple бүрэлдэхүүн хэсэг"
   },
   {
     "name": "IDS_SETTINGS_BROWSER_LAYOUT",
@@ -366,8 +366,8 @@
   },
   {
     "name": "IDS_SETTINGS_DEFAULT_BROWSER_SECONDARY",
-    "source": "Helium cannot be set as default, because no <ph name=\"DESKTOP_FILENAME\">$1<ex>helium.desktop</ex></ph> file was found in any of: ~/.local/share/applications, /usr/share/applications, /usr/local/share/applications.",
-    "message": "Helium-ийг анхдагч хөтчөөр тохируулах боломжгүй, учир нь дараах байршлуудаас <ph name=\"DESKTOP_FILENAME\">$1<ex>helium.desktop</ex></ph> файл олдсонгүй: ~/.local/share/applications, /usr/share/applications, /usr/local/share/applications."
+    "source": "Ripple cannot be set as default, because no <ph name=\"DESKTOP_FILENAME\">$1<ex>ripple.desktop</ex></ph> file was found in any of: ~/.local/share/applications, /usr/share/applications, /usr/local/share/applications.",
+    "message": "Ripple-ийг анхдагч хөтчөөр тохируулах боломжгүй, учир нь дараах байршлуудаас <ph name=\"DESKTOP_FILENAME\">$1<ex>ripple.desktop</ex></ph> файл олдсонгүй: ~/.local/share/applications, /usr/share/applications, /usr/local/share/applications."
   },
   {
     "name": "IDS_SETTINGS_CHOOSE_CUSTOM_AVATAR_FILE",
@@ -426,8 +426,8 @@
   },
   {
     "name": "IDS_IMPORT_FULL_DISK_ACCESS_DIALOG_MESSAGE",
-    "source": "Helium needs Full Disk Access to import your Bookmarks from Safari.",
-    "message": "Safari-аас таны хавчуургуудыг импортлохын тулд Helium-д Дискний бүрэн хандалт хэрэгтэй."
+    "source": "Ripple needs Full Disk Access to import your Bookmarks from Safari.",
+    "message": "Safari-аас таны хавчуургуудыг импортлохын тулд Ripple-д Дискний бүрэн хандалт хэрэгтэй."
   },
   {
     "name": "IDS_IMPORT_FULL_DISK_ACCESS_DIALOG_LINK",
@@ -440,7 +440,7 @@
     "message": "Системийн тохиргоог нээх"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_OVERRIDE_INVALID_ORIGIN",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_OVERRIDE_INVALID_ORIGIN",
     "source": "Invalid origin",
     "message": "Хүчингүй эх сурвалж"
   },
@@ -675,24 +675,24 @@
     "message": "Шинэ таб нээгдлээ"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_UPDATE",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_UPDATE",
     "source": "Allow automatic browser updates",
     "message": "Хөтчийн автомат шинэчлэлтүүдийг зөвшөөрөх"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_UPDATE_DESCRIPTION",
-    "source": "Helium will automatically check for updates and install them. This includes browser and component updates. We recommend keeping this setting enabled to ensure you get the latest features and security updates.",
-    "message": "Helium шинэчлэлтүүдийг автоматаар шалгаж, суулгана. Үүнд хөтөч болон бүрэлдэхүүн хэсгийн шинэчлэлтүүд багтана. Хамгийн сүүлийн боломжууд болон аюулгүй байдлын шинэчлэлтүүдийг авахын тулд энэ тохиргоог идэвхтэй байлгахыг зөвлөж байна."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_UPDATE_DESCRIPTION",
+    "source": "Ripple will automatically check for updates and install them. This includes browser and component updates. We recommend keeping this setting enabled to ensure you get the latest features and security updates.",
+    "message": "Ripple шинэчлэлтүүдийг автоматаар шалгаж, суулгана. Үүнд хөтөч болон бүрэлдэхүүн хэсгийн шинэчлэлтүүд багтана. Хамгийн сүүлийн боломжууд болон аюулгүй байдлын шинэчлэлтүүдийг авахын тулд энэ тохиргоог идэвхтэй байлгахыг зөвлөж байна."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_UPDATE",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_UPDATE",
     "source": "Allow automatic component updates",
     "message": "Бүрэлдэхүүн хэсгийн автомат шинэчлэлтүүдийг зөвшөөрөх"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_UPDATE_DESCRIPTION",
-    "source": "Helium will automatically check for component updates and install them. We recommend keeping this setting enabled. On Linux, browser updates are handled by your distro's package manager. Please check for Helium package updates at least every week.",
-    "message": "Helium бүрэлдэхүүн хэсгийн шинэчлэлтүүдийг автоматаар шалгаж, суулгана. Энэ тохиргоог идэвхтэй байлгахыг зөвлөж байна. Linux дээр хөтчийн шинэчлэлтийг таны түгээлтийн багцын менежер хариуцдаг. Helium багцын шинэчлэлтийг долоо хоногт дор хаяж нэг удаа шалгана уу."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_UPDATE_DESCRIPTION",
+    "source": "Ripple will automatically check for component updates and install them. We recommend keeping this setting enabled. On Linux, browser updates are handled by your distro's package manager. Please check for Ripple package updates at least every week.",
+    "message": "Ripple бүрэлдэхүүн хэсгийн шинэчлэлтүүдийг автоматаар шалгаж, суулгана. Энэ тохиргоог идэвхтэй байлгахыг зөвлөж байна. Linux дээр хөтчийн шинэчлэлтийг таны түгээлтийн багцын менежер хариуцдаг. Ripple багцын шинэчлэлтийг долоо хоногт дор хаяж нэг удаа шалгана уу."
   },
   {
     "name": "IDS_TAB_CXMENU_HIBERNATE_OTHER_TABS",
@@ -815,64 +815,64 @@
     "message": "Shift+Баруун товшилтоор контекст цэсийг албадан гаргах"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_CRASH_REPORTING_TITLE",
+    "name": "IDS_SETTINGS_RIPPLE_CRASH_REPORTING_TITLE",
     "source": "Crash reporting",
     "message": "Гэмтлийн мэдээлэл"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_CRASH_REPORTING_DESCRIPTION",
-    "source": "Choose whether Helium can ask to send crash reports or send them automatically. Disabling reports will delete all pending reports.",
-    "message": "Helium гэмтлийн мэдээлэл илгээхийг асуух эсвэл автоматаар илгээх эсэхийг сонгоно уу. Мэдээллийг идэвхгүй болгосноор хүлээгдэж буй бүх мэдээллийг устгана."
+    "name": "IDS_SETTINGS_RIPPLE_CRASH_REPORTING_DESCRIPTION",
+    "source": "Choose whether Ripple can ask to send crash reports or send them automatically. Disabling reports will delete all pending reports.",
+    "message": "Ripple гэмтлийн мэдээлэл илгээхийг асуух эсвэл автоматаар илгээх эсэхийг сонгоно уу. Мэдээллийг идэвхгүй болгосноор хүлээгдэж буй бүх мэдээллийг устгана."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_CRASH_REPORTING_DISABLED",
+    "name": "IDS_SETTINGS_RIPPLE_CRASH_REPORTING_DISABLED",
     "source": "Disabled",
     "message": "Идэвхгүй"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_CRASH_REPORTING_ASK",
+    "name": "IDS_SETTINGS_RIPPLE_CRASH_REPORTING_ASK",
     "source": "Ask after a crash",
     "message": "Гэмтсэний дараа асуух"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_CRASH_REPORTING_AUTOMATIC",
+    "name": "IDS_SETTINGS_RIPPLE_CRASH_REPORTING_AUTOMATIC",
     "source": "Send automatically",
     "message": "Автоматаар илгээх"
   },
   {
-    "name": "IDS_HELIUM_CRASH_REPORTING_DIALOG_TITLE",
+    "name": "IDS_RIPPLE_CRASH_REPORTING_DIALOG_TITLE",
     "source": "{COUNT, plural, =1 {Would you like to send a crash report?} other {Would you like to send # crash reports?}}",
     "message": "{COUNT, plural, =1 {Гэмтлийн мэдээлэл илгээх үү?} other {# гэмтлийн мэдээлэл илгээх үү?}}"
   },
   {
-    "name": "IDS_HELIUM_CRASH_REPORTING_DIALOG_DESCRIPTION",
-    "source": "Helium closed unexpectedly. A crash report could help us fix the issue you ran into and prevent it from happening again.",
-    "message": "Helium гэнэт хаагдлаа. Гэмтлийн мэдээлэл нь таны тулгарсан асуудлыг засаж, дахин давтагдахаас сэргийлэхэд бидэнд туслах болно."
+    "name": "IDS_RIPPLE_CRASH_REPORTING_DIALOG_DESCRIPTION",
+    "source": "Ripple closed unexpectedly. A crash report could help us fix the issue you ran into and prevent it from happening again.",
+    "message": "Ripple гэнэт хаагдлаа. Гэмтлийн мэдээлэл нь таны тулгарсан асуудлыг засаж, дахин давтагдахаас сэргийлэхэд бидэнд туслах болно."
   },
   {
-    "name": "IDS_HELIUM_CRASH_REPORTING_DIALOG_PRIVACY",
-    "source": "A crash report may incidentally include some sensitive data present in Helium's memory at the time of crash.",
-    "message": "Гэмтлийн мэдээлэлд гэмтэл гарах үед Helium-ийн санах ойд байсан зарим эмзэг мэдээлэл санамсаргүйгээр багтаж болзошгүй."
+    "name": "IDS_RIPPLE_CRASH_REPORTING_DIALOG_PRIVACY",
+    "source": "A crash report may incidentally include some sensitive data present in Ripple's memory at the time of crash.",
+    "message": "Гэмтлийн мэдээлэлд гэмтэл гарах үед Ripple-ийн санах ойд байсан зарим эмзэг мэдээлэл санамсаргүйгээр багтаж болзошгүй."
   },
   {
-    "name": "IDS_HELIUM_CRASH_REPORTING_DIALOG_OPTIONAL",
+    "name": "IDS_RIPPLE_CRASH_REPORTING_DIALOG_OPTIONAL",
     "source": "Nothing has been sent yet. Sending a crash report is optional.",
     "message": "Одоогоор юу ч илгээгээгүй байна. Гэмтлийн мэдээлэл илгээх нь заавал биш."
   },
   {
-    "name": "IDS_HELIUM_CRASH_REPORTING_DIALOG_SEND_REPORT",
+    "name": "IDS_RIPPLE_CRASH_REPORTING_DIALOG_SEND_REPORT",
     "source": "{COUNT, plural, =1 {Send Report} other {Send # Reports}}",
     "message": "{COUNT, plural, =1 {Мэдээлэл Илгээх} other {# Мэдээлэл Илгээх}}"
   },
   {
-    "name": "IDS_HELIUM_CRASH_REPORTING_DIALOG_SEND_REPORT",
+    "name": "IDS_RIPPLE_CRASH_REPORTING_DIALOG_SEND_REPORT",
     "source": "{COUNT, plural, =1 {Send report} other {Send # reports}}",
     "message": "{COUNT, plural, =1 {Мэдээлэл илгээх} other {# мэдээлэл илгээх}}"
   },
   {
     "name": "IDS_CRASH_DISABLED_MESSAGE",
-    "source": "Crash reporting is disabled in Helium settings or by policy.",
-    "message": "Гэмтлийн мэдээлэл нь Helium-ийн тохиргоо эсвэл бодлогоор идэвхгүй болсон байна."
+    "source": "Crash reporting is disabled in Ripple settings or by policy.",
+    "message": "Гэмтлийн мэдээлэл нь Ripple-ийн тохиргоо эсвэл бодлогоор идэвхгүй болсон байна."
   },
   {
     "name": "IDS_CRASH_BUG_LINK_LABEL",
@@ -901,8 +901,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PAGE_TITLE",
-    "source": "Helium Setup",
-    "message": "Helium Тохиргоо"
+    "source": "Ripple Setup",
+    "message": "Ripple Тохиргоо"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_BUTTON_USE_DEFAULTS",
@@ -916,18 +916,18 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PARTNER_TITLE",
-    "source": "Helium Partner",
-    "message": "Helium Түнш"
+    "source": "Ripple Partner",
+    "message": "Ripple Түнш"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PARTNER_TOOLTIP",
-    "source": "Paying for this service will support the development of Helium.",
-    "message": "Энэ үйлчилгээний төлбөр төлснөөр Helium-ийн хөгжүүлэлтийг дэмжинэ."
+    "source": "Paying for this service will support the development of Ripple.",
+    "message": "Энэ үйлчилгээний төлбөр төлснөөр Ripple-ийн хөгжүүлэлтийг дэмжинэ."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_WELCOME_GREETING",
-    "source": "Meet Helium",
-    "message": "Helium-тэй танилц"
+    "source": "Meet Ripple",
+    "message": "Ripple-тэй танилц"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_FINISH_TITLE",
@@ -936,8 +936,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_TITLE",
-    "source": "Helium services",
-    "message": "Helium үйлчилгээ"
+    "source": "Ripple services",
+    "message": "Ripple үйлчилгээ"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_SUBTITLE",
@@ -946,13 +946,13 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_CONNECTION_TITLE",
-    "source": "Allow connecting to Helium services",
-    "message": "Helium үйлчилгээнд холбогдохыг зөвшөөрөх"
+    "source": "Allow connecting to Ripple services",
+    "message": "Ripple үйлчилгээнд холбогдохыг зөвшөөрөх"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_CONNECTION_DESC",
-    "source": "Helium services provide additional functionality, such as: extension downloads, native !bangs, filter list updates, and browser updates. When disabled, none of these features will work, but Helium will not make any web requests.",
-    "message": "Helium үйлчилгээ нь өргөтгөл татах, уугуул !bang, шүүлтүүрийн жагсаалтын шинэчлэлт, хөтчийн шинэчлэлт зэрэг нэмэлт функцийг олгодог. Идэвхгүй үед эдгээр функцүүдийн аль нь ч ажиллахгүй, гэхдээ Helium ямар ч вэб хүсэлт илгээхгүй."
+    "source": "Ripple services provide additional functionality, such as: extension downloads, native !bangs, filter list updates, and browser updates. When disabled, none of these features will work, but Ripple will not make any web requests.",
+    "message": "Ripple үйлчилгээ нь өргөтгөл татах, уугуул !bang, шүүлтүүрийн жагсаалтын шинэчлэлт, хөтчийн шинэчлэлт зэрэг нэмэлт функцийг олгодог. Идэвхгүй үед эдгээр функцүүдийн аль нь ч ажиллахгүй, гэхдээ Ripple ямар ч вэб хүсэлт илгээхгүй."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_BANGS_TITLE",
@@ -961,8 +961,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_BANGS_DESC",
-    "source": "Helium will fetch a list of bangs that help you browse the Internet faster, such as !w or !gh. When disabled, bangs will not work.",
-    "message": "Helium нь !w эсвэл !gh зэрэг интернэтийг илүү хурдан үзэхэд туслах bang-уудын жагсаалтыг татаж авна. Идэвхгүй үед bang ажиллахгүй."
+    "source": "Ripple will fetch a list of bangs that help you browse the Internet faster, such as !w or !gh. When disabled, bangs will not work.",
+    "message": "Ripple нь !w эсвэл !gh зэрэг интернэтийг илүү хурдан үзэхэд туслах bang-уудын жагсаалтыг татаж авна. Идэвхгүй үед bang ажиллахгүй."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_EXTENSIONS_TITLE",
@@ -971,8 +971,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_EXTENSIONS_DESC",
-    "source": "When enabled, Helium will proxy extension downloads and updates to protect your privacy. When disabled, downloading and updating extensions will not work.",
-    "message": "Идэвхжсэн үед Helium таны нууцлалыг хамгаалахын тулд өргөтгөл татах болон шинэчлэлтийг прокси хийнэ. Идэвхгүй үед өргөтгөл татах болон шинэчлэх боломжгүй."
+    "source": "When enabled, Ripple will proxy extension downloads and updates to protect your privacy. When disabled, downloading and updating extensions will not work.",
+    "message": "Идэвхжсэн үед Ripple таны нууцлалыг хамгаалахын тулд өргөтгөл татах болон шинэчлэлтийг прокси хийнэ. Идэвхгүй үед өргөтгөл татах болон шинэчлэх боломжгүй."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_UBLOCK_TITLE",
@@ -981,8 +981,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_UBLOCK_DESC",
-    "source": "Helium will fetch fresh filter lists for uBlock Origin. All requests to lists are proxied to protect your privacy. When disabled, default filter lists will be loaded from local storage, which are only updated along with Helium. Optional filter lists will be requested without proxying.",
-    "message": "Helium нь uBlock Origin-д зориулсан шинэ шүүлтүүрийн жагсаалтуудыг татаж авна. Жагсаалтад хандах бүх хүсэлтийг таны нууцлалыг хамгаалахын тулд прокси хийдэг. Идэвхгүй үед анхдагч шүүлтүүрийн жагсаалтуудыг зөвхөн Helium-ийн хамт шинэчлэгддэг локал сангаас ачаална. Нэмэлт шүүлтүүрийн жагсаалтуудыг прокси хийхгүйгээр хүсэлт гаргана."
+    "source": "Ripple will fetch fresh filter lists for uBlock Origin. All requests to lists are proxied to protect your privacy. When disabled, default filter lists will be loaded from local storage, which are only updated along with Ripple. Optional filter lists will be requested without proxying.",
+    "message": "Ripple нь uBlock Origin-д зориулсан шинэ шүүлтүүрийн жагсаалтуудыг татаж авна. Жагсаалтад хандах бүх хүсэлтийг таны нууцлалыг хамгаалахын тулд прокси хийдэг. Идэвхгүй үед анхдагч шүүлтүүрийн жагсаалтуудыг зөвхөн Ripple-ийн хамт шинэчлэгддэг локал сангаас ачаална. Нэмэлт шүүлтүүрийн жагсаалтуудыг прокси хийхгүйгээр хүсэлт гаргана."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_AUTOUPDATES_TITLE",
@@ -991,8 +991,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_AUTOUPDATES_DESC",
-    "source": "Helium will automatically check for updates and install them. This includes browser and component updates. We recommend keeping this setting enabled to ensure you get the latest features and security updates.",
-    "message": "Helium нь шинэчлэлтийг автоматаар шалгаж, суулгана. Үүнд хөтчийн болон бүрэлдэхүүн хэсгийн шинэчлэлт багтана. Хамгийн сүүлийн үеийн функц болон аюулгүй байдлын шинэчлэлтийг авахын тулд энэ тохиргоог идэвхтэй байлгахыг зөвлөж байна."
+    "source": "Ripple will automatically check for updates and install them. This includes browser and component updates. We recommend keeping this setting enabled to ensure you get the latest features and security updates.",
+    "message": "Ripple нь шинэчлэлтийг автоматаар шалгаж, суулгана. Үүнд хөтчийн болон бүрэлдэхүүн хэсгийн шинэчлэлт багтана. Хамгийн сүүлийн үеийн функц болон аюулгүй байдлын шинэчлэлтийг авахын тулд энэ тохиргоог идэвхтэй байлгахыг зөвлөж байна."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_AUTOUPDATES_TITLE_LINUX",
@@ -1001,8 +1001,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_AUTOUPDATES_DESC_LINUX",
-    "source": "Helium will automatically check for component updates and install them. We recommend keeping this setting enabled. On Linux, browser updates are handled by your distro's package manager. Please check for Helium package updates at least every week.",
-    "message": "Helium нь бүрэлдэхүүн хэсгийн шинэчлэлтийг автоматаар шалгаж, суулгана. Энэ тохиргоог идэвхтэй байлгахыг зөвлөж байна. Linux дээр хөтчийн шинэчлэлтийг таны дистрибативын багц менежер зохицуулдаг. Helium багцын шинэчлэлтийг долоо хоногт дор хаяж нэг удаа шалгана уу."
+    "source": "Ripple will automatically check for component updates and install them. We recommend keeping this setting enabled. On Linux, browser updates are handled by your distro's package manager. Please check for Ripple package updates at least every week.",
+    "message": "Ripple нь бүрэлдэхүүн хэсгийн шинэчлэлтийг автоматаар шалгаж, суулгана. Энэ тохиргоог идэвхтэй байлгахыг зөвлөж байна. Linux дээр хөтчийн шинэчлэлтийг таны дистрибативын багц менежер зохицуулдаг. Ripple багцын шинэчлэлтийг долоо хоногт дор хаяж нэг удаа шалгана уу."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_SPELLCHECK_TITLE",
@@ -1011,18 +1011,18 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_SPELLCHECK_DESC",
-    "source": "Helium will fetch dictionary files used for spell checking when requested. When disabled, spell checking will not work.",
-    "message": "Helium нь хүсэлт гаргах үед зөв бичгийн шалгалтад ашиглагддаг толь бичгийн файлуудыг татаж авна. Идэвхгүй үед зөв бичгийн шалгалт ажиллахгүй."
+    "source": "Ripple will fetch dictionary files used for spell checking when requested. When disabled, spell checking will not work.",
+    "message": "Ripple нь хүсэлт гаргах үед зөв бичгийн шалгалтад ашиглагддаг толь бичгийн файлуудыг татаж авна. Идэвхгүй үед зөв бичгийн шалгалт ажиллахгүй."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_INSTANCE_TITLE",
-    "source": "Use your own instance of Helium services",
-    "message": "Helium үйлчилгээний өөрийн инстанцыг ашиглах"
+    "source": "Use your own instance of Ripple services",
+    "message": "Ripple үйлчилгээний өөрийн инстанцыг ашиглах"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_INSTANCE_DESC",
-    "source": "You can host your own instance of Helium services and use it in your browser instead of the pre-hosted server. If you have one, you can set it in Helium settings.",
-    "message": "Та Helium үйлчилгээний өөрийн инстанцыг байршуулж, урьдчилан байршуулсан серверийн оронд хөтөч дээрээ ашиглаж болно. Хэрэв танд байгаа бол Helium-ийн тохиргоонд тохируулж болно."
+    "source": "You can host your own instance of Ripple services and use it in your browser instead of the pre-hosted server. If you have one, you can set it in Ripple settings.",
+    "message": "Та Ripple үйлчилгээний өөрийн инстанцыг байршуулж, урьдчилан байршуулсан серверийн оронд хөтөч дээрээ ашиглаж болно. Хэрэв танд байгаа бол Ripple-ийн тохиргоонд тохируулж болно."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SEARCH_CATEGORIES_PRIVATE",
@@ -1041,8 +1041,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SEARCH_CATEGORIES_CUSTOM",
-    "source": "A custom search engine. Its privacy wasn't verified by Helium.",
-    "message": "Захиалгат хайлтын хөдөлгүүр. Түүний нууцлалыг Helium баталгаажуулаагүй."
+    "source": "A custom search engine. Its privacy wasn't verified by Ripple.",
+    "message": "Захиалгат хайлтын хөдөлгүүр. Түүний нууцлалыг Ripple баталгаажуулаагүй."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SEARCH_ENGINES_BING",
@@ -1056,18 +1056,18 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_DEFAULT_BROWSER_TITLE",
-    "source": "Ready to switch to Helium?",
-    "message": "Helium руу шилжихэд бэлэн үү?"
+    "source": "Ready to switch to Ripple?",
+    "message": "Ripple руу шилжихэд бэлэн үү?"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_DEFAULT_BROWSER_YES_DESC",
-    "source": "Make Helium my default browser.",
-    "message": "Helium-ийг миний анхдагч хөтөч болгох."
+    "source": "Make Ripple my default browser.",
+    "message": "Ripple-ийг миний анхдагч хөтөч болгох."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_DEFAULT_BROWSER_NO_DESC",
-    "source": "Just trying Helium for now.",
-    "message": "Одоохондоо Helium-ийг зүгээр туршиж үзэж байна."
+    "source": "Just trying Ripple for now.",
+    "message": "Одоохондоо Ripple-ийг зүгээр туршиж үзэж байна."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PASSWORD_TITLE",
@@ -1096,8 +1096,8 @@
   },
   {
     "name": "IDS_SETTINGS_NOISE_LINK_DESCRIPTION",
-    "source": "Manage how Helium protects you against fingerprinting",
-    "message": "Helium таныг хурууны хээнээс хэрхэн хамгаалахыг удирдах"
+    "source": "Manage how Ripple protects you against fingerprinting",
+    "message": "Ripple таныг хурууны хээнээс хэрхэн хамгаалахыг удирдах"
   },
   {
     "name": "IDS_SETTINGS_NOISE_TOGGLE_DESCRIPTION",
@@ -1106,13 +1106,13 @@
   },
   {
     "name": "IDS_SETTINGS_NOISE_DESCRIPTION",
-    "source": "When fingerprinting protection is enabled, Helium adds noise to certain browser features to make it harder for sites to track and profile you. Each site sees consistent randomized information during your browsing session to reduce the chances of detection.",
-    "message": "Хурууны хээнээс хамгаалах идэвхтэй үед Helium нь сайтууд таныг хянаж, профайлдахад хэцүү болгохын тулд хөтчийн зарим шинжид шуугиан нэмнэ. Илрүүлэх магадлалыг бууруулахын тулд сайт бүр таны үзэх сессийн турш тогтвортой санамсаргүй мэдээллийг харна."
+    "source": "When fingerprinting protection is enabled, Ripple adds noise to certain browser features to make it harder for sites to track and profile you. Each site sees consistent randomized information during your browsing session to reduce the chances of detection.",
+    "message": "Хурууны хээнээс хамгаалах идэвхтэй үед Ripple нь сайтууд таныг хянаж, профайлдахад хэцүү болгохын тулд хөтчийн зарим шинжид шуугиан нэмнэ. Илрүүлэх магадлалыг бууруулахын тулд сайт бүр таны үзэх сессийн турш тогтвортой санамсаргүй мэдээллийг харна."
   },
   {
     "name": "IDS_SETTINGS_NOISE_DISCLAIMER",
-    "source": "Fingerprinting cannot be fully prevented, but Helium's analysis defenses make it harder to recover the original fingerprint.",
-    "message": "Хурууны хээ авахыг бүрэн таслан зогсоох боломжгүй, гэхдээ Helium-ийн шинжилгээнээс хамгаалах арга нь анхны хурууны хээг сэргээхэд хэцүү болгодог."
+    "source": "Fingerprinting cannot be fully prevented, but Ripple's analysis defenses make it harder to recover the original fingerprint.",
+    "message": "Хурууны хээ авахыг бүрэн таслан зогсоох боломжгүй, гэхдээ Ripple-ийн шинжилгээнээс хамгаалах арга нь анхны хурууны хээг сэргээхэд хэцүү болгодог."
   },
   {
     "name": "IDS_SETTINGS_NOISE_CUSTOM_DESCRIPTION",
@@ -1130,32 +1130,32 @@
     "message": "Хурууны хээнээс хамгаалахыг зөвшөөрөх давуулалтууд"
   },
   {
-    "name": "IDS_PAGE_INFO_HELIUM_NOISE_HEADER",
+    "name": "IDS_PAGE_INFO_RIPPLE_NOISE_HEADER",
     "source": "Fingerprinting protection",
     "message": "Хурууны хээнээс хамгаалах"
   },
   {
-    "name": "IDS_PAGE_INFO_HELIUM_NOISE_TOOLTIP",
+    "name": "IDS_PAGE_INFO_RIPPLE_NOISE_TOOLTIP",
     "source": "Manage fingerprinting protection for this site",
     "message": "Энэ сайтын хурууны хээнээс хамгаалахыг удирдах"
   },
   {
-    "name": "IDS_PAGE_INFO_HELIUM_NOISE_DESCRIPTION",
-    "source": "When fingerprinting protection is enabled, Helium adds noise to certain browser features to make it harder for sites to track and profile you.",
-    "message": "Хурууны хээнээс хамгаалах идэвхтэй үед Helium нь сайтууд таныг хянаж, профайлдахад хэцүү болгохын тулд хөтчийн зарим шинжид шуугиан нэмнэ."
+    "name": "IDS_PAGE_INFO_RIPPLE_NOISE_DESCRIPTION",
+    "source": "When fingerprinting protection is enabled, Ripple adds noise to certain browser features to make it harder for sites to track and profile you.",
+    "message": "Хурууны хээнээс хамгаалах идэвхтэй үед Ripple нь сайтууд таныг хянаж, профайлдахад хэцүү болгохын тулд хөтчийн зарим шинжид шуугиан нэмнэ."
   },
   {
-    "name": "IDS_PAGE_INFO_HELIUM_NOISE_BREAKAGE",
+    "name": "IDS_PAGE_INFO_RIPPLE_NOISE_BREAKAGE",
     "source": "Turning off the protection will reduce your privacy, but may fix site features that require fingerprinting.",
     "message": "Хамгаалалтыг унтраахад таны нууцлал буурах боловч хурууны хээ шаарддаг сайтын зарим боломжийг засаж болзошгүй."
   },
   {
-    "name": "IDS_PAGE_INFO_HELIUM_NOISE_GLOBALLY_DISABLED",
-    "source": "Fingerprinting protection is turned off in Helium settings.",
-    "message": "Хурууны хээнээс хамгаалах нь Helium-ийн тохиргоонд унтраалттай байна."
+    "name": "IDS_PAGE_INFO_RIPPLE_NOISE_GLOBALLY_DISABLED",
+    "source": "Fingerprinting protection is turned off in Ripple settings.",
+    "message": "Хурууны хээнээс хамгаалах нь Ripple-ийн тохиргоонд унтраалттай байна."
   },
   {
-    "name": "IDS_PAGE_INFO_HELIUM_NOISE_SETTINGS_BUTTON",
+    "name": "IDS_PAGE_INFO_RIPPLE_NOISE_SETTINGS_BUTTON",
     "source": "Manage fingerprinting protection",
     "message": "Хурууны хээнээс хамгаалахыг удирдах"
   },
@@ -1266,8 +1266,8 @@
   },
   {
     "name": "IDS_SETTINGS_NETWORK_AND_SECURITY_DESCRIPTION",
-    "source": "Manage how Helium connects to sites, what privacy signals are allowed, and more",
-    "message": "Helium сайтуудад хэрхэн холбогдох, нууцлалын ямар дохиог зөвшөөрөх зэрэг тохиргоог удирдах"
+    "source": "Manage how Ripple connects to sites, what privacy signals are allowed, and more",
+    "message": "Ripple сайтуудад хэрхэн холбогдох, нууцлалын ямар дохиог зөвшөөрөх зэрэг тохиргоог удирдах"
   },
   {
     "name": "IDS_SETTINGS_PRIVACY_SIGNALS_SECTION_TITLE",
@@ -1331,23 +1331,23 @@
   },
   {
     "name": "IDS_KEYCHAIN_STARTUP_ERROR",
-    "source": "Helium couldn't access the macOS Keychain. To protect your data, the browser will close. If prompted by macOS, allow access to Helium's encryption key. Quit any other copies of Helium, then reopen it.",
-    "message": "Helium macOS Keychain-д хандаж чадсангүй. Таны өгөгдлийг хамгаалахын тулд хөтөч хаагдана. macOS зөвшөөрөл хүсвэл Helium-ийн шифрлэлтийн түлхүүрт хандахыг зөвшөөрнө үү. Helium-ийн бусад ажиллаж буй хувийг хаагаад дахин нээнэ үү."
+    "source": "Ripple couldn't access the macOS Keychain. To protect your data, the browser will close. If prompted by macOS, allow access to Ripple's encryption key. Quit any other copies of Ripple, then reopen it.",
+    "message": "Ripple macOS Keychain-д хандаж чадсангүй. Таны өгөгдлийг хамгаалахын тулд хөтөч хаагдана. macOS зөвшөөрөл хүсвэл Ripple-ийн шифрлэлтийн түлхүүрт хандахыг зөвшөөрнө үү. Ripple-ийн бусад ажиллаж буй хувийг хаагаад дахин нээнэ үү."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_WELCOME_BODY",
-    "source": "Configure Helium to match your taste and import data from other browsers. Make it feel like home or jump straight to browsing.",
-    "message": "Helium-ийг өөрийн хүсэлд нийцүүлэн тохируулж, бусад хөтчөөс өгөгдөл импортлоорой. Өөртөө тухтай орчин бүрдүүлэх эсвэл шууд вэб үзэж эхлэх боломжтой."
+    "source": "Configure Ripple to match your taste and import data from other browsers. Make it feel like home or jump straight to browsing.",
+    "message": "Ripple-ийг өөрийн хүсэлд нийцүүлэн тохируулж, бусад хөтчөөс өгөгдөл импортлоорой. Өөртөө тухтай орчин бүрдүүлэх эсвэл шууд вэб үзэж эхлэх боломжтой."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_WELCOME_FOOTER",
-    "source": "If you use defaults, Helium services will be automatically enabled.",
-    "message": "Анхдагч тохиргоог ашиглавал Helium үйлчилгээ автоматаар идэвхжинэ."
+    "source": "If you use defaults, Ripple services will be automatically enabled.",
+    "message": "Анхдагч тохиргоог ашиглавал Ripple үйлчилгээ автоматаар идэвхжинэ."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_FINISH_BODY",
-    "source": "The setup is complete, thank you for choosing Helium. Time to enjoy the internet again.",
-    "message": "Тохиргоо дууслаа. Helium-ийг сонгосонд баярлалаа. Интернэтийг дахин таашаан ашиглах цаг боллоо."
+    "source": "The setup is complete, thank you for choosing Ripple. Time to enjoy the internet again.",
+    "message": "Тохиргоо дууслаа. Ripple-ийг сонгосонд баярлалаа. Интернэтийг дахин таашаан ашиглах цаг боллоо."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SEARCH_TITLE",
@@ -1361,13 +1361,13 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_DEFAULT_BROWSER_SUBTITLE",
-    "source": "Better privacy, speed, and comfort. All in one click. Wanna make links open in Helium by default?",
-    "message": "Илүү сайн нууцлал, хурд, тав тух. Бүгдийг ганц товшилтоор. Холбоосуудыг анхдагчаар Helium-д нээдэг болгох уу?"
+    "source": "Better privacy, speed, and comfort. All in one click. Wanna make links open in Ripple by default?",
+    "message": "Илүү сайн нууцлал, хурд, тав тух. Бүгдийг ганц товшилтоор. Холбоосуудыг анхдагчаар Ripple-д нээдэг болгох уу?"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PASSWORD_SUBTITLE",
-    "source": "Helium doesn't have a built-in password manager. Would you like to install one from the Web Store?",
-    "message": "Helium-д суулгасан нууц үгийн менежер байхгүй. Та Web Store-оос суулгах уу?"
+    "source": "Ripple doesn't have a built-in password manager. Would you like to install one from the Web Store?",
+    "message": "Ripple-д суулгасан нууц үгийн менежер байхгүй. Та Web Store-оос суулгах уу?"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PASSWORD_MANAGERS_PROTON_PASS",
@@ -1381,8 +1381,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PASSWORD_MANAGERS_ONE_PASSWORD",
-    "source": "Popular, paid, and closed-source password manager. Offers data storage in Europe or US. May not work correctly with Helium without extra configuration.",
-    "message": "Түгээмэл, төлбөртэй, хаалттай эхтэй нууц үгийн менежер. Өгөгдлийг Европ эсвэл АНУ-д хадгалах сонголттой. Нэмэлт тохиргоогүй бол Helium-тэй зөв ажиллахгүй байж магадгүй."
+    "source": "Popular, paid, and closed-source password manager. Offers data storage in Europe or US. May not work correctly with Ripple without extra configuration.",
+    "message": "Түгээмэл, төлбөртэй, хаалттай эхтэй нууц үгийн менежер. Өгөгдлийг Европ эсвэл АНУ-д хадгалах сонголттой. Нэмэлт тохиргоогүй бол Ripple-тэй зөв ажиллахгүй байж магадгүй."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PASSWORD_MANAGERS_ICLOUD_PASSWORDS",
@@ -1415,7 +1415,7 @@
     "message": "Хөрвүүлэх"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_PUSH_SERVER_CUSTOM",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_PUSH_SERVER_CUSTOM",
     "source": "Other",
     "message": "Бусад"
   },

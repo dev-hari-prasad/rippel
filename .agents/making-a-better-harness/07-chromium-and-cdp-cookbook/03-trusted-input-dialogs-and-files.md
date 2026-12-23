@@ -37,4 +37,4 @@ Never let `<input type="file">` pop open a blocking native macOS Finder dialog:
 
 ## 4. Managed Downloads (`Browser.setDownloadBehavior`)
 
-Configure `Browser.setDownloadBehavior({ behavior: "allowAndName", downloadPath: "<thread_artifacts>/downloads", eventsEnabled: true })` on the thread's `browserContextId` (Helium Container!). Track `Browser.downloadWillBegin` and `Browser.downloadProgress` (`state: "completed"`) to emit steering signals with the exact local file path.
+Configure `Browser.setDownloadBehavior({ behavior: "allowAndName", downloadPath: "<thread_artifacts>/downloads", eventsEnabled: true })` on the thread's `browserContextId` (Ripple Container!). Track `Browser.downloadWillBegin` and `Browser.downloadProgress` (`state: "completed"`) to emit steering signals with the exact local file path.

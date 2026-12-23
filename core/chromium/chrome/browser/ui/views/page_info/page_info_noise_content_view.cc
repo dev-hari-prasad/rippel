@@ -9,7 +9,7 @@
 #include "base/check.h"
 #include "base/functional/bind.h"
 #include "base/functional/callback_helpers.h"
-#include "chrome/browser/helium_noise/helium_noise_settings.h"
+#include "chrome/browser/ripple_noise/ripple_noise_settings.h"
 #include "chrome/browser/ui/color/chrome_color_id.h"
 #include "chrome/browser/ui/layout_constants.h"
 #include "chrome/browser/ui/page_info/chrome_page_info_ui_delegate.h"
@@ -45,8 +45,8 @@ PageInfoNoiseContentView::PageInfoNoiseContentView(
               DISTANCE_CONTENT_LIST_VERTICAL_MULTI),
           0));
 
-  const helium_noise::HeliumNoiseState noise_state =
-      helium_noise::GetHeliumNoiseState(web_contents_->GetBrowserContext(),
+  const ripple_noise::RippleNoiseState noise_state =
+      ripple_noise::GetRippleNoiseState(web_contents_->GetBrowserContext(),
                                         presenter_->site_url());
 
   const auto button_insets = layout_provider->GetInsetsMetric(
@@ -54,7 +54,7 @@ PageInfoNoiseContentView::PageInfoNoiseContentView(
   auto* description_label =
       AddChildView(std::make_unique<views::StyledLabel>());
   description_label->SetText(
-      l10n_util::GetStringUTF16(IDS_PAGE_INFO_HELIUM_NOISE_DESCRIPTION));
+      l10n_util::GetStringUTF16(IDS_PAGE_INFO_RIPPLE_NOISE_DESCRIPTION));
   description_label->SetDefaultTextStyle(views::style::STYLE_BODY_3);
   description_label->SetDefaultEnabledColorId(kColorPageInfoForeground);
   description_label->SetProperty(views::kMarginsKey, button_insets);
@@ -65,10 +65,10 @@ PageInfoNoiseContentView::PageInfoNoiseContentView(
       DISTANCE_CONTENT_LIST_VERTICAL_MULTI);
   const int side_margin =
       layout_provider->GetInsetsMetric(views::INSETS_DIALOG).left();
-  if (noise_state == helium_noise::HeliumNoiseState::kGloballyDisabled) {
+  if (noise_state == ripple_noise::RippleNoiseState::kGloballyDisabled) {
     auto* globally_disabled_label = AddChildView(std::make_unique<views::Label>(
         l10n_util::GetStringUTF16(
-            IDS_PAGE_INFO_HELIUM_NOISE_GLOBALLY_DISABLED),
+            IDS_PAGE_INFO_RIPPLE_NOISE_GLOBALLY_DISABLED),
         views::style::CONTEXT_LABEL, views::style::STYLE_BODY_4));
     globally_disabled_label->SetEnabledColor(
         kColorPageInfoSubtitleForeground);
@@ -96,7 +96,7 @@ PageInfoNoiseContentView::PageInfoNoiseContentView(
 
     auto* breakage_description = breakage_container->AddChildView(
         std::make_unique<views::Label>(
-            l10n_util::GetStringUTF16(IDS_PAGE_INFO_HELIUM_NOISE_BREAKAGE),
+            l10n_util::GetStringUTF16(IDS_PAGE_INFO_RIPPLE_NOISE_BREAKAGE),
             views::style::CONTEXT_LABEL, views::style::STYLE_BODY_4));
     breakage_description->SetEnabledColor(kColorPageInfoSubtitleForeground);
     breakage_description->SetHorizontalAlignment(gfx::ALIGN_LEFT);
@@ -107,22 +107,22 @@ PageInfoNoiseContentView::PageInfoNoiseContentView(
     setting_row_ =
         AddChildView(std::make_unique<RichControlsContainerView>());
     setting_row_->SetIcon(PageInfoViewFactory::GetNoiseIcon(
-        noise_state == helium_noise::HeliumNoiseState::kEnabled));
+        noise_state == ripple_noise::RippleNoiseState::kEnabled));
     setting_row_->SetTitle(
-        l10n_util::GetStringUTF16(IDS_PAGE_INFO_HELIUM_NOISE_HEADER));
+        l10n_util::GetStringUTF16(IDS_PAGE_INFO_RIPPLE_NOISE_HEADER));
 
     toggle_button_ = setting_row_->AddControl(
         std::make_unique<views::ToggleButton>(base::BindRepeating(
             &PageInfoNoiseContentView::OnToggleButtonPressed,
             base::Unretained(this))));
     toggle_button_->SetID(
-        PageInfoViewFactory::VIEW_ID_PAGE_INFO_HELIUM_NOISE_TOGGLE);
+        PageInfoViewFactory::VIEW_ID_PAGE_INFO_RIPPLE_NOISE_TOGGLE);
     toggle_button_->GetViewAccessibility().SetName(
-        l10n_util::GetStringUTF16(IDS_PAGE_INFO_HELIUM_NOISE_HEADER));
+        l10n_util::GetStringUTF16(IDS_PAGE_INFO_RIPPLE_NOISE_HEADER));
     toggle_button_->SetIsOn(noise_state ==
-                            helium_noise::HeliumNoiseState::kEnabled);
+                            ripple_noise::RippleNoiseState::kEnabled);
     toggle_button_->SetEnabled(
-        noise_state != helium_noise::HeliumNoiseState::kUnavailable);
+        noise_state != ripple_noise::RippleNoiseState::kUnavailable);
     toggle_button_->SetPreferredSize(gfx::Size(
         toggle_button_->GetPreferredSize().width(),
         setting_row_->GetFirstLineHeight()));
@@ -135,7 +135,7 @@ PageInfoNoiseContentView::PageInfoNoiseContentView(
       base::BindRepeating(&ChromePageInfoUiDelegate::ShowNoiseSettings,
                           base::Unretained(ui_delegate_)),
       PageInfoViewFactory::GetSiteSettingsIcon(),
-      l10n_util::GetStringUTF16(IDS_PAGE_INFO_HELIUM_NOISE_SETTINGS_BUTTON),
+      l10n_util::GetStringUTF16(IDS_PAGE_INFO_RIPPLE_NOISE_SETTINGS_BUTTON),
       std::u16string(), PageInfoViewFactory::GetLaunchIcon()));
   settings_button->SetTitleTextStyleAndColor(
       views::style::STYLE_BODY_3_MEDIUM, kColorPageInfoForeground);
@@ -151,10 +151,10 @@ void PageInfoNoiseContentView::OnToggleButtonPressed() {
     return;
   }
 
-  helium_noise::SetHeliumNoiseEnabledForOrigin(
+  ripple_noise::SetRippleNoiseEnabledForOrigin(
       web_contents_->GetBrowserContext(), presenter_->site_url(),
       toggle_button_->GetIsOn());
   setting_row_->SetIcon(
       PageInfoViewFactory::GetNoiseIcon(toggle_button_->GetIsOn()));
-  presenter_->OnHeliumNoiseSettingChanged();
+  presenter_->OnRippleNoiseSettingChanged();
 }

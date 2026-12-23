@@ -1,3 +1,5 @@
+import { mkdir, rename, writeFile } from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { RpcServer } from './core/rpc-server.js';
@@ -140,6 +142,25 @@ export async function startOrchestrator(
   });
 
   const info = await rpc.start();
+  // Same as the Go daemon: an owner-only file the browser's
+  // ripple://settings/ai page reads to reach this daemon.
+  const connDir = baseDir ?? path.join(os.homedir(), '.ripple');
+  try {
+    await mkdir(connDir, { recursive: true, mode: 0o700 });
+    const connFile = path.join(connDir, 'orchestrator.json');
+    await writeFile(
+      `${connFile}.tmp`,
+      JSON.stringify({
+        url: `http://${info.host}:${info.port}`,
+        token: info.token,
+        pid: process.pid,
+      }),
+      { mode: 0o600 },
+    );
+    await rename(`${connFile}.tmp`, connFile);
+  } catch (err) {
+    console.warn('Could not write orchestrator.json:', err);
+  }
   return { rpc, threadStore, worktreeManager, vaultStore, providers, info };
 }
 

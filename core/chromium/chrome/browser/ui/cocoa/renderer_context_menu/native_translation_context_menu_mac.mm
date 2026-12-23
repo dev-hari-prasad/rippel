@@ -9,7 +9,7 @@
 
 #include "base/apple/foundation_util.h"
 #include "base/strings/sys_string_conversions.h"
-#import "chrome/browser/ui/cocoa/renderer_context_menu/helium_translate_popover.h"
+#import "chrome/browser/ui/cocoa/renderer_context_menu/ripple_translate_popover.h"
 #include "content/public/browser/context_menu_params.h"
 #include "content/public/browser/render_frame_host.h"
 #include "content/public/browser/render_widget_host.h"
@@ -265,9 +265,9 @@ void Show(content::RenderFrameHost* render_frame_host,
     return;
   }
 
-  [HeliumTranslatePopover closeActivePopovers];
-  HeliumTranslatePopover* popover_controller =
-      [[HeliumTranslatePopover alloc] initWithPopover:popover
+  [RippleTranslatePopover closeActivePopovers];
+  RippleTranslatePopover* popover_controller =
+      [[RippleTranslatePopover alloc] initWithPopover:popover
                                            sourceView:source_view];
   [popover_controller showRelativeToRect:anchor.rect
                            preferredEdge:anchor.preferred_edge];

@@ -1,18 +1,18 @@
 [
   {
     "name": "IDS_SETTINGS_PERFORMANCE_MEMORY_SAVER_MODE_SETTING_DESCRIPTION",
-    "source": "Helium frees up memory from inactive tabs. This gives active tabs and other apps more computer resources and keeps Helium fast. Your inactive tabs automatically become active again when you go back to them.",
-    "message": "Helium-ek memoria askatzen du fitxa inaktiboetatik. Honek fitxa aktiboei eta beste aplikazioei ordenagailuaren baliabide gehiago ematen dizkie eta Helium azkarra mantentzen du. Zure fitxa inaktiboak automatikoki aktibatzen dira berriro haietara itzultzen zarenean."
+    "source": "Ripple frees up memory from inactive tabs. This gives active tabs and other apps more computer resources and keeps Ripple fast. Your inactive tabs automatically become active again when you go back to them.",
+    "message": "Ripple-ek memoria askatzen du fitxa inaktiboetatik. Honek fitxa aktiboei eta beste aplikazioei ordenagailuaren baliabide gehiago ematen dizkie eta Ripple azkarra mantentzen du. Zure fitxa inaktiboak automatikoki aktibatzen dira berriro haietara itzultzen zarenean."
   },
   {
     "name": "IDS_SETTINGS_PERFORMANCE_BATTERY_SAVER_MODE_SETTING_DESCRIPTION",
-    "source": "Helium conserves battery power by limiting background activity and visual effects, such as smooth scrolling and video frame rates.",
-    "message": "Helium-ek bateria aurrezten du atzeko planoko jarduera eta efektu bisualak mugatuz, hala nola korritze leuna eta bideo-fotograma-tasak."
+    "source": "Ripple conserves battery power by limiting background activity and visual effects, such as smooth scrolling and video frame rates.",
+    "message": "Ripple-ek bateria aurrezten du atzeko planoko jarduera eta efektu bisualak mugatuz, hala nola korritze leuna eta bideo-fotograma-tasak."
   },
   {
     "name": "IDS_SETTINGS_PERFORMANCE_PRELOAD_TOGGLE_SUMMARY",
-    "source": "Helium preloads pages which makes browsing and searching faster.",
-    "message": "Helium-ek orriak aurrez kargatzen ditu, nabigazioa eta bilaketa azkarragoak eginez."
+    "source": "Ripple preloads pages which makes browsing and searching faster.",
+    "message": "Ripple-ek orriak aurrez kargatzen ditu, nabigazioa eta bilaketa azkarragoak eginez."
   },
   {
     "name": "IDS_SETTINGS_PERFORMANCE_TAB_DISCARDING_EXCEPTIONS_ADD_DIALOG_HELP",
@@ -31,10 +31,10 @@
   },
   {
     "name": "IDS_IMPORTED_FROM_BOOKMARK_FOLDER",
-    "source": "Imported from <ph name=\"BROWSER_NAME\">$1<ex>Helium</ex></ph>",
-    "message": "<ph name=\"BROWSER_NAME\">$1<ex>Helium</ex></ph>-etik inportatua",
-    "feminine": "<ph name=\"BROWSER_NAME\">$1<ex>Helium</ex></ph>-etik inportatua",
-    "masculine": "<ph name=\"BROWSER_NAME\">$1<ex>Helium</ex></ph>-etik inportatua"
+    "source": "Imported from <ph name=\"BROWSER_NAME\">$1<ex>Ripple</ex></ph>",
+    "message": "<ph name=\"BROWSER_NAME\">$1<ex>Ripple</ex></ph>-etik inportatua",
+    "feminine": "<ph name=\"BROWSER_NAME\">$1<ex>Ripple</ex></ph>-etik inportatua",
+    "masculine": "<ph name=\"BROWSER_NAME\">$1<ex>Ripple</ex></ph>-etik inportatua"
   },
   {
     "name": "IDS_EXTENSIONS_IMPORTER_LOCK_TITLE",
@@ -47,87 +47,87 @@
     "message": "Datuak inportatzen jarraitzeko, lehenik itxi inportatzen ari zaren nabigatzailea."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES",
-    "source": "Helium services",
-    "message": "Helium zerbitzuak"
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES",
+    "source": "Ripple services",
+    "message": "Ripple zerbitzuak"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_DESCRIPTION",
-    "source": "Manage what Helium services are allowed in your browser",
-    "message": "Kudeatu zure nabigatzailean baimendutako Helium zerbitzuak"
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_DESCRIPTION",
+    "source": "Manage what Ripple services are allowed in your browser",
+    "message": "Kudeatu zure nabigatzailean baimendutako Ripple zerbitzuak"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SCHEMA_NOTICE_TITLE",
-    "source": "Updates to Helium services:",
-    "message": "Helium zerbitzuen eguneraketak:"
+    "name": "IDS_SETTINGS_RIPPLE_SCHEMA_NOTICE_TITLE",
+    "source": "Updates to Ripple services:",
+    "message": "Ripple zerbitzuen eguneraketak:"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SCHEMA_NOTICE_DESCRIPTION",
+    "name": "IDS_SETTINGS_RIPPLE_SCHEMA_NOTICE_DESCRIPTION",
     "source": "These changes are not active until you dismiss this notice.",
     "message": "Aldaketa hauek ez dira aktibatuko ohar hau baztertu arte."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SCHEMA_IGNORE",
+    "name": "IDS_SETTINGS_RIPPLE_SCHEMA_IGNORE",
     "source": "Don't notify me again",
     "message": "Ez jakinarazi berriro"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_TOGGLE",
-    "source": "Allow connecting to Helium services",
-    "message": "Baimendu Helium zerbitzuetara konektatzea"
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_TOGGLE",
+    "source": "Allow connecting to Ripple services",
+    "message": "Baimendu Ripple zerbitzuetara konektatzea"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_TOGGLE_DESCRIPTION",
-    "source": "When enabled, Helium will be able to connect to anonymous web services to provide additional functionality. When disabled, additional features will not work.",
-    "message": "Gaituta dagoenean, Helium web-zerbitzu anonimotara konektatu ahal izango da funtzionalitate gehigarria eskaintzeko. Desgaituta dagoenean, funtzio gehigarriek ez dute funtzionatuko."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_TOGGLE_DESCRIPTION",
+    "source": "When enabled, Ripple will be able to connect to anonymous web services to provide additional functionality. When disabled, additional features will not work.",
+    "message": "Gaituta dagoenean, Ripple web-zerbitzu anonimotara konektatu ahal izango da funtzionalitate gehigarria eskaintzeko. Desgaituta dagoenean, funtzio gehigarriek ez dute funtzionatuko."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_OVERRIDE",
-    "source": "Use your own instance of Helium services",
-    "message": "Erabili Helium zerbitzuen zure instantzia propioa"
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_OVERRIDE",
+    "source": "Use your own instance of Ripple services",
+    "message": "Erabili Ripple zerbitzuen zure instantzia propioa"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_OVERRIDE_DESCRIPTION",
-    "source": "You can host your own instance of Helium services and use it in your browser instead of the default one. HTTPS only.",
-    "message": "Helium zerbitzuen zure instantzia propioa ostatu dezakezu eta zure nabigatzailean erabili lehenetsiaren ordez. HTTPS soilik."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_OVERRIDE_DESCRIPTION",
+    "source": "You can host your own instance of Ripple services and use it in your browser instead of the default one. HTTPS only.",
+    "message": "Ripple zerbitzuen zure instantzia propioa ostatu dezakezu eta zure nabigatzailean erabili lehenetsiaren ordez. HTTPS soilik."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_OVERRIDE_DESCRIPTION_WARNING",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_OVERRIDE_DESCRIPTION_WARNING",
     "source": "Do not use this field unless you know exactly what you are doing. Never paste URLs from other people here, they are trying to steal your data. We are not responsible for any damages caused by using a custom server and will not be able to help you.",
     "message": "Ez erabili eremu hau zer egiten ari zaren zehatz-mehatz jakin ezean. Ez itsatsi inoiz beste pertsonen URLak hemen, zure datuak lapurtzen saiatzen ari dira. Ez gara erantzule zerbitzari pertsonalizatu bat erabiltzeak sor dezakeen kalteengatik eta ezin izango dizugu lagundu."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_OVERRIDE_ARIA_LABEL",
-    "source": "Custom origin URL for Helium services",
-    "message": "Helium zerbitzuetarako jatorri URL pertsonalizatua"
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_OVERRIDE_ARIA_LABEL",
+    "source": "Custom origin URL for Ripple services",
+    "message": "Ripple zerbitzuetarako jatorri URL pertsonalizatua"
   },
   {
-    "name": "IDS_APPMENU_TOOLTIP_HELIUM_SERVICES_UPDATE",
-    "source": "Helium services have been updated. Please review the changes.",
-    "message": "Helium zerbitzuak eguneratu dira. Mesedez, berrikusi aldaketak."
+    "name": "IDS_APPMENU_TOOLTIP_RIPPLE_SERVICES_UPDATE",
+    "source": "Ripple services have been updated. Please review the changes.",
+    "message": "Ripple zerbitzuak eguneratu dira. Mesedez, berrikusi aldaketak."
   },
   {
-    "name": "IDS_HELIUM_SERVICES_SCHEMA_MENU_ITEM",
-    "source": "Review Helium services updates",
-    "message": "Berrikusi Helium zerbitzuen eguneraketak"
+    "name": "IDS_RIPPLE_SERVICES_SCHEMA_MENU_ITEM",
+    "source": "Review Ripple services updates",
+    "message": "Berrikusi Ripple zerbitzuen eguneraketak"
   },
   {
-    "name": "IDS_APP_MENU_BUTTON_HELIUM_SERVICES_UPDATE",
+    "name": "IDS_APP_MENU_BUTTON_RIPPLE_SERVICES_UPDATE",
     "source": "Services updated",
     "message": "Zerbitzuak eguneratuta"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_SETUP_PENDING_TEXT",
-    "source": "Helium services are not available until setup is complete to ensure your privacy and consent.",
-    "message": "Helium zerbitzuak ez daude erabilgarri konfigurazioa osatu arte, zure pribatutasuna eta adostasuna bermatzeko."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_SETUP_PENDING_TEXT",
+    "source": "Ripple services are not available until setup is complete to ensure your privacy and consent.",
+    "message": "Ripple zerbitzuak ez daude erabilgarri konfigurazioa osatu arte, zure pribatutasuna eta adostasuna bermatzeko."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_SETUP_PENDING_BUTTON",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_SETUP_PENDING_BUTTON",
     "source": "Complete setup",
     "message": "Osatu konfigurazioa"
   },
   {
-    "name": "IDS_SEARCH_ENGINE_CHOICE_SETTINGS_SUBTITLE_HELIUM",
+    "name": "IDS_SEARCH_ENGINE_CHOICE_SETTINGS_SUBTITLE_RIPPLE",
     "source": "This list of search engines is shown in random order.",
     "message": "Bilaketa-motore zerrenda hau ausazko ordenan erakusten da."
   },
@@ -152,54 +152,54 @@
     "message": "Gaitu orriaren estekaren kopia azkarra Ctrl+Shift+C erabiliz"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_EXT_PROXY_TOGGLE",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_EXT_PROXY_TOGGLE",
     "source": "Proxy extension downloads and updates",
     "message": "Luzapenen deskargak eta eguneraketak proxy bidez bideratu"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_EXT_PROXY_TOGGLE_DESCRIPTION",
-    "source": "When enabled, Helium will proxy extension downloads and updates to protect your privacy. When disabled, downloading and updating extensions will not work.",
-    "message": "Gaituta dagoenean, Helium-ek luzapenen deskargak eta eguneraketak proxy bidez bideratuko ditu zure pribatutasuna babesteko. Desgaituta dagoenean, luzapenak deskargatzeak eta eguneratzeak ez du funtzionatuko."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_EXT_PROXY_TOGGLE_DESCRIPTION",
+    "source": "When enabled, Ripple will proxy extension downloads and updates to protect your privacy. When disabled, downloading and updating extensions will not work.",
+    "message": "Gaituta dagoenean, Ripple-ek luzapenen deskargak eta eguneraketak proxy bidez bideratuko ditu zure pribatutasuna babesteko. Desgaituta dagoenean, luzapenak deskargatzeak eta eguneratzeak ez du funtzionatuko."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_BANGS_TOGGLE",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_BANGS_TOGGLE",
     "source": "Allow downloading the !bangs list",
     "message": "Baimendu !bangs zerrenda deskargatzea"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_BANGS_TOGGLE_DESCRIPTION",
-    "source": "Helium will fetch a list of bangs that help you browse the Internet faster, such as !w or !gh. When disabled, bangs will not work.",
-    "message": "Helium-ek Interneten azkarrago nabigatzeko bang zerrenda bat deskargatuko du, hala nola !w edo !gh. Desgaituta dagoenean, bang-ek ez dute funtzionatuko."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_BANGS_TOGGLE_DESCRIPTION",
+    "source": "Ripple will fetch a list of bangs that help you browse the Internet faster, such as !w or !gh. When disabled, bangs will not work.",
+    "message": "Ripple-ek Interneten azkarrago nabigatzeko bang zerrenda bat deskargatuko du, hala nola !w edo !gh. Desgaituta dagoenean, bang-ek ez dute funtzionatuko."
   },
   {
-    "name": "IDS_SETTINGS_LANGUAGES_DICTIONARY_DOWNLOAD_FAILED_HELP_HELIUM",
-    "source": "Please check that Helium services are enabled (including spell check downloads) and make sure that the firewall is not blocking downloads from Helium servers.",
-    "message": "Mesedez, egiaztatu Helium zerbitzuak gaituta daudela (zuzentzaile ortografikoko deskargak barne) eta ziurtatu suebakiak ez dituela Helium zerbitzarietatik deskargak blokeatzen."
+    "name": "IDS_SETTINGS_LANGUAGES_DICTIONARY_DOWNLOAD_FAILED_HELP_RIPPLE",
+    "source": "Please check that Ripple services are enabled (including spell check downloads) and make sure that the firewall is not blocking downloads from Ripple servers.",
+    "message": "Mesedez, egiaztatu Ripple zerbitzuak gaituta daudela (zuzentzaile ortografikoko deskargak barne) eta ziurtatu suebakiak ez dituela Ripple zerbitzarietatik deskargak blokeatzen."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_SPELLCHECK_TOGGLE",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_SPELLCHECK_TOGGLE",
     "source": "Allow downloading dictionary files for spell checking",
     "message": "Baimendu zuzentzaile ortografikoko hiztegi-fitxategiak deskargatzea"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_SPELLCHECK_TOGGLE_DESCRIPTION",
-    "source": "Helium will fetch dictionary files used for spell checking when requested. When disabled, spell checking will not work.",
-    "message": "Helium-ek zuzentzaile ortografikorako erabiltzen diren hiztegi-fitxategiak deskargatuko ditu eskatzen direnean. Desgaituta dagoenean, zuzentzaile ortografikoak ez du funtzionatuko."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_SPELLCHECK_TOGGLE_DESCRIPTION",
+    "source": "Ripple will fetch dictionary files used for spell checking when requested. When disabled, spell checking will not work.",
+    "message": "Ripple-ek zuzentzaile ortografikorako erabiltzen diren hiztegi-fitxategiak deskargatuko ditu eskatzen direnean. Desgaituta dagoenean, zuzentzaile ortografikoak ez du funtzionatuko."
   },
   {
     "name": "IDS_SETTINGS_ABOUT_PAGE_BROWSER_VERSION",
-    "source": "Version <ph name=\"HELIUM_PRODUCT_VERSION\">$1<ex>0.0.0.0</ex></ph> (<ph name=\"PRODUCT_CHANNEL\">$4<ex>Developer Build</ex></ph>, <ph name=\"CHROMIUM_NAME\">$7</ph> <ph name=\"PRODUCT_VERSION\">$2<ex>15.0.865.0</ex></ph><ph name=\"PRODUCT_VERSION_SUFFIX\">$3<ex>-r123456</ex></ph>) <ph name=\"PRODUCT_MODIFIER\">$5</ph> <ph name=\"PRODUCT_VERSION_BITS\">$6</ph>",
-    "message": "Bertsioa <ph name=\"HELIUM_PRODUCT_VERSION\">$1<ex>0.0.0.0</ex></ph> (<ph name=\"PRODUCT_CHANNEL\">$4<ex>Developer Build</ex></ph>, <ph name=\"CHROMIUM_NAME\">$7</ph> <ph name=\"PRODUCT_VERSION\">$2<ex>15.0.865.0</ex></ph><ph name=\"PRODUCT_VERSION_SUFFIX\">$3<ex>-r123456</ex></ph>) <ph name=\"PRODUCT_MODIFIER\">$5</ph> <ph name=\"PRODUCT_VERSION_BITS\">$6</ph>"
+    "source": "Version <ph name=\"RIPPLE_PRODUCT_VERSION\">$1<ex>0.0.0.0</ex></ph> (<ph name=\"PRODUCT_CHANNEL\">$4<ex>Developer Build</ex></ph>, <ph name=\"CHROMIUM_NAME\">$7</ph> <ph name=\"PRODUCT_VERSION\">$2<ex>15.0.865.0</ex></ph><ph name=\"PRODUCT_VERSION_SUFFIX\">$3<ex>-r123456</ex></ph>) <ph name=\"PRODUCT_MODIFIER\">$5</ph> <ph name=\"PRODUCT_VERSION_BITS\">$6</ph>",
+    "message": "Bertsioa <ph name=\"RIPPLE_PRODUCT_VERSION\">$1<ex>0.0.0.0</ex></ph> (<ph name=\"PRODUCT_CHANNEL\">$4<ex>Developer Build</ex></ph>, <ph name=\"CHROMIUM_NAME\">$7</ph> <ph name=\"PRODUCT_VERSION\">$2<ex>15.0.865.0</ex></ph><ph name=\"PRODUCT_VERSION_SUFFIX\">$3<ex>-r123456</ex></ph>) <ph name=\"PRODUCT_MODIFIER\">$5</ph> <ph name=\"PRODUCT_VERSION_BITS\">$6</ph>"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_UBO",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_UBO",
     "source": "Allow downloading filter lists for uBlock Origin",
     "message": "Baimendu uBlock Origin-en iragazki-zerrendak deskargatzea"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_UBO_DESCRIPTION",
-    "source": "Helium will fetch fresh filter lists for uBlock Origin. All requests to lists are proxied to protect your privacy. When disabled, default filter lists will be loaded from local storage, which are only updated along with Helium. Optional filter lists will be requested without proxying.",
-    "message": "Helium-ek uBlock Origin-en iragazki-zerrenda berriak deskargatuko ditu. Zerrenda guztietarako eskaerak proxy bidez bideratzen dira zure pribatutasuna babesteko. Desgaituta dagoenean, iragazki-zerrenda lehenetsiak tokiko biltegitik kargatuko dira, Helium-ekin batera soilik eguneratzen direnak. Aukerako iragazki-zerrendak proxy gabe eskatuko dira."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_UBO_DESCRIPTION",
+    "source": "Ripple will fetch fresh filter lists for uBlock Origin. All requests to lists are proxied to protect your privacy. When disabled, default filter lists will be loaded from local storage, which are only updated along with Ripple. Optional filter lists will be requested without proxying.",
+    "message": "Ripple-ek uBlock Origin-en iragazki-zerrenda berriak deskargatuko ditu. Zerrenda guztietarako eskaerak proxy bidez bideratzen dira zure pribatutasuna babesteko. Desgaituta dagoenean, iragazki-zerrenda lehenetsiak tokiko biltegitik kargatuko dira, Ripple-ekin batera soilik eguneratzen direnak. Aukerako iragazki-zerrendak proxy gabe eskatuko dira."
   },
   {
     "name": "IDS_SETTINGS_NEW_TAB_NEXT_TO_ACTIVE_BUTTON",
@@ -212,9 +212,9 @@
     "message": "Zeharkatu fitxak azken erabileraren ordenan Ctrl+Tab erabiliz"
   },
   {
-    "name": "IDS_COMPONENTS_SVC_STATUS_ERROR_HELIUM_SERVICES",
-    "source": "Component updates are disabled. See Helium services in settings.",
-    "message": "Osagaien eguneraketak desgaituta daude. Ikusi Helium zerbitzuak ezarpenetan."
+    "name": "IDS_COMPONENTS_SVC_STATUS_ERROR_RIPPLE_SERVICES",
+    "source": "Component updates are disabled. See Ripple services in settings.",
+    "message": "Osagaien eguneraketak desgaituta daude. Ikusi Ripple zerbitzuak ezarpenetan."
   },
   {
     "name": "IDS_TAB_CXMENU_HIBERNATE",
@@ -227,22 +227,22 @@
     "message": "Kudeatu guneen baimenak eta eduki-ezarpenak (cookieak, leiho gainerakorrak eta gehiago)"
   },
   {
-    "name": "IDS_SETTINGS_ALLOWED_THIRD_PARTY_COOKIES_DESCRIPTION_HELIUM",
+    "name": "IDS_SETTINGS_ALLOWED_THIRD_PARTY_COOKIES_DESCRIPTION_RIPPLE",
     "source": "Affects the sites listed here. Inserting “[*.]” before a domain name creates an exception for the entire domain. For example, adding “[*.]example.com” means that third-party cookies can also be active for second.example.com, because it’s part of example.com.",
     "message": "Hemen zerrendatutako guneei eragiten die. Domeinu-izen baten aurretik «[*.]» txertatzeak domeinu osorako salbuespena sortzen du. Adibidez, «[*.]example.com» gehitzeak esan nahi du hirugarrenen cookiek second.example.com-en ere aktibo egon daitezkeela, example.com-en parte delako."
   },
   {
-    "name": "IDS_SETTINGS_SUGGEST_PREF_DESC_HELIUM",
-    "source": "When you type in the address bar, Helium sends what you type to your default search engine to get suggestions. This is off in Incognito.",
-    "message": "Helbide-barran idazten duzunean, Helium-ek idatzitakoa zure bilaketa-motor lehenetsira bidaltzen du iradokizunak lortzeko. Hau desaktibatuta dago Ezkutuko moduan."
+    "name": "IDS_SETTINGS_SUGGEST_PREF_DESC_RIPPLE",
+    "source": "When you type in the address bar, Ripple sends what you type to your default search engine to get suggestions. This is off in Incognito.",
+    "message": "Helbide-barran idazten duzunean, Ripple-ek idatzitakoa zure bilaketa-motor lehenetsira bidaltzen du iradokizunak lortzeko. Hau desaktibatuta dago Ezkutuko moduan."
   },
   {
-    "name": "IDS_SETTINGS_SUGGEST_PREF_HELIUM",
+    "name": "IDS_SETTINGS_SUGGEST_PREF_RIPPLE",
     "source": "Suggestions from the search engine",
     "message": "Bilaketa-motorraren iradokizunak"
   },
   {
-    "name": "IDS_SETTINGS_AUTO_PIN_NEW_TAB_GROUPS_HELIUM",
+    "name": "IDS_SETTINGS_AUTO_PIN_NEW_TAB_GROUPS_RIPPLE",
     "source": "Automatically pin new tab groups to the bookmarks bar",
     "message": "Automatikoki ainguratu fitxa-talde berriak laster-marka barran"
   },
@@ -262,9 +262,9 @@
     "message": "Menu nagusia"
   },
   {
-    "name": "IDS_DOWNLOAD_BUBBLE_INTERRUPTED_SUBPAGE_SUMMARY_HELIUM_SERVICES_DISABLED",
-    "source": "Extension downloads are disabled. Enable this feature in Helium services settings and try again.",
-    "message": "Luzapenen deskargak desgaituta daude. Gaitu eginbide hau Helium zerbitzuen ezarpenetan eta saiatu berriro."
+    "name": "IDS_DOWNLOAD_BUBBLE_INTERRUPTED_SUBPAGE_SUMMARY_RIPPLE_SERVICES_DISABLED",
+    "source": "Extension downloads are disabled. Enable this feature in Ripple services settings and try again.",
+    "message": "Luzapenen deskargak desgaituta daude. Gaitu eginbide hau Ripple zerbitzuen ezarpenetan eta saiatu berriro."
   },
   {
     "name": "IDS_DOWNLOAD_BUBBLE_INTERRUPTED_EXTENSION_DL_DISABLED",
@@ -277,14 +277,14 @@
     "message": "Aldatu horma-papera"
   },
   {
-    "name": "IDS_NEW_TAB_OTR_SUBTITLE_HELIUM",
-    "source": "Helium will not save anything about your browsing in Incognito, but downloads and bookmarks will stick around. Your browsing won't leave any traces on this device, and other users won't be able to see your activity.",
-    "message": "Helium-ek ez du ezer gordeko zure Ezkutuko nabigazio-jardueratik, baina deskargak eta laster-markak mantenduko dira. Zure nabigazioak ez du arrastorik utziko gailu honetan, eta beste erabiltzaileek ezin izango dute zure jarduera ikusi."
+    "name": "IDS_NEW_TAB_OTR_SUBTITLE_RIPPLE",
+    "source": "Ripple will not save anything about your browsing in Incognito, but downloads and bookmarks will stick around. Your browsing won't leave any traces on this device, and other users won't be able to see your activity.",
+    "message": "Ripple-ek ez du ezer gordeko zure Ezkutuko nabigazio-jardueratik, baina deskargak eta laster-markak mantenduko dira. Zure nabigazioak ez du arrastorik utziko gailu honetan, eta beste erabiltzaileek ezin izango dute zure jarduera ikusi."
   },
   {
-    "name": "IDS_EXTENSIONS_INSTALL_LOCATION_HELIUM",
-    "source": "Helium component",
-    "message": "Helium osagaia"
+    "name": "IDS_EXTENSIONS_INSTALL_LOCATION_RIPPLE",
+    "source": "Ripple component",
+    "message": "Ripple osagaia"
   },
   {
     "name": "IDS_SETTINGS_BROWSER_LAYOUT",
@@ -368,8 +368,8 @@
   },
   {
     "name": "IDS_SETTINGS_DEFAULT_BROWSER_SECONDARY",
-    "source": "Helium cannot be set as default, because no <ph name=\"DESKTOP_FILENAME\">$1<ex>helium.desktop</ex></ph> file was found in any of: ~/.local/share/applications, /usr/share/applications, /usr/local/share/applications.",
-    "message": "Helium ezin da nabigatzaile lehenetsi gisa ezarri, ez baita <ph name=\"DESKTOP_FILENAME\">$1<ex>helium.desktop</ex></ph> fitxategirik aurkitu honako hauetan: ~/.local/share/applications, /usr/share/applications, /usr/local/share/applications."
+    "source": "Ripple cannot be set as default, because no <ph name=\"DESKTOP_FILENAME\">$1<ex>ripple.desktop</ex></ph> file was found in any of: ~/.local/share/applications, /usr/share/applications, /usr/local/share/applications.",
+    "message": "Ripple ezin da nabigatzaile lehenetsi gisa ezarri, ez baita <ph name=\"DESKTOP_FILENAME\">$1<ex>ripple.desktop</ex></ph> fitxategirik aurkitu honako hauetan: ~/.local/share/applications, /usr/share/applications, /usr/local/share/applications."
   },
   {
     "name": "IDS_SETTINGS_CHOOSE_CUSTOM_AVATAR_FILE",
@@ -428,8 +428,8 @@
   },
   {
     "name": "IDS_IMPORT_FULL_DISK_ACCESS_DIALOG_MESSAGE",
-    "source": "Helium needs Full Disk Access to import your Bookmarks from Safari.",
-    "message": "Heliumek Disko osorako sarbidea behar du Safari-tik zure laster-markak inportatzeko."
+    "source": "Ripple needs Full Disk Access to import your Bookmarks from Safari.",
+    "message": "Rippleek Disko osorako sarbidea behar du Safari-tik zure laster-markak inportatzeko."
   },
   {
     "name": "IDS_IMPORT_FULL_DISK_ACCESS_DIALOG_LINK",
@@ -442,7 +442,7 @@
     "message": "Ireki Sistemaren hobespenak"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_OVERRIDE_INVALID_ORIGIN",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_OVERRIDE_INVALID_ORIGIN",
     "source": "Invalid origin",
     "message": "Jatorri baliogabea"
   },
@@ -677,24 +677,24 @@
     "message": "Fitxa berria ireki da"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_UPDATE",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_UPDATE",
     "source": "Allow automatic browser updates",
     "message": "Baimendu arakatzailearen eguneratze automatikoak"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_UPDATE_DESCRIPTION",
-    "source": "Helium will automatically check for updates and install them. This includes browser and component updates. We recommend keeping this setting enabled to ensure you get the latest features and security updates.",
-    "message": "Helium-ek automatikoki eguneraketak bilatu eta instalatuko ditu. Horrek arakatzailearen eta osagaien eguneraketak barne hartzen ditu. Ezarpen hau gaituta mantentzea gomendatzen dugu, azken eginbideak eta segurtasun-eguneraketak jasotzen dituzula ziurtatzeko."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_UPDATE_DESCRIPTION",
+    "source": "Ripple will automatically check for updates and install them. This includes browser and component updates. We recommend keeping this setting enabled to ensure you get the latest features and security updates.",
+    "message": "Ripple-ek automatikoki eguneraketak bilatu eta instalatuko ditu. Horrek arakatzailearen eta osagaien eguneraketak barne hartzen ditu. Ezarpen hau gaituta mantentzea gomendatzen dugu, azken eginbideak eta segurtasun-eguneraketak jasotzen dituzula ziurtatzeko."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_UPDATE",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_UPDATE",
     "source": "Allow automatic component updates",
     "message": "Baimendu osagaien eguneratze automatikoak"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_UPDATE_DESCRIPTION",
-    "source": "Helium will automatically check for component updates and install them. We recommend keeping this setting enabled. On Linux, browser updates are handled by your distro's package manager. Please check for Helium package updates at least every week.",
-    "message": "Helium-ek automatikoki osagaien eguneraketak bilatu eta instalatuko ditu. Ezarpen hau gaituta mantentzea gomendatzen dugu. Linuxen, arakatzailearen eguneraketak zure banaketaren pakete-kudeatzaileak kudeatzen ditu. Egiaztatu Helium paketearen eguneraketak gutxienez astean behin."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_UPDATE_DESCRIPTION",
+    "source": "Ripple will automatically check for component updates and install them. We recommend keeping this setting enabled. On Linux, browser updates are handled by your distro's package manager. Please check for Ripple package updates at least every week.",
+    "message": "Ripple-ek automatikoki osagaien eguneraketak bilatu eta instalatuko ditu. Ezarpen hau gaituta mantentzea gomendatzen dugu. Linuxen, arakatzailearen eguneraketak zure banaketaren pakete-kudeatzaileak kudeatzen ditu. Egiaztatu Ripple paketearen eguneraketak gutxienez astean behin."
   },
   {
     "name": "IDS_TAB_CXMENU_HIBERNATE_OTHER_TABS",
@@ -817,64 +817,64 @@
     "message": "Behartu testuinguru-menua Shift+Eskuin-klik erabiliz"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_CRASH_REPORTING_TITLE",
+    "name": "IDS_SETTINGS_RIPPLE_CRASH_REPORTING_TITLE",
     "source": "Crash reporting",
     "message": "Kraskatze-txostenak"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_CRASH_REPORTING_DESCRIPTION",
-    "source": "Choose whether Helium can ask to send crash reports or send them automatically. Disabling reports will delete all pending reports.",
-    "message": "Aukeratu Helium-ek kraskatze-txostenak bidaltzeko eska dezakeen edo automatikoki bidal ditzakeen. Txostenak desgaituz gero, zain dauden txosten guztiak ezabatuko dira."
+    "name": "IDS_SETTINGS_RIPPLE_CRASH_REPORTING_DESCRIPTION",
+    "source": "Choose whether Ripple can ask to send crash reports or send them automatically. Disabling reports will delete all pending reports.",
+    "message": "Aukeratu Ripple-ek kraskatze-txostenak bidaltzeko eska dezakeen edo automatikoki bidal ditzakeen. Txostenak desgaituz gero, zain dauden txosten guztiak ezabatuko dira."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_CRASH_REPORTING_DISABLED",
+    "name": "IDS_SETTINGS_RIPPLE_CRASH_REPORTING_DISABLED",
     "source": "Disabled",
     "message": "Desgaituta"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_CRASH_REPORTING_ASK",
+    "name": "IDS_SETTINGS_RIPPLE_CRASH_REPORTING_ASK",
     "source": "Ask after a crash",
     "message": "Galdetu kraskatze baten ondoren"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_CRASH_REPORTING_AUTOMATIC",
+    "name": "IDS_SETTINGS_RIPPLE_CRASH_REPORTING_AUTOMATIC",
     "source": "Send automatically",
     "message": "Bidali automatikoki"
   },
   {
-    "name": "IDS_HELIUM_CRASH_REPORTING_DIALOG_TITLE",
+    "name": "IDS_RIPPLE_CRASH_REPORTING_DIALOG_TITLE",
     "source": "{COUNT, plural, =1 {Would you like to send a crash report?} other {Would you like to send # crash reports?}}",
     "message": "{COUNT, plural, =1 {Kraskatze-txosten bat bidali nahi duzu?} one {Kraskatze-txosten bat bidali nahi duzu?} other {# kraskatze-txosten bidali nahi dituzu?}}"
   },
   {
-    "name": "IDS_HELIUM_CRASH_REPORTING_DIALOG_DESCRIPTION",
-    "source": "Helium closed unexpectedly. A crash report could help us fix the issue you ran into and prevent it from happening again.",
-    "message": "Helium ustekabean itxi da. Kraskatze-txosten batek aurkitu duzun arazoa konpontzen eta berriro gerta ez dadin saihesten lagun diezaguke."
+    "name": "IDS_RIPPLE_CRASH_REPORTING_DIALOG_DESCRIPTION",
+    "source": "Ripple closed unexpectedly. A crash report could help us fix the issue you ran into and prevent it from happening again.",
+    "message": "Ripple ustekabean itxi da. Kraskatze-txosten batek aurkitu duzun arazoa konpontzen eta berriro gerta ez dadin saihesten lagun diezaguke."
   },
   {
-    "name": "IDS_HELIUM_CRASH_REPORTING_DIALOG_PRIVACY",
-    "source": "A crash report may incidentally include some sensitive data present in Helium's memory at the time of crash.",
-    "message": "Kraskatze-txosten batek, ustekabean, kraskatzearen unean Helium-en memorian zeuden datu sentikor batzuk sar ditzake."
+    "name": "IDS_RIPPLE_CRASH_REPORTING_DIALOG_PRIVACY",
+    "source": "A crash report may incidentally include some sensitive data present in Ripple's memory at the time of crash.",
+    "message": "Kraskatze-txosten batek, ustekabean, kraskatzearen unean Ripple-en memorian zeuden datu sentikor batzuk sar ditzake."
   },
   {
-    "name": "IDS_HELIUM_CRASH_REPORTING_DIALOG_OPTIONAL",
+    "name": "IDS_RIPPLE_CRASH_REPORTING_DIALOG_OPTIONAL",
     "source": "Nothing has been sent yet. Sending a crash report is optional.",
     "message": "Oraindik ez da ezer bidali. Kraskatze-txosten bat bidaltzea aukerakoa da."
   },
   {
-    "name": "IDS_HELIUM_CRASH_REPORTING_DIALOG_SEND_REPORT",
+    "name": "IDS_RIPPLE_CRASH_REPORTING_DIALOG_SEND_REPORT",
     "source": "{COUNT, plural, =1 {Send Report} other {Send # Reports}}",
     "message": "{COUNT, plural, =1 {Bidali Txostena} one {Bidali Txostena} other {Bidali # Txosten}}"
   },
   {
-    "name": "IDS_HELIUM_CRASH_REPORTING_DIALOG_SEND_REPORT",
+    "name": "IDS_RIPPLE_CRASH_REPORTING_DIALOG_SEND_REPORT",
     "source": "{COUNT, plural, =1 {Send report} other {Send # reports}}",
     "message": "{COUNT, plural, =1 {Bidali txostena} one {Bidali txostena} other {Bidali # txosten}}"
   },
   {
     "name": "IDS_CRASH_DISABLED_MESSAGE",
-    "source": "Crash reporting is disabled in Helium settings or by policy.",
-    "message": "Kraskatze-txostenak desgaituta daude Helium-en ezarpenetan edo gidalerroen bidez."
+    "source": "Crash reporting is disabled in Ripple settings or by policy.",
+    "message": "Kraskatze-txostenak desgaituta daude Ripple-en ezarpenetan edo gidalerroen bidez."
   },
   {
     "name": "IDS_CRASH_BUG_LINK_LABEL",
@@ -903,8 +903,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PAGE_TITLE",
-    "source": "Helium Setup",
-    "message": "Helium-en konfigurazioa"
+    "source": "Ripple Setup",
+    "message": "Ripple-en konfigurazioa"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_BUTTON_USE_DEFAULTS",
@@ -918,18 +918,18 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PARTNER_TITLE",
-    "source": "Helium Partner",
-    "message": "Helium-en bazkidea"
+    "source": "Ripple Partner",
+    "message": "Ripple-en bazkidea"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PARTNER_TOOLTIP",
-    "source": "Paying for this service will support the development of Helium.",
-    "message": "Zerbitzu honengatik ordaintzeak Helium-en garapena lagunduko du."
+    "source": "Paying for this service will support the development of Ripple.",
+    "message": "Zerbitzu honengatik ordaintzeak Ripple-en garapena lagunduko du."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_WELCOME_GREETING",
-    "source": "Meet Helium",
-    "message": "Ezagutu Helium"
+    "source": "Meet Ripple",
+    "message": "Ezagutu Ripple"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_FINISH_TITLE",
@@ -938,8 +938,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_TITLE",
-    "source": "Helium services",
-    "message": "Helium-en zerbitzuak"
+    "source": "Ripple services",
+    "message": "Ripple-en zerbitzuak"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_SUBTITLE",
@@ -948,13 +948,13 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_CONNECTION_TITLE",
-    "source": "Allow connecting to Helium services",
-    "message": "Baimendu Helium-en zerbitzuekin konektatzea"
+    "source": "Allow connecting to Ripple services",
+    "message": "Baimendu Ripple-en zerbitzuekin konektatzea"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_CONNECTION_DESC",
-    "source": "Helium services provide additional functionality, such as: extension downloads, native !bangs, filter list updates, and browser updates. When disabled, none of these features will work, but Helium will not make any web requests.",
-    "message": "Helium-en zerbitzuek funtzionalitate gehigarria eskaintzen dute, hala nola: luzapenen deskargak, jatorrizko !bang-ak, iragazki-zerrenden eguneratzeak eta nabigatzailearen eguneratzeak. Desgaituta dagoenean, eginbide horietako bat ere ez du funtzionatuko, baina Helium-ek ez du web-eskaerarik egingo."
+    "source": "Ripple services provide additional functionality, such as: extension downloads, native !bangs, filter list updates, and browser updates. When disabled, none of these features will work, but Ripple will not make any web requests.",
+    "message": "Ripple-en zerbitzuek funtzionalitate gehigarria eskaintzen dute, hala nola: luzapenen deskargak, jatorrizko !bang-ak, iragazki-zerrenden eguneratzeak eta nabigatzailearen eguneratzeak. Desgaituta dagoenean, eginbide horietako bat ere ez du funtzionatuko, baina Ripple-ek ez du web-eskaerarik egingo."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_BANGS_TITLE",
@@ -963,8 +963,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_BANGS_DESC",
-    "source": "Helium will fetch a list of bangs that help you browse the Internet faster, such as !w or !gh. When disabled, bangs will not work.",
-    "message": "Helium-ek Interneten bizkorrago nabigatzen laguntzen duten bang-en zerrenda bat eskuratuko du, hala nola !w edo !gh. Desgaituta dagoenean, bang-ek ez dute funtzionatuko."
+    "source": "Ripple will fetch a list of bangs that help you browse the Internet faster, such as !w or !gh. When disabled, bangs will not work.",
+    "message": "Ripple-ek Interneten bizkorrago nabigatzen laguntzen duten bang-en zerrenda bat eskuratuko du, hala nola !w edo !gh. Desgaituta dagoenean, bang-ek ez dute funtzionatuko."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_EXTENSIONS_TITLE",
@@ -973,8 +973,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_EXTENSIONS_DESC",
-    "source": "When enabled, Helium will proxy extension downloads and updates to protect your privacy. When disabled, downloading and updating extensions will not work.",
-    "message": "Gaituta dagoenean, Helium-ek luzapenen deskargak eta eguneratzeak proxy bidez bideratuko ditu zure pribatutasuna babesteko. Desgaituta dagoenean, luzapenak deskargatzeak eta eguneratzeak ez du funtzionatuko."
+    "source": "When enabled, Ripple will proxy extension downloads and updates to protect your privacy. When disabled, downloading and updating extensions will not work.",
+    "message": "Gaituta dagoenean, Ripple-ek luzapenen deskargak eta eguneratzeak proxy bidez bideratuko ditu zure pribatutasuna babesteko. Desgaituta dagoenean, luzapenak deskargatzeak eta eguneratzeak ez du funtzionatuko."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_UBLOCK_TITLE",
@@ -983,8 +983,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_UBLOCK_DESC",
-    "source": "Helium will fetch fresh filter lists for uBlock Origin. All requests to lists are proxied to protect your privacy. When disabled, default filter lists will be loaded from local storage, which are only updated along with Helium. Optional filter lists will be requested without proxying.",
-    "message": "Helium-ek iragazki-zerrenda berriak eskuratuko ditu uBlock Origin-erako. Zerrendetarako eskaera guztiak proxy bidez bideratzen dira zure pribatutasuna babesteko. Desgaituta dagoenean, iragazki-zerrenda lehenetsiak biltegiratze lokaletik kargatuko dira, eta horiek Helium-ekin batera soilik eguneratzen dira. Aukerako iragazki-zerrendak proxyrik gabe eskatuko dira."
+    "source": "Ripple will fetch fresh filter lists for uBlock Origin. All requests to lists are proxied to protect your privacy. When disabled, default filter lists will be loaded from local storage, which are only updated along with Ripple. Optional filter lists will be requested without proxying.",
+    "message": "Ripple-ek iragazki-zerrenda berriak eskuratuko ditu uBlock Origin-erako. Zerrendetarako eskaera guztiak proxy bidez bideratzen dira zure pribatutasuna babesteko. Desgaituta dagoenean, iragazki-zerrenda lehenetsiak biltegiratze lokaletik kargatuko dira, eta horiek Ripple-ekin batera soilik eguneratzen dira. Aukerako iragazki-zerrendak proxyrik gabe eskatuko dira."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_AUTOUPDATES_TITLE",
@@ -993,8 +993,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_AUTOUPDATES_DESC",
-    "source": "Helium will automatically check for updates and install them. This includes browser and component updates. We recommend keeping this setting enabled to ensure you get the latest features and security updates.",
-    "message": "Helium-ek automatikoki egiaztatuko ditu eguneratzeak eta instalatuko ditu. Honek nabigatzailearen eta osagaien eguneratzeak barne hartzen ditu. Ezarpen hau gaituta mantentzea gomendatzen dizugu, azken eginbideak eta segurtasun-eguneratzeak jasotzen dituzula ziurtatzeko."
+    "source": "Ripple will automatically check for updates and install them. This includes browser and component updates. We recommend keeping this setting enabled to ensure you get the latest features and security updates.",
+    "message": "Ripple-ek automatikoki egiaztatuko ditu eguneratzeak eta instalatuko ditu. Honek nabigatzailearen eta osagaien eguneratzeak barne hartzen ditu. Ezarpen hau gaituta mantentzea gomendatzen dizugu, azken eginbideak eta segurtasun-eguneratzeak jasotzen dituzula ziurtatzeko."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_AUTOUPDATES_TITLE_LINUX",
@@ -1003,8 +1003,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_AUTOUPDATES_DESC_LINUX",
-    "source": "Helium will automatically check for component updates and install them. We recommend keeping this setting enabled. On Linux, browser updates are handled by your distro's package manager. Please check for Helium package updates at least every week.",
-    "message": "Helium-ek automatikoki egiaztatuko ditu osagaien eguneratzeak eta instalatuko ditu. Ezarpen hau gaituta mantentzea gomendatzen dizugu. Linux-en, nabigatzailearen eguneratzeak zure banaketaren pakete-kudeatzaileak kudeatzen ditu. Egiaztatu Helium paketearen eguneratzeak gutxienez astero."
+    "source": "Ripple will automatically check for component updates and install them. We recommend keeping this setting enabled. On Linux, browser updates are handled by your distro's package manager. Please check for Ripple package updates at least every week.",
+    "message": "Ripple-ek automatikoki egiaztatuko ditu osagaien eguneratzeak eta instalatuko ditu. Ezarpen hau gaituta mantentzea gomendatzen dizugu. Linux-en, nabigatzailearen eguneratzeak zure banaketaren pakete-kudeatzaileak kudeatzen ditu. Egiaztatu Ripple paketearen eguneratzeak gutxienez astero."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_SPELLCHECK_TITLE",
@@ -1013,18 +1013,18 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_SPELLCHECK_DESC",
-    "source": "Helium will fetch dictionary files used for spell checking when requested. When disabled, spell checking will not work.",
-    "message": "Helium-ek ortografia egiaztatzeko erabiltzen diren hiztegi-fitxategiak eskuratuko ditu eskatzen direnean. Desgaituta dagoenean, ortografia-egiaztapenak ez du funtzionatuko."
+    "source": "Ripple will fetch dictionary files used for spell checking when requested. When disabled, spell checking will not work.",
+    "message": "Ripple-ek ortografia egiaztatzeko erabiltzen diren hiztegi-fitxategiak eskuratuko ditu eskatzen direnean. Desgaituta dagoenean, ortografia-egiaztapenak ez du funtzionatuko."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_INSTANCE_TITLE",
-    "source": "Use your own instance of Helium services",
-    "message": "Erabili Helium-en zerbitzuen zure instantzia propioa"
+    "source": "Use your own instance of Ripple services",
+    "message": "Erabili Ripple-en zerbitzuen zure instantzia propioa"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_INSTANCE_DESC",
-    "source": "You can host your own instance of Helium services and use it in your browser instead of the pre-hosted server. If you have one, you can set it in Helium settings.",
-    "message": "Helium-en zerbitzuen instantzia propio bat ostata dezakezu eta zure nabigatzailean erabili aurrez ostatatutako zerbitzariaren ordez. Bat baduzu, Helium-en ezarpenetan konfigura dezakezu."
+    "source": "You can host your own instance of Ripple services and use it in your browser instead of the pre-hosted server. If you have one, you can set it in Ripple settings.",
+    "message": "Ripple-en zerbitzuen instantzia propio bat ostata dezakezu eta zure nabigatzailean erabili aurrez ostatatutako zerbitzariaren ordez. Bat baduzu, Ripple-en ezarpenetan konfigura dezakezu."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SEARCH_CATEGORIES_PRIVATE",
@@ -1043,8 +1043,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SEARCH_CATEGORIES_CUSTOM",
-    "source": "A custom search engine. Its privacy wasn't verified by Helium.",
-    "message": "Bilatzaile pertsonalizatua. Bere pribatutasuna ez du Helium-ek egiaztatu."
+    "source": "A custom search engine. Its privacy wasn't verified by Ripple.",
+    "message": "Bilatzaile pertsonalizatua. Bere pribatutasuna ez du Ripple-ek egiaztatu."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SEARCH_ENGINES_BING",
@@ -1058,18 +1058,18 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_DEFAULT_BROWSER_TITLE",
-    "source": "Ready to switch to Helium?",
-    "message": "Helium-era aldatzeko prest?"
+    "source": "Ready to switch to Ripple?",
+    "message": "Ripple-era aldatzeko prest?"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_DEFAULT_BROWSER_YES_DESC",
-    "source": "Make Helium my default browser.",
-    "message": "Ezarri Helium nire nabigatzaile lehenetsi gisa."
+    "source": "Make Ripple my default browser.",
+    "message": "Ezarri Ripple nire nabigatzaile lehenetsi gisa."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_DEFAULT_BROWSER_NO_DESC",
-    "source": "Just trying Helium for now.",
-    "message": "Oraingoz Helium probatzen ari naiz besterik ez."
+    "source": "Just trying Ripple for now.",
+    "message": "Oraingoz Ripple probatzen ari naiz besterik ez."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PASSWORD_TITLE",
@@ -1098,8 +1098,8 @@
   },
   {
     "name": "IDS_SETTINGS_NOISE_LINK_DESCRIPTION",
-    "source": "Manage how Helium protects you against fingerprinting",
-    "message": "Kudeatu Helium-ek hatz-marka digitalen aurka nola babesten zaituen"
+    "source": "Manage how Ripple protects you against fingerprinting",
+    "message": "Kudeatu Ripple-ek hatz-marka digitalen aurka nola babesten zaituen"
   },
   {
     "name": "IDS_SETTINGS_NOISE_TOGGLE_DESCRIPTION",
@@ -1108,13 +1108,13 @@
   },
   {
     "name": "IDS_SETTINGS_NOISE_DESCRIPTION",
-    "source": "When fingerprinting protection is enabled, Helium adds noise to certain browser features to make it harder for sites to track and profile you. Each site sees consistent randomized information during your browsing session to reduce the chances of detection.",
-    "message": "Hatz-marka digitalen aurkako babesa gaituta dagoenean, Helium-ek zarata gehitzen die nabigatzailearen zenbait ezaugarriri, guneei zure jarraipena egitea eta zure profila osatzea zailtzeko. Gune bakoitzak informazio ausazko koherentea ikusten du zure nabigazio-saioan zehar, detektatua izateko aukerak murrizteko."
+    "source": "When fingerprinting protection is enabled, Ripple adds noise to certain browser features to make it harder for sites to track and profile you. Each site sees consistent randomized information during your browsing session to reduce the chances of detection.",
+    "message": "Hatz-marka digitalen aurkako babesa gaituta dagoenean, Ripple-ek zarata gehitzen die nabigatzailearen zenbait ezaugarriri, guneei zure jarraipena egitea eta zure profila osatzea zailtzeko. Gune bakoitzak informazio ausazko koherentea ikusten du zure nabigazio-saioan zehar, detektatua izateko aukerak murrizteko."
   },
   {
     "name": "IDS_SETTINGS_NOISE_DISCLAIMER",
-    "source": "Fingerprinting cannot be fully prevented, but Helium's analysis defenses make it harder to recover the original fingerprint.",
-    "message": "Hatz-marka digitalak hartzea ezin da erabat saihestu, baina Helium-en analisiaren aurkako babesek zailagoa egiten dute jatorrizko hatz-marka berreskuratzea."
+    "source": "Fingerprinting cannot be fully prevented, but Ripple's analysis defenses make it harder to recover the original fingerprint.",
+    "message": "Hatz-marka digitalak hartzea ezin da erabat saihestu, baina Ripple-en analisiaren aurkako babesek zailagoa egiten dute jatorrizko hatz-marka berreskuratzea."
   },
   {
     "name": "IDS_SETTINGS_NOISE_CUSTOM_DESCRIPTION",
@@ -1132,32 +1132,32 @@
     "message": "Hatz-marka digitalen aurkako babesa baimentzeko gainidazketak"
   },
   {
-    "name": "IDS_PAGE_INFO_HELIUM_NOISE_HEADER",
+    "name": "IDS_PAGE_INFO_RIPPLE_NOISE_HEADER",
     "source": "Fingerprinting protection",
     "message": "Hatz-marka digitalen aurkako babesa"
   },
   {
-    "name": "IDS_PAGE_INFO_HELIUM_NOISE_TOOLTIP",
+    "name": "IDS_PAGE_INFO_RIPPLE_NOISE_TOOLTIP",
     "source": "Manage fingerprinting protection for this site",
     "message": "Kudeatu gune honetarako hatz-marka digitalen aurkako babesa"
   },
   {
-    "name": "IDS_PAGE_INFO_HELIUM_NOISE_DESCRIPTION",
-    "source": "When fingerprinting protection is enabled, Helium adds noise to certain browser features to make it harder for sites to track and profile you.",
-    "message": "Hatz-marka digitalen aurkako babesa gaituta dagoenean, Helium-ek zarata gehitzen die nabigatzailearen zenbait ezaugarriri, guneei zure jarraipena egitea eta zure profila osatzea zailtzeko."
+    "name": "IDS_PAGE_INFO_RIPPLE_NOISE_DESCRIPTION",
+    "source": "When fingerprinting protection is enabled, Ripple adds noise to certain browser features to make it harder for sites to track and profile you.",
+    "message": "Hatz-marka digitalen aurkako babesa gaituta dagoenean, Ripple-ek zarata gehitzen die nabigatzailearen zenbait ezaugarriri, guneei zure jarraipena egitea eta zure profila osatzea zailtzeko."
   },
   {
-    "name": "IDS_PAGE_INFO_HELIUM_NOISE_BREAKAGE",
+    "name": "IDS_PAGE_INFO_RIPPLE_NOISE_BREAKAGE",
     "source": "Turning off the protection will reduce your privacy, but may fix site features that require fingerprinting.",
     "message": "Babesa desaktibatzeak zure pribatutasuna murriztuko du, baina hatz-marka digitalak behar dituzten gunearen eginbideak konpon ditzake."
   },
   {
-    "name": "IDS_PAGE_INFO_HELIUM_NOISE_GLOBALLY_DISABLED",
-    "source": "Fingerprinting protection is turned off in Helium settings.",
-    "message": "Hatz-marka digitalen aurkako babesa desaktibatuta dago Helium-en ezarpenetan."
+    "name": "IDS_PAGE_INFO_RIPPLE_NOISE_GLOBALLY_DISABLED",
+    "source": "Fingerprinting protection is turned off in Ripple settings.",
+    "message": "Hatz-marka digitalen aurkako babesa desaktibatuta dago Ripple-en ezarpenetan."
   },
   {
-    "name": "IDS_PAGE_INFO_HELIUM_NOISE_SETTINGS_BUTTON",
+    "name": "IDS_PAGE_INFO_RIPPLE_NOISE_SETTINGS_BUTTON",
     "source": "Manage fingerprinting protection",
     "message": "Kudeatu hatz-marka digitalen aurkako babesa"
   },
@@ -1268,8 +1268,8 @@
   },
   {
     "name": "IDS_SETTINGS_NETWORK_AND_SECURITY_DESCRIPTION",
-    "source": "Manage how Helium connects to sites, what privacy signals are allowed, and more",
-    "message": "Kudeatu Helium guneetara nola konektatzen den, zein pribatutasun-seinale onartzen diren eta gehiago"
+    "source": "Manage how Ripple connects to sites, what privacy signals are allowed, and more",
+    "message": "Kudeatu Ripple guneetara nola konektatzen den, zein pribatutasun-seinale onartzen diren eta gehiago"
   },
   {
     "name": "IDS_SETTINGS_PRIVACY_SIGNALS_SECTION_TITLE",
@@ -1333,23 +1333,23 @@
   },
   {
     "name": "IDS_KEYCHAIN_STARTUP_ERROR",
-    "source": "Helium couldn't access the macOS Keychain. To protect your data, the browser will close. If prompted by macOS, allow access to Helium's encryption key. Quit any other copies of Helium, then reopen it.",
-    "message": "Helium-ek ezin izan du macOS-en Keychain atzitu. Zure datuak babesteko, nabigatzailea itxi egingo da. macOS-ek eskatzen badizu, baimendu Helium-en zifratze-gakoa atzitzea. Itxi Helium-en beste kopia guztiak eta ireki berriro."
+    "source": "Ripple couldn't access the macOS Keychain. To protect your data, the browser will close. If prompted by macOS, allow access to Ripple's encryption key. Quit any other copies of Ripple, then reopen it.",
+    "message": "Ripple-ek ezin izan du macOS-en Keychain atzitu. Zure datuak babesteko, nabigatzailea itxi egingo da. macOS-ek eskatzen badizu, baimendu Ripple-en zifratze-gakoa atzitzea. Itxi Ripple-en beste kopia guztiak eta ireki berriro."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_WELCOME_BODY",
-    "source": "Configure Helium to match your taste and import data from other browsers. Make it feel like home or jump straight to browsing.",
-    "message": "Konfiguratu Helium zure gustura eta inportatu beste nabigatzaileetako datuak. Moldatu etxean bezala sentitzeko edo hasi zuzenean nabigatzen."
+    "source": "Configure Ripple to match your taste and import data from other browsers. Make it feel like home or jump straight to browsing.",
+    "message": "Konfiguratu Ripple zure gustura eta inportatu beste nabigatzaileetako datuak. Moldatu etxean bezala sentitzeko edo hasi zuzenean nabigatzen."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_WELCOME_FOOTER",
-    "source": "If you use defaults, Helium services will be automatically enabled.",
-    "message": "Ezarpen lehenetsiak erabiltzen badituzu, Helium-en zerbitzuak automatikoki gaituko dira."
+    "source": "If you use defaults, Ripple services will be automatically enabled.",
+    "message": "Ezarpen lehenetsiak erabiltzen badituzu, Ripple-en zerbitzuak automatikoki gaituko dira."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_FINISH_BODY",
-    "source": "The setup is complete, thank you for choosing Helium. Time to enjoy the internet again.",
-    "message": "Konfigurazioa osatu da, eskerrik asko Helium aukeratzeagatik. Internetaz berriro gozatzeko garaia da."
+    "source": "The setup is complete, thank you for choosing Ripple. Time to enjoy the internet again.",
+    "message": "Konfigurazioa osatu da, eskerrik asko Ripple aukeratzeagatik. Internetaz berriro gozatzeko garaia da."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SEARCH_TITLE",
@@ -1363,13 +1363,13 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_DEFAULT_BROWSER_SUBTITLE",
-    "source": "Better privacy, speed, and comfort. All in one click. Wanna make links open in Helium by default?",
-    "message": "Pribatutasun, abiadura eta erosotasun hobeak. Dena klik bakarrean. Estekak modu lehenetsian Helium-en irekitzea nahi duzu?"
+    "source": "Better privacy, speed, and comfort. All in one click. Wanna make links open in Ripple by default?",
+    "message": "Pribatutasun, abiadura eta erosotasun hobeak. Dena klik bakarrean. Estekak modu lehenetsian Ripple-en irekitzea nahi duzu?"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PASSWORD_SUBTITLE",
-    "source": "Helium doesn't have a built-in password manager. Would you like to install one from the Web Store?",
-    "message": "Helium-ek ez du pasahitz-kudeatzaile integraturik. Web Store-tik bat instalatu nahi duzu?"
+    "source": "Ripple doesn't have a built-in password manager. Would you like to install one from the Web Store?",
+    "message": "Ripple-ek ez du pasahitz-kudeatzaile integraturik. Web Store-tik bat instalatu nahi duzu?"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PASSWORD_MANAGERS_PROTON_PASS",
@@ -1383,8 +1383,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PASSWORD_MANAGERS_ONE_PASSWORD",
-    "source": "Popular, paid, and closed-source password manager. Offers data storage in Europe or US. May not work correctly with Helium without extra configuration.",
-    "message": "Pasahitz-kudeatzaile ezaguna, ordainpekoa eta kode itxikoa. Datuak Europan edo AEBetan gordetzeko aukera eskaintzen du. Baliteke Helium-ekin behar bezala ez funtzionatzea konfigurazio gehigarririk gabe."
+    "source": "Popular, paid, and closed-source password manager. Offers data storage in Europe or US. May not work correctly with Ripple without extra configuration.",
+    "message": "Pasahitz-kudeatzaile ezaguna, ordainpekoa eta kode itxikoa. Datuak Europan edo AEBetan gordetzeko aukera eskaintzen du. Baliteke Ripple-ekin behar bezala ez funtzionatzea konfigurazio gehigarririk gabe."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PASSWORD_MANAGERS_ICLOUD_PASSWORDS",
@@ -1417,7 +1417,7 @@
     "message": "Itzuli"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_PUSH_SERVER_CUSTOM",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_PUSH_SERVER_CUSTOM",
     "source": "Other",
     "message": "Beste bat"
   },

@@ -19,7 +19,7 @@ struct BridgeConfig {
 };
 
 // Authenticated local Unix domain socket bridge exposing DevToolsAgentHost
-// and Helium Container management without --remote-debugging-port or infobars.
+// and Ripple Container management without --remote-debugging-port or infobars.
 class RippleLocalBridge {
  public:
   using CommandHandler = base::RepeatingCallback<std::string(

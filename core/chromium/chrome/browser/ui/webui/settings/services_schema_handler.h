@@ -15,13 +15,13 @@
 class Profile;
 class PrefService;
 
-class HeliumServicesSchemaHandler : public content::WebUIMessageHandler {
+class RippleServicesSchemaHandler : public content::WebUIMessageHandler {
  public:
-  explicit HeliumServicesSchemaHandler(Profile* profile);
-  HeliumServicesSchemaHandler(const HeliumServicesSchemaHandler&) = delete;
-  HeliumServicesSchemaHandler& operator=(const HeliumServicesSchemaHandler&) =
+  explicit RippleServicesSchemaHandler(Profile* profile);
+  RippleServicesSchemaHandler(const RippleServicesSchemaHandler&) = delete;
+  RippleServicesSchemaHandler& operator=(const RippleServicesSchemaHandler&) =
       delete;
-  ~HeliumServicesSchemaHandler() override;
+  ~RippleServicesSchemaHandler() override;
 
   // SettingsPageUIHandler:
   void RegisterMessages() override;

@@ -1,0 +1,1372 @@
+@import "tailwindcss";
+/* the popup is always dark; match the app's class-based dark variant */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Ripple onboarding popup. Always dark, like the moment of unboxing.
+   No box-shadow anywhere (AGENTS.md): depth comes from hairlines, surface
+   contrast and the moving stage behind the glass. */
+
+:root {
+  color-scheme: dark;
+  --ob-bg: #0b0c0f;
+  --ob-panel: #111318;
+  --ob-surface: rgba(255, 255, 255, 0.045);
+  --ob-surface-hover: rgba(255, 255, 255, 0.075);
+  --ob-surface-on: rgba(255, 255, 255, 0.1);
+  --ob-line: rgba(255, 255, 255, 0.08);
+  --ob-line-strong: rgba(255, 255, 255, 0.18);
+  --ob-text: #f4f5f7;
+  --ob-text-2: #a7abb5;
+  --ob-text-3: #6d717b;
+  --ob-accent: #5b8cff;
+  --ob-accent-2: #8fb3ff;
+  --ob-spring: cubic-bezier(0.22, 1.2, 0.36, 1);
+  --ob-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ob-radius: 34px;
+  --ob-serif: 'Gabarito Variable', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ob-display-weight: 600;
+  --ob-display-tracking: -0.025em;
+  --ob-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  corner-shape: squircle;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: transparent;
+  color: var(--ob-text);
+  font-family: var(--ob-sans);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  overflow: hidden;
+}
+
+/* In the browser the native window is exactly the popup. In the vite preview
+   we fake the browser behind it. */
+body.ob-preview {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(1200px 700px at 30% 20%, #1d2230 0%, transparent 60%),
+    #07080a;
+}
+body.ob-preview #root {
+  width: 960px;
+  height: 550px;
+  border-radius: var(--ob-radius);
+  overflow: hidden;
+  outline: 1px solid var(--ob-line-strong);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible {
+  outline: 2px solid var(--ob-accent);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------ window */
+
+.ob-window {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--ob-bg);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* ------------------------------------------------------------------- stage */
+
+.ob-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: #070b22;
+}
+
+/* The water always covers the whole window (resizing it would reset the
+   simulation); during the questions the left panel simply sits on top. */
+.ob-water {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Fallback when WebGL2 is unavailable: soft drifting colour fields. */
+.ob-stage.is-fallback {
+  left: 48%;
+  transition: left 900ms var(--ob-ease);
+}
+.ob-stage.is-fallback.is-full {
+  left: 0;
+}
+
+.ob-blob {
+  position: absolute;
+  width: 70%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.85;
+  transition: background 1200ms var(--ob-ease);
+  will-change: transform;
+}
+.ob-blob-a {
+  left: -10%;
+  top: -20%;
+  animation: ob-drift-a 18s ease-in-out infinite alternate;
+}
+.ob-blob-b {
+  right: -20%;
+  top: 20%;
+  animation: ob-drift-b 22s ease-in-out infinite alternate;
+}
+.ob-blob-c {
+  left: 20%;
+  bottom: -35%;
+  animation: ob-drift-c 26s ease-in-out infinite alternate;
+}
+
+.ob-hue-welcome .ob-blob-a { background: #2f5bff; }
+.ob-hue-welcome .ob-blob-b { background: #00b3c7; }
+.ob-hue-welcome .ob-blob-c { background: #6b3cff; }
+.ob-hue-import .ob-blob-a { background: #2747d8; }
+.ob-hue-import .ob-blob-b { background: #1a8fd6; }
+.ob-hue-import .ob-blob-c { background: #1b2a66; }
+.ob-hue-apps .ob-blob-a { background: #0f9b8e; }
+.ob-hue-apps .ob-blob-b { background: #2f6bff; }
+.ob-hue-apps .ob-blob-c { background: #0d4d5a; }
+.ob-hue-agent .ob-blob-a { background: #6a3cff; }
+.ob-hue-agent .ob-blob-b { background: #d2508f; }
+.ob-hue-agent .ob-blob-c { background: #2a1d66; }
+.ob-hue-home .ob-blob-a { background: #e07a2f; }
+.ob-hue-home .ob-blob-b { background: #c43f6a; }
+.ob-hue-home .ob-blob-c { background: #3d1f4d; }
+
+@keyframes ob-drift-a {
+  to { transform: translate(18%, 14%) scale(1.15); }
+}
+@keyframes ob-drift-b {
+  to { transform: translate(-22%, -10%) scale(0.9); }
+}
+@keyframes ob-drift-c {
+  to { transform: translate(-12%, -18%) scale(1.1); }
+}
+
+/* ------------------------------------------------------------- full screens */
+
+.ob-full {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  text-align: center;
+  padding: 40px;
+}
+
+/* Logo lockup above the welcome headline: small mark + wordmark. */
+.ob-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 10px;
+}
+.ob-brand-name {
+  font-family: var(--ob-serif);
+  font-weight: 600;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+.is-ink-dark .ob-full .ob-brand-name {
+  color: #14161b;
+}
+.ob-mark {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(20px) saturate(1.4);
+  color: #fff;
+}
+.ob-mark-pulse {
+  animation: ob-pulse 1.6s var(--ob-ease) infinite;
+}
+@keyframes ob-pulse {
+  50% { transform: scale(1.06); }
+}
+
+.ob-display {
+  margin: 0;
+  font-family: var(--ob-serif);
+  font-weight: var(--ob-display-weight);
+  font-size: 54px;
+  line-height: 0.98;
+  letter-spacing: var(--ob-display-tracking);
+  color: #fff;
+  text-wrap: balance;
+}
+.ob-lede {
+  margin: 0 0 14px;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.ob-farewell {
+  margin: 0;
+  display: flex;
+  gap: 0.32em;
+  font-family: var(--ob-serif);
+  font-weight: var(--ob-display-weight);
+  font-size: 54px;
+  line-height: 1;
+  letter-spacing: var(--ob-display-tracking);
+  color: #fff;
+  white-space: nowrap;
+}
+.is-ink-dark .ob-farewell {
+  color: #14161b;
+}
+/* Each sentence drops in like it landed on the water. */
+.ob-farewell-word {
+  display: inline-block;
+  animation: ob-land 760ms var(--ob-spring) both;
+}
+@keyframes ob-land {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5em) scale(1.12);
+    filter: blur(10px);
+  }
+  60% {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+.ob-replay {
+  position: absolute;
+  bottom: 22px;
+}
+
+/* ---- the dive: fly through the words into the water ---- */
+.is-leaving .ob-farewell {
+  animation: ob-fly-through 950ms cubic-bezier(0.7, 0, 0.84, 0) forwards;
+}
+@keyframes ob-fly-through {
+  to {
+    transform: scale(11);
+    opacity: 0;
+    filter: blur(16px);
+  }
+}
+.is-leaving .ob-stage {
+  animation: ob-dive 1200ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+@keyframes ob-dive {
+  to {
+    transform: scale(1.45);
+    filter: brightness(1.55) saturate(1.25);
+  }
+}
+/* Light pouring in from the middle as we go under. */
+.ob-window::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 60%);
+  opacity: 0;
+  transform: scale(0.2);
+}
+.is-leaving.ob-window::after {
+  animation: ob-light 1000ms 300ms cubic-bezier(0.5, 0, 0.2, 1) forwards;
+}
+@keyframes ob-light {
+  to {
+    opacity: 1;
+    transform: scale(2.4);
+  }
+}
+.is-leaving .ob-replay {
+  opacity: 0;
+}
+
+/* Dev preview stands in for the native window animation: the popup grows
+   toward the edges of the screen and fades out. */
+body.ob-preview #root:has(.is-leaving) {
+  animation: ob-preview-out 560ms 680ms cubic-bezier(0.5, 0, 0.2, 1) forwards;
+}
+@keyframes ob-preview-out {
+  to {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ob-farewell-word,
+  .is-leaving .ob-farewell,
+  .is-leaving .ob-stage,
+  .is-leaving.ob-window::after {
+    animation-duration: 1ms;
+  }
+}
+
+/* Light surfaces (Pastel): dark ink on the water. */
+.is-ink-dark .ob-full .ob-display {
+  color: #14161b;
+}
+.is-ink-dark .ob-full .ob-lede {
+  color: rgba(20, 22, 27, 0.66);
+}
+.is-ink-dark .ob-full .ob-mark {
+  color: #14161b;
+  background: rgba(255, 255, 255, 0.5);
+  border-color: rgba(20, 22, 27, 0.12);
+}
+.ob-full .ob-primary {
+  margin-top: 18px;
+}
+.is-ink-dark .ob-full .ob-primary {
+  background: #14161b;
+  color: #fff;
+}
+.is-ink-dark .ob-full .ob-primary kbd {
+  color: rgba(255, 255, 255, 0.55);
+}
+.is-ink-dark .ob-full .ob-primary:hover {
+  background: #262a33;
+}
+
+/* Cards on a light surface: light glass, dark text. */
+.is-ink-dark .ob-right {
+  --ob-text: #14161b;
+  --ob-text-2: rgba(20, 22, 27, 0.62);
+  --ob-text-3: rgba(20, 22, 27, 0.42);
+  --ob-line: rgba(20, 22, 27, 0.09);
+  --ob-line-strong: rgba(20, 22, 27, 0.2);
+  --ob-surface: rgba(255, 255, 255, 0.45);
+  color: var(--ob-text);
+}
+.is-ink-dark .ob-right :is(.ob-choice, .ob-row, .ob-import, .ob-mock) {
+  background: rgba(255, 255, 255, 0.55);
+}
+.is-ink-dark .ob-right :is(.ob-choice, .ob-row):hover,
+.is-ink-dark .ob-right .ob-row-col:hover {
+  background: rgba(255, 255, 255, 0.7);
+}
+.is-ink-dark .ob-right .ob-choice.is-on {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: rgba(20, 22, 27, 0.4);
+}
+.is-ink-dark .ob-right .ob-choice.is-on .ob-radio {
+  border-color: #14161b;
+}
+.is-ink-dark .ob-right .ob-radio::after,
+.is-ink-dark .ob-right .ob-check.is-on,
+.is-ink-dark .ob-right .ob-chip.is-done .ob-chip-state {
+  background: #14161b;
+  color: #fff;
+  border-color: #14161b;
+}
+.is-ink-dark .ob-right :is(.ob-choice-logo, .ob-monogram, .ob-tile, .ob-mock-line, .ob-mock-dots i) {
+  background: rgba(20, 22, 27, 0.06);
+}
+.is-ink-dark .ob-right .ob-seg.is-on {
+  background: rgba(20, 22, 27, 0.1);
+}
+
+/* ------------------------------------------------------------------ split */
+
+.ob-split {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 48% 52%;
+}
+
+.ob-left {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 40px 30px;
+}
+
+/* The panel's surface is a separate layer so it can sweep in from the left
+   when the questions start (fallback only; normally the water draws it). */
+.ob-left::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--ob-panel);
+  animation: ob-panel-in 900ms var(--ob-ease) both;
+}
+@keyframes ob-panel-in {
+  from {
+    transform: translateX(-102%);
+  }
+}
+
+/* When the water draws the panel (Glass ripple, see water.ts), the CSS
+   surface steps aside; it stays as the fallback without WebGL. */
+.ob-window:has(.ob-stage:not(.is-fallback)) .ob-left::before {
+  background: transparent;
+  animation: none;
+}
+.ob-window:has(.ob-stage.is-fallback) .ob-left::before {
+  border-right: 1px solid var(--ob-line);
+}
+
+/* Back and the dots float in the panel's top corners, out of the flow, so
+   moving them never shifts the copy below. */
+.ob-left-head {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  right: 12px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 28px;
+}
+/* Back and the step dots share one row: same height, same centre line, Back
+   flush with the left edge of the copy below. */
+.ob-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 10px 0 6px;
+  border-radius: 14px;
+  font-size: 13px;
+  line-height: 1;
+  color: var(--ob-text-2);
+  transition:
+    color 160ms,
+    background 160ms;
+}
+.ob-back:hover {
+  color: var(--ob-text);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+/* Arc-style step dots. */
+.ob-progress {
+  /* Top-right corner of the whole window, spanning both halves. */
+  position: absolute;
+  top: 6px;
+  right: 12px;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  padding-top: 6px;
+  gap: 5px;
+  height: 28px;
+}
+.ob-progress span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  corner-shape: round;
+  background: rgba(255, 255, 255, 0.08);
+  transition: background 300ms var(--ob-ease), transform 400ms var(--ob-spring);
+}
+.ob-progress span.is-past {
+  background: rgba(255, 255, 255, 0.16);
+}
+.ob-progress span.is-now {
+  background: rgba(255, 255, 255, 0.42);
+}
+
+.ob-copy {
+  /* Centered vertically in the panel, nudged in from the left edge. */
+  margin: auto 0;
+  padding-left: 20px;
+}
+.ob-eyebrow {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--ob-text-3);
+  font-variant-numeric: tabular-nums;
+}
+.ob-title {
+  margin: 0;
+  font-family: var(--ob-serif);
+  font-weight: var(--ob-display-weight);
+  /* Always two lines (explicit break in the copy), set large so the
+     heading carries the left panel instead of more words. */
+  font-size: 44px;
+  line-height: 0.98;
+  letter-spacing: var(--ob-display-tracking);
+  white-space: nowrap;
+}
+.ob-body {
+  margin: 14px 0 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ob-text-2);
+  max-width: 300px;
+}
+
+.ob-left-foot {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+.ob-foot-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ob-foot-row .ob-primary.is-wide {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+}
+.ob-skip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ob-text);
+  background: rgba(255, 255, 255, 0.07);
+  transition: transform 220ms var(--ob-spring), background 160ms;
+}
+.ob-skip:hover {
+  background: rgba(255, 255, 255, 0.11);
+}
+.ob-skip:active {
+  transform: scale(0.97);
+}
+
+.ob-right {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 44px 48px;
+  overflow: hidden;
+}
+
+/* ---------------------------------------------------------------- buttons */
+
+.ob-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 22px;
+  border-radius: 20px;
+  background: #fff;
+  color: #0b0c0f;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  transition: transform 220ms var(--ob-spring), background 160ms, opacity 160ms;
+}
+.ob-primary.is-wide {
+  width: 100%;
+}
+.ob-primary:hover {
+  background: #e9ebf0;
+}
+.ob-primary:active {
+  transform: scale(0.97);
+}
+.ob-primary:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.ob-primary kbd {
+  font-family: var(--ob-sans);
+  font-size: 12px;
+  color: rgba(11, 12, 15, 0.5);
+}
+
+.ob-link {
+  align-self: center;
+  font-size: 13px;
+  color: var(--ob-text-2);
+  padding: 6px 12px;
+  border-radius: 10px;
+  transition:
+    color 160ms,
+    background 160ms;
+}
+.ob-link:hover {
+  color: var(--ob-text);
+  background: rgba(255, 255, 255, 0.07);
+}
+.ob-link:active {
+  background: rgba(255, 255, 255, 0.11);
+}
+
+/* ---------------------------------------------------------------- choices */
+
+.ob-stack {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ob-agent-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.ob-choice.ob-choice-compact {
+  min-height: 50px;
+  height: 50px;
+  padding: 0 12px;
+  gap: 10px;
+  border-radius: 16px;
+  opacity: 0.56;
+}
+.ob-choice.ob-choice-compact:hover {
+  opacity: 0.85;
+}
+.ob-choice.ob-choice-compact.is-on {
+  opacity: 1;
+}
+.ob-choice.ob-choice-compact .ob-choice-title {
+  font-size: 13px;
+  white-space: nowrap;
+}
+.ob-choice-logo.is-compact {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+}
+.ob-local-wrap {
+  position: relative;
+}
+.ob-warn-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 340px;
+  z-index: 10;
+  pointer-events: none;
+  padding: 10px 13px;
+  border-radius: 16px;
+  background: rgba(20, 18, 16, 0.94);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  backdrop-filter: blur(20px);
+  color: #fde68a;
+  font-size: 11.5px;
+  line-height: 1.45;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 160ms var(--ob-ease), transform 200ms var(--ob-ease);
+}
+.ob-local-wrap:hover .ob-warn-popover,
+.ob-local-wrap:focus-within .ob-warn-popover {
+  opacity: 1;
+  transform: translateY(0);
+}
+.ob-warn-icon {
+  display: inline-block;
+  vertical-align: -2px;
+  margin-right: 5px;
+  color: #fbbf24;
+}
+
+.ob-choice,
+.ob-row {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 62px;
+  padding: 12px 16px;
+  text-align: left;
+  border-radius: 24px;
+  background: rgba(14, 15, 19, 0.62);
+  border: 1px solid var(--ob-line);
+  backdrop-filter: blur(24px) saturate(1.3);
+  transition:
+    transform 260ms var(--ob-spring),
+    background 180ms,
+    border-color 180ms;
+}
+.ob-choice:hover,
+.ob-row:hover {
+  background: rgba(24, 26, 32, 0.72);
+  border-color: var(--ob-line-strong);
+}
+.ob-choice:active,
+.ob-row:active {
+  transform: scale(0.985);
+}
+.ob-choice.is-on {
+  background: rgba(30, 33, 42, 0.82);
+  border-color: rgba(255, 255, 255, 0.42);
+}
+
+.ob-radio {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  corner-shape: round;
+  border: 1.5px solid var(--ob-line-strong);
+  display: grid;
+  place-items: center;
+  transition: border-color 180ms;
+}
+.ob-radio::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  corner-shape: round;
+  background: #fff;
+  transform: scale(0);
+  transition: transform 300ms var(--ob-spring);
+}
+.ob-choice.is-on .ob-radio {
+  border-color: #fff;
+}
+.ob-choice.is-on .ob-radio::after {
+  transform: scale(1);
+}
+
+.ob-choice-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.ob-choice-title,
+.ob-row-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.25;
+  font-weight: 550;
+  color: var(--ob-text);
+  margin: 0;
+}
+.ob-choice-hint,
+.ob-row-hint {
+  font-size: 12.5px;
+  line-height: 1.3;
+  color: var(--ob-text-2);
+  margin: 0;
+}
+
+.ob-choice-logo {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--ob-line);
+}
+/* The app's own icon from macOS: it brings its own shape, so no tile. */
+.ob-choice-app {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  margin: -2px -3px -2px 0;
+}
+.ob-browser-icon {
+  flex: none;
+  align-self: center;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  opacity: 0.72;
+  transition: transform 280ms var(--ob-spring), opacity 180ms;
+}
+.ob-choice:hover .ob-browser-icon {
+  opacity: 1;
+  transform: rotate(-6deg) scale(1.06);
+}
+
+.ob-profile-select {
+  align-self: flex-start;
+  margin-top: 2px;
+  padding: 2px 6px 2px 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ob-text-2);
+  font-family: inherit;
+  font-size: 12.5px;
+  line-height: 1.3;
+  cursor: pointer;
+  outline: none;
+}
+.ob-profile-select:hover {
+  color: var(--ob-text);
+}
+.ob-profile-select option {
+  background: #181a20;
+  color: var(--ob-text);
+}
+
+/* More than three browsers: the list scrolls instead of growing. It shows a
+   sliver of the fourth so it reads as scrollable, and fades out at the
+   bottom. Padding keeps the selected row's outline inside the clip. */
+.ob-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ob-scroll.is-scrolling {
+  max-height: 236px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: -4px;
+  padding: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+}
+.ob-scroll.is-scrolling.is-end {
+  mask-image: none;
+}
+
+.ob-choice-logo.is-left {
+  order: -1;
+  margin-left: -2px;
+}
+.ob-choice:has(.ob-choice-logo.is-left) .ob-radio {
+  order: 2;
+}
+
+.ob-tag {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  corner-shape: round;
+  color: var(--ob-accent-2);
+  background: rgba(91, 140, 255, 0.14);
+  border: 1px solid rgba(91, 140, 255, 0.3);
+}
+
+.ob-status {
+  flex: none;
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 3px 8px;
+  border-radius: 999px;
+  corner-shape: round;
+  border: 1px solid var(--ob-line);
+  color: var(--ob-text-3);
+}
+.ob-status.is-found {
+  color: #7fe0a8;
+  border-color: rgba(127, 224, 168, 0.3);
+  background: rgba(127, 224, 168, 0.08);
+}
+
+/* --------------------------------------------------------------- toggles */
+
+.ob-row.is-disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+.ob-row-col {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+.ob-row-col:hover {
+  background: rgba(14, 15, 19, 0.62);
+  border-color: var(--ob-line);
+}
+.ob-row-col:active {
+  transform: none;
+}
+
+.ob-check {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--ob-line-strong);
+  color: transparent;
+  transition: background 180ms, border-color 180ms, color 180ms;
+}
+.ob-check svg {
+  transform: scale(0.4);
+  transition: transform 320ms var(--ob-spring);
+}
+.ob-check.is-on {
+  background: #fff;
+  border-color: #fff;
+  color: #0b0c0f;
+}
+.ob-check.is-on svg {
+  transform: scale(1);
+}
+
+.ob-segment {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--ob-line);
+}
+.ob-seg {
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 14px;
+  font-size: 12.5px;
+  color: var(--ob-text-2);
+  white-space: nowrap;
+  transition: background 180ms, color 180ms;
+}
+.ob-seg span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ob-seg:hover {
+  color: var(--ob-text);
+}
+.ob-seg.is-on {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--ob-text);
+}
+
+/* ----------------------------------------------------------------- import */
+
+.ob-import {
+  width: 100%;
+  max-width: 420px;
+  padding: 22px;
+  border-radius: 30px;
+  background: rgba(14, 15, 19, 0.66);
+  border: 1px solid var(--ob-line);
+  backdrop-filter: blur(24px) saturate(1.3);
+}
+.ob-import-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.ob-import-icons {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+.ob-import-app,
+.ob-import-logo {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  object-fit: contain;
+}
+.ob-import-icons > :not(:first-child) {
+  margin-left: -10px;
+}
+.ob-bar {
+  margin: 22px 0 0;
+  height: 4px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+.ob-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--ob-accent), #9be7ff);
+  transition: width 700ms var(--ob-ease);
+}
+.ob-chips {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.ob-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  background: var(--ob-surface);
+  border: 1px solid var(--ob-line);
+  color: var(--ob-text-2);
+  transition: color 300ms, border-color 300ms, background 300ms;
+}
+.ob-chip {
+  position: relative;
+  overflow: hidden;
+}
+.ob-chip:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+.ob-chip.is-running {
+  color: var(--ob-text);
+  border-color: var(--ob-line-strong);
+}
+/* shimmer lives on a pseudo-element so it never restarts the chip's pop-in */
+.ob-chip.is-running::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.08) 50%, transparent 70%);
+  background-size: 220% 100%;
+  animation: ob-shimmer 1.4s linear infinite;
+}
+.ob-chip.is-done {
+  color: var(--ob-text);
+}
+.ob-chip-state {
+  margin-left: auto;
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  corner-shape: round;
+}
+.ob-chip.is-done .ob-chip-state {
+  background: #fff;
+  color: #0b0c0f;
+  animation: ob-pop-in 420ms var(--ob-spring) both;
+}
+@keyframes ob-shimmer {
+  from { background-position: 120% 0; }
+  to { background-position: -120% 0; }
+}
+
+/* ------------------------------------------------------------------- apps */
+
+/* The sidebar, drawn at --s times its real size: favorites are 44 DIP tall
+   and three share a ~230 DIP row (so about 73 x 44), tab rows are 34 DIP. */
+.ob-mock {
+  --s: 1.45;
+  width: calc(246px * var(--s));
+  padding: calc(10px * var(--s)) calc(8px * var(--s)) calc(12px * var(--s));
+  border-radius: 32px;
+  background: rgba(14, 15, 19, 0.62);
+  border: 1px solid var(--ob-line);
+  backdrop-filter: blur(24px) saturate(1.3);
+  display: flex;
+  flex-direction: column;
+  gap: calc(6px * var(--s));
+}
+.ob-mock-dots {
+  padding: 0 calc(4px * var(--s)) calc(4px * var(--s));
+  display: flex;
+  gap: 6px;
+}
+.ob-mock-dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  corner-shape: round;
+  background: rgba(255, 255, 255, 0.16);
+}
+.ob-mock-line {
+  height: calc(34px * var(--s));
+  border-radius: calc(15px * var(--s));
+  background: rgba(255, 255, 255, 0.05);
+}
+.ob-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: calc(4px * var(--s));
+}
+.ob-tile {
+  --tint: #ffffff;
+  position: relative;
+  height: calc(44px * var(--s));
+  display: grid;
+  place-items: center;
+  border-radius: calc(15px * var(--s));
+  background: rgba(255, 255, 255, 0.05);
+  border: 1.5px solid transparent;
+  transition:
+    transform 280ms var(--ob-spring),
+    background 180ms,
+    border-color 180ms;
+}
+.ob-tile:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+.ob-tile:active {
+  transform: scale(0.94);
+}
+.ob-tile.is-on {
+  background: color-mix(in oklab, var(--tint) 22%, transparent);
+  border-color: color-mix(in oklab, var(--tint) 70%, transparent);
+}
+
+.ob-favicon {
+  border-radius: 7px;
+}
+.ob-monogram {
+  display: grid;
+  place-items: center;
+  border-radius: 28%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--ob-line);
+  color: var(--ob-text);
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------------ motion utils */
+
+.ob-enter {
+  animation: ob-in 620ms var(--ob-ease) both;
+}
+.ob-enter-late {
+  animation-delay: 70ms;
+}
+.ob-enter-back {
+  animation-name: ob-in-back;
+}
+.ob-pop {
+  animation: ob-pop-up 520ms var(--ob-spring) both;
+}
+
+@keyframes ob-in {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+    filter: blur(6px);
+  }
+}
+@keyframes ob-in-back {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+    filter: blur(6px);
+  }
+}
+@keyframes ob-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(4px);
+  }
+}
+@keyframes ob-pop-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+}
+@keyframes ob-pop-in {
+  from {
+    transform: scale(0);
+  }
+}
+
+.ob-full.ob-enter > * {
+  animation: ob-rise 800ms var(--ob-ease) both;
+}
+.ob-full.ob-enter > *:nth-child(2) { animation-delay: 80ms; }
+.ob-full.ob-enter > *:nth-child(3) { animation-delay: 200ms; }
+.ob-full.ob-enter > *:nth-child(4) { animation-delay: 320ms; }
+
+.ob-spin {
+  animation: ob-spin 900ms linear infinite;
+}
+@keyframes ob-spin {
+  to { transform: rotate(360deg); }
+}
+
+.ob-center {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ob-muted {
+  color: var(--ob-text-2);
+  font-size: 13px;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+
+/* Picked tiles on a light surface keep their app colour, a touch stronger. */
+.is-ink-dark .ob-right .ob-tile.is-on {
+  background: color-mix(in oklab, var(--tint) 26%, white);
+  border-color: color-mix(in oklab, var(--tint) 80%, #14161b);
+}
+
+/* ------------------------------------------------------- handwritten insert */
+
+@font-face {
+  font-family: 'Ripple Hand';
+  src: url('../../node_modules/@fontsource-variable/caveat/files/caveat-latin-wght-normal.woff2') format('woff2-variations');
+  font-weight: 400 700;
+  font-display: block;
+}
+
+.ob-full {
+  --ob-scribble: #ffe27a;
+}
+.is-ink-dark .ob-full {
+  --ob-scribble: #d9480f;
+}
+
+.ob-display .ob-line {
+  display: block;
+}
+/* Room above the line for the handwritten word. */
+.ob-display .ob-line.has-ins {
+  padding-top: 0.4em;
+}
+
+/* Zero-size anchor sitting on the baseline in the gap between two words. */
+.ob-ins {
+  position: relative;
+  display: inline-block;
+  width: 0;
+  height: 0;
+  vertical-align: baseline;
+}
+.ob-ins-caret {
+  position: absolute;
+  /* Centred on the visible gap between the two words: with the heading's
+     tight tracking that gap is centred ~0.085em before the anchor. */
+  left: -0.16em;
+  bottom: 0;
+  width: 0.15em;
+  height: 0.14em;
+  overflow: visible;
+}
+.ob-ins-caret path {
+  stroke: var(--ob-scribble);
+  stroke-width: 5.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+  animation: ob-draw 360ms 980ms cubic-bezier(0.6, 0, 0.3, 1) forwards;
+}
+.ob-ins-word {
+  position: absolute;
+  /* Same centre as the caret (0.085em of the heading = 0.17em here). */
+  left: -0.17em;
+  /* Word's baseline sits just above the line's cap height. */
+  bottom: 1.36em;
+  font-family: 'Ripple Hand', 'Bradley Hand', cursive;
+  font-weight: 600;
+  font-size: 0.5em;
+  line-height: 1.2;
+  letter-spacing: 0;
+  white-space: nowrap;
+  color: var(--ob-scribble);
+  transform: translateX(-50%) rotate(-6deg);
+  /* Generous vertical inset so descenders (the y) are never clipped. */
+  clip-path: inset(-60% 100% -60% -20%);
+  animation: ob-write 620ms 350ms cubic-bezier(0.5, 0, 0.3, 1) forwards;
+}
+@keyframes ob-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes ob-write {
+  to {
+    clip-path: inset(-60% -20% -60% -20%);
+  }
+}
+.ob-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ob-ins-caret path,
+  .ob-ins-word {
+    animation-duration: 1ms;
+    animation-delay: 0ms;
+  }
+}
+
+/* An agent we list but don't support yet: grey, not pickable. */
+.ob-choice.is-soon {
+  filter: grayscale(1);
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}

@@ -30,7 +30,7 @@ source_set("browser_shortcuts") {
     "//chrome/app:command_ids",
     "//chrome/app:generated_resources",
     "//chrome/browser/ui:accelerator_table",
-    "//chrome/browser/ui/helium:helium_layout_state_controller",
+    "//chrome/browser/ui/ripple:ripple_layout_state_controller",
     "//chrome/common:constants",
     "//ui/events:event_constants",
     "//ui/events:events_base",

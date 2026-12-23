@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ripple Browser — Mathematical Logo Lab</title>
+  <style>
+    :root {
+      --bg: #0a0a0c;
+      --surface: #121215;
+      --surface-2: #19191d;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.15);
+      --text: #f4f4f6;
+      --muted: #8e8e93;
+      --accent: #4f6df5;
+      --accent-soft: rgba(79, 109, 245, 0.14);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      min-height: 100vh;
+    }
+
+    @media (max-width: 980px) {
+      .app { grid-template-columns: 1fr; }
+    }
+
+    /* Sidebar Controls */
+    .sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      overflow-y: auto;
+      max-height: 100vh;
+      position: sticky;
+      top: 0;
+    }
+
+    @media (max-width: 980px) {
+      .sidebar { position: static; max-height: none; border-right: none; border-bottom: 1px solid var(--border); }
+    }
+
+    .brand-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-header h1 {
+      font-size: 15px;
+      font-weight: 600;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-header span {
+      font-size: 11px;
+      color: var(--muted);
+      font-family: var(--mono);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .section-title {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 0 0 8px 0;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .mode-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s, background 0.15s;
+    }
+
+    .mode-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .mode-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .mode-btn small {
+      display: block;
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 2px;
+      font-weight: 400;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .slider-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #cfd6e4;
+    }
+
+    .slider-label code {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+      height: 4px;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .swatch-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 8px;
+      padding: 6px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: var(--muted);
+      font-size: 10px;
+      transition: border-color 0.15s;
+    }
+
+    .swatch-btn:hover, .swatch-btn.active {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .swatch-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .swatch-dot-inner {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .color-pickers {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .color-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .color-input-wrap input[type="color"] {
+      width: 20px;
+      height: 20px;
+      border: none;
+      background: none;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #cfd6e4;
+      padding: 4px 0;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 9px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .btn:hover { background: #202736; }
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn.primary:hover { background: #2f57dc; }
+
+    /* Main Stage */
+    .stage {
+      padding: 24px 28px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      max-width: 1180px;
+    }
+
+    .stage-top {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 1120px) {
+      .stage-top { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .card-header h2 {
+      font-size: 13px;
+      font-weight: 600;
+      margin: 0;
+      color: var(--text);
+    }
+
+    .card-header span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .hero-preview {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 290px;
+      background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
+      background-size: 18px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      position: relative;
+      padding: 24px;
+    }
+
+    .hero-actions {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      display: flex;
+      gap: 6px;
+    }
+
+    .pill-btn {
+      background: rgba(18, 22, 31, 0.88);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .pill-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Comparison Grid */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      align-items: end;
+      padding: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .compare-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .compare-pair {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .compare-col span {
+      font-size: 11px;
+      font-family: var(--mono);
+      color: var(--muted);
+    }
+
+    .formula-box {
+      margin-top: 12px;
+      background: #0c0f15;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: #b7c4dc;
+      white-space: pre-wrap;
+    }
+
+    /* macOS Simulator */
+    .macos-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .macos-desktop {
+      border-radius: 14px;
+      border: 1px solid var(--border-strong);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 330px;
+      transition: background 0.25s ease;
+    }
+
+    .macos-desktop.wallpaper-dark {
+      background: linear-gradient(135deg, #0d1b3e 0%, #1d2b53 38%, #153e5c 70%, #0b192c 100%);
+    }
+
+    .macos-desktop.wallpaper-light {
+      background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 35%, #e0e7ff 70%, #bae6fd 100%);
+    }
+
+    .macos-desktop.wallpaper-warm {
+      background: linear-gradient(135deg, #2a183b 0%, #5b2448 45%, #8b3a3a 80%, #1f172b 100%);
+    }
+
+    /* macOS Menu Bar */
+    .macos-menubar {
+      height: 28px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 500;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .wallpaper-dark .macos-menubar,
+    .wallpaper-warm .macos-menubar {
+      background: rgba(15, 18, 28, 0.55);
+      color: #f5f7ff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .wallpaper-light .macos-menubar {
+      background: rgba(255, 255, 255, 0.62);
+      color: #111827;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .menubar-left, .menubar-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .menubar-app { font-weight: 700; }
+
+    /* Browser Tab Bar Mock inside macOS */
+    .browser-window-mock {
+      margin: 22px auto 18px;
+      width: min(680px, 92%);
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      overflow: hidden;
+      background: rgba(20, 24, 34, 0.88);
+      backdrop-filter: blur(16px);
+      color: #eef2ff;
+    }
+
+    .wallpaper-light .browser-window-mock {
+      background: rgba(255, 255, 255, 0.88);
+      border-color: rgba(0, 0, 0, 0.12);
+      color: #111827;
+    }
+
+    .browser-tabbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-bottom: 1px solid rgba(128, 128, 128, 0.18);
+    }
+
+    .traffic-lights {
+      display: flex;
+      gap: 6px;
+      margin-right: 8px;
+    }
+
+    .tl { width: 11px; height: 11px; border-radius: 50%; }
+    .tl-r { background: #ff5f57; }
+    .tl-y { background: #febc2e; }
+    .tl-g { background: #28c840; }
+
+    .browser-tab {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 7px;
+      font-size: 12px;
+      background: rgba(128, 128, 128, 0.14);
+    }
+
+    .browser-tab.active {
+      background: rgba(59, 102, 245, 0.18);
+      border: 1px solid rgba(59, 102, 245, 0.35);
+    }
+
+    .browser-body-hint {
+      padding: 16px 18px;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* macOS Dock */
+    .macos-dock-wrap {
+      display: flex;
+      justify-content: center;
+      padding: 12px 16px 14px;
+    }
+
+    .macos-dock {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      padding: 8px 12px 10px;
+      border-radius: 20px;
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+    }
+
+    .wallpaper-dark .macos-dock,
+    .wallpaper-warm .macos-dock {
+      background: rgba(25, 30, 46, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .wallpaper-light .macos-dock {
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+    }
+
+    .dock-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: bottom center;
+    }
+
+    .dock-item:hover {
+      transform: translateY(-6px) scale(1.18);
+    }
+
+    .dock-item-label {
+      position: absolute;
+      top: -30px;
+      background: rgba(15, 18, 26, 0.9);
+      color: #fff;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.12s;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .dock-item:hover .dock-item-label { opacity: 1; }
+
+    .dock-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.75;
+    }
+
+    .wallpaper-dark .dock-dot,
+    .wallpaper-warm .dock-dot { color: #ffffff; }
+    .wallpaper-light .dock-dot { color: #111827; }
+
+    .dock-sep {
+      width: 1px;
+      height: 40px;
+      background: rgba(128, 128, 128, 0.32);
+      margin: 0 4px 6px;
+    }
+
+    .svg-code-box {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: #9cb0d4;
+      background: #0c0f15;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      max-height: 130px;
+      overflow: auto;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand-header">
+        <h1>Ripple Logo Math Lab</h1>
+        <span>256×256 SVG</span>
+      </div>
+
+      <div>
+        <div class="section-title">Mathematical Model</div>
+        <div class="mode-grid" id="modeGrid">
+          <button class="mode-btn active" data-mode="perspective">
+            Tilted Surface
+            <small>Foreshortened crests</small>
+          </button>
+          <button class="mode-btn" data-mode="damped">
+            Damped Rings
+            <small>Top-down radial wave</small>
+          </button>
+          <button class="mode-btn" data-mode="harmonic">
+            Harmonic Polar
+            <small>Liquid interference</small>
+          </button>
+          <button class="mode-btn" data-mode="wavefront">
+            3D Wavefront
+            <small>e^(-αr) cos(kr) slice</small>
+          </button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <div class="section-title">Wave Parameters</div>
+
+        <div class="slider-row">
+          <div class="slider-label"><span>Rings (N)</span><code id="valRings">4</code></div>
+          <input type="range" id="rings" min="2" max="6" step="1" value="4" />
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-label"><span>Inner Radius (R₀)</span><code id="valInner">18</code></div>
+          <input type="range" id="innerRadius" min="6" max="42" step="1" value="18" />
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-label"><span>Outer Radius (Rₘₐₓ)</span><code id="valOuter">94</code></div>
+          <input type="range" id="outerRadius" min="62" max="112" step="1" value="94" />
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-label"><span>Dispersion (γ)</span><code id="valGamma">1.22</code></div>
+          <input type="range" id="gamma" min="0.7" max="1.9" step="0.02" value="1.22" />
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-label"><span>Base Thickness (w₀)</span><code id="valStroke">14</code></div>
+          <input type="range" id="strokeWidth" min="5" max="24" step="0.5" value="14" />
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-label"><span>Damping (α)</span><code id="valDamp">0.62</code></div>
+          <input type="range" id="damping" min="-0.4" max="1.4" step="0.02" value="0.62" />
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-label"><span>Perspective Tilt (θ)</span><code id="valTilt">38°</code></div>
+          <input type="range" id="tilt" min="0" max="64" step="1" value="38" />
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-label"><span>Crest Asymmetry (μ)</span><code id="valCrescent">0.56</code></div>
+          <input type="range" id="crescent" min="0" max="0.82" step="0.02" value="0.56" />
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-label"><span>Glint Arc Gap (°)</span><code id="valGap">0°</code></div>
+          <input type="range" id="gapAngle" min="0" max="110" step="2" value="0" />
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-label"><span>Harmonic / Wave Freq</span><code id="valHarmonic">3</code></div>
+          <input type="range" id="harmonic" min="2" max="8" step="1" value="3" />
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-label"><span>Squircle Radius (rx)</span><code id="valRx">67</code></div>
+          <input type="range" id="squircleRx" min="0" max="128" step="1" value="67" />
+        </div>
+      </div>
+
+      <div>
+        <div class="section-title">Color Palettes</div>
+        <div class="palette-grid" id="paletteGrid"></div>
+
+        <div class="color-pickers">
+          <label class="color-input-wrap">
+            <input type="color" id="bgColor" value="#3450D1" />
+            <span>Bg</span>
+          </label>
+          <label class="color-input-wrap">
+            <input type="color" id="fgColor" value="#FBFCFF" />
+            <span>Ripple</span>
+          </label>
+        </div>
+
+        <div class="toggle-row" style="margin-top:8px;">
+          <span>Subtle Depth Gradient</span>
+          <input type="checkbox" id="useGradient" />
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn" id="copySvgBtn">Copy SVG</button>
+        <button class="btn primary" id="downloadSvgBtn">Download SVG</button>
+      </div>
+      <button class="btn" id="downloadPngBtn">Download 1024×1024 PNG</button>
+    </aside>
+
+    <main class="stage">
+      <div class="stage-top">
+        <section class="card">
+          <div class="card-header">
+            <h2>Generated Ripple Icon</h2>
+            <span>Vector SVG · Zero center dot</span>
+          </div>
+          <div class="hero-preview">
+            <div id="heroSvgWrap"></div>
+            <div class="hero-actions">
+              <button class="pill-btn" id="animateBtn">▶ Animate Drop Wave</button>
+              <button class="pill-btn" id="resetBtn">Reset Defaults</button>
+            </div>
+          </div>
+          <div class="formula-box" id="formulaBox"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2>Helium Comparison & Scale Legibility</h2>
+            <span>Ripple vs Helium at 128 → 16 px</span>
+          </div>
+          <div class="compare-grid" id="compareGrid"></div>
+          <div style="margin-top:14px;">
+            <div class="section-title">Raw SVG Output</div>
+            <div class="svg-code-box" id="svgCodeBox"></div>
+          </div>
+        </section>
+      </div>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>macOS Dock, Menu Bar & Browser Tab Preview</h2>
+          <div class="macos-controls">
+            <button class="pill-btn active" data-wall="wallpaper-dark">Dark Wallpaper</button>
+            <button class="pill-btn" data-wall="wallpaper-light">Light Wallpaper</button>
+            <button class="pill-btn" data-wall="wallpaper-warm">Warm Wallpaper</button>
+          </div>
+        </div>
+
+        <div class="macos-desktop wallpaper-dark" id="macosDesktop">
+          <!-- macOS Menu Bar -->
+          <div class="macos-menubar">
+            <div class="menubar-left">
+              <span></span>
+              <span class="menubar-app">Ripple</span>
+              <span>File</span>
+              <span>Edit</span>
+              <span>View</span>
+              <span>Agents</span>
+              <span>Window</span>
+            </div>
+            <div class="menubar-right">
+              <span id="menubarRippleIcon" title="Ripple Menu Bar Monochrome Icon" style="display:inline-flex;align-items:center;"></span>
+              <span>Wi-Fi</span>
+              <span>100%</span>
+              <span>Sun 3:09 PM</span>
+            </div>
+          </div>
+
+          <!-- Browser Window Tab Mock -->
+          <div class="browser-window-mock">
+            <div class="browser-tabbar">
+              <div class="traffic-lights">
+                <span class="tl tl-r"></span>
+                <span class="tl tl-y"></span>
+                <span class="tl tl-g"></span>
+              </div>
+              <div class="browser-tab active">
+                <span id="tabFaviconRipple" style="display:inline-flex;"></span>
+                <span>Ripple — New Tab</span>
+              </div>
+              <div class="browser-tab">
+                <span id="tabFaviconHelium" style="display:inline-flex;"></span>
+                <span>Helium Upstream</span>
+              </div>
+            </div>
+            <div class="browser-body-hint">
+              <span>Hover icons in the Dock below to test macOS magnification & contrast</span>
+              <span id="statusPaletteLabel" style="font-family:var(--mono);"></span>
+            </div>
+          </div>
+
+          <!-- macOS Dock -->
+          <div class="macos-dock-wrap">
+            <div class="macos-dock" id="macosDock">
+              <div class="dock-item">
+                <span class="dock-item-label">Finder</span>
+                <svg width="48" height="48" viewBox="0 0 256 256">
+                  <rect width="256" height="256" rx="60" fill="#2A7BF6"/>
+                  <path d="M128 16H196C229.137 16 240 26.8629 240 60V196C240 229.137 229.137 240 196 240H128C118 175 115 95 128 16Z" fill="#70B6FF"/>
+                  <path d="M90 88V108M166 88V108" stroke="#102542" stroke-width="14" stroke-linecap="round"/>
+                  <path d="M74 156C94 182 162 182 182 156" stroke="#102542" stroke-width="14" stroke-linecap="round" fill="none"/>
+                </svg>
+                <span class="dock-dot"></span>
+              </div>
+
+              <div class="dock-item">
+                <span class="dock-item-label">Helium</span>
+                <div id="dockHeliumIcon"></div>
+              </div>
+
+              <div class="dock-item">
+                <span class="dock-item-label">Ripple (Yours)</span>
+                <div id="dockRippleIcon"></div>
+                <span class="dock-dot"></span>
+              </div>
+
+              <div class="dock-item">
+                <span class="dock-item-label">Terminal</span>
+                <svg width="48" height="48" viewBox="0 0 256 256">
+                  <rect width="256" height="256" rx="60" fill="#1C1F26"/>
+                  <rect x="16" y="16" width="224" height="224" rx="46" stroke="#3D4454" stroke-width="6" fill="none"/>
+                  <path d="M62 88L108 122L62 156" stroke="#F8FAFC" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                  <line x1="122" y1="158" x2="176" y2="158" stroke="#F8FAFC" stroke-width="18" stroke-linecap="round"/>
+                </svg>
+                <span class="dock-dot"></span>
+              </div>
+
+              <div class="dock-item">
+                <span class="dock-item-label">Notes</span>
+                <svg width="48" height="48" viewBox="0 0 256 256">
+                  <rect width="256" height="256" rx="60" fill="#F8FAFC"/>
+                  <path d="M16 74H240V60C240 26.8629 229.137 16 196 16H60C26.8629 16 16 26.8629 16 60V74Z" fill="#F5B82E"/>
+                  <line x1="36" y1="118" x2="220" y2="118" stroke="#CBD5E1" stroke-width="8"/>
+                  <line x1="36" y1="156" x2="220" y2="156" stroke="#CBD5E1" stroke-width="8"/>
+                  <line x1="36" y1="194" x2="170" y2="194" stroke="#CBD5E1" stroke-width="8"/>
+                </svg>
+              </div>
+
+              <div class="dock-sep"></div>
+
+              <div class="dock-item">
+                <span class="dock-item-label">Trash</span>
+                <svg width="48" height="48" viewBox="0 0 256 256">
+                  <rect width="256" height="256" rx="60" fill="rgba(255,255,255,0.2)"/>
+                  <path d="M74 82H182L170 202C169 211 161 218 152 218H104C95 218 87 211 86 202L74 82Z" fill="#E2E8F0"/>
+                  <rect x="64" y="64" width="128" height="18" rx="9" fill="#F8FAFC"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const HELIUM_SVG_INNER = `<rect width="256" height="256" rx="67" fill="#3450D1"/><path d="M145.966 207.813L128 221L110.034 207.813L118.198 144.891L67.4689 183.379L47 174.5L49.4993 152.438L108.391 128L49.4993 103.562L47 81.5L67.4689 72.6214L118.198 111.109L110.034 48.1871L128 35L145.966 48.1871L137.802 111.109L188.531 72.6214L209 81.5L206.501 103.562L147.609 128L206.501 152.438L209 174.5L188.531 183.379L137.802 144.891L145.966 207.813Z" fill="#FBFCFF"/>`;
+
+    const PALETTES = [
+      { name: "Helium", bg: "#3450D1", fg: "#FBFCFF" },
+      { name: "Graphite", bg: "#181A1F", fg: "#F4F6FA" },
+      { name: "Midnight", bg: "#0C1018", fg: "#E2E8F0" },
+      { name: "Ceramic", bg: "#F5F6F8", fg: "#14171F" },
+      { name: "Slate", bg: "#273142", fg: "#F8FAFC" },
+      { name: "Indigo", bg: "#242A78", fg: "#F2F4FF" },
+      { name: "Glacier", bg: "#E7EEF8", fg: "#1D3B6C" },
+      { name: "Champagne", bg: "#141416", fg: "#E4C98C" }
+    ];
+
+    const DEFAULTS = {
+      mode: "perspective",
+      rings: 4,
+      innerRadius: 18,
+      outerRadius: 94,
+      gamma: 1.22,
+      strokeWidth: 14,
+      damping: 0.62,
+      tilt: 38,
+      crescent: 0.56,
+      gapAngle: 0,
+      harmonic: 3,
+      squircleRx: 67,
+      bgColor: "#3450D1",
+      fgColor: "#FBFCFF",
+      useGradient: false,
+      phase: 0
+    };
+
+    let state = { ...DEFAULTS };
+    let animId = null;
+
+    function fmt(n) {
+      return Number(n).toFixed(2).replace(/\.?0+$/, "");
+    }
+
+    function darkenHex(hex, factor = 0.72) {
+      const clean = hex.replace("#", "");
+      const r = Math.round(parseInt(clean.slice(0, 2), 16) * factor);
+      const g = Math.round(parseInt(clean.slice(2, 4), 16) * factor);
+      const b = Math.round(parseInt(clean.slice(4, 6), 16) * factor);
+      return `#${[r, g, b].map(v => Math.max(0, Math.min(255, v)).toString(16).padStart(2, "0")).join("")}`;
+    }
+
+    // Compute radii R_i = R0 + (Rmax - R0) * ((i + phase) / (N - 1))^gamma
+    function getRadii(n, r0, rMax, gamma, phase) {
+      const radii = [];
+      for (let i = 0; i < n; i++) {
+        const u = n === 1 ? 0 : (i + phase) / (n - 1);
+        const wrapped = phase > 0 ? (u % 1.0) : u;
+        const r = r0 + (rMax - r0) * Math.pow(Math.max(0, wrapped), gamma);
+        radii.push({ r, norm: Math.max(0, Math.min(1, wrapped)) });
+      }
+      return radii.sort((a, b) => a.r - b.r);
+    }
+
+    // Build closed variable-thickness elliptical/polar ribbon path
+    function buildRibbonPath(pointsOuter, pointsInner) {
+      if (pointsOuter.length < 3) return "";
+      let d = `M ${fmt(pointsOuter[0].x)} ${fmt(pointsOuter[0].y)}`;
+      for (let i = 1; i < pointsOuter.length; i++) {
+        d += ` L ${fmt(pointsOuter[i].x)} ${fmt(pointsOuter[i].y)}`;
+      }
+      d += " Z";
+      d += ` M ${fmt(pointsInner[pointsInner.length - 1].x)} ${fmt(pointsInner[pointsInner.length - 1].y)}`;
+      for (let i = pointsInner.length - 2; i >= 0; i--) {
+        d += ` L ${fmt(pointsInner[i].x)} ${fmt(pointsInner[i].y)}`;
+      }
+      d += " Z";
+      return d;
+    }
+
+    // Build open arc ribbon with rounded-like taper when gapAngle > 0
+    function buildArcRibbon(rx, ry, baseW, crescent, gapDeg, steps = 96, polarMod = null) {
+      const cx = 128, cy = 128;
+      const gapRad = (gapDeg * Math.PI) / 180;
+      const start = -Math.PI / 2 + gapRad / 2;
+      const end = Math.PI * 1.5 - gapRad / 2;
+      const outer = [];
+      const inner = [];
+
+      for (let s = 0; s <= steps; s++) {
+        const frac = s / steps;
+        const t = start + frac * (end - start);
+        const mod = polarMod ? polarMod(t) : 0;
+        const rxEff = rx + mod;
+        const ryEff = ry + mod * (ry / Math.max(1, rx));
+
+        const x = cx + rxEff * Math.cos(t);
+        const y = cy + ryEff * Math.sin(t);
+
+        // Normal to ellipse (rxEff cos t, ryEff sin t)
+        const nxRaw = ryEff * Math.cos(t);
+        const nyRaw = rxEff * Math.sin(t);
+        const len = Math.hypot(nxRaw, nyRaw) || 1;
+        const nx = nxRaw / len;
+        const ny = nyRaw / len;
+
+        // Taper near gap ends if gap > 0
+        const endTaper = gapDeg > 0 ? Math.sin(Math.PI * frac) : 1;
+        const crestFactor = 1 + crescent * Math.sin(t);
+        const halfW = Math.max(0.6, (baseW * 0.5) * crestFactor * Math.pow(endTaper, 0.35));
+
+        outer.push({ x: x + nx * halfW, y: y + ny * halfW });
+        inner.push({ x: x - nx * halfW, y: y - ny * halfW });
+      }
+
+      if (gapDeg === 0) {
+        return buildRibbonPath(outer, inner);
+      }
+
+      let d = `M ${fmt(outer[0].x)} ${fmt(outer[0].y)}`;
+      for (let i = 1; i < outer.length; i++) {
+        d += ` L ${fmt(outer[i].x)} ${fmt(outer[i].y)}`;
+      }
+      for (let i = inner.length - 1; i >= 0; i--) {
+        d += ` L ${fmt(inner[i].x)} ${fmt(inner[i].y)}`;
+      }
+      d += " Z";
+      return d;
+    }
+
+    function generateLogoPaths(s) {
+      const paths = [];
+      const tiltRad = (s.tilt * Math.PI) / 180;
+      const cosTilt = Math.cos(tiltRad);
+      const sinTilt = Math.sin(tiltRad);
+
+      if (s.mode === "wavefront") {
+        // 3D damped cosine elevation z(r) = A * exp(-alpha * u) * cos(k * u - phi)
+        const N = s.rings;
+        const k = s.harmonic * Math.PI;
+        for (let i = 0; i < N; i++) {
+          const u = N === 1 ? 0 : i / (N - 1);
+          const r = s.innerRadius + (s.outerRadius - s.innerRadius) * Math.pow(u, s.gamma);
+          const z = 18 * Math.exp(-s.damping * u) * Math.cos(k * u - s.phase * Math.PI * 2);
+          const w = Math.max(2.2, s.strokeWidth * Math.exp(-s.damping * u * 0.85));
+          const ry = r * cosTilt;
+          const cyShift = -z * sinTilt;
+
+          // Build ellipse shifted by cyShift
+          const d = buildArcRibbon(r, Math.max(4, ry), w, s.crescent, s.gapAngle, 96)
+            .replace(/([ML]) ([\d.-]+) ([\d.-]+)/g, (_, cmd, x, y) => `${cmd} ${x} ${fmt(parseFloat(y) + cyShift)}`);
+          paths.push({ d, opacity: 1 });
+        }
+        return paths;
+      }
+
+      const radii = getRadii(s.rings, s.innerRadius, s.outerRadius, s.gamma, s.phase);
+      const effectiveTilt = s.mode === "damped" ? 1 : cosTilt;
+
+      radii.forEach(({ r, norm }, idx) => {
+        const w = Math.max(2.0, s.strokeWidth * Math.exp(-s.damping * norm));
+        const ry = Math.max(4, r * effectiveTilt);
+        const crescent = s.mode === "damped" ? s.crescent * 0.25 : s.crescent;
+
+        let polarMod = null;
+        if (s.mode === "harmonic") {
+          const amp = (4.5 * Math.exp(-s.damping * norm * 0.7));
+          const m = s.harmonic;
+          const phi = idx * 0.7 + s.phase * Math.PI * 2;
+          polarMod = (t) => amp * Math.cos(m * t + phi);
+        }
+
+        const d = buildArcRibbon(r, ry, w, crescent, s.gapAngle, 96, polarMod);
+        const opacity = s.phase > 0 ? Math.sin(Math.PI * Math.min(0.99, Math.max(0.05, norm))) * 0.9 + 0.1 : 1;
+        paths.push({ d, opacity: Math.min(1, opacity) });
+      });
+
+      return paths;
+    }
+
+    function buildRippleSvg(size, monochrome = false) {
+      const fg = monochrome ? "currentColor" : state.fgColor;
+      const paths = generateLogoPaths(state);
+
+      let defs = "";
+      let bgFill = state.bgColor;
+      if (!monochrome && state.useGradient) {
+        const darkEnd = darkenHex(state.bgColor, 0.65);
+        defs = `<defs><linearGradient id="rbg" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="${state.bgColor}"/><stop offset="100%" stop-color="${darkEnd}"/></linearGradient></defs>`;
+        bgFill = "url(#rbg)";
+      }
+
+      const bgRect = monochrome ? "" : `<rect width="256" height="256" rx="${state.squircleRx}" fill="${bgFill}"/>`;
+      const pathEls = paths.map(p =>
+        `<path d="${p.d}" fill="${fg}" fill-rule="evenodd"${p.opacity < 0.99 ? ` opacity="${fmt(p.opacity)}"` : ""}/>`
+      ).join("");
+
+      return `<svg width="${size}" height="${size}" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">${defs}${bgRect}${pathEls}</svg>`;
+    }
+
+    function buildHeliumSvg(size) {
+      return `<svg width="${size}" height="${size}" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">${HELIUM_SVG_INNER}</svg>`;
+    }
+
+    function updateFormulaBox() {
+      const m = state.mode;
+      let eq = "";
+      if (m === "perspective") {
+        eq = `Rᵢ = ${state.innerRadius} + (${state.outerRadius} - ${state.innerRadius})·(i/(N-1))^${fmt(state.gamma)}\n` +
+             `r_y,i = Rᵢ · cos(${state.tilt}°)   [tilted water plane]\n` +
+             `wᵢ(t) = ${state.strokeWidth}·e^(-${fmt(state.damping)}·u) · (1 + ${fmt(state.crescent)}·sin(t))`;
+      } else if (m === "damped") {
+        eq = `Rᵢ = ${state.innerRadius} + (${state.outerRadius} - ${state.innerRadius})·(i/(N-1))^${fmt(state.gamma)}\n` +
+             `wᵢ = ${state.strokeWidth} · e^(-${fmt(state.damping)}·u)   [top-down damped wave]`;
+      } else if (m === "harmonic") {
+        eq = `rᵢ(t) = Rᵢ + aᵢ·cos(${state.harmonic}·t + φᵢ)\n` +
+             `r_y,i = rᵢ(t) · cos(${state.tilt}°),   wᵢ = ${state.strokeWidth}·e^(-${fmt(state.damping)}·u)`;
+      } else {
+        eq = `z(r) = 18 · e^(-${fmt(state.damping)}·u) · cos(${state.harmonic}π·u - φ)\n` +
+             `Y(r,t) = 128 + r·sin(t)·cos(${state.tilt}°) - z(r)·sin(${state.tilt}°)`;
+      }
+      document.getElementById("formulaBox").textContent = eq;
+    }
+
+    function render() {
+      const heroSvg = buildRippleSvg(230);
+      document.getElementById("heroSvgWrap").innerHTML = heroSvg;
+
+      // Comparison grid at 64, 32, 24, 16
+      const sizes = [64, 32, 24, 16];
+      document.getElementById("compareGrid").innerHTML = sizes.map(sz => `
+        <div class="compare-col">
+          <div class="compare-pair">
+            ${buildRippleSvg(sz)}
+            ${buildHeliumSvg(sz)}
+          </div>
+          <span>${sz}px</span>
+        </div>
+      `).join("");
+
+      // macOS previews
+      document.getElementById("dockRippleIcon").innerHTML = buildRippleSvg(48);
+      document.getElementById("dockHeliumIcon").innerHTML = buildHeliumSvg(48);
+      document.getElementById("tabFaviconRipple").innerHTML = buildRippleSvg(16);
+      document.getElementById("tabFaviconHelium").innerHTML = buildHeliumSvg(16);
+      document.getElementById("menubarRippleIcon").innerHTML = buildRippleSvg(16, true);
+      document.getElementById("statusPaletteLabel").textContent = `${state.bgColor} / ${state.fgColor}`;
+
+      // Raw SVG output (256x256)
+      const exportSvg = buildRippleSvg(256);
+      document.getElementById("svgCodeBox").textContent = exportSvg;
+
+      updateFormulaBox();
+    }
+
+    // Bind sliders
+    const sliderMap = [
+      ["rings", "valRings", v => v],
+      ["innerRadius", "valInner", v => v],
+      ["outerRadius", "valOuter", v => v],
+      ["gamma", "valGamma", v => fmt(v)],
+      ["strokeWidth", "valStroke", v => fmt(v)],
+      ["damping", "valDamp", v => fmt(v)],
+      ["tilt", "valTilt", v => `${v}°`],
+      ["crescent", "valCrescent", v => fmt(v)],
+      ["gapAngle", "valGap", v => `${v}°`],
+      ["harmonic", "valHarmonic", v => v],
+      ["squircleRx", "valRx", v => v]
+    ];
+
+    sliderMap.forEach(([id, labelId, formatter]) => {
+      const el = document.getElementById(id);
+      el.addEventListener("input", () => {
+        state[id] = parseFloat(el.value);
+        document.getElementById(labelId).textContent = formatter(state[id]);
+        render();
+      });
+    });
+
+    // Mode buttons
+    document.querySelectorAll(".mode-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.mode = btn.dataset.mode;
+        render();
+      });
+    });
+
+    // Palettes
+    const paletteGrid = document.getElementById("paletteGrid");
+    PALETTES.forEach((p, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "swatch-btn" + (idx === 0 ? " active" : "");
+      btn.innerHTML = `<span class="swatch-dot" style="background:${p.bg}"><span class="swatch-dot-inner" style="background:${p.fg}"></span></span><span>${p.name.split(" ")[0]}</span>`;
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".swatch-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.bgColor = p.bg;
+        state.fgColor = p.fg;
+        document.getElementById("bgColor").value = p.bg;
+        document.getElementById("fgColor").value = p.fg;
+        render();
+      });
+      paletteGrid.appendChild(btn);
+    });
+
+    document.getElementById("bgColor").addEventListener("input", e => {
+      state.bgColor = e.target.value;
+      render();
+    });
+    document.getElementById("fgColor").addEventListener("input", e => {
+      state.fgColor = e.target.value;
+      render();
+    });
+    document.getElementById("useGradient").addEventListener("change", e => {
+      state.useGradient = e.target.checked;
+      render();
+    });
+
+    // Wallpaper switcher
+    document.querySelectorAll("[data-wall]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-wall]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const desk = document.getElementById("macosDesktop");
+        desk.className = "macos-desktop " + btn.dataset.wall;
+      });
+    });
+
+    // Animate drop wave
+    const animBtn = document.getElementById("animateBtn");
+    animBtn.addEventListener("click", () => {
+      if (animId) {
+        cancelAnimationFrame(animId);
+        animId = null;
+        state.phase = 0;
+        animBtn.textContent = "▶ Animate Drop Wave";
+        animBtn.classList.remove("active");
+        render();
+        return;
+      }
+      animBtn.textContent = "⏸ Pause Wave";
+      animBtn.classList.add("active");
+      const tick = () => {
+        state.phase = (state.phase + 0.008) % 1;
+        render();
+        animId = requestAnimationFrame(tick);
+      };
+      animId = requestAnimationFrame(tick);
+    });
+
+    // Reset
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (animId) {
+        cancelAnimationFrame(animId);
+        animId = null;
+        animBtn.textContent = "▶ Animate Drop Wave";
+        animBtn.classList.remove("active");
+      }
+      state = { ...DEFAULTS };
+      sliderMap.forEach(([id, labelId, formatter]) => {
+        document.getElementById(id).value = state[id];
+        document.getElementById(labelId).textContent = formatter(state[id]);
+      });
+      document.getElementById("bgColor").value = state.bgColor;
+      document.getElementById("fgColor").value = state.fgColor;
+      document.getElementById("useGradient").checked = state.useGradient;
+      document.querySelectorAll(".mode-btn").forEach(b => b.classList.toggle("active", b.dataset.mode === state.mode));
+      render();
+    });
+
+    // Copy & Download
+    document.getElementById("copySvgBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("copySvgBtn");
+      await navigator.clipboard.writeText(buildRippleSvg(256));
+      btn.textContent = "Copied!";
+      setTimeout(() => (btn.textContent = "Copy SVG"), 1400);
+    });
+
+    document.getElementById("downloadSvgBtn").addEventListener("click", () => {
+      const blob = new Blob([buildRippleSvg(256)], { type: "image/svg+xml" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "ripple_logo.svg";
+      a.click();
+    });
+
+    document.getElementById("downloadPngBtn").addEventListener("click", () => {
+      const svgStr = buildRippleSvg(1024);
+      const img = new Image();
+      const blob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        canvas.width = 1024;
+        canvas.height = 1024;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, 1024, 1024);
+        URL.revokeObjectURL(url);
+        const a = document.createElement("a");
+        a.href = canvas.toDataURL("image/png");
+        a.download = "ripple_logo_1024.png";
+        a.click();
+      };
+      img.src = url;
+    });
+
+    render();
+  </script>
+</body>
+</html>

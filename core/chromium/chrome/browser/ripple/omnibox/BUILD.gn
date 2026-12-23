@@ -1,0 +1,51 @@
+# Copyright 2026 The Ripple Browser Authors
+# You can use, redistribute, and/or modify this source code under
+# the terms of the GPL-3.0 license that can be found in the LICENSE file.
+
+# The content blocker (uBlock Origin) as an integrated address bar icon,
+# like Brave Shields.
+
+source_set("features") {
+  sources = [
+    "ripple_omnibox_features.cc",
+    "ripple_omnibox_features.h",
+  ]
+  deps = [ "//base" ]
+}
+
+source_set("omnibox") {
+  sources = [
+    "ripple_adblock_button.cc",
+    "ripple_adblock_button.h",
+    "ripple_ublock_icon.cc",
+    "ripple_ublock_icon.h",
+  ]
+
+  public_deps = [ ":features" ]
+
+  deps = [
+    "//base",
+    "//cc/paint",
+    "//chrome/browser/extensions",
+    "//chrome/browser/profiles:profile",
+    "//chrome/browser/ui:layout_constants",
+    "//chrome/browser/ui/browser_window",
+    "//chrome/browser/ui/color:color_headers",
+    "//chrome/browser/ui/extensions:extension_popup_types",
+    "//chrome/browser/ui/omnibox",
+    "//chrome/browser/ui/tabs:tab_strip",
+    "//chrome/browser/ui/tabs:tab_strip_model_observer",
+    "//chrome/browser/ui/views/extensions:extension_popup",
+    "//components/ripple_services",
+    "//components/sessions",
+    "//content/public/browser",
+    "//extensions/browser",
+    "//extensions/common",
+    "//ui/base",
+    "//ui/base/metadata",
+    "//ui/color",
+    "//ui/gfx",
+    "//ui/gfx/geometry",
+    "//ui/views",
+  ]
+}

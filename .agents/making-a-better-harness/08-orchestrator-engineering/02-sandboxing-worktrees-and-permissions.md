@@ -11,7 +11,7 @@ Because Ripple Browser runs **locally** with access to both the user's filesyste
    - Shadow-Git checkpoints capture pre-turn state for instant 1-click rollback.
 2. **Process & Command Sandboxing:**
    - Leverage each provider's native sandbox (`claude` permissions, `codex` sandbox, `google-antigravity` `LocalAgentConfig` read-only default) and optionally wrap untrusted REPL/bash helpers on macOS with `sandbox-exec` (Seatbelt profile allowing reads in repo + writes only in worktree + `~/.ripple/artifacts/`).
-3. **Browser Session Isolation (Helium Containers + Incognito):**
+3. **Browser Session Isolation (Ripple Containers + Incognito):**
    - **Trusted Work Container:** Signed-in GitHub, Linear, Datadog, localhost.
    - **Untrusted Research Container / Incognito:** Ephemeral `StoragePartition` with **Vault disabled**, blocking access to personal cookies or banking/shopping accounts during open-web scraping.
 

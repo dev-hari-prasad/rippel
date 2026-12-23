@@ -9,9 +9,9 @@ Security Critical: yes
 
 Description:
 Brave's Containers feature, vendored into //brave with
-devutils/import_brave.py from helium-chromium.
+devutils/import_brave.py from ripple-chromium.
 
 Local Modifications:
-Adapted to build in Helium. To see the changes against Revision, run this in
-helium-chromium with a brave-core checkout that has that commit:
+Adapted to build in Ripple. To see the changes against Revision, run this in
+ripple-chromium with a brave-core checkout that has that commit:
 python3 devutils/import_brave.py --brave-core <checkout> --diff

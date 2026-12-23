@@ -1,0 +1,33 @@
+--- a/chrome/browser/ui/ui_features.cc
++++ b/chrome/browser/ui/ui_features.cc
+@@ -28,6 +28,8 @@ BASE_FEATURE(kUseActionsForBrowserComman
+ 
+ BASE_FEATURE(kRippleNativeFrameMaterials, base::FEATURE_DISABLED_BY_DEFAULT);
+ 
++BASE_FEATURE(kRippleHidePageActions, base::FEATURE_DISABLED_BY_DEFAULT);
++
+ bool RippleNativeFrameAvailable() {
+ #if BUILDFLAG(IS_MAC)
+   return base::FeatureList::IsEnabled(kRippleNativeFrameMaterials);
+--- a/chrome/browser/ui/ui_features.h
++++ b/chrome/browser/ui/ui_features.h
+@@ -27,6 +27,8 @@ bool ShouldUseActionsForBrowserCommands(
+ BASE_DECLARE_FEATURE(kRippleNativeFrameMaterials);
+ bool RippleNativeFrameAvailable();
+ 
++BASE_DECLARE_FEATURE(kRippleHidePageActions);
++
+ BASE_DECLARE_FEATURE(kAllowEyeDropperWGCScreenCapture);
+ 
+ BASE_DECLARE_FEATURE(kBrowserWindowListenerObservation);
+--- a/chrome/browser/ui/views/location_bar/location_bar_view.cc
++++ b/chrome/browser/ui/views/location_bar/location_bar_view.cc
+@@ -563,6 +563,8 @@ void LocationBarView::Init() {
+       AddChildView(std::make_unique<page_actions::PageActionContainerView>(
+           page_action_items, page_actions::PageActionPropertiesProvider(),
+           page_action_params));
++  page_action_container_->SetVisible(
++      !base::FeatureList::IsEnabled(features::kRippleHidePageActions));
+   if (base::FeatureList::IsEnabled(
+           omnibox::kComposeboxPersistentAimButtonOmnibox)) {
+     if (auto* ai_mode_page_action_view =

@@ -10,7 +10,7 @@ class PrefRegistrySimple;
 namespace browser_shortcuts::prefs {
 
 inline constexpr char kCustomAccelerators[] =
-    "helium.browser.custom_accelerators";
+    "ripple.browser.custom_accelerators";
 
 void RegisterProfilePrefs(PrefRegistrySimple* registry);
 

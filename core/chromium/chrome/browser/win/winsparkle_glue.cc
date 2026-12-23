@@ -49,8 +49,8 @@
 #include "chrome/install_static/install_util.h"
 #include "chrome/installer/util/helper.h"
 #include "chrome/installer/util/util_constants.h"
-#include "components/helium_services/helium_services_helpers.h"
-#include "components/helium_services/pref_names.h"
+#include "components/ripple_services/ripple_services_helpers.h"
+#include "components/ripple_services/pref_names.h"
 #include "components/prefs/pref_change_registrar.h"
 #include "components/prefs/pref_service.h"
 #include "content/public/browser/browser_task_traits.h"
@@ -60,7 +60,7 @@
 #include "ui/base/l10n/l10n_util.h"
 #include "url/gurl.h"
 
-namespace helium {
+namespace ripple {
 
 namespace {
 
@@ -75,7 +75,7 @@ bool IsSupportedInstallation() {
          base::PathService::Get(base::DIR_MODULE, &module_dir) &&
          installer::CanUpdateInstallation(
              exe, module_dir,
-             base::Version(version_info::GetHeliumVersionNumber()),
+             base::Version(version_info::GetRippleVersionNumber()),
              install_static::IsSystemInstall());
 }
 
@@ -272,7 +272,7 @@ void RegisterWinSparkleCallbacks() {
 }
 
 void ApplyAppcastUrl(PrefService* prefs) {
-  const GURL feed = helium::GetBrowserUpdateURL(*prefs);
+  const GURL feed = ripple::GetBrowserUpdateURL(*prefs);
   if (feed.is_valid()) {
     win_sparkle_set_appcast_url(feed.spec().c_str());
   }
@@ -395,7 +395,7 @@ class WinSparkleController : public ProfileObserver,
   }
 
   static bool ProfileCanUpdate(Profile* profile) {
-    return profile && helium::ShouldAccessUpdateService(*profile->GetPrefs());
+    return profile && ripple::ShouldAccessUpdateService(*profile->GetPrefs());
   }
 
   // Adopts a profile to drive updates if none is active. No-op if one
@@ -438,8 +438,8 @@ class WinSparkleController : public ProfileObserver,
     profile_ = profile;
     profile_observation_.Observe(profile);
     registrar_.Init(profile->GetPrefs());
-    helium::ConfigurePrefChangeRegistrarFor(
-        prefs::kHeliumUpdateFetchingEnabled, registrar_,
+    ripple::ConfigurePrefChangeRegistrarFor(
+        prefs::kRippleUpdateFetchingEnabled, registrar_,
         base::BindRepeating(&WinSparkleController::ApplyUpdaterState,
                             base::Unretained(this)));
     ApplyUpdaterState();
@@ -459,7 +459,7 @@ class WinSparkleController : public ProfileObserver,
       return;
     }
     PrefService* prefs = profile_->GetPrefs();
-    const bool consented = helium::ShouldAccessUpdateService(*prefs);
+    const bool consented = ripple::ShouldAccessUpdateService(*prefs);
 
     if (!initialized_) {
       if (!consented) {
@@ -476,8 +476,8 @@ class WinSparkleController : public ProfileObserver,
       }
 
       const std::wstring version =
-          base::UTF8ToWide(std::string(version_info::GetHeliumVersionNumber()));
-      win_sparkle_set_app_details(L"Helium", L"Helium", version.c_str());
+          base::UTF8ToWide(std::string(version_info::GetRippleVersionNumber()));
+      win_sparkle_set_app_details(L"Ripple", L"Ripple", version.c_str());
       win_sparkle_set_eddsa_public_key(BUILDFLAG(WINSPARKLE_ED_KEY));
       RegisterWinSparkleCallbacks();
       win_sparkle_set_update_check_interval(
@@ -530,7 +530,7 @@ class VersionUpdaterWinSparkle : public VersionUpdater {
     status_callback_ = std::move(status_callback);
 
     if (!profile_ ||
-        !helium::ShouldAccessUpdateService(*profile_->GetPrefs())) {
+        !ripple::ShouldAccessUpdateService(*profile_->GetPrefs())) {
       RunStatus(DISABLED);
       return;
     }
@@ -588,7 +588,7 @@ class VersionUpdaterWinSparkle : public VersionUpdater {
 
 bool WinSparkleEnabled(PrefService* prefs) {
   return WinSparkleController::GetInstance().IsSupported() && prefs &&
-         helium::ShouldAccessUpdateService(*prefs);
+         ripple::ShouldAccessUpdateService(*prefs);
 }
 
 void InitializeWinSparkle(Profile* profile) {
@@ -619,7 +619,7 @@ bool MaybeElevateSystemUpdateOnRelaunch() {
     return false;
   }
   const base::FilePath helper =
-      module_dir.Append(FILE_PATH_LITERAL("helium_update_helper.exe"));
+      module_dir.Append(FILE_PATH_LITERAL("ripple_update_helper.exe"));
 
   const std::wstring params = L"--payload=\"" + PendingSystemPayload() +
                               L"\" --signature=\"" + PendingSystemSignature() +
@@ -640,7 +640,7 @@ bool MaybeElevateSystemUpdateOnRelaunch() {
   return true;
 }
 
-}  // namespace helium
+}  // namespace ripple
 
 std::unique_ptr<VersionUpdater> VersionUpdater::Create(
     content::WebContents* web_contents) {
@@ -648,5 +648,5 @@ std::unique_ptr<VersionUpdater> VersionUpdater::Create(
                          ? Profile::FromBrowserContext(
                                web_contents->GetBrowserContext())
                          : nullptr;
-  return std::make_unique<helium::VersionUpdaterWinSparkle>(profile);
+  return std::make_unique<ripple::VersionUpdaterWinSparkle>(profile);
 }

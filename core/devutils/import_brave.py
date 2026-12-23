@@ -5,7 +5,7 @@
 """
 Vendors files from brave-core into chromium/brave.
 
-Updating to a new revision does a three-way merge per file, so Helium's
+Updating to a new revision does a three-way merge per file, so Ripple's
 changes are kept. Conflicts are left in the files as merge markers.
 """
 
@@ -22,7 +22,7 @@ _PREFIX = 'brave'
 _README = _SOURCES / 'third_party' / 'brave' / 'README.chromium'
 _REV_LINE = re.compile(r'^Revision: ([0-9a-f]{40})$', re.MULTILINE)
 # Conflict markers that _merge leaves in a file
-_MARKERS = (b'<<<<<<< helium', b'>>>>>>> brave-core')
+_MARKERS = (b'<<<<<<< ripple', b'>>>>>>> brave-core')
 
 # Tests need brave's test harness.
 _SKIPPED = re.compile(r'(^|/)(test|android|ios)/|_(unit|browser)?tests?\.|'
@@ -77,7 +77,7 @@ def _merge(ours, base, theirs):
     with tempfile.TemporaryDirectory() as tmp:
         names = []
         # The file names end up in the conflict markers, see _MARKERS
-        for name, content in (('helium', ours), ('base', base), ('brave-core', theirs)):
+        for name, content in (('ripple', ours), ('base', base), ('brave-core', theirs)):
             Path(tmp, name).write_bytes(content)
             names.append(name)
         result = subprocess.run(['git', 'merge-file', '-p', *names],
@@ -101,7 +101,7 @@ def _check_resolved(root, paths):
 
 
 def _print_diff(root, vendored, local):
-    """Prints Helium's changes to the vendored files"""
+    """Prints Ripple's changes to the vendored files"""
     for path, base in sorted(vendored.items()):
         base = base.decode()
         ours = (root / path).read_bytes().decode()
@@ -109,7 +109,7 @@ def _print_diff(root, vendored, local):
             difflib.unified_diff(base.splitlines(keepends=True), ours.splitlines(keepends=True),
                                  f'a/{_PREFIX}/{path}', f'b/{_PREFIX}/{path}'))
     for path in sorted(local - set(vendored)):
-        print(f'Only in Helium: {_PREFIX}/{path}', file=sys.stderr)
+        print(f'Only in Ripple: {_PREFIX}/{path}', file=sys.stderr)
 
 
 def _new_paths(brave_core, rev, paths, vendored, local):
@@ -157,12 +157,12 @@ def main():
     parser.add_argument('--rev', help='brave-core commit (default: the one in README.chromium)')
     parser.add_argument('--diff',
                         action='store_true',
-                        help="print Helium's changes to the vendored files and exit")
+                        help="print Ripple's changes to the vendored files and exit")
     parser.add_argument('-t',
                         '--tree',
                         type=Path,
                         default=Path(__file__).resolve().parent.parent,
-                        help='root of the helium-chromium tree. Default: %(default)s')
+                        help='root of the ripple-chromium tree. Default: %(default)s')
     parser.add_argument('paths', nargs='*', help='brave-core files or directories to add')
     args = parser.parse_args()
 

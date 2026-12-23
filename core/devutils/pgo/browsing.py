@@ -113,6 +113,6 @@ def page_config(only=None):
     for name, (url, actions) in SITES.items():
         if only is None or name in only:
             # crossbench swaps a page named like one of its own for that one
-            pages[f'helium-{name}'] = [get(url), *actions]
+            pages[f'ripple-{name}'] = [get(url), *actions]
 
     return {'pages': pages}

@@ -10,10 +10,19 @@ fi
 
 source "$_root_dir/env.sh"
 
-helium_resources() {
+ripple_resources() {
   python3 "$_main_repo/utils/generate_resources.py" "$_main_repo/resources/generate_resources.txt" "$_main_repo/resources"
   python3 "$_main_repo/utils/replace_resources.py" "$_root_dir/resources/platform_resources.txt" "$_root_dir/resources" "$_src_dir"
-  python3 "$_main_repo/utils/replace_resources.py" "$_main_repo/resources/helium_resources.txt" "$_main_repo/resources" "$_src_dir"
+  python3 "$_main_repo/utils/replace_resources.py" "$_main_repo/resources/ripple_resources.txt" "$_main_repo/resources" "$_src_dir"
+}
+
+ripple_ublock_switch() {
+  local css="$_src_dir/third_party/ublock/css/popup-fenix.css"
+  local patch="$_main_repo/ripple/ublock-switch.css"
+  if [ -f "$css" ] && [ -f "$patch" ] && ! grep -q "AdGuard-style pill toggle" "$css"; then
+    printf '\n' >> "$css"
+    cat "$patch" >> "$css"
+  fi
 }
 
 fetch_sources() {
@@ -55,14 +64,15 @@ prepare_sources() {
   python3 "$_main_repo/utils/domain_substitution.py" apply -r "$_main_repo/domain_regex.list" -f "$_main_repo/domain_substitution.list" "$_src_dir"
   python3 "$_main_repo/utils/name_substitution.py" --sub -t "$_src_dir"
   python3 "$_main_repo/utils/i18n_apply.py" -t "$_src_dir"
-  python3 "$_main_repo/utils/helium_version.py" \
+  python3 "$_main_repo/utils/ripple_version.py" \
     --tree "$_main_repo" --platform-tree "$_root_dir" --chromium-tree "$_src_dir"
 
-  helium_resources
+  ripple_resources
+  ripple_ublock_switch
 }
 
 fetch_pgo_profile() {
-  local arch="$1" profile="$_src_dir/chrome/build/pgo_profiles/helium.profdata"
+  local arch="$1" profile="$_src_dir/chrome/build/pgo_profiles/ripple.profdata"
 
   rm -f "$profile"
   python3 "$_main_repo/utils/pgo_profile.py" --id "macos-$arch" -o "$profile" && [ -f "$profile" ]
@@ -88,7 +98,7 @@ write_gn_args() {
       printf 'sparkle_ed_key="%s"\n' "$PROD_MACOS_SPARKLE_ED_PUB_KEY" >> "$args"
     fi
   else
-    if { [ "$mode" = dev ] || [ -n "${HELIUM_PGO_INSTRUMENT:-}" ]; } && [ -n "${SISO_REAPI_ADDRESS:-}" ]; then
+    if { [ "$mode" = dev ] || [ -n "${RIPPLE_PGO_INSTRUMENT:-}" ]; } && [ -n "${SISO_REAPI_ADDRESS:-}" ]; then
       echo 'use_remoteexec = true' >> "$args"
     elif command -v sccache >/dev/null 2>&1; then
       echo 'cc_wrapper="sccache"' >> "$args"
@@ -107,10 +117,10 @@ write_gn_args() {
     fi
   fi
 
-  if [ -n "${HELIUM_PGO_INSTRUMENT:-}" ]; then
+  if [ -n "${RIPPLE_PGO_INSTRUMENT:-}" ]; then
     cat "$_main_repo/devutils/pgo/instrument.gn" >> "$args"
   elif [ "$mode" != dev ] && fetch_pgo_profile "$arch"; then
-    echo 'pgo_data_path = "//chrome/build/pgo_profiles/helium.profdata"' >> "$args"
+    echo 'pgo_data_path = "//chrome/build/pgo_profiles/ripple.profdata"' >> "$args"
   fi
 }
 
@@ -139,12 +149,12 @@ configure_build() {
   gn_gen
 }
 
-helium_build() {
+ripple_build() {
   cd "$_src_dir"
   local SISO_PATH="${SISO_PATH:-$_siso_path}"
   export SISO_PATH
   local -a command=(python3 "$_depot_tools_dir/autoninja.py" -C "$_out_dir" chrome chromedriver)
-  if [ "${_helium_exec_build:-}" = true ]; then
+  if [ "${_ripple_exec_build:-}" = true ]; then
     exec "${command[@]}" "$@"
   fi
   "${command[@]}" "$@"
@@ -156,6 +166,6 @@ if [ "${BASH_SOURCE[0]:-}" = "$0" ]; then
     exit 2
   fi
   shift
-  _helium_exec_build=true
-  helium_build "$@"
+  _ripple_exec_build=true
+  ripple_build "$@"
 fi

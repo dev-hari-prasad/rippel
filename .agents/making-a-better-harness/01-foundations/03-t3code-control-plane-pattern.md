@@ -17,9 +17,9 @@ T3 Code separates three responsibilities that monolithic AI browsers dangerously
 
 ## 2. Git Worktree Isolation for Parallel Agents
 
-When a user runs 3 agents concurrently in Ripple Browser (e.g., Codex fixing a backend bug, Claude Code debugging CSS in a live Helium tab, OpenCode writing tests):
+When a user runs 3 agents concurrently in Ripple Browser (e.g., Codex fixing a backend bug, Claude Code debugging CSS in a live Ripple tab, OpenCode writing tests):
 - Each thread is bound to an isolated **`git worktree`** + branch (e.g., `.ripple/worktrees/<thread-id>`).
-- Agents can edit files, run dev servers on separate ports, and verify different tabs in separate **Helium Containers** without stepping on each other's working tree.
+- Agents can edit files, run dev servers on separate ports, and verify different tabs in separate **Ripple Containers** without stepping on each other's working tree.
 - Each turn produces an inspectable **turn-level diff checkpoint** so the user can review or roll back a single turn.
 
 ---
@@ -28,7 +28,7 @@ When a user runs 3 agents concurrently in Ripple Browser (e.g., Codex fixing a b
 
 Running `orchestrator/` as a standalone local daemon (WebSocket + HTTP/RPC):
 - Allows **Ripple Browser** (`agent-ui/` side panel), a **terminal CLI** (`ripple exec` / `ripple repl`), and optional mobile/secondary windows to attach to the same live session state.
-- **Crucial for Helium (GPL-3.0):** Keeping `orchestrator/` as a separate process communicating over WebSocket/CDP/MCP cleanly separates the GPL-3.0 Chromium shell (`core/` + `platforms/macos/`) from your external orchestrator and provider SDKs.
+- **Crucial for Ripple (GPL-3.0):** Keeping `orchestrator/` as a separate process communicating over WebSocket/CDP/MCP cleanly separates the GPL-3.0 Chromium shell (`core/` + `platforms/macos/`) from your external orchestrator and provider SDKs.
 
 ---
 

@@ -1,0 +1,248 @@
+<section id="ch08" class="chapter">
+  <header class="chapter-header">
+    <div class="chapter-label">Chapter 08</div>
+    <h1 class="chapter-title">Compilers, PGO, ThinLTO, and Orderfiles</h1>
+    <p class="chapter-lead">
+      Two browsers compiled from the exact same 35 million lines of C++ can perform 20% differently on the same MacBook. The difference is not the source code—it is how Clang and LLD arrange instructions in memory.
+    </p>
+  </header>
+
+  <p>
+    Most application developers treat the compiler as a black box: you pass <code>-O2</code> or <code>--release</code>, and you assume the toolchain gives you the fastest possible binary. In a codebase the size of Chromium, that assumption leaves 15 to 25% of performance on the table.
+  </p>
+
+  <p>
+    When a binary weighs 250 megabytes, the limiting factor is rarely raw arithmetic speed. Modern CPUs can execute four to eight instructions per clock cycle, provided those instructions are sitting in the tiny L1 instruction cache (192 KB per performance core on Apple M-series chips) and the branch predictor knows which way the next <code>if</code> statement will go. When hot code is scattered across megabytes of binary, the CPU stalls waiting on L2, RAM, or the SSD. Understanding Chromium’s build pipeline is how you stop paying that tax.
+  </p>
+
+  <h2>From C++ to Binary: GN, Siso, Clang, and LLD</h2>
+
+  <p>
+    Building Chromium takes four distinct tools working in sequence. Knowing which tool owns which job keeps you from editing the wrong config file:
+  </p>
+
+  <ol>
+    <li>
+      <strong>GN (Generate Ninja)</strong> reads thousands of <code>BUILD.gn</code> files across the repository along with your build arguments (<code>args.gn</code>, assembled from <code>core/flags.gn</code> and platform flag files). In roughly four seconds, GN resolves every feature flag, target architecture, and compiler switch and writes out a dependency graph of ~50,000 build edges.
+    </li>
+    <li>
+      <strong>Ninja / Siso</strong> is the execution engine. It reads the graph GN generated and dispatches thousands of parallel compile jobs across your CPU cores (or a remote build farm). Siso is Google’s Go rewrite of Ninja—already turned on in your fork via <code>use_siso=true</code>—with faster filesystem stat caching and native remote-execution support.
+    </li>
+    <li>
+      <strong>Clang</strong> is the C++ compiler. It parses each <code>.cc</code> source file (a <em>translation unit</em>) and translates it into either native arm64 machine code or LLVM Intermediate Representation (IR) bitcode inside an <code>.o</code> object file.
+    </li>
+    <li>
+      <strong>LLD</strong> is LLVM’s linker. It ingests tens of thousands of <code>.o</code> files, resolves every cross-file function call, discards unreachable code (dead stripping), lays out the final segments, and writes <code>Ripple Framework.framework</code>.
+    </li>
+  </ol>
+
+  <p>
+    That third-to-fourth handoff—between Clang compiling individual files and LLD stitching them together—is where the three biggest compiler optimizations in browser engineering happen: <strong>ThinLTO</strong>, <strong>PGO</strong>, and <strong>Orderfiles</strong>.
+  </p>
+
+  <h2>ThinLTO: Optimizing Across File Boundaries</h2>
+
+  <p>
+    Under standard compilation, Clang compiles <code>layout_box.cc</code> completely blind to what is inside <code>computed_style.cc</code>. If a hot layout loop calls a five-line helper function defined in another <code>.cc</code> file, Clang cannot inline it—it has to emit a real function call, spill registers, jump to the other object file’s code, and return. Across Blink’s deeply layered class hierarchies, those cross-file calls happen millions of times per second.
+  </p>
+
+  <p>
+    <strong>Full LTO (Link-Time Optimization)</strong> fixes this by having Clang emit LLVM IR bitcode instead of machine code, then asking LLD to load <em>all 45,000 modules into memory at once</em> and run the optimizer over the entire browser as a single giant program. The runtime speedup is real (5 to 10%), but on Chromium Full LTO requires 64+ GB of RAM and burns an hour on a single bottlenecked thread—making local builds and CI painful.
+  </p>
+
+  <p>
+    <strong>ThinLTO</strong> (enabled automatically by <code>is_official_build=true</code>) gets roughly 95% of Full LTO’s speedup at a fraction of the time and memory. Instead of merging all 45,000 IR files into one giant blob, Clang attaches a compact <strong>module summary</strong> (just function names, sizes, and call edges) to each bitcode file. At link time, LLD runs a fast single-threaded <em>thin link</em> pass over only the summaries (taking ~30 seconds and a few gigabytes of RAM) to decide which small, hot cross-file functions should be imported into which callers. Then LLD spawns parallel backend jobs across every CPU core, each importing only the handful of functions it needs and emitting final machine code.
+  </p>
+
+  <h2>PGO: Letting Real Workloads Guide the Compiler</h2>
+
+  <p>
+    Even with ThinLTO, Clang still has a blind spot: it does not know which branches in your C++ code actually run in the real world. Look at a typical Blink function:
+  </p>
+
+  <pre><code>void Node::UpdateStyle(StyleRecalcContext&amp; ctx) {
+  if (UNLIKELY(HasRareData() &amp;&amp; IsInShadowTreeWithSlotAssignment())) {
+    // 180 lines of complex shadow DOM edge-case handling
+  }
+  // 12 lines of common fast-path style propagation
+}</code></pre>
+
+  <p>
+    Without runtime data, the compiler uses static heuristics to guess which path is hot. When it guesses wrong, it places cold error-handling or edge-case code right in the middle of a hot function—splitting the hot instructions across multiple 64-byte cache lines and blowing the CPU’s L1 instruction cache. It may also inline a rarely called helper into a hot loop, bloating the loop so it no longer fits in the CPU’s micro-op cache.
+  </p>
+
+  <p>
+    <strong>Profile-Guided Optimization (PGO)</strong> replaces compiler guesswork with ground-truth measurements in a three-stage build:
+  </p>
+
+  <ol>
+    <li>
+      <strong>Stage 1 — Instrumented Build:</strong> You compile Chromium with <code>chrome_pgo_phase=1</code>. Clang injects tiny 64-bit counter increments into every basic block and branch edge in the binary. This build is slow and bloated; you never ship it.
+    </li>
+    <li>
+      <strong>Stage 2 — Training Run:</strong> You launch that instrumented browser and drive it through representative workloads—Speedometer 3, JetStream 3, MotionMark, recorded real-world websites, and browser UI interactions. On exit, the browser dumps raw hit counts into <code>.profraw</code> files, which <code>llvm-profdata</code> merges and weights into a single <code>.profdata</code> profile (~40–80 MB).
+    </li>
+    <li>
+      <strong>Stage 3 — Optimized Build:</strong> You recompile Chromium with <code>chrome_pgo_phase=2</code> pointing at that <code>.profdata</code> file. Now Clang knows to the exact percentage which branches are taken 99.8% of the time and which ones fired zero times during training. It straightens hot loops into linear fall-through code, pushes cold paths to the far end of functions (cold splitting), allocates CPU registers exclusively to hot variables, and focuses ThinLTO inlining on call sites that actually matter.
+    </li>
+  </ol>
+
+  <div class="callout numbers">
+    <div class="callout-title">By the Numbers · What Each Compiler Pass Buys You</div>
+    <p>
+      Measured on Chromium arm64 macOS builds: <strong>ThinLTO</strong> adds <strong>+5–8%</strong> on Speedometer 3; <strong>PGO</strong> adds another <strong>+10–15%</strong> on Speedometer 3 and real-world page loads (the single largest free win in Chromium); a <strong>startup orderfile</strong> cuts cold-launch page faults by <strong>30–50%</strong>; and targeting <strong>Apple Silicon LSE atomics</strong> adds <strong>+2–4%</strong> on allocation- and refcount-heavy workloads. Stacked together, a properly tuned official build is dramatically snappier than an unprofiled generic build from the exact same commit.
+    </p>
+  </div>
+
+  <h2>Orderfiles, Temporal PGO, and BOLT: Packing the Binary for Startup</h2>
+
+  <p>
+    PGO optimizes code <em>inside</em> functions and picks which functions to inline, but it does not solve the warehouse problem from Chapter 7. Inside <code>Ripple Framework.framework</code>, the executable code segment (<code>__TEXT,__text</code>) spans roughly 200+ megabytes—more than 12,500 individual 16 KB pages on Apple Silicon. By default, LLD lays out functions in object-file order: all of <code>base/</code>, then <code>net/</code>, then <code>third_party/blink/</code>, then <code>v8/</code>, then <code>chrome/browser/</code>.
+  </p>
+
+  <p>
+    During cold startup, the browser needs roughly 1,200 functions drawn from across all of those directories. Because those functions are sprinkled throughout the 200 MB segment, loading them triggers 140 to 250+ separate 16 KB page faults—dragging megabytes of unrelated cold functions off the SSD into RAM just to execute a few hundred bytes on each page.
+  </p>
+
+  <p>
+    An <strong>Orderfile</strong> (passed to LLD via <code>-order_file</code> on macOS) solves this by giving the linker an explicit sorted list of symbol names. During a training launch, an instrumented build (or LLVM’s newer <strong>Temporal PGO</strong>, which timestamps the first execution of every function in <code>.profdata</code>) records the exact chronological order in which functions fire from 0 ms to first paint. LLD reads that list and packs all 1,200 startup functions tightly back-to-back at the very front of <code>__TEXT,__text</code>.
+  </p>
+
+  <p>
+    Now, instead of faulting 200 scattered pages across the entire binary, macOS’s kernel detects sequential reads and pulls the startup cluster off the NVMe drive in a handful of large read-ahead batches. Fewer page faults, less RAM dirtied at launch, and better L1 instruction cache locality because callers sit physically next to callees. (On Linux, teams push this one step further with <strong>BOLT</strong>, a post-link optimizer that rewrites and reorders basic blocks across the entire final ELF binary; on macOS Mach-O, Temporal PGO + LLD orderfiles cover the same ground.)
+  </p>
+
+  <figure class="diagram-figure">
+    <svg viewBox="0 0 840 364" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Binary __TEXT segment layout before and after startup orderfile and PGO">
+      <defs>
+        <marker id="arrow-ch08-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 1 1 L 9 5 L 1 9 z" fill="#B84417"/>
+        </marker>
+        <marker id="arrow-ch08-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 1 1 L 9 5 L 1 9 z" fill="#1F5C44"/>
+        </marker>
+      </defs>
+
+      <!-- Title -->
+      <text x="20" y="26" font-size="14" font-weight="600" fill="#1A1918">Mach-O __TEXT Segment Layout: Default Linker vs. Orderfile + PGO</text>
+      <text x="20" y="44" font-size="11.5" fill="#78716C">Each vertical slice represents 16 KB virtual memory pages across the ~250 MB Ripple Framework binary</text>
+
+      <!-- Panel 1: Default Scattered Layout -->
+      <rect x="20" y="62" width="800" height="124" rx="7" fill="#FAF9F6" stroke="#CFC9BC" stroke-width="1.25"/>
+      <text x="36" y="83" font-size="12" font-weight="600" fill="#B84417">BEFORE: Default Object-File Order (Startup Code Scattered Across 250 MB)</text>
+
+      <!-- Long bar representing 250 MB __TEXT (x=36 to 804, w=768) -->
+      <rect x="36" y="96" width="768" height="36" rx="4" fill="#F3F1EB" stroke="#CFC9BC" stroke-width="1.25"/>
+
+      <!-- Cold subsystem labels inside bar -->
+      <text x="108" y="118" text-anchor="middle" font-size="10.5" fill="#78716C">base / net</text>
+      <text x="268" y="118" text-anchor="middle" font-size="10.5" fill="#78716C">blink (cold CSS/SVG)</text>
+      <text x="456" y="118" text-anchor="middle" font-size="10.5" fill="#78716C">v8 / pdfium / webrtc</text>
+      <text x="668" y="118" text-anchor="middle" font-size="10.5" fill="#78716C">chrome / devtools / print</text>
+
+      <!-- Scattered terracotta startup hot slices -->
+      <rect x="44" y="96" width="9" height="36" fill="#B84417" opacity="0.85"/>
+      <rect x="158" y="96" width="7" height="36" fill="#B84417" opacity="0.85"/>
+      <rect x="202" y="96" width="8" height="36" fill="#B84417" opacity="0.85"/>
+      <rect x="336" y="96" width="9" height="36" fill="#B84417" opacity="0.85"/>
+      <rect x="382" y="96" width="7" height="36" fill="#B84417" opacity="0.85"/>
+      <rect x="528" y="96" width="10" height="36" fill="#B84417" opacity="0.85"/>
+      <rect x="580" y="96" width="8" height="36" fill="#B84417" opacity="0.85"/>
+      <rect x="742" y="96" width="9" height="36" fill="#B84417" opacity="0.85"/>
+      <rect x="784" y="96" width="8" height="36" fill="#B84417" opacity="0.85"/>
+
+      <!-- Fault arrows dropping down -->
+      <line x1="48" y1="132" x2="48" y2="152" stroke="#B84417" stroke-width="1.25" marker-end="url(#arrow-ch08-red)"/>
+      <line x1="206" y1="132" x2="206" y2="152" stroke="#B84417" stroke-width="1.25" marker-end="url(#arrow-ch08-red)"/>
+      <line x1="340" y1="132" x2="340" y2="152" stroke="#B84417" stroke-width="1.25" marker-end="url(#arrow-ch08-red)"/>
+      <line x1="533" y1="132" x2="533" y2="152" stroke="#B84417" stroke-width="1.25" marker-end="url(#arrow-ch08-red)"/>
+      <line x1="746" y1="132" x2="746" y2="152" stroke="#B84417" stroke-width="1.25" marker-end="url(#arrow-ch08-red)"/>
+
+      <text x="36" y="172" font-size="11" font-weight="500" fill="#B84417">Result: 140–250+ scattered 16 KB SSD page faults · pulls megabytes of dead neighboring code into RAM (~95 ms)</text>
+
+      <!-- Panel 2: Orderfile + PGO Packed Layout -->
+      <rect x="20" y="204" width="800" height="140" rx="7" fill="#FAF9F6" stroke="#CFC9BC" stroke-width="1.25"/>
+      <text x="36" y="225" font-size="12" font-weight="600" fill="#1F5C44">AFTER: Startup Orderfile + PGO Grouping (Hot Pages Packed Contiguously)</text>
+
+      <!-- Packed bar (x=36 to 804, w=768) -->
+      <!-- Zone 1: Startup Cluster (w=112) -->
+      <rect x="36" y="238" width="112" height="40" rx="4" fill="#EEF7F3" stroke="#1F5C44" stroke-width="1.5"/>
+      <text x="92" y="255" text-anchor="middle" font-size="11" font-weight="600" fill="#1F5C44">Startup Cluster</text>
+      <text x="92" y="270" text-anchor="middle" font-size="10" fill="#1F5C44">Pages 0–48</text>
+
+      <!-- Zone 2: PGO Hot Steady-State (w=186) -->
+      <rect x="152" y="238" width="186" height="40" rx="4" fill="#EFF4FA" stroke="#1E4068" stroke-width="1.25"/>
+      <text x="245" y="255" text-anchor="middle" font-size="11" font-weight="600" fill="#1E4068">PGO Hot Steady-State</text>
+      <text x="245" y="270" text-anchor="middle" font-size="10" fill="#57534E">Blink · V8 · Skia · IPC</text>
+
+      <!-- Zone 3: Cold / Rare Code (w=462) -->
+      <rect x="342" y="238" width="462" height="40" rx="4" fill="#F3F1EB" stroke="#CFC9BC" stroke-width="1.25"/>
+      <text x="573" y="255" text-anchor="middle" font-size="11" font-weight="600" fill="#57534E">Cold &amp; Rare Code (Never Faulted at Launch)</text>
+      <text x="573" y="270" text-anchor="middle" font-size="10" fill="#78716C">WebRTC · PDFium · Print · Error Handlers · DevTools Backend</text>
+
+      <!-- Single clean sequential read bracket -->
+      <line x1="92" y1="278" x2="92" y2="302" stroke="#1F5C44" stroke-width="1.5" marker-end="url(#arrow-ch08-green)"/>
+
+      <rect x="36" y="308" width="470" height="24" rx="4" fill="#EEF7F3" stroke="#1F5C44" stroke-width="1"/>
+      <text x="271" y="324" text-anchor="middle" font-size="11" font-weight="600" fill="#1F5C44">Sequential OS read-ahead: ~22 clustered faults · ~35 ms · 2.5× less RAM touched</text>
+
+      <text x="526" y="324" font-size="10.5" fill="#78716C">Remaining ~80% of binary stays untouched on SSD</text>
+    </svg>
+    <figcaption class="diagram-caption">
+      <strong>Figure 8.1 — Binary <code>__TEXT</code> Layout Before vs. After Orderfile + PGO.</strong> Top: default linking scatters the ~1,200 startup functions across the entire 250 MB binary, forcing hundreds of random SSD page faults. Bottom: an orderfile packs startup symbols into the first few dozen contiguous pages while PGO clusters steady-state hot paths right behind them.
+    </figcaption>
+  </figure>
+
+  <h2>Apple Silicon Tuning: -mcpu=apple-m1 and ARMv8.4 LSE Atomics</h2>
+
+  <p>
+    Every Mac shipping since late 2020 runs Apple Silicon (M1, M2, M3, or M4). Yet by default, Chromium’s macOS arm64 build targets baseline <strong>ARMv8.0-A</strong>—an instruction set architecture finalized in 2013—unless you tell Clang otherwise. On x86-64 Windows/Linux, targeting an older baseline is necessary because users still own ten-year-old laptops. On macOS arm64, <em>literally zero machines</em> exist below Apple M1 (which implements ARMv8.5-A).
+  </p>
+
+  <p>
+    The biggest instruction-set win you leave behind by compiling for ARMv8.0 is <strong>LSE (Large System Extensions) atomics</strong>, introduced in ARMv8.1. Chromium performs millions of atomic reference-count increments and lock-free allocator operations every second across PartitionAlloc, Blink’s <code>RefCounted</code>, and Mojo.
+  </p>
+
+  <p>
+    Under ARMv8.0, a simple <code>atomic_fetch_add(1)</code> compiles to a four-instruction <strong>Load-Linked / Store-Conditional (LL/SC)</strong> retry loop: <code>LDAXR</code> (load exclusive), <code>ADD</code>, <code>STLXR</code> (store exclusive), and <code>CBNZ</code> (branch back and retry if another CPU core touched that cache line). Under contention, cores spin in retry loops and bounce cache lines back and forth.
+  </p>
+
+  <p>
+    With <code>-mcpu=apple-m1</code> (or <code>-march=armv8.4-a</code>), Clang replaces that entire retry loop with a <strong>single hardware instruction</strong>: <code>LDADDAL</code> (or <code>CASAL</code> for compare-and-swap). It is smaller in the instruction cache, executes without branch-misprediction risk, and lets Apple Silicon’s memory controller resolve contention directly in the L2/SLC cache. You also gain M1’s exact instruction scheduling model, wider vector loads, and <code>dot</code>/<code>crc32</code> instructions—with zero compatibility risk on any Apple Silicon Mac.
+  </p>
+
+  <h2>Debug Symbols: Why symbol_level Matters</h2>
+
+  <p>
+    One quiet GN flag often overlooked in forks is <code>symbol_level</code>. Chromium supports three levels: <code>2</code> (full DWARF debug info for step-through debugging—adds gigabytes to object files and minutes to link time), <code>1</code> (function names and line tables for stack traces), and <code>0</code> (no debug info emitted by Clang at all).
+  </p>
+
+  <p>
+    Setting <code>symbol_level=1</code> globally while leaving <code>blink_symbol_level=0</code> and <code>v8_symbol_level=0</code> is a sensible compromise for developer builds, because you still get readable C++ crash stacks in <code>chrome/browser/</code>. For shipped release DMGs, however, carrying unstripped debug tables inflates build times, linker memory usage, and disk footprint—and on macOS, official releases strip the shipped binary and archive separate <code>.dSYM</code> bundles offline so crash reports can be symbolicated without bloating every user’s download.
+  </p>
+
+  <div class="callout warning">
+    <div class="callout-title">Watch Out · The Silent PGO Fallback Trap</div>
+    <p>
+      PGO is so effective that accidentally shipping a release <em>without</em> it feels like a major performance regression—your browser suddenly drops 10 to 15% on benchmarks overnight even though nobody touched a line of C++. Never let a PGO download script exit with status <code>0</code> when a profile is missing or fails to download; in release CI, a missing PGO profile should fail the build loudly (or require an explicit <code>--allow-no-pgo</code> override).
+    </p>
+  </div>
+
+  <div class="callout fork">
+    <div class="callout-title">In Your Fork · Four High-Impact Build &amp; PGO Findings</div>
+    <ul>
+      <li>
+        <code>core/utils/pgo_profile.py</code> (lines 74–86): Downloads Ripple’s pre-trained <code>.profdata</code> from <code>pgo.helium.computer</code>, but if no matching version exists—or if any network or <code>zstd</code> exception occurs—it prints a single log line and executes <code>return 0</code>. That means a transient network hiccup or a fresh Chromium milestone bump silently builds Ripple <strong>completely without PGO</strong> while CI reports green.
+      </li>
+      <li>
+        <code>core/devutils/pgo/train.py</code> (lines 40–46): Defines the PGO training workloads (<code>speedometer3</code> 45%, <code>browsing</code> 25%, <code>jetstream3</code> 20%, <code>motionmark</code> 5%, <code>ui</code> 5%), but explicitly checks <code>if sys.platform == 'linux': workloads.append('ui')</code>. On macOS, the browser UI workload is skipped entirely, leaving Cocoa/Views UI code paths under-profiled.
+      </li>
+      <li>
+        <code>core/flags.gn</code>: Sets <code>blink_symbol_level=0</code>, <code>v8_symbol_level=0</code>, and <code>use_siso=true</code>, while keeping <code>symbol_level=1</code> globally for the rest of Chromium. For release artifacts, stripping or dropping to <code>symbol_level=0</code> trims link RAM and binary size.
+      </li>
+      <li>
+        <code>platforms/macos/flags.macos.gn</code>: Sets <code>is_official_build=true</code>, <code>is_debug=false</code>, and <code>enable_swiftshader=false</code>, which turns on ThinLTO and release optimization—but does not yet pass <code>-mcpu=apple-m1</code> for ARMv8.4 LSE atomics or a macOS startup orderfile.
+      </li>
+    </ul>
+  </div>
+</section>

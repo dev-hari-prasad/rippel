@@ -7,7 +7,7 @@
 #include "base/command_line.h"
 #include "chrome/browser/channel_selection.h"
 
-namespace helium {
+namespace ripple {
 
 std::string GetSelectedChannel() {
   auto* command_line = base::CommandLine::ForCurrentProcess();
@@ -25,4 +25,4 @@ std::string GetSelectedChannel() {
   return kChannelStable;
 }
 
-}  // namespace helium
+}  // namespace ripple

@@ -1,4 +1,4 @@
-# Building and developing Helium
+# Building and developing Ripple
 
 ### Navigation
 - [Official (non-development) build](#official-non-development-build)
@@ -20,7 +20,7 @@
    `brew install python@3.13 wget zstd coreutils readline`
 1. Install Python dependencies via `pip3`: `pip3 install requests pillow`
     * Note that you might need to use `--break-system-packages` if you don't want to use a
-      dedicated Python environment for building Helium.
+      dedicated Python environment for building Ripple.
 1. Install Metal toolchain: `xcodebuild -downloadComponent MetalToolchain`
 1. Unlink binutils to use the one provided with Xcode: `brew unlink binutils`
 1. Restart your terminal.
@@ -34,8 +34,8 @@ nix develop -c zsh     # or, with direnv: direnv allow
 ```
 
 Xcode can't be shipped through Nix, so the shell uses the Xcode from
-`$HELIUM_XCODE` or `xcode-select -p`, and warns if it's missing, too old, or
-lacks the Metal toolchain. In that case, run `helium-xcode-setup [version]`
+`$RIPPLE_XCODE` or `xcode-select -p`, and warns if it's missing, too old, or
+lacks the Metal toolchain. In that case, run `ripple-xcode-setup [version]`
 from inside the shell: it installs Xcode via `xcodes` (Apple ID login
 required), accepts the license, and downloads the Metal toolchain.
 
@@ -55,7 +55,7 @@ If you don't have an Apple Developer ID to sign the build (or you don't want to 
 
 ```sh
 git clone --recurse-submodules https://github.com/imputnet/helium-macos.git
-cd helium-macos
+cd ripple-macos
 ```
 
 to switch to the desired release or development branch.
@@ -115,7 +115,7 @@ brew install quilt
     he run
     ```
 
-5. Done! You have your own home-grown Helium ready for tinkering.
+5. Done! You have your own home-grown Ripple ready for tinkering.
 
 ### Creating a new patch
 
@@ -135,7 +135,7 @@ brew install quilt
     ```
     * Note: path here is relative to `build/src`
 
-4. Modify files, test them by building and running Helium.
+4. Modify files, test them by building and running Ripple.
 
 5. When you're done, refresh the patch:
     ```sh
@@ -166,7 +166,7 @@ Confused about quilt? Run ```man quilt``` to read more about its functionality.
     he presetup
     ```
 
-1. Merge the patch series and link the files from `helium-chromium/chromium` into the source tree:
+1. Merge the patch series and link the files from `ripple-chromium/chromium` into the source tree:
     ```sh
     he merge && he mount
     ```
@@ -187,7 +187,7 @@ Confused about quilt? Run ```man quilt``` to read more about its functionality.
     4. Go back to Step 6.
 
 1. After all patches are fixed, run `he version && he configure` to finish build env setup.
-1. Build and run Helium to verify that everything functions as intended: `he build && he run`
+1. Build and run Ripple to verify that everything functions as intended: `he build && he run`
 1. Run `he validate config` and resolve the error if it occurs.
 1. Run `he pop` to pop all applied patches.
 1. Validate that patches are applied correctly: `he validate config`

@@ -114,7 +114,7 @@ BrowserShortcutService::BrowserShortcutService(PrefService* prefs)
       &BrowserShortcutService::OnCommandLabelsChanged, base::Unretained(this));
   pref_change_registrar_.Add(::prefs::kCopyPageUrlShortcut,
                              on_label_pref_changed);
-  pref_change_registrar_.Add(::prefs::kHeliumLayout, on_label_pref_changed);
+  pref_change_registrar_.Add(::prefs::kRippleLayout, on_label_pref_changed);
   pref_change_registrar_.Add(::prefs::kVerticalCollapseShortcut,
                              on_label_pref_changed);
 

@@ -13,7 +13,7 @@ const BUILTIN_SKILLS: Array<{ name: string; description: string; body: string }>
   {
     name: 'qa-staging',
     description: 'Run an end-to-end staging smoke check in a silent 1440x900 tab.',
-    body: '1. Open the staging URL in a dedicated Helium Container.\n2. Run `page.snapshot()` and verify key interactive flows.\n3. Check `page.getErrors()` and `page.getRequests()` for 5xx/console errors.',
+    body: '1. Open the staging URL in a dedicated Ripple Container.\n2. Run `page.snapshot()` and verify key interactive flows.\n3. Check `page.getErrors()` and `page.getRequests()` for 5xx/console errors.',
   },
   {
     name: 'triage-ci',

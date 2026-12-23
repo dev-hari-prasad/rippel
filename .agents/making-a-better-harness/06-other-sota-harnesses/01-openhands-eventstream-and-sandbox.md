@@ -26,4 +26,4 @@ Inside OpenHands's sandbox runs a persistent HTTP server (`action_execution_serv
 3. **Persistent Browser (`BrowserEnv`)** (keeps tabs, cookies, and storage warm).
 
 ### Lesson for Ripple Browser
-Notice how **both OpenHands and Aside** converge on **persistent stateful REPL + persistent bash + persistent browser**, rather than spawning cold processes on every tool call. In Ripple Browser, `orchestrator/` plays the role of the Action Execution Server (minus Docker overhead, using lightweight **Git worktrees + Helium Containers + macOS sandbox**).
+Notice how **both OpenHands and Aside** converge on **persistent stateful REPL + persistent bash + persistent browser**, rather than spawning cold processes on every tool call. In Ripple Browser, `orchestrator/` plays the role of the Action Execution Server (minus Docker overhead, using lightweight **Git worktrees + Ripple Containers + macOS sandbox**).

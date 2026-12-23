@@ -25,6 +25,7 @@ import {
   Key01Icon,
   UserIcon,
 } from '@hugeicons/core-free-icons';
+import { Waves } from '@phosphor-icons/react';
 import { cn } from '../../lib/utils';
 import type { ProviderId, VaultItemType } from '../../types';
 import { AppIcon } from './Icon';
@@ -51,8 +52,8 @@ export function ProviderBrandIcon({
     className,
   );
   switch (provider) {
-    case 'claude-code':
-      return <ClaudeAI width={size} height={size} className={cls} />;
+    case 'ripple':
+      return <Waves size={size} weight="bold" className={cn(cls, 'text-blue-500')} />;
     case 'opencode':
       return (
         <>

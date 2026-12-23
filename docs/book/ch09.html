@@ -1,0 +1,247 @@
+<section id="ch09" class="chapter">
+  <header class="chapter-header">
+    <div class="chapter-label">Chapter 09</div>
+    <h1 class="chapter-title">Finch, Feature Flags, and Memory Management</h1>
+    <p class="chapter-lead">
+      Cutting Google’s telemetry out of Chromium protects your privacy, but it also cuts the wire that silently turns on dozens of finished performance optimizations. Meanwhile, keeping fifty open tabs from devouring 16 GB of RAM depends on two engines working together: PartitionAlloc and the tab lifecycle state machine.
+    </p>
+  </header>
+
+  <p>
+    Open two browsers compiled from the exact same Chromium 159 source tree—Google Chrome on the left, a fresh privacy-hardened fork on the right—and run them side by side for a week. Even before you touch a single compiler flag, they will behave differently. Chrome will enable certain Blink scheduling tweaks, network optimizations, and PartitionAlloc tuning parameters that your fork leaves completely off.
+  </p>
+
+  <p>
+    The reason is a system inside Chromium called <strong>Finch</strong> (internally named <em>Variations</em>). If you maintain a Chromium fork without understanding Finch, you can easily spend weeks chasing performance gaps that are actually just disabled feature flags sitting right inside your own C++ tree.
+  </p>
+
+  <h2>Finch and the Privacy-Fork Paradox</h2>
+
+  <p>
+    Google does not ship most Chromium performance changes by simply flipping a boolean in C++ and hoping for the best. With three billion users on wildly different hardware, a 1% crash regression or a subtle battery spike on one GPU driver can affect millions of people.
+  </p>
+
+  <p>
+    Instead, every non-trivial change lands behind a <code>BASE_FEATURE(kMyOptimization, base::FEATURE_DISABLED_BY_DEFAULT)</code> gate in C++. When Chrome starts up, it downloads a cryptographically signed configuration blob (a <strong>Finch seed</strong>) from Google’s Variations servers. That seed tells the browser which feature flags to flip on and with which numeric parameters—rolling a change from 1% of Canary users to 10%, 50%, and eventually 100% of Stable.
+  </p>
+
+  <p>
+    Because Google’s own engineers and automated performance bots need to test the browser with those active experiments turned on, the Chromium source tree includes a massive JSON manifest: <code>testing/variations/fieldtrial_testing_config.json</code>. In a standard developer build, Chromium reads that local JSON file at startup and enables the same experiment groups that are currently rolling out to Chrome users.
+  </p>
+
+  <div class="callout mental-model">
+    <div class="callout-title">Mental Model · The Remote Breaker Box</div>
+    <p>
+      Think of Chromium’s C++ codebase as a house wired with 800 circuit breakers, where 200 of the newest efficiency upgrades are installed in the panel but left switched <code>OFF</code> by default. In Google Chrome, a remote signal from Finch flips the proven breakers <code>ON</code> automatically.
+    </p>
+    <p>
+      Privacy forks rightfully cut the remote wire so the browser never phones home to Google—and they also disable <code>fieldtrial_testing_config.json</code> so untested experiments do not randomly fire. The catch is that Google engineers often leave a feature at “100% launched via Finch” for six to twelve months before cleaning up the C++ default. Unless you periodically audit that list and flip the proven performance breakers on by hand, your fork stays stuck in the past.
+    </p>
+  </div>
+
+  <p>
+    The right discipline for a fork is neither blind acceptance of every Google experiment (many of which are Ads/Privacy Sandbox, AI sidebars, or telemetry probes) nor blanket refusal. It is maintaining a small, audited allowlist of pure performance flags—scheduler tweaks, allocator tuning, compositor optimizations—and verifying each one with local benchmarks on your target hardware.
+  </p>
+
+  <h2>PartitionAlloc: Why Chromium Replaced malloc</h2>
+
+  <p>
+    Every browser tab allocates and frees millions of tiny C++ objects per minute: DOM nodes, CSS style structs, layout boxes, Mojo IPC messages, and UTF-16 strings. Early versions of Chrome delegated those allocations to the operating system’s default <code>malloc</code> (<code>libmalloc</code> on macOS, <code>glibc</code> on Linux, the Windows heap). That broke down on two fronts: <strong>security</strong> and <strong>multi-threaded speed</strong>.
+  </p>
+
+  <p>
+    Chromium’s replacement is <strong>PartitionAlloc</strong>—a custom, browser-tuned memory allocator that now backs almost all of Blink and most of the rest of Chromium. It solves three distinct problems:
+  </p>
+
+  <h3>1. Spatial and Temporal Memory Safety</h3>
+
+  <p>
+    In a classic heap exploit, an attacker triggers a buffer overflow or use-after-free in a JavaScript <code>ArrayBuffer</code> and overwrites an adjacent C++ object’s virtual method table (vtable) pointer to hijack execution. PartitionAlloc splits memory into isolated <strong>partitions</strong> (2 MB <code>SuperPage</code> regions separated by unmapped guard pages). Raw byte buffers live in one partition; Blink DOM objects live in another; general C++ objects live in a third. An overflow in one partition cannot physically reach objects in another.
+  </p>
+
+  <p>
+    On top of that, Chromium wraps raw C++ pointers in <strong>MiraclePtr</strong> (<code>raw_ptr&lt;T&gt;</code>, backed by PartitionAlloc’s <em>BackupRefPtr</em>). Each allocation carries a hidden reference count in PartitionAlloc metadata. If a bug frees an object while a dangling <code>raw_ptr</code> still points to it, PartitionAlloc quarantines that slot instead of handing it back out—turning a potentially exploitable use-after-free into a harmless, deterministic crash.
+  </p>
+
+  <h3>2. Lock-Free Speed with ThreadCache</h3>
+
+  <p>
+    In a standard allocator, two threads allocating memory at the same time often contend on a shared heap lock. PartitionAlloc eliminates that contention for the 95% of allocations that are small (under 4 KB) by giving every thread its own lock-free <strong><code>ThreadCache</code></strong>.
+  </p>
+
+  <p>
+    Objects are grouped into tightly spaced size buckets (16 B, 32 B, 48 B, 64 B, and so on). When Blink allocates a 48-byte style struct on the main thread, PartitionAlloc does not take a mutex or talk to the kernel: it pops the head pointer off that thread’s 48-byte freelist in roughly five CPU instructions. Because recently freed memory is immediately reused on the same core, it is almost always already hot in L1 data cache.
+  </p>
+
+  <h3>3. Handing RAM Back via MemoryReclaimer</h3>
+
+  <p>
+    Fast allocators have a notorious dark side: if a page allocates 200 MB during a heavy React render and then frees 180 MB of it, the allocator might keep those empty pages hoarded inside its freelists forever. To macOS Activity Monitor, your browser looks like it is leaking gigabytes.
+  </p>
+
+  <p>
+    PartitionAlloc runs a periodic <strong><code>MemoryReclaimer</code></strong> sweep (every few seconds during normal operation, and immediately when a renderer transitions to background or idle). It flushes excess objects out of per-thread <code>ThreadCache</code> buckets back to the central partition, identifies completely empty 16 KB system pages, and tells the XNU kernel <code>madvise(addr, len, MADV_FREE)</code>. That syscall does not unmap the virtual address—if the tab needs memory again a millisecond later, it can reuse the page with zero page faults—but if the Mac runs low on RAM, XNU can reclaim those physical pages instantly without writing a single byte to swap.
+  </p>
+
+  <h2>The Five States of a Chromium Tab</h2>
+
+  <p>
+    PartitionAlloc keeps individual processes lean, but no allocator can save a user who leaves sixty heavy web apps open in background tabs. A single idle Figma, Slack, or Gmail tab easily holds 150 to 400 MB across its V8 heap, Blink DOM, decoded images, and GPU compositor tiles—and burns CPU every second running background timers and analytics beacons.
+  </p>
+
+  <p>
+    Chromium’s <strong>Performance Manager</strong> (<code>components/performance_manager/</code>) solves this by pushing unattended tabs down a five-stage lifecycle ladder, trading a tiny amount of wake-up latency for dramatic drops in CPU and RAM:
+  </p>
+
+  <ol>
+    <li>
+      <strong>Active (Foreground):</strong> The tab you are looking at. It receives full 60–120 Hz <code>BeginMainFrame</code> ticks, high OS thread priority, and a full GPU tile budget. Typical RAM: <strong>80–350 MB</strong>.
+    </li>
+    <li>
+      <strong>Background:</strong> The moment you switch to another tab, <code>document.visibilityState</code> flips to <code>"hidden"</code>. Blink stops painting frames, pauses <code>requestAnimationFrame</code>, and drops compositor tiles so GPU memory returns to the active tab. JavaScript timers are capped at 1 Hz (at most once per second). Typical RAM: <strong>60–250 MB</strong>; switching back is instant (<strong>&lt; 16 ms</strong>).
+    </li>
+    <li>
+      <strong>Throttled (Intensive Wake-Up Throttling):</strong> After five minutes in the background—provided the tab is not playing audio, sharing a screen, or holding an active WebRTC/WebSocket session—Chromium clamps JavaScript <code>setTimeout</code>/<code>setInterval</code> wake-ups to <strong>once per minute</strong>. Background CPU burn drops close to zero, extending MacBook battery life by hours. Switching back still takes under <strong>30 ms</strong>.
+    </li>
+    <li>
+      <strong>Frozen (<code>kInfiniteTabsFreezing</code>):</strong> After prolonged inactivity (or when too many tabs accumulate), Chromium fires the Page Lifecycle <code>freeze</code> event and completely suspends the tab’s task queues. Zero JavaScript executes. V8 runs a final compacting garbage collection and PartitionAlloc triggers <code>MemoryReclaimer</code>. Better yet, the DOM and JavaScript state stay intact in memory (where macOS can aggressively compress those untouched pages), so unsaved form inputs and scroll position are preserved. Footprint drops to roughly <strong>20–90 MB</strong>; clicking the tab resumes execution and repaints in <strong>50–150 ms</strong>.
+    </li>
+    <li>
+      <strong>Discarded (Memory Saver):</strong> When a tab has been idle long enough (or system RAM gets tight), Memory Saver destroys the renderer’s <code>WebContents</code> backing process altogether, leaving only a tiny navigation stub (~2 MB) in the browser process’s tab strip. Memory drops by <strong>98%+</strong>. Clicking the tab triggers a normal page reload (<strong>400–1,500 ms</strong> depending on HTTP cache and network).
+    </li>
+  </ol>
+
+  <figure class="diagram-figure">
+    <svg viewBox="0 0 840 344" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chromium Tab Memory Lifecycle State Machine from Active to Discarded">
+      <defs>
+        <marker id="arrow-ch09-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 1 1 L 9 5 L 1 9 z" fill="#57534E"/>
+        </marker>
+        <marker id="arrow-ch09-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 1 1 L 9 5 L 1 9 z" fill="#1E4068"/>
+        </marker>
+      </defs>
+
+      <!-- Header -->
+      <text x="20" y="26" font-size="14" font-weight="600" fill="#1A1918">Chromium Tab Memory Lifecycle State Machine</text>
+      <text x="20" y="44" font-size="11.5" fill="#78716C">Managed by Performance Manager: trading wake-up latency for dramatic RAM and battery savings</text>
+
+      <!-- 5 State Cards: width=136 each, gap=30 -> 5*136 + 4*30 = 680 + 120 = 800 (x=20 to 820) -->
+      <!-- Card 1: Active (x=20) -->
+      <rect x="20" y="96" width="136" height="128" rx="7" fill="#EFF4FA" stroke="#1E4068" stroke-width="1.5"/>
+      <text x="88" y="118" text-anchor="middle" font-size="13" font-weight="600" fill="#1E4068">1. Active</text>
+      <line x1="34" y1="128" x2="142" y2="128" stroke="#D2DFEE" stroke-width="1"/>
+      <text x="88" y="146" text-anchor="middle" font-size="10.5" fill="#57534E">60–120 Hz frames</text>
+      <text x="88" y="162" text-anchor="middle" font-size="10.5" fill="#57534E">Full V8 &amp; GPU</text>
+      <rect x="32" y="176" width="112" height="20" rx="4" fill="#FFFFFF" stroke="#1E4068" stroke-width="0.8"/>
+      <text x="88" y="190" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1E4068">80–350 MB</text>
+      <text x="88" y="214" text-anchor="middle" font-size="10" fill="#78716C">Wake: 0 ms</text>
+
+      <!-- Arrow 1 -> 2 -->
+      <line x1="156" y1="156" x2="184" y2="156" stroke="#57534E" stroke-width="1.25" marker-end="url(#arrow-ch09-a)"/>
+      <text x="171" y="146" text-anchor="middle" font-size="9.5" fill="#78716C">hide</text>
+
+      <!-- Card 2: Background (x=186) -->
+      <rect x="186" y="96" width="136" height="128" rx="7" fill="#FAF9F6" stroke="#1E4068" stroke-width="1.25"/>
+      <text x="254" y="118" text-anchor="middle" font-size="13" font-weight="600" fill="#1E4068">2. Background</text>
+      <line x1="200" y1="128" x2="308" y2="128" stroke="#E5E1D8" stroke-width="1"/>
+      <text x="254" y="146" text-anchor="middle" font-size="10.5" fill="#57534E">No paint / rAF</text>
+      <text x="254" y="162" text-anchor="middle" font-size="10.5" fill="#57534E">1 Hz JS timers</text>
+      <rect x="198" y="176" width="112" height="20" rx="4" fill="#FFFFFF" stroke="#CFC9BC" stroke-width="0.8"/>
+      <text x="254" y="190" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1A1918">60–250 MB</text>
+      <text x="254" y="214" text-anchor="middle" font-size="10" fill="#78716C">Wake: &lt;16 ms</text>
+
+      <!-- Arrow 2 -> 3 -->
+      <line x1="322" y1="156" x2="350" y2="156" stroke="#57534E" stroke-width="1.25" marker-end="url(#arrow-ch09-a)"/>
+      <text x="337" y="146" text-anchor="middle" font-size="9.5" fill="#78716C">5 min</text>
+
+      <!-- Card 3: Throttled (x=352) -->
+      <rect x="352" y="96" width="136" height="128" rx="7" fill="#FCF6E8" stroke="#8A5200" stroke-width="1.25"/>
+      <text x="420" y="118" text-anchor="middle" font-size="13" font-weight="600" fill="#8A5200">3. Throttled</text>
+      <line x1="366" y1="128" x2="474" y2="128" stroke="#EBDCB9" stroke-width="1"/>
+      <text x="420" y="146" text-anchor="middle" font-size="10.5" fill="#57534E">1 wake / minute</text>
+      <text x="420" y="162" text-anchor="middle" font-size="10.5" fill="#57534E">Near-zero CPU</text>
+      <rect x="364" y="176" width="112" height="20" rx="4" fill="#FFFFFF" stroke="#8A5200" stroke-width="0.8"/>
+      <text x="420" y="190" text-anchor="middle" font-size="10.5" font-weight="600" fill="#8A5200">50–220 MB</text>
+      <text x="420" y="214" text-anchor="middle" font-size="10" fill="#78716C">Wake: &lt;30 ms</text>
+
+      <!-- Arrow 3 -> 4 -->
+      <line x1="488" y1="156" x2="516" y2="156" stroke="#57534E" stroke-width="1.25" marker-end="url(#arrow-ch09-a)"/>
+      <text x="503" y="146" text-anchor="middle" font-size="9.5" fill="#78716C">freeze</text>
+
+      <!-- Card 4: Frozen (x=518) -->
+      <rect x="518" y="96" width="136" height="128" rx="7" fill="#EEF7F3" stroke="#1F5C44" stroke-width="1.25"/>
+      <text x="586" y="118" text-anchor="middle" font-size="13" font-weight="600" fill="#1F5C44">4. Frozen</text>
+      <line x1="532" y1="128" x2="640" y2="128" stroke="#CBE2D7" stroke-width="1"/>
+      <text x="586" y="146" text-anchor="middle" font-size="10.5" fill="#57534E">All JS suspended</text>
+      <text x="586" y="162" text-anchor="middle" font-size="10.5" fill="#57534E">DOM &amp; form kept</text>
+      <rect x="530" y="176" width="112" height="20" rx="4" fill="#FFFFFF" stroke="#1F5C44" stroke-width="0.8"/>
+      <text x="586" y="190" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1F5C44">20–90 MB</text>
+      <text x="586" y="214" text-anchor="middle" font-size="10" fill="#78716C">Wake: 50–150 ms</text>
+
+      <!-- Arrow 4 -> 5 -->
+      <line x1="654" y1="156" x2="682" y2="156" stroke="#57534E" stroke-width="1.25" marker-end="url(#arrow-ch09-a)"/>
+      <text x="669" y="146" text-anchor="middle" font-size="9.5" fill="#78716C">evict</text>
+
+      <!-- Card 5: Discarded (x=684) -->
+      <rect x="684" y="96" width="136" height="128" rx="7" fill="#F5F1FA" stroke="#4C2D73" stroke-width="1.25"/>
+      <text x="752" y="118" text-anchor="middle" font-size="13" font-weight="600" fill="#4C2D73">5. Discarded</text>
+      <line x1="698" y1="128" x2="806" y2="128" stroke="#DED2EC" stroke-width="1"/>
+      <text x="752" y="146" text-anchor="middle" font-size="10.5" fill="#57534E">Renderer killed</text>
+      <text x="752" y="162" text-anchor="middle" font-size="10.5" fill="#57534E">URL stub only</text>
+      <rect x="696" y="176" width="112" height="20" rx="4" fill="#FFFFFF" stroke="#4C2D73" stroke-width="0.8"/>
+      <text x="752" y="190" text-anchor="middle" font-size="10.5" font-weight="600" fill="#4C2D73">~2 MB</text>
+      <text x="752" y="214" text-anchor="middle" font-size="10" fill="#78716C">Reload: 0.4–1.5 s</text>
+
+      <!-- Top Return Path: User clicks frozen/background tab -> Instant/Fast resume -->
+      <path d="M 586 96 L 586 68 L 88 68 L 88 94" fill="none" stroke="#1E4068" stroke-width="1.25" stroke-dasharray="4 3" marker-end="url(#arrow-ch09-blue)"/>
+      <rect x="242" y="56" width="212" height="22" rx="4" fill="#FFFFFF" stroke="#1E4068" stroke-width="0.9"/>
+      <text x="348" y="71" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1E4068">User clicks tab: state-preserving wake</text>
+
+      <!-- Bottom Return Path: Discarded -> Full reload -->
+      <path d="M 752 224 L 752 260 L 88 260 L 88 226" fill="none" stroke="#4C2D73" stroke-width="1.25" marker-end="url(#arrow-ch09-blue)"/>
+      <rect x="260" y="248" width="290" height="22" rx="4" fill="#FFFFFF" stroke="#4C2D73" stroke-width="0.9"/>
+      <text x="405" y="263" text-anchor="middle" font-size="10.5" font-weight="600" fill="#4C2D73">User clicks discarded tab: new renderer + full reload</text>
+
+      <!-- Footer note on protected tabs -->
+      <rect x="20" y="290" width="800" height="38" rx="6" fill="#FDF3EF" stroke="#B84417" stroke-width="1"/>
+      <text x="36" y="307" font-size="11" font-weight="600" fill="#B84417">Opt-out guards (never frozen or discarded):</text>
+      <text x="36" y="321" font-size="10.5" fill="#57534E">Active audio/video · WebRTC/WebSocket · Unsaved form edits (for Discard) · Pinned tabs · Ripple agent-locked tabs</text>
+    </svg>
+    <figcaption class="diagram-caption">
+      <strong>Figure 9.1 — Chromium Tab Memory Lifecycle State Machine.</strong> As a tab sits untouched, Performance Manager ratchets down CPU and RAM across five states. Freezing (Stage 4) is the sweet spot: it halts all JS and lets PartitionAlloc reclaim pages while preserving DOM state so clicking back never loses work.
+    </figcaption>
+  </figure>
+
+  <h2>Closing Tabs Fast and Protecting Agent-Driven Tabs</h2>
+
+  <p>
+    Two subtle lifecycle mechanics matter disproportionately in daily use:
+  </p>
+
+  <p>
+    First, <strong><code>kBoostClosingTabs</code></strong>. When you press <code>Cmd+W</code> to close a tab, Chromium cannot just SIGKILL the renderer immediately—the page might have a <code>beforeunload</code> prompt (“Leave site? Changes you made may not be saved.”) or a <code>pagehide</code> beacon. Normally, if the tab was in the background or throttled, its renderer is running at low OS thread priority, so waiting for it to process the close handshake can stall tab-strip teardown and delay reclaiming 150 MB of RAM. <code>kBoostClosingTabs</code> temporarily elevates the closing renderer’s priority so it tears down and releases its memory in milliseconds.
+  </p>
+
+  <p>
+    Second, <strong>agent-locked background tabs</strong>. In Ripple, an AI agent frequently opens or navigates a tab in the background while you keep reading or coding in your foreground tab. Normally, a background page calling <code>window.focus()</code> or opening a popup would yank focus away from you and jump to the front. Conversely, if the agent leaves a tab untouched for several minutes between tool calls, aggressive Memory Saver could discard the tab mid-workflow. That is why Ripple maintains a dedicated <code>RippleAgentTabRegistry</code> in C++: it marks agent-owned tabs as <code>background_locked</code> so they can work quietly without stealing focus, while keeping them visible to the lifecycle policy.
+  </p>
+
+  <div class="callout fork">
+    <div class="callout-title">In Your Fork · Feature Flags &amp; Memory Policies in Action</div>
+    <ul>
+      <li>
+        <code>core/flags.gn</code> (line 2): Sets <code>disable_fieldtrial_testing_config=true</code>. This keeps untested Google experiments out of Ripple—which is great for stability and privacy—but means any upstream Chromium performance flag still rolled out via Finch (such as <code>kBoostClosingTabs</code> or PartitionAlloc scheduler experiments) must be audited and explicitly enabled in C++ or patch files.
+      </li>
+      <li>
+        <code>core/patches/ripple/core/memory-saving-by-default.patch</code>: Flips <code>kMemorySaverModeState</code> in <code>components/performance_manager/user_tuning/prefs.cc</code> from <code>kDisabled</code> to <code>kEnabled</code> at <code>kMedium</code> aggressiveness, so idle tabs are automatically discarded out of the box.
+      </li>
+      <li>
+        <code>core/patches/ripple/core/infinite-tab-freezing.patch</code>: Flips <code>kInfiniteTabsFreezing</code> in <code>components/performance_manager/features.cc</code> from <code>FEATURE_DISABLED_BY_DEFAULT</code> to <code>FEATURE_ENABLED_BY_DEFAULT</code>, ensuring background tab groups freeze cleanly rather than burning battery.
+      </li>
+      <li>
+        <code>core/chromium/chrome/browser/ripple/ripple_background_tab_guard.cc</code>: Implements <code>ShouldSuppressActivation()</code> and <code>ShouldSuppressPopupRaise()</code> against <code>RippleAgentTabRegistry</code>, preventing background-locked agent tabs from hijacking the user’s active window focus.
+      </li>
+    </ul>
+  </div>
+</section>

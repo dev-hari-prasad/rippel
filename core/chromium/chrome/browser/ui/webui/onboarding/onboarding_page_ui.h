@@ -9,23 +9,23 @@
 #include "content/public/browser/web_ui_controller.h"
 #include "content/public/browser/webui_config.h"
 
-class HeliumOnboardingPage;
+class RippleOnboardingPage;
 
-class HeliumOnboardingPageConfig
-    : public content::DefaultWebUIConfig<HeliumOnboardingPage> {
+class RippleOnboardingPageConfig
+    : public content::DefaultWebUIConfig<RippleOnboardingPage> {
  public:
-  HeliumOnboardingPageConfig()
-      : DefaultWebUIConfig(content::kChromeUIScheme, chrome::kHeliumSetupHost) {
+  RippleOnboardingPageConfig()
+      : DefaultWebUIConfig(content::kChromeUIScheme, chrome::kRippleSetupHost) {
   }
 };
 
-class HeliumOnboardingPage : public content::WebUIController {
+class RippleOnboardingPage : public content::WebUIController {
  public:
-  explicit HeliumOnboardingPage(content::WebUI* web_ui);
+  explicit RippleOnboardingPage(content::WebUI* web_ui);
 
-  HeliumOnboardingPage(const HeliumOnboardingPage&) = delete;
-  HeliumOnboardingPage& operator=(const HeliumOnboardingPage&) = delete;
-  ~HeliumOnboardingPage() override;
+  RippleOnboardingPage(const RippleOnboardingPage&) = delete;
+  RippleOnboardingPage& operator=(const RippleOnboardingPage&) = delete;
+  ~RippleOnboardingPage() override;
 };
 
 #endif  // CHROME_BROWSER_UI_WEBUI_ONBOARDING_ONBOARDING_PAGE_UI_H_

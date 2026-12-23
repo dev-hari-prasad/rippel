@@ -1,18 +1,18 @@
 [
   {
     "name": "IDS_SETTINGS_PERFORMANCE_MEMORY_SAVER_MODE_SETTING_DESCRIPTION",
-    "source": "Helium frees up memory from inactive tabs. This gives active tabs and other apps more computer resources and keeps Helium fast. Your inactive tabs automatically become active again when you go back to them.",
-    "message": "Mae Helium yn rhyddhau cof o dabiau anactif. Mae hyn yn rhoi mwy o adnoddau cyfrifiadurol i dabiau actif ac apiau eraill ac yn cadw Helium yn gyflym. Mae eich tabiau anactif yn dod yn actif eto'n awtomatig pan fyddwch yn mynd yn ôl atynt."
+    "source": "Ripple frees up memory from inactive tabs. This gives active tabs and other apps more computer resources and keeps Ripple fast. Your inactive tabs automatically become active again when you go back to them.",
+    "message": "Mae Ripple yn rhyddhau cof o dabiau anactif. Mae hyn yn rhoi mwy o adnoddau cyfrifiadurol i dabiau actif ac apiau eraill ac yn cadw Ripple yn gyflym. Mae eich tabiau anactif yn dod yn actif eto'n awtomatig pan fyddwch yn mynd yn ôl atynt."
   },
   {
     "name": "IDS_SETTINGS_PERFORMANCE_BATTERY_SAVER_MODE_SETTING_DESCRIPTION",
-    "source": "Helium conserves battery power by limiting background activity and visual effects, such as smooth scrolling and video frame rates.",
-    "message": "Mae Helium yn arbed pŵer batri drwy gyfyngu gweithgarwch cefndir ac effeithiau gweledol, megis sgrolio llyfn a chyfraddau ffrâm fideo."
+    "source": "Ripple conserves battery power by limiting background activity and visual effects, such as smooth scrolling and video frame rates.",
+    "message": "Mae Ripple yn arbed pŵer batri drwy gyfyngu gweithgarwch cefndir ac effeithiau gweledol, megis sgrolio llyfn a chyfraddau ffrâm fideo."
   },
   {
     "name": "IDS_SETTINGS_PERFORMANCE_PRELOAD_TOGGLE_SUMMARY",
-    "source": "Helium preloads pages which makes browsing and searching faster.",
-    "message": "Mae Helium yn rhag-lwytho tudalennau sy'n gwneud pori a chwilio'n gyflymach."
+    "source": "Ripple preloads pages which makes browsing and searching faster.",
+    "message": "Mae Ripple yn rhag-lwytho tudalennau sy'n gwneud pori a chwilio'n gyflymach."
   },
   {
     "name": "IDS_SETTINGS_PERFORMANCE_TAB_DISCARDING_EXCEPTIONS_ADD_DIALOG_HELP",
@@ -31,8 +31,8 @@
   },
   {
     "name": "IDS_IMPORTED_FROM_BOOKMARK_FOLDER",
-    "source": "Imported from <ph name=\"BROWSER_NAME\">$1<ex>Helium</ex></ph>",
-    "message": "Wedi'i fewnforio o <ph name=\"BROWSER_NAME\">$1<ex>Helium</ex></ph>"
+    "source": "Imported from <ph name=\"BROWSER_NAME\">$1<ex>Ripple</ex></ph>",
+    "message": "Wedi'i fewnforio o <ph name=\"BROWSER_NAME\">$1<ex>Ripple</ex></ph>"
   },
   {
     "name": "IDS_EXTENSIONS_IMPORTER_LOCK_TITLE",
@@ -45,87 +45,87 @@
     "message": "I barhau i fewnforio data, caewch y porwr rydych yn mewnforio ohono yn gyntaf."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES",
-    "source": "Helium services",
-    "message": "Gwasanaethau Helium"
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES",
+    "source": "Ripple services",
+    "message": "Gwasanaethau Ripple"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_DESCRIPTION",
-    "source": "Manage what Helium services are allowed in your browser",
-    "message": "Rheoli pa wasanaethau Helium a ganiateir yn eich porwr"
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_DESCRIPTION",
+    "source": "Manage what Ripple services are allowed in your browser",
+    "message": "Rheoli pa wasanaethau Ripple a ganiateir yn eich porwr"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SCHEMA_NOTICE_TITLE",
-    "source": "Updates to Helium services:",
-    "message": "Diweddariadau i wasanaethau Helium:"
+    "name": "IDS_SETTINGS_RIPPLE_SCHEMA_NOTICE_TITLE",
+    "source": "Updates to Ripple services:",
+    "message": "Diweddariadau i wasanaethau Ripple:"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SCHEMA_NOTICE_DESCRIPTION",
+    "name": "IDS_SETTINGS_RIPPLE_SCHEMA_NOTICE_DESCRIPTION",
     "source": "These changes are not active until you dismiss this notice.",
     "message": "Nid yw'r newidiadau hyn yn actif hyd nes y byddwch yn cau'r hysbysiad hwn."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SCHEMA_IGNORE",
+    "name": "IDS_SETTINGS_RIPPLE_SCHEMA_IGNORE",
     "source": "Don't notify me again",
     "message": "Peidiwch â'm hysbysu eto"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_TOGGLE",
-    "source": "Allow connecting to Helium services",
-    "message": "Caniatáu cysylltu â gwasanaethau Helium"
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_TOGGLE",
+    "source": "Allow connecting to Ripple services",
+    "message": "Caniatáu cysylltu â gwasanaethau Ripple"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_TOGGLE_DESCRIPTION",
-    "source": "When enabled, Helium will be able to connect to anonymous web services to provide additional functionality. When disabled, additional features will not work.",
-    "message": "Pan fydd wedi'i alluogi, bydd Helium yn gallu cysylltu â gwasanaethau gwe dienw i ddarparu ymarferoldeb ychwanegol. Pan fydd wedi'i analluogi, ni fydd nodweddion ychwanegol yn gweithio."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_TOGGLE_DESCRIPTION",
+    "source": "When enabled, Ripple will be able to connect to anonymous web services to provide additional functionality. When disabled, additional features will not work.",
+    "message": "Pan fydd wedi'i alluogi, bydd Ripple yn gallu cysylltu â gwasanaethau gwe dienw i ddarparu ymarferoldeb ychwanegol. Pan fydd wedi'i analluogi, ni fydd nodweddion ychwanegol yn gweithio."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_OVERRIDE",
-    "source": "Use your own instance of Helium services",
-    "message": "Defnyddiwch eich enghraifft eich hun o wasanaethau Helium"
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_OVERRIDE",
+    "source": "Use your own instance of Ripple services",
+    "message": "Defnyddiwch eich enghraifft eich hun o wasanaethau Ripple"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_OVERRIDE_DESCRIPTION",
-    "source": "You can host your own instance of Helium services and use it in your browser instead of the default one. HTTPS only.",
-    "message": "Gallwch gynnal eich enghraifft eich hun o wasanaethau Helium a'i defnyddio yn eich porwr yn lle'r un diofyn. HTTPS yn unig."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_OVERRIDE_DESCRIPTION",
+    "source": "You can host your own instance of Ripple services and use it in your browser instead of the default one. HTTPS only.",
+    "message": "Gallwch gynnal eich enghraifft eich hun o wasanaethau Ripple a'i defnyddio yn eich porwr yn lle'r un diofyn. HTTPS yn unig."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_OVERRIDE_DESCRIPTION_WARNING",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_OVERRIDE_DESCRIPTION_WARNING",
     "source": "Do not use this field unless you know exactly what you are doing. Never paste URLs from other people here, they are trying to steal your data. We are not responsible for any damages caused by using a custom server and will not be able to help you.",
     "message": "Peidiwch â defnyddio'r maes hwn oni bai eich bod yn gwybod yn union beth rydych yn ei wneud. Peidiwch byth â phastio URLau gan bobl eraill yma, maent yn ceisio dwyn eich data. Nid ydym yn gyfrifol am unrhyw ddifrod a achosir drwy ddefnyddio gweinydd personol ac ni fyddwn yn gallu eich helpu."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_OVERRIDE_ARIA_LABEL",
-    "source": "Custom origin URL for Helium services",
-    "message": "URL tarddiad personol ar gyfer gwasanaethau Helium"
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_OVERRIDE_ARIA_LABEL",
+    "source": "Custom origin URL for Ripple services",
+    "message": "URL tarddiad personol ar gyfer gwasanaethau Ripple"
   },
   {
-    "name": "IDS_APPMENU_TOOLTIP_HELIUM_SERVICES_UPDATE",
-    "source": "Helium services have been updated. Please review the changes.",
-    "message": "Mae gwasanaethau Helium wedi'u diweddaru. Adolygwch y newidiadau os gwelwch yn dda."
+    "name": "IDS_APPMENU_TOOLTIP_RIPPLE_SERVICES_UPDATE",
+    "source": "Ripple services have been updated. Please review the changes.",
+    "message": "Mae gwasanaethau Ripple wedi'u diweddaru. Adolygwch y newidiadau os gwelwch yn dda."
   },
   {
-    "name": "IDS_HELIUM_SERVICES_SCHEMA_MENU_ITEM",
-    "source": "Review Helium services updates",
-    "message": "Adolygu diweddariadau gwasanaethau Helium"
+    "name": "IDS_RIPPLE_SERVICES_SCHEMA_MENU_ITEM",
+    "source": "Review Ripple services updates",
+    "message": "Adolygu diweddariadau gwasanaethau Ripple"
   },
   {
-    "name": "IDS_APP_MENU_BUTTON_HELIUM_SERVICES_UPDATE",
+    "name": "IDS_APP_MENU_BUTTON_RIPPLE_SERVICES_UPDATE",
     "source": "Services updated",
     "message": "Gwasanaethau wedi'u diweddaru"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_SETUP_PENDING_TEXT",
-    "source": "Helium services are not available until setup is complete to ensure your privacy and consent.",
-    "message": "Nid yw gwasanaethau Helium ar gael hyd nes y bydd y gosodiad wedi'i gwblhau er mwyn sicrhau eich preifatrwydd a'ch caniatâd."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_SETUP_PENDING_TEXT",
+    "source": "Ripple services are not available until setup is complete to ensure your privacy and consent.",
+    "message": "Nid yw gwasanaethau Ripple ar gael hyd nes y bydd y gosodiad wedi'i gwblhau er mwyn sicrhau eich preifatrwydd a'ch caniatâd."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_SETUP_PENDING_BUTTON",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_SETUP_PENDING_BUTTON",
     "source": "Complete setup",
     "message": "Cwblhau'r gosodiad"
   },
   {
-    "name": "IDS_SEARCH_ENGINE_CHOICE_SETTINGS_SUBTITLE_HELIUM",
+    "name": "IDS_SEARCH_ENGINE_CHOICE_SETTINGS_SUBTITLE_RIPPLE",
     "source": "This list of search engines is shown in random order.",
     "message": "Dangosir y rhestr hon o beiriannau chwilio mewn trefn ar hap."
   },
@@ -150,54 +150,54 @@
     "message": "Galluogi copïo dolen tudalen yn gyflym gyda Ctrl+Shift+C"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_EXT_PROXY_TOGGLE",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_EXT_PROXY_TOGGLE",
     "source": "Proxy extension downloads and updates",
     "message": "Llwytho a diweddaru estyniadau drwy ddirprwy"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_EXT_PROXY_TOGGLE_DESCRIPTION",
-    "source": "When enabled, Helium will proxy extension downloads and updates to protect your privacy. When disabled, downloading and updating extensions will not work.",
-    "message": "Pan fydd wedi'i alluogi, bydd Helium yn llwytho a diweddaru estyniadau drwy ddirprwy i ddiogelu eich preifatrwydd. Pan fydd wedi'i analluogi, ni fydd llwytho a diweddaru estyniadau yn gweithio."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_EXT_PROXY_TOGGLE_DESCRIPTION",
+    "source": "When enabled, Ripple will proxy extension downloads and updates to protect your privacy. When disabled, downloading and updating extensions will not work.",
+    "message": "Pan fydd wedi'i alluogi, bydd Ripple yn llwytho a diweddaru estyniadau drwy ddirprwy i ddiogelu eich preifatrwydd. Pan fydd wedi'i analluogi, ni fydd llwytho a diweddaru estyniadau yn gweithio."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_BANGS_TOGGLE",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_BANGS_TOGGLE",
     "source": "Allow downloading the !bangs list",
     "message": "Caniatáu llwytho'r rhestr !bangs"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_BANGS_TOGGLE_DESCRIPTION",
-    "source": "Helium will fetch a list of bangs that help you browse the Internet faster, such as !w or !gh. When disabled, bangs will not work.",
-    "message": "Bydd Helium yn nôl rhestr o bangs sy'n eich helpu i bori'r Rhyngrwyd yn gyflymach, megis !w neu !gh. Pan fydd wedi'i analluogi, ni fydd bangs yn gweithio."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_BANGS_TOGGLE_DESCRIPTION",
+    "source": "Ripple will fetch a list of bangs that help you browse the Internet faster, such as !w or !gh. When disabled, bangs will not work.",
+    "message": "Bydd Ripple yn nôl rhestr o bangs sy'n eich helpu i bori'r Rhyngrwyd yn gyflymach, megis !w neu !gh. Pan fydd wedi'i analluogi, ni fydd bangs yn gweithio."
   },
   {
-    "name": "IDS_SETTINGS_LANGUAGES_DICTIONARY_DOWNLOAD_FAILED_HELP_HELIUM",
-    "source": "Please check that Helium services are enabled (including spell check downloads) and make sure that the firewall is not blocking downloads from Helium servers.",
-    "message": "Gwiriwch fod gwasanaethau Helium wedi'u galluogi (gan gynnwys llwytho gwirio sillafu) a gwnewch yn siŵr nad yw'r mur tân yn rhwystro llwytho o weinyddion Helium."
+    "name": "IDS_SETTINGS_LANGUAGES_DICTIONARY_DOWNLOAD_FAILED_HELP_RIPPLE",
+    "source": "Please check that Ripple services are enabled (including spell check downloads) and make sure that the firewall is not blocking downloads from Ripple servers.",
+    "message": "Gwiriwch fod gwasanaethau Ripple wedi'u galluogi (gan gynnwys llwytho gwirio sillafu) a gwnewch yn siŵr nad yw'r mur tân yn rhwystro llwytho o weinyddion Ripple."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_SPELLCHECK_TOGGLE",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_SPELLCHECK_TOGGLE",
     "source": "Allow downloading dictionary files for spell checking",
     "message": "Caniatáu llwytho ffeiliau geiriadur ar gyfer gwirio sillafu"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_SPELLCHECK_TOGGLE_DESCRIPTION",
-    "source": "Helium will fetch dictionary files used for spell checking when requested. When disabled, spell checking will not work.",
-    "message": "Bydd Helium yn nôl ffeiliau geiriadur a ddefnyddir ar gyfer gwirio sillafu pan ofynnir amdanynt. Pan fydd wedi'i analluogi, ni fydd gwirio sillafu yn gweithio."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_SPELLCHECK_TOGGLE_DESCRIPTION",
+    "source": "Ripple will fetch dictionary files used for spell checking when requested. When disabled, spell checking will not work.",
+    "message": "Bydd Ripple yn nôl ffeiliau geiriadur a ddefnyddir ar gyfer gwirio sillafu pan ofynnir amdanynt. Pan fydd wedi'i analluogi, ni fydd gwirio sillafu yn gweithio."
   },
   {
     "name": "IDS_SETTINGS_ABOUT_PAGE_BROWSER_VERSION",
-    "source": "Version <ph name=\"HELIUM_PRODUCT_VERSION\">$1<ex>0.0.0.0</ex></ph> (<ph name=\"PRODUCT_CHANNEL\">$4<ex>Developer Build</ex></ph>, <ph name=\"CHROMIUM_NAME\">$7</ph> <ph name=\"PRODUCT_VERSION\">$2<ex>15.0.865.0</ex></ph><ph name=\"PRODUCT_VERSION_SUFFIX\">$3<ex>-r123456</ex></ph>) <ph name=\"PRODUCT_MODIFIER\">$5</ph> <ph name=\"PRODUCT_VERSION_BITS\">$6</ph>",
-    "message": "Fersiwn <ph name=\"HELIUM_PRODUCT_VERSION\">$1<ex>0.0.0.0</ex></ph> (<ph name=\"PRODUCT_CHANNEL\">$4<ex>Developer Build</ex></ph>, <ph name=\"CHROMIUM_NAME\">$7</ph> <ph name=\"PRODUCT_VERSION\">$2<ex>15.0.865.0</ex></ph><ph name=\"PRODUCT_VERSION_SUFFIX\">$3<ex>-r123456</ex></ph>) <ph name=\"PRODUCT_MODIFIER\">$5</ph> <ph name=\"PRODUCT_VERSION_BITS\">$6</ph>"
+    "source": "Version <ph name=\"RIPPLE_PRODUCT_VERSION\">$1<ex>0.0.0.0</ex></ph> (<ph name=\"PRODUCT_CHANNEL\">$4<ex>Developer Build</ex></ph>, <ph name=\"CHROMIUM_NAME\">$7</ph> <ph name=\"PRODUCT_VERSION\">$2<ex>15.0.865.0</ex></ph><ph name=\"PRODUCT_VERSION_SUFFIX\">$3<ex>-r123456</ex></ph>) <ph name=\"PRODUCT_MODIFIER\">$5</ph> <ph name=\"PRODUCT_VERSION_BITS\">$6</ph>",
+    "message": "Fersiwn <ph name=\"RIPPLE_PRODUCT_VERSION\">$1<ex>0.0.0.0</ex></ph> (<ph name=\"PRODUCT_CHANNEL\">$4<ex>Developer Build</ex></ph>, <ph name=\"CHROMIUM_NAME\">$7</ph> <ph name=\"PRODUCT_VERSION\">$2<ex>15.0.865.0</ex></ph><ph name=\"PRODUCT_VERSION_SUFFIX\">$3<ex>-r123456</ex></ph>) <ph name=\"PRODUCT_MODIFIER\">$5</ph> <ph name=\"PRODUCT_VERSION_BITS\">$6</ph>"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_UBO",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_UBO",
     "source": "Allow downloading filter lists for uBlock Origin",
     "message": "Caniatáu llwytho rhestrau hidlo ar gyfer uBlock Origin"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_UBO_DESCRIPTION",
-    "source": "Helium will fetch fresh filter lists for uBlock Origin. All requests to lists are proxied to protect your privacy. When disabled, default filter lists will be loaded from local storage, which are only updated along with Helium. Optional filter lists will be requested without proxying.",
-    "message": "Bydd Helium yn nôl rhestrau hidlo ffres ar gyfer uBlock Origin. Mae pob cais i restrau yn cael ei anfon drwy ddirprwy i ddiogelu eich preifatrwydd. Pan fydd wedi'i analluogi, bydd rhestrau hidlo diofyn yn cael eu llwytho o storfa leol, sy'n cael eu diweddaru gyda Helium yn unig. Bydd rhestrau hidlo dewisol yn cael eu gofyn amdanynt heb ddirprwy."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_UBO_DESCRIPTION",
+    "source": "Ripple will fetch fresh filter lists for uBlock Origin. All requests to lists are proxied to protect your privacy. When disabled, default filter lists will be loaded from local storage, which are only updated along with Ripple. Optional filter lists will be requested without proxying.",
+    "message": "Bydd Ripple yn nôl rhestrau hidlo ffres ar gyfer uBlock Origin. Mae pob cais i restrau yn cael ei anfon drwy ddirprwy i ddiogelu eich preifatrwydd. Pan fydd wedi'i analluogi, bydd rhestrau hidlo diofyn yn cael eu llwytho o storfa leol, sy'n cael eu diweddaru gyda Ripple yn unig. Bydd rhestrau hidlo dewisol yn cael eu gofyn amdanynt heb ddirprwy."
   },
   {
     "name": "IDS_SETTINGS_NEW_TAB_NEXT_TO_ACTIVE_BUTTON",
@@ -210,9 +210,9 @@
     "message": "Cylchdroi drwy dabiau yn nhrefn y rhai a ddefnyddiwyd ddiwethaf gyda Ctrl+Tab"
   },
   {
-    "name": "IDS_COMPONENTS_SVC_STATUS_ERROR_HELIUM_SERVICES",
-    "source": "Component updates are disabled. See Helium services in settings.",
-    "message": "Mae diweddariadau cydran wedi'u hanalluogi. Gweler gwasanaethau Helium yn y gosodiadau."
+    "name": "IDS_COMPONENTS_SVC_STATUS_ERROR_RIPPLE_SERVICES",
+    "source": "Component updates are disabled. See Ripple services in settings.",
+    "message": "Mae diweddariadau cydran wedi'u hanalluogi. Gweler gwasanaethau Ripple yn y gosodiadau."
   },
   {
     "name": "IDS_TAB_CXMENU_HIBERNATE",
@@ -225,22 +225,22 @@
     "message": "Rheoli caniatâd gwefannau a gosodiadau cynnwys (cwcis, ffenestri naid, a mwy)"
   },
   {
-    "name": "IDS_SETTINGS_ALLOWED_THIRD_PARTY_COOKIES_DESCRIPTION_HELIUM",
+    "name": "IDS_SETTINGS_ALLOWED_THIRD_PARTY_COOKIES_DESCRIPTION_RIPPLE",
     "source": "Affects the sites listed here. Inserting “[*.]” before a domain name creates an exception for the entire domain. For example, adding “[*.]example.com” means that third-party cookies can also be active for second.example.com, because it’s part of example.com.",
     "message": "Yn effeithio ar y gwefannau a restrir yma. Mae rhoi \"[*.]\" cyn enw parth yn creu eithriad ar gyfer y parth cyfan. Er enghraifft, mae ychwanegu \"[*.]example.com\" yn golygu y gall cwcis trydydd parti hefyd fod yn actif ar gyfer second.example.com, oherwydd ei fod yn rhan o example.com."
   },
   {
-    "name": "IDS_SETTINGS_SUGGEST_PREF_DESC_HELIUM",
-    "source": "When you type in the address bar, Helium sends what you type to your default search engine to get suggestions. This is off in Incognito.",
-    "message": "Pan fyddwch yn teipio yn y bar cyfeiriad, mae Helium yn anfon yr hyn rydych yn ei deipio i'ch peiriant chwilio diofyn i gael awgrymiadau. Mae hyn wedi'i ddiffodd yn y modd Incognito."
+    "name": "IDS_SETTINGS_SUGGEST_PREF_DESC_RIPPLE",
+    "source": "When you type in the address bar, Ripple sends what you type to your default search engine to get suggestions. This is off in Incognito.",
+    "message": "Pan fyddwch yn teipio yn y bar cyfeiriad, mae Ripple yn anfon yr hyn rydych yn ei deipio i'ch peiriant chwilio diofyn i gael awgrymiadau. Mae hyn wedi'i ddiffodd yn y modd Incognito."
   },
   {
-    "name": "IDS_SETTINGS_SUGGEST_PREF_HELIUM",
+    "name": "IDS_SETTINGS_SUGGEST_PREF_RIPPLE",
     "source": "Suggestions from the search engine",
     "message": "Awgrymiadau gan y peiriant chwilio"
   },
   {
-    "name": "IDS_SETTINGS_AUTO_PIN_NEW_TAB_GROUPS_HELIUM",
+    "name": "IDS_SETTINGS_AUTO_PIN_NEW_TAB_GROUPS_RIPPLE",
     "source": "Automatically pin new tab groups to the bookmarks bar",
     "message": "Pinio grwpiau tabiau newydd yn awtomatig i'r bar nodau tudalen"
   },
@@ -260,9 +260,9 @@
     "message": "Prif Ddewislen"
   },
   {
-    "name": "IDS_DOWNLOAD_BUBBLE_INTERRUPTED_SUBPAGE_SUMMARY_HELIUM_SERVICES_DISABLED",
-    "source": "Extension downloads are disabled. Enable this feature in Helium services settings and try again.",
-    "message": "Mae llwytho estyniadau wedi'i analluogi. Galluogwch y nodwedd hon yng ngosodiadau gwasanaethau Helium a cheisiwch eto."
+    "name": "IDS_DOWNLOAD_BUBBLE_INTERRUPTED_SUBPAGE_SUMMARY_RIPPLE_SERVICES_DISABLED",
+    "source": "Extension downloads are disabled. Enable this feature in Ripple services settings and try again.",
+    "message": "Mae llwytho estyniadau wedi'i analluogi. Galluogwch y nodwedd hon yng ngosodiadau gwasanaethau Ripple a cheisiwch eto."
   },
   {
     "name": "IDS_DOWNLOAD_BUBBLE_INTERRUPTED_EXTENSION_DL_DISABLED",
@@ -275,14 +275,14 @@
     "message": "Newid papur wal"
   },
   {
-    "name": "IDS_NEW_TAB_OTR_SUBTITLE_HELIUM",
-    "source": "Helium will not save anything about your browsing in Incognito, but downloads and bookmarks will stick around. Your browsing won't leave any traces on this device, and other users won't be able to see your activity.",
-    "message": "Ni fydd Helium yn cadw unrhyw beth am eich pori yn y modd Incognito, ond bydd ffeiliau wedi'u llwytho a nodau tudalen yn aros. Ni fydd eich pori yn gadael unrhyw olion ar y ddyfais hon, ac ni fydd defnyddwyr eraill yn gallu gweld eich gweithgarwch."
+    "name": "IDS_NEW_TAB_OTR_SUBTITLE_RIPPLE",
+    "source": "Ripple will not save anything about your browsing in Incognito, but downloads and bookmarks will stick around. Your browsing won't leave any traces on this device, and other users won't be able to see your activity.",
+    "message": "Ni fydd Ripple yn cadw unrhyw beth am eich pori yn y modd Incognito, ond bydd ffeiliau wedi'u llwytho a nodau tudalen yn aros. Ni fydd eich pori yn gadael unrhyw olion ar y ddyfais hon, ac ni fydd defnyddwyr eraill yn gallu gweld eich gweithgarwch."
   },
   {
-    "name": "IDS_EXTENSIONS_INSTALL_LOCATION_HELIUM",
-    "source": "Helium component",
-    "message": "Cydran Helium"
+    "name": "IDS_EXTENSIONS_INSTALL_LOCATION_RIPPLE",
+    "source": "Ripple component",
+    "message": "Cydran Ripple"
   },
   {
     "name": "IDS_SETTINGS_BROWSER_LAYOUT",
@@ -366,8 +366,8 @@
   },
   {
     "name": "IDS_SETTINGS_DEFAULT_BROWSER_SECONDARY",
-    "source": "Helium cannot be set as default, because no <ph name=\"DESKTOP_FILENAME\">$1<ex>helium.desktop</ex></ph> file was found in any of: ~/.local/share/applications, /usr/share/applications, /usr/local/share/applications.",
-    "message": "Ni ellir gosod Helium fel y porwr diofyn, oherwydd na chanfuwyd ffeil <ph name=\"DESKTOP_FILENAME\">$1<ex>helium.desktop</ex></ph> yn unrhyw un o: ~/.local/share/applications, /usr/share/applications, /usr/local/share/applications."
+    "source": "Ripple cannot be set as default, because no <ph name=\"DESKTOP_FILENAME\">$1<ex>ripple.desktop</ex></ph> file was found in any of: ~/.local/share/applications, /usr/share/applications, /usr/local/share/applications.",
+    "message": "Ni ellir gosod Ripple fel y porwr diofyn, oherwydd na chanfuwyd ffeil <ph name=\"DESKTOP_FILENAME\">$1<ex>ripple.desktop</ex></ph> yn unrhyw un o: ~/.local/share/applications, /usr/share/applications, /usr/local/share/applications."
   },
   {
     "name": "IDS_SETTINGS_CHOOSE_CUSTOM_AVATAR_FILE",
@@ -426,8 +426,8 @@
   },
   {
     "name": "IDS_IMPORT_FULL_DISK_ACCESS_DIALOG_MESSAGE",
-    "source": "Helium needs Full Disk Access to import your Bookmarks from Safari.",
-    "message": "Mae angen Mynediad Llawn at y Ddisg ar Helium i fewnforio eich nodau tudalen o Safari."
+    "source": "Ripple needs Full Disk Access to import your Bookmarks from Safari.",
+    "message": "Mae angen Mynediad Llawn at y Ddisg ar Ripple i fewnforio eich nodau tudalen o Safari."
   },
   {
     "name": "IDS_IMPORT_FULL_DISK_ACCESS_DIALOG_LINK",
@@ -440,7 +440,7 @@
     "message": "Agor Dewisiadau System"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_OVERRIDE_INVALID_ORIGIN",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_OVERRIDE_INVALID_ORIGIN",
     "source": "Invalid origin",
     "message": "Tarddiad annilys"
   },
@@ -675,24 +675,24 @@
     "message": "Agorwyd tab newydd"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_UPDATE",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_UPDATE",
     "source": "Allow automatic browser updates",
     "message": "Caniatáu diweddariadau porwr awtomatig"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_UPDATE_DESCRIPTION",
-    "source": "Helium will automatically check for updates and install them. This includes browser and component updates. We recommend keeping this setting enabled to ensure you get the latest features and security updates.",
-    "message": "Bydd Helium yn gwirio'n awtomatig am ddiweddariadau ac yn eu gosod. Mae hyn yn cynnwys diweddariadau porwr a chydrannau. Rydym yn argymell cadw'r gosodiad hwn wedi'i alluogi er mwyn sicrhau eich bod yn cael y nodweddion diweddaraf a diweddariadau diogelwch."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_UPDATE_DESCRIPTION",
+    "source": "Ripple will automatically check for updates and install them. This includes browser and component updates. We recommend keeping this setting enabled to ensure you get the latest features and security updates.",
+    "message": "Bydd Ripple yn gwirio'n awtomatig am ddiweddariadau ac yn eu gosod. Mae hyn yn cynnwys diweddariadau porwr a chydrannau. Rydym yn argymell cadw'r gosodiad hwn wedi'i alluogi er mwyn sicrhau eich bod yn cael y nodweddion diweddaraf a diweddariadau diogelwch."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_UPDATE",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_UPDATE",
     "source": "Allow automatic component updates",
     "message": "Caniatáu diweddariadau cydran awtomatig"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_UPDATE_DESCRIPTION",
-    "source": "Helium will automatically check for component updates and install them. We recommend keeping this setting enabled. On Linux, browser updates are handled by your distro's package manager. Please check for Helium package updates at least every week.",
-    "message": "Bydd Helium yn gwirio'n awtomatig am ddiweddariadau cydran ac yn eu gosod. Rydym yn argymell cadw'r gosodiad hwn wedi'i alluogi. Ar Linux, mae diweddariadau porwr yn cael eu trin gan reolwr pecynnau eich dosbarthiad. Gwiriwch am ddiweddariadau pecyn Helium o leiaf bob wythnos."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_UPDATE_DESCRIPTION",
+    "source": "Ripple will automatically check for component updates and install them. We recommend keeping this setting enabled. On Linux, browser updates are handled by your distro's package manager. Please check for Ripple package updates at least every week.",
+    "message": "Bydd Ripple yn gwirio'n awtomatig am ddiweddariadau cydran ac yn eu gosod. Rydym yn argymell cadw'r gosodiad hwn wedi'i alluogi. Ar Linux, mae diweddariadau porwr yn cael eu trin gan reolwr pecynnau eich dosbarthiad. Gwiriwch am ddiweddariadau pecyn Ripple o leiaf bob wythnos."
   },
   {
     "name": "IDS_TAB_CXMENU_HIBERNATE_OTHER_TABS",
@@ -815,64 +815,64 @@
     "message": "Gorfodi'r ddewislen gyd-destun gyda Shift+Clic De"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_CRASH_REPORTING_TITLE",
+    "name": "IDS_SETTINGS_RIPPLE_CRASH_REPORTING_TITLE",
     "source": "Crash reporting",
     "message": "Adrodd am chwaliadau"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_CRASH_REPORTING_DESCRIPTION",
-    "source": "Choose whether Helium can ask to send crash reports or send them automatically. Disabling reports will delete all pending reports.",
-    "message": "Dewiswch a all Helium ofyn am anfon adroddiadau chwalfa neu eu hanfon yn awtomatig. Bydd analluogi adroddiadau yn dileu pob adroddiad sy'n aros."
+    "name": "IDS_SETTINGS_RIPPLE_CRASH_REPORTING_DESCRIPTION",
+    "source": "Choose whether Ripple can ask to send crash reports or send them automatically. Disabling reports will delete all pending reports.",
+    "message": "Dewiswch a all Ripple ofyn am anfon adroddiadau chwalfa neu eu hanfon yn awtomatig. Bydd analluogi adroddiadau yn dileu pob adroddiad sy'n aros."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_CRASH_REPORTING_DISABLED",
+    "name": "IDS_SETTINGS_RIPPLE_CRASH_REPORTING_DISABLED",
     "source": "Disabled",
     "message": "Wedi'i analluogi"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_CRASH_REPORTING_ASK",
+    "name": "IDS_SETTINGS_RIPPLE_CRASH_REPORTING_ASK",
     "source": "Ask after a crash",
     "message": "Gofyn ar ôl chwalfa"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_CRASH_REPORTING_AUTOMATIC",
+    "name": "IDS_SETTINGS_RIPPLE_CRASH_REPORTING_AUTOMATIC",
     "source": "Send automatically",
     "message": "Anfon yn awtomatig"
   },
   {
-    "name": "IDS_HELIUM_CRASH_REPORTING_DIALOG_TITLE",
+    "name": "IDS_RIPPLE_CRASH_REPORTING_DIALOG_TITLE",
     "source": "{COUNT, plural, =1 {Would you like to send a crash report?} other {Would you like to send # crash reports?}}",
     "message": "{COUNT, plural, =1 {A hoffech chi anfon adroddiad chwalfa?} zero {A hoffech chi anfon # adroddiad chwalfa?} one {A hoffech chi anfon # adroddiad chwalfa?} two {A hoffech chi anfon # adroddiad chwalfa?} few {A hoffech chi anfon # adroddiad chwalfa?} many {A hoffech chi anfon # adroddiad chwalfa?} other {A hoffech chi anfon # adroddiad chwalfa?}}"
   },
   {
-    "name": "IDS_HELIUM_CRASH_REPORTING_DIALOG_DESCRIPTION",
-    "source": "Helium closed unexpectedly. A crash report could help us fix the issue you ran into and prevent it from happening again.",
-    "message": "Caeodd Helium yn annisgwyl. Gallai adroddiad chwalfa ein helpu i drwsio'r broblem a gawsoch a'i atal rhag digwydd eto."
+    "name": "IDS_RIPPLE_CRASH_REPORTING_DIALOG_DESCRIPTION",
+    "source": "Ripple closed unexpectedly. A crash report could help us fix the issue you ran into and prevent it from happening again.",
+    "message": "Caeodd Ripple yn annisgwyl. Gallai adroddiad chwalfa ein helpu i drwsio'r broblem a gawsoch a'i atal rhag digwydd eto."
   },
   {
-    "name": "IDS_HELIUM_CRASH_REPORTING_DIALOG_PRIVACY",
-    "source": "A crash report may incidentally include some sensitive data present in Helium's memory at the time of crash.",
-    "message": "Gall adroddiad chwalfa gynnwys, yn ddamweiniol, rywfaint o ddata sensitif a oedd ym mecof Helium adeg y chwalfa."
+    "name": "IDS_RIPPLE_CRASH_REPORTING_DIALOG_PRIVACY",
+    "source": "A crash report may incidentally include some sensitive data present in Ripple's memory at the time of crash.",
+    "message": "Gall adroddiad chwalfa gynnwys, yn ddamweiniol, rywfaint o ddata sensitif a oedd ym mecof Ripple adeg y chwalfa."
   },
   {
-    "name": "IDS_HELIUM_CRASH_REPORTING_DIALOG_OPTIONAL",
+    "name": "IDS_RIPPLE_CRASH_REPORTING_DIALOG_OPTIONAL",
     "source": "Nothing has been sent yet. Sending a crash report is optional.",
     "message": "Nid oes dim wedi'i anfon eto. Mae anfon adroddiad chwalfa yn ddewisol."
   },
   {
-    "name": "IDS_HELIUM_CRASH_REPORTING_DIALOG_SEND_REPORT",
+    "name": "IDS_RIPPLE_CRASH_REPORTING_DIALOG_SEND_REPORT",
     "source": "{COUNT, plural, =1 {Send Report} other {Send # Reports}}",
     "message": "{COUNT, plural, =1 {Anfon Adroddiad} zero {Anfon # Adroddiad} one {Anfon # Adroddiad} two {Anfon # Adroddiad} few {Anfon # Adroddiad} many {Anfon # Adroddiad} other {Anfon # Adroddiad}}"
   },
   {
-    "name": "IDS_HELIUM_CRASH_REPORTING_DIALOG_SEND_REPORT",
+    "name": "IDS_RIPPLE_CRASH_REPORTING_DIALOG_SEND_REPORT",
     "source": "{COUNT, plural, =1 {Send report} other {Send # reports}}",
     "message": "{COUNT, plural, =1 {Anfon adroddiad} zero {Anfon # adroddiad} one {Anfon # adroddiad} two {Anfon # adroddiad} few {Anfon # adroddiad} many {Anfon # adroddiad} other {Anfon # adroddiad}}"
   },
   {
     "name": "IDS_CRASH_DISABLED_MESSAGE",
-    "source": "Crash reporting is disabled in Helium settings or by policy.",
-    "message": "Mae adrodd am chwaliadau wedi'i analluogi yng ngosodiadau Helium neu gan bolisi."
+    "source": "Crash reporting is disabled in Ripple settings or by policy.",
+    "message": "Mae adrodd am chwaliadau wedi'i analluogi yng ngosodiadau Ripple neu gan bolisi."
   },
   {
     "name": "IDS_CRASH_BUG_LINK_LABEL",
@@ -901,8 +901,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PAGE_TITLE",
-    "source": "Helium Setup",
-    "message": "Gosod Helium"
+    "source": "Ripple Setup",
+    "message": "Gosod Ripple"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_BUTTON_USE_DEFAULTS",
@@ -916,18 +916,18 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PARTNER_TITLE",
-    "source": "Helium Partner",
-    "message": "Partner Helium"
+    "source": "Ripple Partner",
+    "message": "Partner Ripple"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PARTNER_TOOLTIP",
-    "source": "Paying for this service will support the development of Helium.",
-    "message": "Bydd talu am y gwasanaeth hwn yn cefnogi datblygiad Helium."
+    "source": "Paying for this service will support the development of Ripple.",
+    "message": "Bydd talu am y gwasanaeth hwn yn cefnogi datblygiad Ripple."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_WELCOME_GREETING",
-    "source": "Meet Helium",
-    "message": "Dyma Helium"
+    "source": "Meet Ripple",
+    "message": "Dyma Ripple"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_FINISH_TITLE",
@@ -936,8 +936,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_TITLE",
-    "source": "Helium services",
-    "message": "Gwasanaethau Helium"
+    "source": "Ripple services",
+    "message": "Gwasanaethau Ripple"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_SUBTITLE",
@@ -946,13 +946,13 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_CONNECTION_TITLE",
-    "source": "Allow connecting to Helium services",
-    "message": "Caniatáu cysylltu â gwasanaethau Helium"
+    "source": "Allow connecting to Ripple services",
+    "message": "Caniatáu cysylltu â gwasanaethau Ripple"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_CONNECTION_DESC",
-    "source": "Helium services provide additional functionality, such as: extension downloads, native !bangs, filter list updates, and browser updates. When disabled, none of these features will work, but Helium will not make any web requests.",
-    "message": "Mae gwasanaethau Helium yn darparu ymarferoldeb ychwanegol, megis: llwytho estyniadau i lawr, !bangs brodorol, diweddariadau rhestrau hidlo, a diweddariadau porwr. Pan fyddant wedi'u hanalluogi, ni fydd yr un o'r nodweddion hyn yn gweithio, ond ni fydd Helium yn gwneud unrhyw geisiadau gwe."
+    "source": "Ripple services provide additional functionality, such as: extension downloads, native !bangs, filter list updates, and browser updates. When disabled, none of these features will work, but Ripple will not make any web requests.",
+    "message": "Mae gwasanaethau Ripple yn darparu ymarferoldeb ychwanegol, megis: llwytho estyniadau i lawr, !bangs brodorol, diweddariadau rhestrau hidlo, a diweddariadau porwr. Pan fyddant wedi'u hanalluogi, ni fydd yr un o'r nodweddion hyn yn gweithio, ond ni fydd Ripple yn gwneud unrhyw geisiadau gwe."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_BANGS_TITLE",
@@ -961,8 +961,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_BANGS_DESC",
-    "source": "Helium will fetch a list of bangs that help you browse the Internet faster, such as !w or !gh. When disabled, bangs will not work.",
-    "message": "Bydd Helium yn nôl rhestr o bangs sy'n eich helpu i bori'r Rhyngrwyd yn gyflymach, megis !w neu !gh. Pan fydd wedi'i analluogi, ni fydd bangs yn gweithio."
+    "source": "Ripple will fetch a list of bangs that help you browse the Internet faster, such as !w or !gh. When disabled, bangs will not work.",
+    "message": "Bydd Ripple yn nôl rhestr o bangs sy'n eich helpu i bori'r Rhyngrwyd yn gyflymach, megis !w neu !gh. Pan fydd wedi'i analluogi, ni fydd bangs yn gweithio."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_EXTENSIONS_TITLE",
@@ -971,8 +971,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_EXTENSIONS_DESC",
-    "source": "When enabled, Helium will proxy extension downloads and updates to protect your privacy. When disabled, downloading and updating extensions will not work.",
-    "message": "Pan fydd wedi'i alluogi, bydd Helium yn dirprwyo llwythiadau a diweddariadau estyniadau i ddiogelu eich preifatrwydd. Pan fydd wedi'i analluogi, ni fydd llwytho a diweddaru estyniadau yn gweithio."
+    "source": "When enabled, Ripple will proxy extension downloads and updates to protect your privacy. When disabled, downloading and updating extensions will not work.",
+    "message": "Pan fydd wedi'i alluogi, bydd Ripple yn dirprwyo llwythiadau a diweddariadau estyniadau i ddiogelu eich preifatrwydd. Pan fydd wedi'i analluogi, ni fydd llwytho a diweddaru estyniadau yn gweithio."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_UBLOCK_TITLE",
@@ -981,8 +981,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_UBLOCK_DESC",
-    "source": "Helium will fetch fresh filter lists for uBlock Origin. All requests to lists are proxied to protect your privacy. When disabled, default filter lists will be loaded from local storage, which are only updated along with Helium. Optional filter lists will be requested without proxying.",
-    "message": "Bydd Helium yn nôl rhestrau hidlo newydd ar gyfer uBlock Origin. Mae pob cais am restrau'n cael ei ddirprwyo i ddiogelu eich preifatrwydd. Pan fydd wedi'i analluogi, bydd rhestrau hidlo diofyn yn cael eu llwytho o'r storfa leol, sydd ond yn cael eu diweddaru ochr yn ochr â Helium. Bydd rhestrau hidlo dewisol yn cael eu ceisio heb ddirprwyo."
+    "source": "Ripple will fetch fresh filter lists for uBlock Origin. All requests to lists are proxied to protect your privacy. When disabled, default filter lists will be loaded from local storage, which are only updated along with Ripple. Optional filter lists will be requested without proxying.",
+    "message": "Bydd Ripple yn nôl rhestrau hidlo newydd ar gyfer uBlock Origin. Mae pob cais am restrau'n cael ei ddirprwyo i ddiogelu eich preifatrwydd. Pan fydd wedi'i analluogi, bydd rhestrau hidlo diofyn yn cael eu llwytho o'r storfa leol, sydd ond yn cael eu diweddaru ochr yn ochr â Ripple. Bydd rhestrau hidlo dewisol yn cael eu ceisio heb ddirprwyo."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_AUTOUPDATES_TITLE",
@@ -991,8 +991,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_AUTOUPDATES_DESC",
-    "source": "Helium will automatically check for updates and install them. This includes browser and component updates. We recommend keeping this setting enabled to ensure you get the latest features and security updates.",
-    "message": "Bydd Helium yn gwirio am ddiweddariadau ac yn eu gosod yn awtomatig. Mae hyn yn cynnwys diweddariadau porwr a chydrannau. Rydym yn argymell cadw'r gosodiad hwn wedi'i alluogi i sicrhau eich bod yn cael y nodweddion a'r diweddariadau diogelwch diweddaraf."
+    "source": "Ripple will automatically check for updates and install them. This includes browser and component updates. We recommend keeping this setting enabled to ensure you get the latest features and security updates.",
+    "message": "Bydd Ripple yn gwirio am ddiweddariadau ac yn eu gosod yn awtomatig. Mae hyn yn cynnwys diweddariadau porwr a chydrannau. Rydym yn argymell cadw'r gosodiad hwn wedi'i alluogi i sicrhau eich bod yn cael y nodweddion a'r diweddariadau diogelwch diweddaraf."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_AUTOUPDATES_TITLE_LINUX",
@@ -1001,8 +1001,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_AUTOUPDATES_DESC_LINUX",
-    "source": "Helium will automatically check for component updates and install them. We recommend keeping this setting enabled. On Linux, browser updates are handled by your distro's package manager. Please check for Helium package updates at least every week.",
-    "message": "Bydd Helium yn gwirio am ddiweddariadau cydrannau ac yn eu gosod yn awtomatig. Rydym yn argymell cadw'r gosodiad hwn wedi'i alluogi. Ar Linux, mae diweddariadau porwr yn cael eu trin gan reolwr pecynnau eich dosbarthiad. Gwiriwch am ddiweddariadau pecyn Helium o leiaf bob wythnos."
+    "source": "Ripple will automatically check for component updates and install them. We recommend keeping this setting enabled. On Linux, browser updates are handled by your distro's package manager. Please check for Ripple package updates at least every week.",
+    "message": "Bydd Ripple yn gwirio am ddiweddariadau cydrannau ac yn eu gosod yn awtomatig. Rydym yn argymell cadw'r gosodiad hwn wedi'i alluogi. Ar Linux, mae diweddariadau porwr yn cael eu trin gan reolwr pecynnau eich dosbarthiad. Gwiriwch am ddiweddariadau pecyn Ripple o leiaf bob wythnos."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_SPELLCHECK_TITLE",
@@ -1011,18 +1011,18 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_SPELLCHECK_DESC",
-    "source": "Helium will fetch dictionary files used for spell checking when requested. When disabled, spell checking will not work.",
-    "message": "Bydd Helium yn nôl ffeiliau geiriadur a ddefnyddir ar gyfer gwirio sillafu pan ofynnir amdanynt. Pan fydd wedi'i analluogi, ni fydd gwirio sillafu yn gweithio."
+    "source": "Ripple will fetch dictionary files used for spell checking when requested. When disabled, spell checking will not work.",
+    "message": "Bydd Ripple yn nôl ffeiliau geiriadur a ddefnyddir ar gyfer gwirio sillafu pan ofynnir amdanynt. Pan fydd wedi'i analluogi, ni fydd gwirio sillafu yn gweithio."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_INSTANCE_TITLE",
-    "source": "Use your own instance of Helium services",
-    "message": "Defnyddio eich enghraifft eich hun o wasanaethau Helium"
+    "source": "Use your own instance of Ripple services",
+    "message": "Defnyddio eich enghraifft eich hun o wasanaethau Ripple"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_INSTANCE_DESC",
-    "source": "You can host your own instance of Helium services and use it in your browser instead of the pre-hosted server. If you have one, you can set it in Helium settings.",
-    "message": "Gallwch letya eich enghraifft eich hun o wasanaethau Helium a'i defnyddio yn eich porwr yn lle'r gweinydd rhag-letyol. Os oes gennych un, gallwch ei osod yng ngosodiadau Helium."
+    "source": "You can host your own instance of Ripple services and use it in your browser instead of the pre-hosted server. If you have one, you can set it in Ripple settings.",
+    "message": "Gallwch letya eich enghraifft eich hun o wasanaethau Ripple a'i defnyddio yn eich porwr yn lle'r gweinydd rhag-letyol. Os oes gennych un, gallwch ei osod yng ngosodiadau Ripple."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SEARCH_CATEGORIES_PRIVATE",
@@ -1041,8 +1041,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SEARCH_CATEGORIES_CUSTOM",
-    "source": "A custom search engine. Its privacy wasn't verified by Helium.",
-    "message": "Peiriant chwilio wedi'i addasu. Ni wiriwyd ei breifatrwydd gan Helium."
+    "source": "A custom search engine. Its privacy wasn't verified by Ripple.",
+    "message": "Peiriant chwilio wedi'i addasu. Ni wiriwyd ei breifatrwydd gan Ripple."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SEARCH_ENGINES_BING",
@@ -1056,18 +1056,18 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_DEFAULT_BROWSER_TITLE",
-    "source": "Ready to switch to Helium?",
-    "message": "Yn barod i newid i Helium?"
+    "source": "Ready to switch to Ripple?",
+    "message": "Yn barod i newid i Ripple?"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_DEFAULT_BROWSER_YES_DESC",
-    "source": "Make Helium my default browser.",
-    "message": "Gwneud Helium yn borwr diofyn i mi."
+    "source": "Make Ripple my default browser.",
+    "message": "Gwneud Ripple yn borwr diofyn i mi."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_DEFAULT_BROWSER_NO_DESC",
-    "source": "Just trying Helium for now.",
-    "message": "Dim ond rhoi cynnig ar Helium am y tro."
+    "source": "Just trying Ripple for now.",
+    "message": "Dim ond rhoi cynnig ar Ripple am y tro."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PASSWORD_TITLE",
@@ -1096,8 +1096,8 @@
   },
   {
     "name": "IDS_SETTINGS_NOISE_LINK_DESCRIPTION",
-    "source": "Manage how Helium protects you against fingerprinting",
-    "message": "Rheoli sut mae Helium yn eich diogelu rhag bysbrintio"
+    "source": "Manage how Ripple protects you against fingerprinting",
+    "message": "Rheoli sut mae Ripple yn eich diogelu rhag bysbrintio"
   },
   {
     "name": "IDS_SETTINGS_NOISE_TOGGLE_DESCRIPTION",
@@ -1106,13 +1106,13 @@
   },
   {
     "name": "IDS_SETTINGS_NOISE_DESCRIPTION",
-    "source": "When fingerprinting protection is enabled, Helium adds noise to certain browser features to make it harder for sites to track and profile you. Each site sees consistent randomized information during your browsing session to reduce the chances of detection.",
-    "message": "Pan fydd diogelwch rhag bysbrintio wedi'i alluogi, mae Helium yn ychwanegu sŵn at rai nodweddion porwr i'w gwneud hi'n anos i safleoedd eich tracio a'ch proffilio. Mae pob safle yn gweld gwybodaeth ar hap gyson yn ystod eich sesiwn bori i leihau'r siawns o gael eich canfod."
+    "source": "When fingerprinting protection is enabled, Ripple adds noise to certain browser features to make it harder for sites to track and profile you. Each site sees consistent randomized information during your browsing session to reduce the chances of detection.",
+    "message": "Pan fydd diogelwch rhag bysbrintio wedi'i alluogi, mae Ripple yn ychwanegu sŵn at rai nodweddion porwr i'w gwneud hi'n anos i safleoedd eich tracio a'ch proffilio. Mae pob safle yn gweld gwybodaeth ar hap gyson yn ystod eich sesiwn bori i leihau'r siawns o gael eich canfod."
   },
   {
     "name": "IDS_SETTINGS_NOISE_DISCLAIMER",
-    "source": "Fingerprinting cannot be fully prevented, but Helium's analysis defenses make it harder to recover the original fingerprint.",
-    "message": "Ni ellir atal bysbrintio yn llwyr, ond mae amddiffynfeydd dadansoddi Helium yn ei gwneud hi'n anos adfer y bysbrint gwreiddiol."
+    "source": "Fingerprinting cannot be fully prevented, but Ripple's analysis defenses make it harder to recover the original fingerprint.",
+    "message": "Ni ellir atal bysbrintio yn llwyr, ond mae amddiffynfeydd dadansoddi Ripple yn ei gwneud hi'n anos adfer y bysbrint gwreiddiol."
   },
   {
     "name": "IDS_SETTINGS_NOISE_CUSTOM_DESCRIPTION",
@@ -1130,32 +1130,32 @@
     "message": "Diystyriadau i ganiatáu diogelwch rhag bysbrintio"
   },
   {
-    "name": "IDS_PAGE_INFO_HELIUM_NOISE_HEADER",
+    "name": "IDS_PAGE_INFO_RIPPLE_NOISE_HEADER",
     "source": "Fingerprinting protection",
     "message": "Diogelwch rhag bysbrintio"
   },
   {
-    "name": "IDS_PAGE_INFO_HELIUM_NOISE_TOOLTIP",
+    "name": "IDS_PAGE_INFO_RIPPLE_NOISE_TOOLTIP",
     "source": "Manage fingerprinting protection for this site",
     "message": "Rheoli diogelwch rhag bysbrintio ar gyfer y safle hwn"
   },
   {
-    "name": "IDS_PAGE_INFO_HELIUM_NOISE_DESCRIPTION",
-    "source": "When fingerprinting protection is enabled, Helium adds noise to certain browser features to make it harder for sites to track and profile you.",
-    "message": "Pan fydd diogelwch rhag bysbrintio wedi'i alluogi, mae Helium yn ychwanegu sŵn at rai nodweddion porwr i'w gwneud hi'n anos i safleoedd eich tracio a'ch proffilio."
+    "name": "IDS_PAGE_INFO_RIPPLE_NOISE_DESCRIPTION",
+    "source": "When fingerprinting protection is enabled, Ripple adds noise to certain browser features to make it harder for sites to track and profile you.",
+    "message": "Pan fydd diogelwch rhag bysbrintio wedi'i alluogi, mae Ripple yn ychwanegu sŵn at rai nodweddion porwr i'w gwneud hi'n anos i safleoedd eich tracio a'ch proffilio."
   },
   {
-    "name": "IDS_PAGE_INFO_HELIUM_NOISE_BREAKAGE",
+    "name": "IDS_PAGE_INFO_RIPPLE_NOISE_BREAKAGE",
     "source": "Turning off the protection will reduce your privacy, but may fix site features that require fingerprinting.",
     "message": "Bydd diffodd y diogelwch yn lleihau eich preifatrwydd, ond gall drwsio nodweddion safle sy'n gofyn am fysbrintio."
   },
   {
-    "name": "IDS_PAGE_INFO_HELIUM_NOISE_GLOBALLY_DISABLED",
-    "source": "Fingerprinting protection is turned off in Helium settings.",
-    "message": "Mae diogelwch rhag bysbrintio wedi'i ddiffodd yng ngosodiadau Helium."
+    "name": "IDS_PAGE_INFO_RIPPLE_NOISE_GLOBALLY_DISABLED",
+    "source": "Fingerprinting protection is turned off in Ripple settings.",
+    "message": "Mae diogelwch rhag bysbrintio wedi'i ddiffodd yng ngosodiadau Ripple."
   },
   {
-    "name": "IDS_PAGE_INFO_HELIUM_NOISE_SETTINGS_BUTTON",
+    "name": "IDS_PAGE_INFO_RIPPLE_NOISE_SETTINGS_BUTTON",
     "source": "Manage fingerprinting protection",
     "message": "Rheoli diogelwch rhag bysbrintio"
   },
@@ -1266,8 +1266,8 @@
   },
   {
     "name": "IDS_SETTINGS_NETWORK_AND_SECURITY_DESCRIPTION",
-    "source": "Manage how Helium connects to sites, what privacy signals are allowed, and more",
-    "message": "Rheoli sut mae Helium yn cysylltu â safleoedd, pa signalau preifatrwydd a ganiateir, a mwy"
+    "source": "Manage how Ripple connects to sites, what privacy signals are allowed, and more",
+    "message": "Rheoli sut mae Ripple yn cysylltu â safleoedd, pa signalau preifatrwydd a ganiateir, a mwy"
   },
   {
     "name": "IDS_SETTINGS_PRIVACY_SIGNALS_SECTION_TITLE",
@@ -1331,23 +1331,23 @@
   },
   {
     "name": "IDS_KEYCHAIN_STARTUP_ERROR",
-    "source": "Helium couldn't access the macOS Keychain. To protect your data, the browser will close. If prompted by macOS, allow access to Helium's encryption key. Quit any other copies of Helium, then reopen it.",
-    "message": "Nid oedd modd i Helium gael mynediad at Keychain macOS. Er mwyn diogelu eich data, bydd y porwr yn cau. Os bydd macOS yn gofyn, caniatewch fynediad at allwedd amgryptio Helium. Caewch unrhyw gopïau eraill o Helium, yna ei ailagor."
+    "source": "Ripple couldn't access the macOS Keychain. To protect your data, the browser will close. If prompted by macOS, allow access to Ripple's encryption key. Quit any other copies of Ripple, then reopen it.",
+    "message": "Nid oedd modd i Ripple gael mynediad at Keychain macOS. Er mwyn diogelu eich data, bydd y porwr yn cau. Os bydd macOS yn gofyn, caniatewch fynediad at allwedd amgryptio Ripple. Caewch unrhyw gopïau eraill o Ripple, yna ei ailagor."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_WELCOME_BODY",
-    "source": "Configure Helium to match your taste and import data from other browsers. Make it feel like home or jump straight to browsing.",
-    "message": "Ffurfweddwch Helium at eich dant a mewnforiwch ddata o borwyr eraill. Gwnewch iddo deimlo'n gartrefol neu ewch yn syth i bori."
+    "source": "Configure Ripple to match your taste and import data from other browsers. Make it feel like home or jump straight to browsing.",
+    "message": "Ffurfweddwch Ripple at eich dant a mewnforiwch ddata o borwyr eraill. Gwnewch iddo deimlo'n gartrefol neu ewch yn syth i bori."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_WELCOME_FOOTER",
-    "source": "If you use defaults, Helium services will be automatically enabled.",
-    "message": "Os defnyddiwch y rhagosodiadau, bydd gwasanaethau Helium yn cael eu galluogi'n awtomatig."
+    "source": "If you use defaults, Ripple services will be automatically enabled.",
+    "message": "Os defnyddiwch y rhagosodiadau, bydd gwasanaethau Ripple yn cael eu galluogi'n awtomatig."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_FINISH_BODY",
-    "source": "The setup is complete, thank you for choosing Helium. Time to enjoy the internet again.",
-    "message": "Mae'r gosodiad wedi'i gwblhau, diolch am ddewis Helium. Amser mwynhau'r rhyngrwyd eto."
+    "source": "The setup is complete, thank you for choosing Ripple. Time to enjoy the internet again.",
+    "message": "Mae'r gosodiad wedi'i gwblhau, diolch am ddewis Ripple. Amser mwynhau'r rhyngrwyd eto."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SEARCH_TITLE",
@@ -1361,13 +1361,13 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_DEFAULT_BROWSER_SUBTITLE",
-    "source": "Better privacy, speed, and comfort. All in one click. Wanna make links open in Helium by default?",
-    "message": "Gwell preifatrwydd, cyflymder a chysur. Y cyfan mewn un clic. Hoffech chi i ddolenni agor yn Helium yn ddiofyn?"
+    "source": "Better privacy, speed, and comfort. All in one click. Wanna make links open in Ripple by default?",
+    "message": "Gwell preifatrwydd, cyflymder a chysur. Y cyfan mewn un clic. Hoffech chi i ddolenni agor yn Ripple yn ddiofyn?"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PASSWORD_SUBTITLE",
-    "source": "Helium doesn't have a built-in password manager. Would you like to install one from the Web Store?",
-    "message": "Nid oes rheolwr cyfrineiriau wedi'i gynnwys yn Helium. Hoffech chi osod un o'r Web Store?"
+    "source": "Ripple doesn't have a built-in password manager. Would you like to install one from the Web Store?",
+    "message": "Nid oes rheolwr cyfrineiriau wedi'i gynnwys yn Ripple. Hoffech chi osod un o'r Web Store?"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PASSWORD_MANAGERS_PROTON_PASS",
@@ -1381,8 +1381,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PASSWORD_MANAGERS_ONE_PASSWORD",
-    "source": "Popular, paid, and closed-source password manager. Offers data storage in Europe or US. May not work correctly with Helium without extra configuration.",
-    "message": "Rheolwr cyfrineiriau poblogaidd, taledig, a chod caeedig. Yn cynnig storio data yn Ewrop neu'r Unol Daleithiau. Efallai na fydd yn gweithio'n iawn gyda Helium heb ffurfweddu ychwanegol."
+    "source": "Popular, paid, and closed-source password manager. Offers data storage in Europe or US. May not work correctly with Ripple without extra configuration.",
+    "message": "Rheolwr cyfrineiriau poblogaidd, taledig, a chod caeedig. Yn cynnig storio data yn Ewrop neu'r Unol Daleithiau. Efallai na fydd yn gweithio'n iawn gyda Ripple heb ffurfweddu ychwanegol."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PASSWORD_MANAGERS_ICLOUD_PASSWORDS",
@@ -1415,7 +1415,7 @@
     "message": "Cyfieithu"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_PUSH_SERVER_CUSTOM",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_PUSH_SERVER_CUSTOM",
     "source": "Other",
     "message": "Arall"
   },

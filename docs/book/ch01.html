@@ -1,0 +1,226 @@
+<section id="ch01" class="chapter">
+  <header class="chapter-header">
+    <div class="chapter-label">Chapter 01</div>
+    <h1 class="chapter-title">Why Chromium Has Twenty Processes</h1>
+    <p class="chapter-lead">Open three tabs, launch Activity Monitor, and you will count twenty OS processes. That is not bloat—it is the structural foundation of every modern browser's security, stability, and frame rate.</p>
+  </header>
+
+  <p>The first time most engineers open macOS Activity Monitor or press <code>Shift+Esc</code> inside Chromium to open its built-in Task Manager, their reaction is mild disbelief. You have three tabs open—maybe GitHub, a Google Doc, and a news article—and yet the operating system lists eighteen to twenty-five separate processes burning hundreds of megabytes of RAM. If you have ever built a desktop app or a backend service, your instinct is to ask why a single application needs more processes than an entire Linux server.</p>
+
+  <p>The answer is not accidental complexity. Chromium is not a document viewer; it is a small operating system running hostile, untrusted native-speed code downloaded from strangers on the internet every few seconds. To keep that code from freezing your interface, crashing your other tabs, or stealing your session cookies out of RAM, Chromium borrows the hardest isolation boundary a computer has: the operating system process.</p>
+
+  <h2>Processes vs. Threads, from First Principles</h2>
+
+  <p>Before any browser diagram makes sense, you need a crisp mental model of the difference between a <strong>thread</strong> and a <strong>process</strong>. Both are units of execution scheduled by the OS kernel onto CPU cores, and both have their own call stack and CPU registers. The difference is memory.</p>
+
+  <p>Every <strong>process</strong> owns a private <strong>virtual address space</strong>. When code inside Process A reads memory address <code>0x7ff812340000</code>, the CPU's Memory Management Unit (MMU) translates that virtual address through Process A's page table into a physical RAM address. If Process B tries to read <code>0x7ff812340000</code>, its page table maps that same virtual address to a completely different physical page—or triggers a hardware fault and kills Process B immediately. Process A and Process B literally cannot see each other's memory unless the kernel explicitly sets up a shared mapping.</p>
+
+  <p><strong>Threads</strong> inside the same process share one virtual address space. Thread 1 can allocate an object on the heap, hand a pointer to Thread 2, and both can read and write it directly. That makes threads cheap to create (a few kilobytes of stack) and fast to communicate between (nanoseconds via shared memory). It also makes them fragile: if one thread dereferences a null pointer, hits a C++ use-after-free bug, or triggers an out-of-memory abort, the kernel terminates the <em>entire process</em> and every thread inside it dies together.</p>
+
+  <div class="callout mental-model">
+    <div class="callout-title">Mental Model: Apartments vs. Roommates</div>
+    <p>Threads are roommates sharing one apartment. They can pass keys across the kitchen table instantly, but if one roommate sets the kitchen on fire, everyone is homeless. Processes are separate apartments behind locked fire doors. Passing a package takes a trip into the hallway (IPC), but a fire in unit 4B leaves unit 4A untouched.</p>
+  </div>
+
+  <h2>Why Single-Process Browsers Died</h2>
+
+  <p>Early web browsers—Netscape Navigator, early Internet Explorer, and Firefox for its first decade—ran everything inside a single OS process. The address bar, the HTML parser, the JavaScript engine, the network stack, the image decoders, and every open tab shared one heap and, worse, mostly one main thread.</p>
+
+  <p>Three failure modes killed that design:</p>
+
+  <ol>
+    <li><strong>Shared crash fate.</strong> A malformed JPEG or a C++ memory bug in one background ad tab segfaulted the entire browser, wiping out twenty unrelated tabs and your half-written email.</li>
+    <li><strong>Shared responsiveness fate.</strong> When one page ran a tight <code>while (true)</code> loop or spent 800 milliseconds sorting a giant JSON blob in JavaScript, the browser could not even redraw its own close button. The whole window locked up.</li>
+    <li><strong>Shared security fate.</strong> Even if you fixed crashes and freezes, sharing an address space meant sharing secrets. In January 2018, the <strong>Spectre</strong> CPU vulnerability proved that speculative execution lets untrusted JavaScript read arbitrary bytes from its <em>own process's</em> virtual address space at tens of kilobytes per second, bypassing every JavaScript sandbox check. If your banking tab and a third-party ad iframe live in the same process, the ad can silently read your bank's DOM, CSRF tokens, and cookies straight out of RAM.</li>
+  </ol>
+
+  <p>Spectre forced Chromium's architecture to its logical conclusion: <strong>Site Isolation</strong>. Today, Chromium does not merely give each tab a process—it gives each distinct <em>site</em> (scheme plus eTLD+1, such as <code>https://github.com</code> vs. <code>https://stripe.com</code>) its own dedicated OS process, including cross-site <code>&lt;iframe&gt;</code> elements embedded inside the same page. If a page on <code>news.example</code> embeds a YouTube player and two ad frames from different domains, that single visible tab is backed by four separate OS processes.</p>
+
+  <h2>Meet the Cast: Every Process Type in Chromium</h2>
+
+  <p>Open Chromium's Task Manager and you will see five major families of processes. Each exists for a specific isolation or performance reason.</p>
+
+  <h3>1. The Browser Process (The Boss)</h3>
+  <p>There is exactly one Browser Process per running browser instance. It is the only process that runs <strong>unsandboxed</strong> with full user privileges: it can open files on disk, talk to the macOS Keychain, create native OS windows, and manage profile databases like History and Bookmarks. Because it holds the keys to the kingdom, Chromium's cardinal security rule is simple: <em>never parse untrusted web data in the Browser Process</em>.</p>
+
+  <p>Inside the Browser Process, two long-lived threads carry almost all coordination traffic:</p>
+  <ul>
+    <li><strong>The UI Thread</strong> owns the window chrome (tab strip, omnibox, bookmarks bar, native macOS Cocoa views), processes keyboard and mouse events, and makes high-level navigation decisions. Blocking this thread for even 50 milliseconds makes the entire browser feel sluggish.</li>
+    <li><strong>The IO Thread</strong> is misnamed for historical reasons—it does not do disk I/O. It is the post office: it listens on inter-process communication pipes and routes messages between the Browser Process and every child process without stalling the UI thread. Actual disk reads and writes go to a background <code>ThreadPool</code>.</li>
+  </ul>
+
+  <h3>2. Renderer Processes (The Untrusted Workers)</h3>
+  <p>Every open website runs inside a Renderer Process. Inside a renderer live the two massive engines you actually think of as "the web": <strong>Blink</strong> (HTML/CSS parsing, DOM, layout, painting) and <strong>V8</strong> (JavaScript and WebAssembly execution). Renderers are wrapped in the tightest OS sandbox Chromium can construct. On macOS, a Seatbelt profile strips a renderer of direct filesystem access, raw network sockets, microphone/camera handles, and window-server permissions. Even if an attacker achieves full arbitrary C++ code execution inside a renderer via a V8 bug, they are trapped in a padded cell: they cannot read <code>~/.ssh</code>, open a socket, or see another site's memory. To get out, they need a second, separate vulnerability—a sandbox escape in the Browser Process or the OS kernel.</p>
+
+  <h3>3. The GPU Process</h3>
+  <p>Chromium isolates all graphics work into a single dedicated GPU Process. Renderers do not talk directly to Apple Metal, Vulkan, or Direct3D. Instead, they ship drawing commands to the GPU Process, which translates them through <strong>Skia</strong> (Chromium's 2D graphics library) and <strong>ANGLE</strong> / <strong>Graphite</strong> into native GPU calls, and composites every tab and UI surface onto your monitor via <strong>Viz</strong> (the display compositor).</p>
+
+  <p>Why isolate the GPU? Two reasons. First, graphics drivers are huge, kernel-adjacent C/C++ codebases that crash far more often than standard OS libraries; when a driver hangs, Chromium kills and restarts the GPU Process in roughly 100–200 milliseconds while every tab stays alive. Second, centralizing GPU access lets one display compositor combine pixels from multiple isolated renderer processes (like a main page and a cross-site iframe) into a single tear-free frame without giving any renderer access to another renderer's framebuffer.</p>
+
+  <h3>4. The Network Service Process</h3>
+  <p>Every DNS lookup, TCP/TLS 1.3 handshake, HTTP/3 (QUIC) stream, cookie read, and HTTP disk cache hit happens inside a dedicated Network Service Process. Years ago, networking lived on the Browser Process's IO thread. Splitting it out into its own sandboxed process (part of Chromium's <em>Servicification</em> effort) means a memory corruption bug in a TLS certificate parser or QUIC packet handler cannot compromise the unsandboxed Browser Process. If the Network Service crashes, the Browser Process respawns it transparently and ongoing pages simply retry.</p>
+
+  <h3>5. Utility &amp; Extension Processes</h3>
+  <p>Everything else that parses untrusted bytes or runs semi-trusted code gets its own small sandboxed process. Audio mixing runs in an Audio Service process; SQLite and IndexedDB run in a Storage Service process; untrusted JSON or XML decoding spawns short-lived Data Decoder processes. Browser extensions—such as uBlock Origin—also run in dedicated Extension Processes so an extension's background service worker and filter engine cannot share memory with either the Browser Process or the websites you visit.</p>
+
+  <figure class="diagram-figure">
+    <svg viewBox="0 0 840 445" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chromium Multi-Process Architecture">
+      <defs>
+        <marker id="arrow-ch01-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1E4068"/>
+        </marker>
+        <marker id="arrow-ch01-terra" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#B84417"/>
+        </marker>
+        <marker id="arrow-ch01-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#4C2D73"/>
+        </marker>
+        <marker id="arrow-ch01-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#8A5200"/>
+        </marker>
+      </defs>
+
+      <!-- Background Canvas -->
+      <rect x="0" y="0" width="840" height="445" rx="8" fill="#FAF9F6"/>
+
+      <!-- Title strip -->
+      <text x="24" y="28" font-family="Inter, sans-serif" font-size="11" font-weight="600" letter-spacing="0.08em" fill="#78716C">CHROMIUM PROCESS TOPOLOGY &amp; MOJO IPC BOUNDARIES</text>
+
+      <!-- Browser Process (Center Top) -->
+      <rect x="285" y="46" width="270" height="122" rx="7" fill="#EFF4FA" stroke="#1E4068" stroke-width="1.5"/>
+      <text x="420" y="69" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#1E4068">Browser Process</text>
+      <text x="420" y="85" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#57534E">Unsandboxed • OS Disk, Keychain, Windows</text>
+
+      <!-- UI & IO thread inner boxes -->
+      <rect x="301" y="98" width="114" height="56" rx="5" fill="#FFFFFF" stroke="#1E4068" stroke-width="1"/>
+      <text x="358" y="118" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#1A1918">UI Thread</text>
+      <text x="358" y="133" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#57534E">Tabs, Omnibox,</text>
+      <text x="358" y="145" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#57534E">Input, Navigation</text>
+
+      <rect x="425" y="98" width="114" height="56" rx="5" fill="#FFFFFF" stroke="#1E4068" stroke-width="1"/>
+      <text x="482" y="118" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#1A1918">IO Thread</text>
+      <text x="482" y="133" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#57534E">Mojo Router,</text>
+      <text x="482" y="145" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#57534E">IPC Multiplexer</text>
+
+      <!-- Network Service Process (Left) -->
+      <rect x="24" y="56" width="194" height="104" rx="7" fill="#FCF6E8" stroke="#8A5200" stroke-width="1.35"/>
+      <text x="121" y="79" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="600" fill="#8A5200">Network Service</text>
+      <text x="121" y="95" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#57534E">Sandboxed Socket Process</text>
+      <line x1="40" y1="106" x2="202" y2="106" stroke="#E5D9BF" stroke-width="1"/>
+      <text x="121" y="123" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#1A1918">DNS • TLS 1.3 • QUIC</text>
+      <text x="121" y="140" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#1A1918">HTTP Cache • Cookies</text>
+
+      <!-- GPU Process (Right) -->
+      <rect x="622" y="56" width="194" height="104" rx="7" fill="#F5F1FA" stroke="#4C2D73" stroke-width="1.35"/>
+      <text x="719" y="79" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="600" fill="#4C2D73">GPU Process</text>
+      <text x="719" y="95" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#57534E">Driver-Isolated Process</text>
+      <line x1="638" y1="106" x2="800" y2="106" stroke="#DDD2EB" stroke-width="1"/>
+      <text x="719" y="123" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#1A1918">Skia • ANGLE / Metal</text>
+      <text x="719" y="140" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#1A1918">Viz Display Compositor</text>
+
+      <!-- Horizontal Mojo IPC Arrows (Top Row) -->
+      <line x1="219" y1="108" x2="283" y2="108" stroke="#1E4068" stroke-width="1.5" marker-start="url(#arrow-ch01-blue)" marker-end="url(#arrow-ch01-blue)"/>
+      <text x="251" y="99" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#1E4068">Mojo</text>
+
+      <line x1="557" y1="108" x2="620" y2="108" stroke="#1E4068" stroke-width="1.5" marker-start="url(#arrow-ch01-blue)" marker-end="url(#arrow-ch01-blue)"/>
+      <text x="588" y="99" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#1E4068">Mojo</text>
+
+      <!-- OS Sandbox Boundary Container (Bottom) -->
+      <rect x="24" y="236" width="792" height="186" rx="8" fill="#F3F1EB" stroke="#B84417" stroke-width="1.25" stroke-dasharray="5 4"/>
+      <text x="40" y="257" font-family="Inter, sans-serif" font-size="11" font-weight="600" letter-spacing="0.06em" fill="#B84417">STRICT OS SANDBOX BOUNDARY (MACOS SEATBELT) — NO DIRECT DISK, SOCKET, OR CROSS-SITE MEMORY</text>
+
+      <!-- Renderer A -->
+      <rect x="44" y="274" width="230" height="130" rx="7" fill="#FFFFFF" stroke="#B84417" stroke-width="1.35"/>
+      <text x="159" y="297" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#B84417">Renderer Process A</text>
+      <text x="159" y="313" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#57534E">https://github.com</text>
+      <rect x="60" y="326" width="92" height="32" rx="4" fill="#EFF4FA" stroke="#1E4068" stroke-width="1"/>
+      <text x="106" y="346" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#1E4068">Blink</text>
+      <rect x="166" y="326" width="92" height="32" rx="4" fill="#F5F1FA" stroke="#4C2D73" stroke-width="1"/>
+      <text x="212" y="346" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#4C2D73">V8 JS</text>
+      <text x="159" y="378" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#57534E">Own Virtual Address Space</text>
+      <text x="159" y="393" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#78716C">DOM • Style • Layout • Paint</text>
+
+      <!-- Renderer B -->
+      <rect x="305" y="274" width="230" height="130" rx="7" fill="#FFFFFF" stroke="#B84417" stroke-width="1.35"/>
+      <text x="420" y="297" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#B84417">Renderer Process B</text>
+      <text x="420" y="313" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#57534E">https://stripe.com</text>
+      <rect x="321" y="326" width="92" height="32" rx="4" fill="#EFF4FA" stroke="#1E4068" stroke-width="1"/>
+      <text x="367" y="346" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#1E4068">Blink</text>
+      <rect x="427" y="326" width="92" height="32" rx="4" fill="#F5F1FA" stroke="#4C2D73" stroke-width="1"/>
+      <text x="473" y="346" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#4C2D73">V8 JS</text>
+      <text x="420" y="378" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#57534E">Site-Isolated from Process A</text>
+      <text x="420" y="393" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#78716C">Spectre-Safe Process Boundary</text>
+
+      <!-- Extension / Utility Process -->
+      <rect x="566" y="274" width="230" height="130" rx="7" fill="#FFFFFF" stroke="#1F5C44" stroke-width="1.35"/>
+      <text x="681" y="297" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#1F5C44">Extension / Utility</text>
+      <text x="681" y="313" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#57534E">uBlock Origin • Decoders</text>
+      <rect x="582" y="326" width="198" height="32" rx="4" fill="#EEF7F3" stroke="#1F5C44" stroke-width="1"/>
+      <text x="681" y="346" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#1F5C44">Isolated Service Worker / V8</text>
+      <text x="681" y="378" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#57534E">Isolated from Page &amp; Browser</text>
+      <text x="681" y="393" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#78716C">Filter Rules • Audio • Storage</text>
+
+      <!-- Vertical / Diagonal IPC Connectors -->
+      <!-- Browser -> Renderer A -->
+      <path d="M 340 169 L 340 198 L 195 198 L 195 272" fill="none" stroke="#1E4068" stroke-width="1.4" marker-end="url(#arrow-ch01-blue)"/>
+      <!-- Browser -> Renderer B -->
+      <line x1="420" y1="169" x2="420" y2="272" stroke="#1E4068" stroke-width="1.4" marker-start="url(#arrow-ch01-blue)" marker-end="url(#arrow-ch01-blue)"/>
+      <!-- Browser -> Extension -->
+      <path d="M 500 169 L 500 198 L 645 198 L 645 272" fill="none" stroke="#1E4068" stroke-width="1.4" marker-end="url(#arrow-ch01-blue)"/>
+
+      <!-- Direct Fast Paths: Network -> Renderer A (Data Pipe) -->
+      <path d="M 121 162 L 121 272" fill="none" stroke="#8A5200" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrow-ch01-amber)"/>
+      <rect x="46" y="187" width="142" height="32" rx="4" fill="#FCF6E8" stroke="#8A5200" stroke-width="0.9"/>
+      <text x="117" y="201" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#8A5200">Mojo Data Pipe</text>
+      <text x="117" y="213" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#57534E">Streams HTML/JS bytes</text>
+
+      <!-- Direct Fast Path: Renderers -> GPU (CompositorFrames) -->
+      <path d="M 719 272 L 719 162" fill="none" stroke="#4C2D73" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrow-ch01-purple)"/>
+      <rect x="652" y="187" width="160" height="32" rx="4" fill="#F5F1FA" stroke="#4C2D73" stroke-width="0.9"/>
+      <text x="732" y="201" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#4C2D73">Shared Mem + Viz IPC</text>
+      <text x="732" y="213" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#57534E">CompositorFrames to GPU</text>
+
+      <!-- Label for central Mojo bus -->
+      <rect x="358" y="203" width="124" height="22" rx="4" fill="#EFF4FA" stroke="#1E4068" stroke-width="0.9"/>
+      <text x="420" y="218" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#1E4068">Mojo Control IPC</text>
+    </svg>
+    <figcaption class="diagram-caption"><strong>Figure 1.1 — Chromium's Multi-Process Architecture.</strong> The unsandboxed Browser Process coordinates navigation and input over Mojo control pipes, while untrusted sites and extensions live inside strict OS sandboxes. High-bandwidth streams (response bodies from Network, painted frames to GPU) bypass the Browser Process via direct Mojo data pipes and shared memory.</figcaption>
+  </figure>
+
+  <h2>How Processes Talk Without Sharing Memory: Mojo IPC</h2>
+
+  <p>Once you split a browser into twenty address spaces, you immediately inherit the central engineering tax of multi-process systems: <strong>inter-process communication (IPC)</strong>. When you click a link, the OS delivers the click to the Browser Process's UI thread, which must ship it to the right Renderer Process, which tells the Browser Process to start a navigation, which asks the Network Service to open a socket, which streams bytes back to a Renderer, which ships drawing commands to the GPU Process.</p>
+
+  <p>Chromium's nervous system for all of this is <strong>Mojo</strong>. Underneath, Mojo wraps native OS transport primitives—Mach ports on macOS, Unix domain sockets on Linux, named pipes on Windows—and exposes three clean abstractions to C++ engineers:</p>
+
+  <ul>
+    <li><strong>Message Pipes</strong> carry typed, asynchronous RPC calls defined in <code>.mojom</code> interface files. The compiler generates C++ serialization code that packs arguments into a flat byte buffer, hands it to the kernel, and wakes up the receiving thread in the target process.</li>
+    <li><strong>Data Pipes</strong> are lock-free ring buffers backed by OS shared memory. When the Network Service downloads a 4 MB JavaScript bundle, it does not copy 4 MB through the Browser Process or serialize it into thousands of tiny Mojo messages. Instead, it writes raw bytes straight into a shared-memory ring buffer handed directly to the Renderer Process.</li>
+    <li><strong>Shared Buffers</strong> let two processes explicitly map the same physical RAM pages for bulk binary payloads—such as decoded image bitmaps or rasterized paint tiles handed from a Renderer to the GPU Process.</li>
+  </ul>
+
+  <p>None of this is free. A single Mojo message hop between two processes requires serializing the payload, crossing into the OS kernel, waking up the destination thread, and deserializing on the other side. On an idle Apple Silicon core, a round-trip Mojo hop takes roughly <strong>15 to 60 microseconds</strong>. Under load—when the receiving thread's task queue already has work pending—that same hop can easily stretch to <strong>0.5 to 3 milliseconds</strong>.</p>
+
+  <p>That latency number shapes every rule in Chromium engineering. You never make a synchronous (blocking) Mojo call from the Browser Process to a Renderer—because a hung or malicious renderer would freeze the entire browser UI. You batch fine-grained events (like mouse moves or compositor updates) instead of firing an IPC message per pixel. And whenever two child processes need to move megabytes (Network to Renderer, or Renderer to GPU), the Browser Process acts purely as a matchmaker: it brokers a direct Mojo pipe between them and steps out of the data path.</p>
+
+  <div class="callout numbers">
+    <div class="callout-title">Concrete Numbers: What Twenty Processes Actually Cost</div>
+    <p>Isolation is not free in memory either. On macOS arm64, each process carries its own private dirty pages (heap metadata, V8 isolate, Blink singletons, stack frames) even though read-only executable code is shared across processes by the OS kernel:</p>
+    <ul>
+      <li><strong>Browser Process:</strong> ~120–200 MB RSS (UI views, profile DBs, bookmarks, history caches)</li>
+      <li><strong>GPU Process:</strong> ~80–250 MB RSS (Metal command buffers, shader caches, composited textures)</li>
+      <li><strong>Network Service:</strong> ~30–50 MB RSS (TLS sessions, DNS cache, HTTP disk cache index)</li>
+      <li><strong>Empty Renderer Process:</strong> ~25–45 MB RSS (fresh Blink + V8 isolate before loading a page)</li>
+      <li><strong>Heavy SPA Renderer (Gmail, Figma, GitHub):</strong> ~150–450 MB RSS</li>
+    </ul>
+    <p>That baseline ~30 MB per renderer is why Chromium aggressively limits how many processes it spawns on low-RAM machines—and why keeping unused tabs from holding live renderers matters so much for battery and memory pressure.</p>
+  </div>
+
+  <div class="callout fork">
+    <div class="callout-title">In Your Fork: Ripple &amp; Ripple on Chromium 159</div>
+    <p>Ripple Browser is built on top of Ripple, which tracks Chromium <code>159.0.8154.58</code> (pinned in <code>core/chromium_version.txt</code>). Rather than maintaining a sprawling divergent fork of 35 million lines of C++, Ripple layers small, auditable patch sets under <code>core/patches/</code> (including <code>inox-patchset/</code>, <code>ungoogled-chromium/</code>, and <code>ripple/</code>) on top of upstream Chromium.</p>
+    <p>Ripple follows the exact same process-boundary discipline you just read about. New browser-native C++ code lives in <code>core/chromium/chrome/browser/ripple/</code>—inside the unsandboxed Browser Process—such as <code>RipplePasswordProtectionBridge</code>, which talks directly to Chromium's native <code>PasswordStoreInterface</code> and OS Keychain. Meanwhile, the AI agent harness (<code>orchestrator/</code> and the static Go sidecar <code>orchestrator-go/</code>) runs completely outside the Chromium process tree as a local sidecar on <code>127.0.0.1:4280</code>, driving pages cleanly over multiplexed Chrome DevTools Protocol (CDP) without ever weakening a renderer's Seatbelt sandbox.</p>
+  </div>
+
+  <p>With the process map in your head, the next question is kinetic: when you type a URL into the omnibox and press Enter, how do these five process types actually choreograph the race from zero to the first painted pixels? That millisecond-by-millisecond relay is the subject of Chapter 2.</p>
+</section>

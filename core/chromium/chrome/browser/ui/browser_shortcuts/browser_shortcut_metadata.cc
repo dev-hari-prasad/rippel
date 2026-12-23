@@ -12,7 +12,7 @@
 #include "base/check.h"
 #include "build/build_config.h"
 #include "chrome/app/chrome_command_ids.h"
-#include "chrome/browser/ui/helium/helium_layout_state_controller.h"
+#include "chrome/browser/ui/ripple/ripple_layout_state_controller.h"
 #include "chrome/common/pref_names.h"
 #include "chrome/grit/generated_resources.h"
 #include "components/prefs/pref_service.h"
@@ -24,8 +24,8 @@ namespace {
 
 bool ShouldUseVerticalCollapseLabel(const PrefService* prefs) {
   return prefs && prefs->GetBoolean(prefs::kVerticalCollapseShortcut) &&
-         prefs->GetInteger(prefs::kHeliumLayout) ==
-             std::to_underlying(HeliumLayoutType::kVertical);
+         prefs->GetInteger(prefs::kRippleLayout) ==
+             std::to_underlying(RippleLayoutType::kVertical);
 }
 
 bool ShouldUseCopyPageUrlLabel(const PrefService* prefs) {

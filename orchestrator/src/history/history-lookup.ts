@@ -11,7 +11,7 @@ export interface HistoryEntry {
 }
 
 /**
- * On-demand read-only SQLite query over Helium's local History database.
+ * On-demand read-only SQLite query over Ripple's local History database.
  * Uses immutable read-only URI mode so it never locks or mutates the browser DB.
  */
 export async function searchHistory(params: {

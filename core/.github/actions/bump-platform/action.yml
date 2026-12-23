@@ -29,15 +29,15 @@ runs:
         set -euxo pipefail
 
         PLATFORM_DIR="$PWD"
-        HELIUM_DIR="$PLATFORM_DIR/helium-chromium"
+        RIPPLE_DIR="$PLATFORM_DIR/ripple-chromium"
 
         run_upstream() {
-          python3 "$HELIUM_DIR/$1" "${@:2}"
+          python3 "$RIPPLE_DIR/$1" "${@:2}"
         }
 
         get_version() {
-          run_upstream utils/helium_version.py \
-            --tree "$HELIUM_DIR" \
+          run_upstream utils/ripple_version.py \
+            --tree "$RIPPLE_DIR" \
             --platform-tree "$PLATFORM_DIR" \
             --print
         }
@@ -46,7 +46,7 @@ runs:
         version_before=$(get_version)
         export version_before
 
-        pushd "$HELIUM_DIR"
+        pushd "$RIPPLE_DIR"
           git fetch origin main
           git checkout origin/main
         popd
@@ -72,16 +72,16 @@ runs:
           mkdir -p build/{src,download_cache}
 
           if ! run_upstream utils/downloads.py retrieve \
-            -i "$HELIUM_DIR/downloads.ini" -c build/download_cache; then
+            -i "$RIPPLE_DIR/downloads.ini" -c build/download_cache; then
             run_upstream utils/clone.py -o build/src
           fi
 
           if [ ! -d build/src/chrome ]; then
             run_upstream utils/downloads.py unpack \
-              -i "$HELIUM_DIR/downloads.ini" -c build/download_cache build/src
+              -i "$RIPPLE_DIR/downloads.ini" -c build/download_cache build/src
           fi
 
-          for file in "$HELIUM_DIR/deps.ini" "$PLATFORM_DIR/downloads.ini"; do
+          for file in "$RIPPLE_DIR/deps.ini" "$PLATFORM_DIR/downloads.ini"; do
             if ! [ -f "$file" ]; then continue; fi
 
             run_upstream utils/downloads.py retrieve \
@@ -92,10 +92,10 @@ runs:
           done
 
           run_upstream utils/patches.py apply \
-            --no-fuzz build/src "$HELIUM_DIR/patches"
+            --no-fuzz build/src "$RIPPLE_DIR/patches"
 
           # refresh the platform patches
-          source "$HELIUM_DIR/devutils/set_quilt_vars.sh"
+          source "$RIPPLE_DIR/devutils/set_quilt_vars.sh"
           export QUILT_PATCHES="$PLATFORM_DIR/patches"
 
           pushd build/src
@@ -106,11 +106,11 @@ runs:
         fi
 
         # commit, push, make pr
-        TITLE="update: helium $version_after"
+        TITLE="update: ripple $version_after"
 
-        git config user.name "helium-bot"
+        git config user.name "ripple-bot"
         git config user.email "helium-bot@imput.net"
-        git add -u helium-chromium revision.txt
+        git add -u ripple-chromium revision.txt
 
         PLATFORM_HOOK="$PLATFORM_DIR/.github/bump-hook.sh"
         if [ -f "$PLATFORM_HOOK" ]; then

@@ -1,0 +1,212 @@
+<section id="ch06" class="chapter">
+  <header class="chapter-header">
+    <div class="chapter-label">Chapter 06</div>
+    <h1 class="chapter-title">Networking, DNS, and the uBlock Origin IPC Tax</h1>
+    <p class="chapter-lead">Before Blink can parse a single byte of HTML, Chromium's Network Service has to resolve hostnames, manage TLS and QUIC socket pools, and—when a Manifest V2 ad blocker is active—pause every request for a multi-process round-trip.</p>
+  </header>
+
+  <p>A modern web page is rarely a single file. Loading a news homepage or SaaS dashboard easily fires 100 to 250 subresource requests: HTML, CSS, JavaScript bundles, web fonts, API JSON calls, images, and third-party analytics scripts. Every one of those requests flows through Chromium's <strong>Network Service</strong> (<code>services/network/</code>), which runs in its own sandboxed utility process (<code>Helper (Network)</code> in Activity Monitor).</p>
+
+  <p>Moving networking out of the Browser Process into a dedicated Network Service solved two problems at once: it isolated complex C++ parsers for TLS, HTTP/2, HTTP/3, and DNS from the privileged Browser Process, and it let renderer tabs stream response bodies over Mojo data pipes directly from the Network Service without waking up the Browser Process UI thread on every chunk of data. At least—that is how it works when nothing is intercepting the request.</p>
+
+  <h2>DNS Resolution, Connection Pools, and HTTP/3</h2>
+
+  <p>When a renderer asks the Network Service to fetch <code>https://api.example.com/v1/feed</code>, the stack moves through three tightly optimized layers before bytes hit the wire:</p>
+
+  <ol>
+    <li><strong><code>HostResolverManager</code> (DNS &amp; DoH):</strong> First, Chromium needs an IP address. <code>HostResolverManager</code> checks its in-memory <code>HostCache</code>—which respects DNS TTLs and is partitioned by top-level site (<code>NetworkAnonymizationKey</code>) so a third-party script cannot probe whether you recently visited another domain by timing DNS cache hits. On a cache miss, it deduplicates concurrent lookups for the same host and queries either the OS resolver or a configured <strong>DNS-over-HTTPS (DoH)</strong> server to keep queries encrypted on untrusted Wi-Fi networks.</li>
+    <li><strong>Socket Pools (<code>ClientSocketPoolManager</code>):</strong> Opening a brand-new TCP connection plus a TLS handshake costs two to three network round-trips (40 to 150 milliseconds depending on distance). Chromium aggressively pools and reuses warm connections. For legacy <strong>HTTP/1.1</strong> servers—where only one request can be in flight per TCP socket at a time—Chromium enforces a hard cap of <strong>6 concurrent connections per host</strong> (and 256 total sockets per pool). If a page requests 20 images from an HTTP/1.1 host, 14 of them sit queued waiting for a free socket.</li>
+    <li><strong>HTTP/2 and HTTP/3 (QUIC):</strong> Modern servers eliminate the 6-connection bottleneck. <strong>HTTP/2</strong> multiplexes dozens or hundreds of concurrent requests over a <em>single</em> TCP+TLS connection per origin. Its remaining weakness is TCP-level head-of-line blocking: if one TCP packet drops on a flaky Wi-Fi link, the OS kernel stalls delivery of <em>every</em> multiplexed stream until that packet is retransmitted. <strong>HTTP/3 (QUIC)</strong> fixes this by moving transport onto UDP with TLS 1.3 baked into the handshake. Lost packets only stall their own stream, connections survive switching from Wi-Fi to cellular, and repeat visits can send HTTP requests on the very first packet using <strong>0-RTT</strong> resumption.</li>
+  </ol>
+
+  <p>Under ideal conditions—warm DNS cache, warm HTTP/2 or HTTP/3 connection—the Network Service turns a renderer's <code>fetch()</code> call into wire packets in well under a millisecond.</p>
+
+  <h2>The Manifest V2 <code>webRequest</code> Blocking Tax</h2>
+
+  <p>Now introduce a Manifest V2 content blocker like <strong>uBlock Origin</strong>. uBlock Origin's power comes from the blocking <code>chrome.webRequest.onBeforeRequest</code> API: it can inspect every outgoing URL, run arbitrary JavaScript filter rules (including dynamic rules, regexes, and redirect stubs), and synchronously tell Chromium to cancel or redirect the request <em>before</em> a single packet leaves the machine.</p>
+
+  <p>That flexibility comes with a steep architectural cost. uBlock Origin is a JavaScript extension, which means it does not run inside the Network Service (written in C++ with no V8 engine) and does not run inside the Browser Process (which never runs untrusted extension JavaScript). It runs in its own dedicated <strong>Extension Process</strong>—a separate V8 renderer process.</p>
+
+  <p>Because of Chromium's process boundaries, registering a blocking <code>webRequest</code> listener inserts a <strong>6-hop, 3-process detour</strong> into the critical path of <em>every single HTTP request</em>:</p>
+
+  <ol>
+    <li><strong>Renderer &rarr; Network Service:</strong> The tab's renderer sends a resource request over Mojo to the Network Service's <code>URLLoader</code>.</li>
+    <li><strong>Network Service pauses &rarr; Browser Process:</strong> Instead of starting DNS/TLS, Chromium's <code>WebRequestProxyingURLLoaderFactory</code> pauses the request and serializes its URL, initiator, resource type, and frame ID over Mojo IPC to the Browser Process.</li>
+    <li><strong>Browser Process &rarr; uBO Extension Process:</strong> The Browser Process dispatches the <code>onBeforeRequest</code> event across a second IPC boundary into uBlock Origin's V8 Extension Process.</li>
+    <li><strong>V8 JS Filter Matching:</strong> uBlock's background page wakes up, tokenizes the URL, checks its static filter lists, dynamic filtering matrix, and cosmetic/redirect rules in JavaScript, and computes a verdict.</li>
+    <li><strong>uBO Extension Process &rarr; Browser Process:</strong> uBlock returns <code>{ cancel: false }</code> (or <code>{ cancel: true }</code>) over IPC back to the Browser Process.</li>
+    <li><strong>Browser Process &rarr; Network Service:</strong> The Browser Process forwards the verdict over Mojo IPC back to the Network Service, which finally unpauses the <code>URLLoader</code> and hits the network.</li>
+  </ol>
+
+  <div class="callout mental-model">
+    <div class="callout-title">Mental Model</div>
+    <p><strong>Every process boundary is a toll booth.</strong> A single Mojo IPC round-trip is fast (~0.1–0.4 ms), so one intercepted request feels invisible. Multiply four to six IPC hops plus a V8 wakeup by 180 requests on a single page load—while the extension's V8 isolate is also running garbage collection—and the toll booths add up to tens or hundreds of milliseconds of scheduling jitter.</p>
+  </div>
+
+  <h2>CNAME Cloaking and the Double-DNS Problem</h2>
+
+  <p>Over the last several years, analytics and ad-tech vendors devised a clever workaround to defeat URL-based blockers: <strong>CNAME Cloaking</strong>. Instead of embedding a script from <code>https://collect.tracker.net/tag.js</code> (which every filter list blocks immediately), the publisher creates a first-party DNS record:</p>
+
+<pre><code>metrics.publisher.com.   IN   CNAME   collect.tracker.net.</code></pre>
+
+  <p>When the page loads <code>https://metrics.publisher.com/tag.js</code>, the URL looks strictly first-party. Standard URL matching in uBlock Origin cannot tell that the server behind <code>metrics.publisher.com</code> is actually <code>tracker.net</code>—unless it inspects the DNS CNAME chain.</p>
+
+  <p>Firefox exposed <code>browser.dns.resolve()</code> with a <code>canonical_name</code> flag to let uBlock Origin "uncloak" CNAME trackers. Upstream Chromium never shipped that API to extensions. Privacy-focused Chromium forks (including Ripple) patch it in by exposing <code>chrome.dns.resolve(hostname, ["canonical_name"], requestUrl)</code> specifically for uBlock Origin.</p>
+
+  <p>Watch what happens on the wire when uBlock Origin uncloaks an uncached first-party subdomain during <code>onBeforeRequest</code>:</p>
+
+  <ol>
+    <li>The original HTTP request is already paused in the Network Service waiting on uBlock's verdict.</li>
+    <li>uBlock calls <code>chrome.dns.resolve("metrics.publisher.com", ["canonical_name"], url)</code>, triggering <em>another</em> IPC from the Extension Process to the Browser Process (<code>DnsResolveFunction</code>).</li>
+    <li>Before touching DNS, <code>DnsResolveFunction</code> calls <code>LookUpProxyForURL</code> in the Network Service to verify the request uses a direct connection (or SOCKS4)—critical so a browser routed through an HTTP or SOCKS5 proxy does not leak hostnames via local DNS.</li>
+    <li>Once proxy selection confirms a direct path, <code>DnsResolveFunction</code> submits a separate DNS lookup to <code>HostResolverManager</code> tagged with <code>HOST_RESOLVER_CANONNAME_FOR_UNCLOAKING</code>.</li>
+    <li>The canonical name (<code>collect.tracker.net</code>) travels back across IPC to the Browser Process and then to uBlock's V8 process. uBlock re-runs its filter rules against the uncloaked hostname.</li>
+    <li>If the request is blocked, great—the tracker never got a packet. If the request is <em>allowed</em> (which is true for legitimate CDNs like CloudFront or Fastly CNAMEs), uBlock finally returns <code>{ cancel: false }</code>, and the Network Service unpauses the original request and proceeds to connect—having paid a full extra proxy check, a separate DNS job, and four extra IPC hops before TCP/TLS even started.</li>
+  </ol>
+
+  <figure class="diagram-figure">
+    <svg viewBox="0 0 840 465" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparison of the 6-hop uBlock Origin MV2 IPC plus Double-DNS uncloaking path versus a Native Network-Service Fast Path">
+      <defs>
+        <marker id="arrow-ch06-terra" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B84417"/>
+        </marker>
+        <marker id="arrow-ch06-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#8A5200"/>
+        </marker>
+        <marker id="arrow-ch06-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1F5C44"/>
+        </marker>
+        <marker id="arrow-ch06-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1E4068"/>
+        </marker>
+      </defs>
+
+      <!-- TOP SECTION: MV2 uBlock Origin 6-Hop IPC + Double DNS -->
+      <rect x="14" y="12" width="812" height="292" rx="9" fill="#FAF9F6" stroke="#CFC9BC" stroke-width="1.25"/>
+      <text x="30" y="34" font-size="11.5" font-weight="700" fill="#B84417" letter-spacing="0.08em">A. MANIFEST V2 uBLOCK ORIGIN — 6 IPC HOPS + DOUBLE-DNS UNCLOAKING (3 PROCESSES)</text>
+
+      <!-- Process 1: Network Service -->
+      <rect x="28" y="48" width="234" height="172" rx="7" fill="#EFF4FA" stroke="#1E4068" stroke-width="1.25"/>
+      <text x="145" y="69" text-anchor="middle" font-size="13" font-weight="600" fill="#1E4068">Network Service Process</text>
+      <text x="145" y="85" text-anchor="middle" font-size="10.5" fill="#57534E">services/network/ (C++)</text>
+
+      <rect x="42" y="96" width="206" height="48" rx="5" fill="#FFFFFF" stroke="#1E4068" stroke-width="1"/>
+      <text x="145" y="116" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1A1918">1. URLLoader Pauses Request</text>
+      <text x="145" y="133" text-anchor="middle" font-size="10.5" fill="#57534E">6. Unpauses &amp; fetches on wire</text>
+
+      <rect x="42" y="156" width="206" height="52" rx="5" fill="#FCF6E8" stroke="#8A5200" stroke-width="1"/>
+      <text x="145" y="176" text-anchor="middle" font-size="11.5" font-weight="600" fill="#8A5200">HostResolverManager + Proxy</text>
+      <text x="145" y="192" text-anchor="middle" font-size="10" fill="#57534E">LookUpProxyForURL + separate</text>
+      <text x="145" y="204" text-anchor="middle" font-size="9.5" fill="#8A5200">CANONNAME_FOR_UNCLOAKING</text>
+
+      <!-- Process 2: Browser Process -->
+      <rect x="308" y="48" width="218" height="172" rx="7" fill="#F3F1EB" stroke="#CFC9BC" stroke-width="1.25"/>
+      <text x="417" y="69" text-anchor="middle" font-size="13" font-weight="600" fill="#1A1918">Browser Process</text>
+      <text x="417" y="85" text-anchor="middle" font-size="10.5" fill="#57534E">UI / IO Threads (C++)</text>
+
+      <rect x="322" y="96" width="190" height="48" rx="5" fill="#FFFFFF" stroke="#CFC9BC" stroke-width="1"/>
+      <text x="417" y="116" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1A1918">WebRequestProxy</text>
+      <text x="417" y="133" text-anchor="middle" font-size="10.5" fill="#57534E">Serializes &amp; relays verdict</text>
+
+      <rect x="322" y="156" width="190" height="52" rx="5" fill="#FCF6E8" stroke="#8A5200" stroke-width="1"/>
+      <text x="417" y="176" text-anchor="middle" font-size="11.5" font-weight="600" fill="#8A5200">DnsResolveFunction</text>
+      <text x="417" y="193" text-anchor="middle" font-size="10.5" fill="#57534E">chrome.dns.resolve() bridge</text>
+
+      <!-- Process 3: uBO Extension Process -->
+      <rect x="572" y="48" width="240" height="172" rx="7" fill="#FDF3EF" stroke="#B84417" stroke-width="1.25"/>
+      <text x="692" y="69" text-anchor="middle" font-size="13" font-weight="600" fill="#B84417">uBO Extension Process</text>
+      <text x="692" y="85" text-anchor="middle" font-size="10.5" fill="#57534E">Dedicated V8 Isolate (JS)</text>
+
+      <rect x="586" y="96" width="212" height="112" rx="5" fill="#FFFFFF" stroke="#B84417" stroke-width="1"/>
+      <text x="692" y="118" text-anchor="middle" font-size="11.5" font-weight="600" fill="#B84417">4. JS Filter Engine (V8)</text>
+      <text x="692" y="137" text-anchor="middle" font-size="10.5" fill="#57534E">onBeforeRequest listener</text>
+      <text x="692" y="155" text-anchor="middle" font-size="10.5" fill="#57534E">Calls chrome.dns.resolve()</text>
+      <text x="692" y="173" text-anchor="middle" font-size="10.5" fill="#57534E">Re-matches uncloaked CNAME</text>
+      <text x="692" y="194" text-anchor="middle" font-size="10" font-weight="600" fill="#B84417">Returns allow / cancel verdict</text>
+
+      <!-- Arrows: Main Request / Verdict Hops (Top pair between boxes) -->
+      <!-- Hop 2: Net -> Browser -->
+      <line x1="262" y1="108" x2="305" y2="108" stroke="#B84417" stroke-width="1.5" marker-end="url(#arrow-ch06-terra)"/>
+      <text x="284" y="102" text-anchor="middle" font-size="10" font-weight="700" fill="#B84417">2</text>
+
+      <!-- Hop 5: Browser -> Net -->
+      <line x1="308" y1="130" x2="265" y2="130" stroke="#1E4068" stroke-width="1.5" marker-end="url(#arrow-ch06-blue)"/>
+      <text x="284" y="143" text-anchor="middle" font-size="10" font-weight="700" fill="#1E4068">5</text>
+
+      <!-- Hop 3: Browser -> uBO -->
+      <line x1="526" y1="108" x2="569" y2="108" stroke="#B84417" stroke-width="1.5" marker-end="url(#arrow-ch06-terra)"/>
+      <text x="548" y="102" text-anchor="middle" font-size="10" font-weight="700" fill="#B84417">3</text>
+
+      <!-- Hop 4b: uBO -> Browser -->
+      <line x1="572" y1="130" x2="529" y2="130" stroke="#1E4068" stroke-width="1.5" marker-end="url(#arrow-ch06-blue)"/>
+      <text x="548" y="143" text-anchor="middle" font-size="10" font-weight="700" fill="#1E4068">4b</text>
+
+      <!-- Arrows: Double-DNS Uncloaking Sub-Loop (Amber dashed) -->
+      <line x1="572" y1="176" x2="529" y2="176" stroke="#8A5200" stroke-width="1.4" stroke-dasharray="4 2" marker-end="url(#arrow-ch06-amber)"/>
+      <line x1="526" y1="194" x2="569" y2="194" stroke="#8A5200" stroke-width="1.4" stroke-dasharray="4 2" marker-end="url(#arrow-ch06-amber)"/>
+
+      <line x1="308" y1="176" x2="265" y2="176" stroke="#8A5200" stroke-width="1.4" stroke-dasharray="4 2" marker-end="url(#arrow-ch06-amber)"/>
+      <line x1="262" y1="194" x2="305" y2="194" stroke="#8A5200" stroke-width="1.4" stroke-dasharray="4 2" marker-end="url(#arrow-ch06-amber)"/>
+
+      <!-- Summary bar inside Section A -->
+      <rect x="28" y="236" width="784" height="52" rx="6" fill="#FDF3EF" stroke="#F0D5C8" stroke-width="1"/>
+      <text x="44" y="257" font-size="11.5" font-weight="600" fill="#B84417">Per-Request Cost:</text>
+      <text x="152" y="257" font-size="11.5" fill="#57534E">4–6 Mojo IPC hops + V8 scheduling + JS filter matching (~0.5–3 ms per request).</text>
+      <text x="44" y="276" font-size="11.5" font-weight="600" fill="#8A5200">CNAME Uncloaking:</text>
+      <text x="166" y="276" font-size="11.5" fill="#57534E">Adds 4 more IPC hops + proxy check + separate DNS query (10–40 ms on cache miss).</text>
+
+      <!-- BOTTOM SECTION: Native Network-Service Fast Path -->
+      <rect x="14" y="322" width="812" height="130" rx="9" fill="#EEF7F3" stroke="#1F5C44" stroke-width="1.25"/>
+      <text x="30" y="344" font-size="11.5" font-weight="700" fill="#1F5C44" letter-spacing="0.08em">B. NATIVE NETWORK-SERVICE FAST PATH — ZERO IPC HOPS, SINGLE DNS LOOKUP (1 PROCESS)</text>
+
+      <!-- Native Flow inside Network Service -->
+      <rect x="30" y="360" width="175" height="68" rx="6" fill="#FFFFFF" stroke="#1F5C44" stroke-width="1.15"/>
+      <text x="117" y="384" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1E4068">URLLoader</text>
+      <text x="117" y="402" text-anchor="middle" font-size="10.5" fill="#57534E">Receives request from</text>
+      <text x="117" y="416" text-anchor="middle" font-size="10.5" fill="#57534E">Renderer (Mojo pipe)</text>
+
+      <line x1="205" y1="394" x2="237" y2="394" stroke="#1F5C44" stroke-width="1.5" marker-end="url(#arrow-ch06-green)"/>
+
+      <rect x="240" y="360" width="236" height="68" rx="6" fill="#FFFFFF" stroke="#1F5C44" stroke-width="1.25"/>
+      <text x="358" y="383" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1F5C44">In-Process Filter Engine</text>
+      <text x="358" y="401" text-anchor="middle" font-size="10.5" fill="#57534E">Compiled C++/Rust table (e.g. adblock-rust)</text>
+      <text x="358" y="417" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1F5C44">~10–50 µs in RAM &bull; 0 IPC hops</text>
+
+      <line x1="476" y1="394" x2="508" y2="394" stroke="#1F5C44" stroke-width="1.5" marker-end="url(#arrow-ch06-green)"/>
+
+      <rect x="511" y="360" width="298" height="68" rx="6" fill="#FFFFFF" stroke="#1F5C44" stroke-width="1.15"/>
+      <text x="660" y="383" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1F5C44">Single DNS + Socket Pool</text>
+      <text x="660" y="401" text-anchor="middle" font-size="10.5" fill="#57534E">Inspects CNAME inline during normal DNS</text>
+      <text x="660" y="417" text-anchor="middle" font-size="10.5" fill="#57534E">Immediately dispatches HTTP/2 or HTTP/3</text>
+    </svg>
+    <figcaption class="diagram-caption"><strong>Figure 6.1 — The uBlock Origin IPC Tax vs. a Native Network-Service Fast Path.</strong> Manifest V2 blocking extensions must bounce every request across three processes and wake up V8, with CNAME uncloaking adding a second DNS round-trip. An in-process native filter engine eliminates every IPC hop and folds CNAME inspection into the single connection lookup.</figcaption>
+  </figure>
+
+  <h2>The Native Network-Service Fast Path</h2>
+
+  <p>Once you see Figure 6.1, the performance difference between an extension-based blocker and a browser-native blocker becomes obvious. It is not that uBlock Origin's JavaScript is poorly written—Raymond Hill's filter engine is famously well-engineered. The bottleneck is <strong>architecture</strong>: crossing two process boundaries four to six times per request and running a second DNS lookup out-of-band.</p>
+
+  <p>A <strong>Native Network-Service Fast Path</strong>—like Brave's <code>adblock-rust</code> engine or a compiled static filter table embedded directly inside <code>services/network/</code>—eliminates the entire cross-process detour:</p>
+
+  <ul>
+    <li><strong>Microsecond matching, zero IPC:</strong> Filter lists (EasyList, EasyPrivacy, Peter Lowe's list) are precompiled into compact binary token tries and bloom filters held in memory inside the Network Service. Checking a URL takes <strong>10 to 50 microseconds</strong> in native C++ or Rust with zero Mojo serialization and zero V8 wakeups.</li>
+    <li><strong>Zero duplicate DNS:</strong> Because the filter engine lives in the same process as <code>HostResolverManager</code>, it can inspect the CNAME chain returned by the <em>exact same</em> DNS lookup already happening to open the socket—canceling the connection before the TLS handshake if a cloaked tracker appears, without ever issuing a second DNS job.</li>
+    <li><strong>Lower baseline RAM:</strong> You eliminate the persistent 40–100 MB V8 Extension Process that MV2 uBlock Origin keeps alive for the entire lifetime of the browser.</li>
+  </ul>
+
+  <p>The trade-off is flexibility: native network-service engines handle static URL blocking, CNAME uncloaking, and request stripping at near-zero cost, whereas uBlock Origin still excels at complex cosmetic DOM filtering, dynamic per-site matrices, and user-authored scriptlet injections. Many browser builders eventually split the workload—handling 95% of network blocking natively inside <code>services/network/</code> and reserving extension hooks only for pages that genuinely need cosmetic or scriptlet intervention.</p>
+
+  <div class="callout numbers">
+    <div class="callout-title">By the Numbers</div>
+    <p><strong>Blocking latency at page-load scale (150 subresources):</strong><br/>
+    &bull; <strong>MV2 uBlock Origin (warm):</strong> ~0.5–3 ms per request across 4–6 IPC hops &rarr; <strong>75–450 ms</strong> cumulative scheduling/IPC work per page load, plus <strong>10–40 ms</strong> per uncached CNAME uncloaking miss, plus <strong>~50–90 MB</strong> resident RAM for the uBO V8 process.<br/>
+    &bull; <strong>Native Network-Service Engine:</strong> ~10–50 µs per request, 0 IPC hops &rarr; <strong>1.5–7.5 ms</strong> total across all 150 requests, with zero extra DNS round-trips.</p>
+  </div>
+
+  <div class="callout fork">
+    <div class="callout-title">In Your Fork</div>
+    <p>Ripple ships uBlock Origin out of the box via <code>core/patches/ripple/core/ublock-install-as-component.patch</code>, which registers <code>ComponentLoader::AddUBlock()</code> and adds <code>ripple::kUBlockOriginComponentId</code> to Chromium's component extension allowlist. That gives every fresh Ripple profile strong MV2 ad and tracker blocking immediately—along with the 6-hop IPC path described above.</p>
+    <p>On top of that, <code>core/patches/ripple/core/ublock-dns-uncloaking.patch</code> grants the <code>dns</code> permission exclusively to uBlock's component extension ID, extends <code>chrome.dns.resolve()</code> with the <code>"canonical_name"</code> flag and <code>requestUrl</code>, adds <code>LookUpProxyForURL</code> checks to prevent proxy DNS leaks, and triggers <code>HOST_RESOLVER_CANONNAME_FOR_UNCLOAKING</code> lookups. If you ever profile slow cold page loads in Ripple and see spikes in <code>DnsResolveFunction</code> or <code>WebRequestProxyingURLLoaderFactory</code>, this pair of patches is why—and moving static list matching into <code>services/network/</code> is one of the highest-impact performance wins available on your roadmap.</p>
+    <p>Finally, your fork also carries <code>core/patches/bromite/flag-max-connections-per-host.patch</code>, which adds the <code>--max-connections-per-host</code> switch (with a <code>chrome://flags</code> option to bump the pool from <code>6</code> to <code>15</code> in <code>net/socket/client_socket_pool_manager.cc</code>). Keep in mind that bumping this only affects legacy HTTP/1.1 hosts; modern HTTP/2 and HTTP/3 sites multiplex over a single connection regardless of that flag.</p>
+  </div>
+</section>

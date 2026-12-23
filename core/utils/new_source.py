@@ -4,7 +4,7 @@
 # Copyright (c) 2026 The Helium Authors
 # You can use, redistribute, and/or modify this source code under
 # the terms of the GPL-3.0 license that can be found in the LICENSE file.
-"""Adds new Helium-owned files to chromium/ and links them into a source tree"""
+"""Adds new Ripple-owned files to chromium/ and links them into a source tree"""
 
 import argparse
 import os
@@ -16,7 +16,7 @@ from _common import ENCODING, get_logger, add_common_params
 from mount import SOURCES_DIR, mount_file, owning_patch, tree_path
 from source_rules import has_license_header, header_guard, needs_license_header
 
-_HEADER = ('Copyright {year} The Helium Authors',
+_HEADER = ('Copyright {year} The Ripple Authors',
            'You can use, redistribute, and/or modify this source code under',
            'the terms of the GPL-3.0 license that can be found in the LICENSE file.')
 _COMMENT_PREFIXES = {
@@ -62,7 +62,7 @@ def _check_addable(sources_dir, tree, path):
 
     text = target.read_text(encoding=ENCODING, errors='replace')
     if needs_license_header(path) and not has_license_header(text):
-        raise ValueError(f'{path} has no Helium license header. Add one first, '
+        raise ValueError(f'{path} has no Ripple license header. Add one first, '
                          'unless this is one of Chromium\'s own files')
 
 
@@ -123,7 +123,7 @@ def main():
                         '--dir',
                         type=Path,
                         default=Path(__file__).resolve().parent.parent / SOURCES_DIR,
-                        help='The directory of Helium sources. Default: %(default)s')
+                        help='The directory of Ripple sources. Default: %(default)s')
     parser.add_argument('tree', type=Path, help='The source tree the files are mounted in.')
     parser.add_argument('paths', nargs='+', help='Files to add, relative to the tree or the cwd.')
     args = parser.parse_args()

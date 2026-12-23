@@ -13,6 +13,7 @@
 #include "brave/components/containers/core/browser/prefs_registration.h"
 #include "brave/components/containers/core/common/features.h"
 #include "chrome/browser/profiles/profile.h"
+#include "chrome/browser/ripple/sidebar/ripple_spaces_model.h"
 #include "chrome/browser/profiles/profile_selections.h"
 #include "chrome/browser/sessions/tab_restore_service_factory.h"
 #include "chrome/common/buildflags.h"
@@ -52,6 +53,7 @@ ContainersServiceFactory::~ContainersServiceFactory() = default;
 void ContainersServiceFactory::RegisterProfilePrefs(
     user_prefs::PrefRegistrySyncable* registry) {
   containers::RegisterProfilePrefs(registry, chrome::GetChannel());
+  ripple::RegisterSpacesProfilePrefs(registry);
 }
 
 bool ContainersServiceFactory::ServiceIsCreatedWithBrowserContext() const {

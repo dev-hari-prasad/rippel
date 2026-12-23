@@ -1,0 +1,195 @@
+<section id="ch05" class="chapter">
+  <header class="chapter-header">
+    <div class="chapter-label">Chapter 05</div>
+    <h1 class="chapter-title">The GPU Process, Skia Graphite, and Metal</h1>
+    <p class="chapter-lead">Turning a web page's CSS shadows, anti-aliased text, and 4K video frames into 120 Hz pixels requires talking directly to GPU hardware—without letting a buggy graphics driver take down the entire browser.</p>
+  </header>
+
+  <p>If you open Activity Monitor on macOS while browsing with Chromium, you will always see a process labeled <strong>Helper (GPU)</strong> sitting quietly alongside your renderer tabs, often holding a few hundred megabytes of memory. Beginners often assume each tab talks to the graphics card directly. In Chromium, no renderer tab is ever allowed to touch the GPU driver.</p>
+
+  <p>Instead, every tab sends serialized drawing commands over Mojo IPC and shared memory to a single, dedicated <strong>GPU Process</strong>. Only that process talks to macOS Metal, Windows Direct3D, or Linux Vulkan.</p>
+
+  <h2>Why Chromium Isolates the GPU in Its Own Process</h2>
+
+  <p>Graphics drivers are some of the largest, most complex, and least forgiving C and C++ codebases on any operating system. They run directly against kernel-mode graphics subsystems, manage hardware DMA rings, and compile untrusted shader programs from the open web (via WebGL and WebGPU) into raw GPU machine code. Historically, GPU driver crashes have been a top source of browser instability—and GPU driver bugs have been a favorite sandbox-escape target for attackers.</p>
+
+  <p>Isolating all GPU driver interaction into a single dedicated process buys Chromium three critical properties:</p>
+
+  <ol>
+    <li><strong>Crash survivability:</strong> If a hostile WebGL shader triggers a GPU driver hang or segfault, the OS kills only the GPU Process. The Browser Process notices the dead Mojo pipe, tears down the lost GPU context, spawns a fresh GPU Process in a few hundred milliseconds, and tells Viz and the renderers to re-upload their textures. Your screen blinks once, and every open tab, unsaved form, and JavaScript state survives intact.</li>
+    <li><strong>Tighter renderer sandboxing:</strong> Because renderers never open GPU device handles or invoke graphics driver ioctls, the OS sandbox around every renderer process can lock down an entire class of kernel attack surface.</li>
+    <li><strong>Centralized compositing via Viz:</strong> All renderer tabs, out-of-process iframes, video decoders, and the browser's own toolbar UI submit their visual frames (<code>CompositorFrame</code>s) to <strong>Viz</strong>, the display compositor living inside the GPU Process. Viz aggregates them into a single final frame per display refresh—60 times a second on standard screens, 120 times a second on MacBook Pro ProMotion displays—without tabs fighting over GPU command queues.</li>
+  </ol>
+
+  <div class="callout mental-model">
+    <div class="callout-title">Mental Model</div>
+    <p><strong>The GPU Process is a blast door between the untrusted web and your graphics silicon.</strong> Renderers speak in abstract drawing commands and shared-memory tiles; only the GPU Process translates those commands into hardware-specific Metal or Direct3D calls and puts pixels on the glass.</p>
+  </div>
+
+  <h2>Skia: The 2D Graphics Engine Behind Every Pixel</h2>
+
+  <p>Before a web page ever reaches Metal or Vulkan, Blink has to decide <em>what</em> to draw. During the Paint phase of the rendering pipeline, Blink does not color individual pixels directly. Instead, it walks the page's layout tree and records a high-level list of 2D drawing primitives: draw a rounded rectangle with a 12px radius, clip to this bounding box, apply a Gaussian blur shadow, render these glyph IDs in Inter at 17px, composite this decoded JPEG.</p>
+
+  <p>That display list is executed by <strong>Skia</strong>, Google's open-source 2D graphics library (the same engine that powers Android, Flutter, and ChromeOS). Skia's job is to turn those 2D primitives into actual pixels—either on the CPU (software rasterization) or, almost always on modern desktops, by emitting GPU draw calls and fragment shaders that rasterize shapes and text directly into GPU textures (tiles).</p>
+
+  <p>Skia is why a single CSS change—say, adding <code>backdrop-filter: blur(16px)</code> or a complex SVG mask—can either cost 0.2 milliseconds on the GPU or blow your entire 8.3-millisecond 120 Hz frame budget if it forces extra render-target switches and offscreen texture allocations.</p>
+
+  <h2>From Ganesh + ANGLE to Skia Graphite + Dawn</h2>
+
+  <p>For more than a decade, Chromium's hardware-accelerated graphics stack rested on two workhorse layers: <strong>Skia Ganesh</strong> and <strong>ANGLE</strong>. Understanding why Chromium is replacing both of them with <strong>Skia Graphite</strong> and <strong>Dawn</strong> explains almost every modern browser graphics performance conversation.</p>
+
+  <h3>The Legacy Path: Ganesh + ANGLE</h3>
+
+  <p><strong>Ganesh</strong> is Skia's original GPU backend. It was designed in the era of OpenGL ES—an API built around a giant, implicit global state machine. In OpenGL, you bind a texture to slot 0, set a blend mode, bind a shader program, issue a draw call, then mutate three pieces of global state and issue the next draw call. That model was convenient in 2008, but it maps poorly to modern GPUs, which expect explicit, pre-validated pipeline state objects and parallel command buffers.</p>
+
+  <p>Worse, desktop operating systems diverged away from OpenGL. Apple deprecated OpenGL on macOS in 2018 in favor of <strong>Metal</strong>; Windows standardized on Direct3D 11/12; Linux and Android moved to Vulkan. Rather than maintaining four separate OpenGL/Direct3D/Metal backends inside Blink, WebGL, and Skia, Chromium relied on <strong>ANGLE</strong> (<em>Almost Native Graphics Layer Engine</em>). ANGLE implements OpenGL ES on top of each platform's native API: on macOS, ANGLE translates OpenGL ES calls into Metal; on Windows, into Direct3D 11.</p>
+
+  <p>ANGLE was an engineering triumph for compatibility, but running Skia Ganesh through ANGLE incurs a permanent translation tax:</p>
+
+  <ul>
+    <li><strong>Double state tracking and validation:</strong> Ganesh tracks GL state to emit OpenGL ES calls; ANGLE tracks the same GL state again to reconstruct Metal render passes and pipeline descriptors.</li>
+    <li><strong>High CPU draw-call overhead:</strong> Every frame on a rich web app involves hundreds of small draws (text runs, borders, icons, clips). Translating implicit GL state transitions into explicit Metal command encoders burns CPU cycles inside the GPU Process—often becoming CPU-bound before the GPU itself is even busy.</li>
+    <li><strong>Single-threaded bottlenecks and shader jank:</strong> OpenGL's global context model makes multi-threaded command recording painful, and ANGLE frequently discovers new state combinations at draw time, triggering last-minute shader compilation.</li>
+  </ul>
+
+  <h3>The Modern Path: Skia Graphite + Dawn</h3>
+
+  <p><strong>Skia Graphite</strong> is a ground-up replacement for Ganesh built specifically for explicit, modern GPU APIs: Metal, Direct3D 12, and Vulkan. Instead of mutating a global state machine, Graphite separates recording from submission. It records immutable, self-contained command lists (<code>Recording</code>s) with explicit render passes, pre-resolved pipeline keys, and tight uniform packing, then hands them to <strong>Dawn</strong>.</p>
+
+  <p><strong>Dawn</strong> is Chromium's native C++ implementation of the WebGPU API—and it doubles as Graphite's cross-platform GPU abstraction layer. Because Dawn's API already mirrors Metal, D3D12, and Vulkan structurally (explicit command encoders, bind groups, and immutable pipeline state objects), there is no impedance mismatch. On macOS, Graphite &rarr; Dawn &rarr; Metal is a thin, direct translation with dramatically lower CPU overhead, fewer render-pass breaks, and cleaner pipeline caching.</p>
+
+  <figure class="diagram-figure">
+    <svg viewBox="0 0 840 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Side-by-side comparison of Chromium Legacy GPU path (Ganesh and ANGLE) versus Modern GPU path (Skia Graphite and Dawn with Persistent Pipeline Cache)">
+      <defs>
+        <marker id="arrow-ch05-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#8A5200"/>
+        </marker>
+        <marker id="arrow-ch05-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#4C2D73"/>
+        </marker>
+        <marker id="arrow-ch05-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1F5C44"/>
+        </marker>
+        <marker id="arrow-ch05-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1E4068"/>
+        </marker>
+      </defs>
+
+      <!-- Left Container: Legacy Path -->
+      <rect x="16" y="14" width="388" height="402" rx="9" fill="#FAF9F6" stroke="#CFC9BC" stroke-width="1.25"/>
+      <text x="34" y="38" font-size="11.5" font-weight="700" fill="#8A5200" letter-spacing="0.08em">LEGACY PATH — IMPLICIT STATE TRANSLATION</text>
+
+      <!-- Left Node 1: Blink / Viz -->
+      <rect x="44" y="54" width="332" height="52" rx="7" fill="#EFF4FA" stroke="#1E4068" stroke-width="1.25"/>
+      <text x="210" y="76" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1E4068">Blink Display List &amp; Viz</text>
+      <text x="210" y="94" text-anchor="middle" font-size="11" fill="#57534E">2D paint ops, layers, composited tiles</text>
+
+      <!-- Left Arrow 1 -->
+      <line x1="210" y1="106" x2="210" y2="131" stroke="#1E4068" stroke-width="1.5" marker-end="url(#arrow-ch05-blue)"/>
+
+      <!-- Left Node 2: Skia Ganesh -->
+      <rect x="44" y="134" width="332" height="58" rx="7" fill="#FCF6E8" stroke="#8A5200" stroke-width="1.25"/>
+      <text x="210" y="157" text-anchor="middle" font-size="13.5" font-weight="600" fill="#8A5200">Skia Ganesh</text>
+      <text x="210" y="175" text-anchor="middle" font-size="11" fill="#57534E">Emits OpenGL ES calls &amp; mutates global GL state</text>
+
+      <!-- Left Arrow 2 -->
+      <line x1="210" y1="192" x2="210" y2="217" stroke="#8A5200" stroke-width="1.5" marker-end="url(#arrow-ch05-amber)"/>
+
+      <!-- Left Node 3: ANGLE -->
+      <rect x="44" y="220" width="332" height="68" rx="7" fill="#FDF3EF" stroke="#B84417" stroke-width="1.25"/>
+      <text x="210" y="242" text-anchor="middle" font-size="13.5" font-weight="600" fill="#B84417">ANGLE (Translation Layer)</text>
+      <text x="210" y="260" text-anchor="middle" font-size="11" fill="#57534E">Re-validates GL state, translates GLSL &rarr; MSL/HLSL</text>
+      <text x="210" y="276" text-anchor="middle" font-size="10.5" fill="#B84417">CPU draw-call overhead + on-the-fly shader stalls</text>
+
+      <!-- Left Arrow 3 -->
+      <line x1="210" y1="288" x2="210" y2="313" stroke="#8A5200" stroke-width="1.5" marker-end="url(#arrow-ch05-amber)"/>
+
+      <!-- Left Node 4: Native Driver -->
+      <rect x="44" y="316" width="332" height="56" rx="7" fill="#F3F1EB" stroke="#CFC9BC" stroke-width="1.25"/>
+      <text x="210" y="339" text-anchor="middle" font-size="13" font-weight="600" fill="#1A1918">Metal (macOS) / D3D11 (Win) / GL</text>
+      <text x="210" y="357" text-anchor="middle" font-size="11" fill="#57534E">Hardware GPU driver &amp; command queue</text>
+
+      <text x="210" y="398" text-anchor="middle" font-size="11" fill="#78716C">Single-threaded GL context; extra CPU translation layer</text>
+
+      <!-- Right Container: Modern Path -->
+      <rect x="424" y="14" width="400" height="402" rx="9" fill="#FAF9F6" stroke="#1F5C44" stroke-width="1.25"/>
+      <text x="442" y="38" font-size="11.5" font-weight="700" fill="#1F5C44" letter-spacing="0.08em">MODERN PATH — EXPLICIT GPU PIPELINES</text>
+
+      <!-- Right Node 1: Blink / Viz -->
+      <rect x="448" y="54" width="352" height="52" rx="7" fill="#EFF4FA" stroke="#1E4068" stroke-width="1.25"/>
+      <text x="624" y="76" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1E4068">Blink Display List &amp; Viz</text>
+      <text x="624" y="94" text-anchor="middle" font-size="11" fill="#57534E">2D paint ops, layers, composited tiles</text>
+
+      <!-- Right Arrow 1 -->
+      <line x1="624" y1="106" x2="624" y2="131" stroke="#1E4068" stroke-width="1.5" marker-end="url(#arrow-ch05-blue)"/>
+
+      <!-- Right Node 2: Skia Graphite -->
+      <rect x="448" y="134" width="352" height="58" rx="7" fill="#F5F1FA" stroke="#4C2D73" stroke-width="1.25"/>
+      <text x="624" y="157" text-anchor="middle" font-size="13.5" font-weight="600" fill="#4C2D73">Skia Graphite</text>
+      <text x="624" y="175" text-anchor="middle" font-size="11" fill="#57534E">Immutable Recordings, fewer shader permutations</text>
+
+      <!-- Right Arrow 2 -->
+      <line x1="624" y1="192" x2="624" y2="217" stroke="#4C2D73" stroke-width="1.5" marker-end="url(#arrow-ch05-purple)"/>
+
+      <!-- Right Node 3: Dawn + Persistent Pipeline Cache side by side -->
+      <rect x="448" y="220" width="206" height="68" rx="7" fill="#F5F1FA" stroke="#4C2D73" stroke-width="1.25"/>
+      <text x="551" y="242" text-anchor="middle" font-size="13.5" font-weight="600" fill="#4C2D73">Dawn</text>
+      <text x="551" y="260" text-anchor="middle" font-size="11" fill="#57534E">Direct explicit backend</text>
+      <text x="551" y="276" text-anchor="middle" font-size="10.5" fill="#4C2D73">Zero GL state emulation</text>
+
+      <!-- Persistent Pipeline Cache Box -->
+      <rect x="676" y="220" width="124" height="68" rx="7" fill="#EEF7F3" stroke="#1F5C44" stroke-width="1.25"/>
+      <text x="738" y="241" text-anchor="middle" font-size="12" font-weight="600" fill="#1F5C44">Persistent</text>
+      <text x="738" y="256" text-anchor="middle" font-size="12" font-weight="600" fill="#1F5C44">Pipeline Cache</text>
+      <text x="738" y="274" text-anchor="middle" font-size="10" fill="#57534E">Disk binary PSOs</text>
+
+      <!-- Bidirectional arrow between Dawn and Cache -->
+      <line x1="657" y1="254" x2="673" y2="254" stroke="#1F5C44" stroke-width="1.4" marker-end="url(#arrow-ch05-green)" marker-start="url(#arrow-ch05-green)"/>
+
+      <!-- Right Arrow 3 -->
+      <line x1="551" y1="288" x2="551" y2="313" stroke="#4C2D73" stroke-width="1.5" marker-end="url(#arrow-ch05-purple)"/>
+
+      <!-- Right Node 4: Native Explicit APIs -->
+      <rect x="448" y="316" width="352" height="56" rx="7" fill="#EEF7F3" stroke="#1F5C44" stroke-width="1.25"/>
+      <text x="624" y="339" text-anchor="middle" font-size="13" font-weight="600" fill="#1F5C44">Metal (macOS) / D3D12 (Win) / Vulkan (Linux)</text>
+      <text x="624" y="357" text-anchor="middle" font-size="11" fill="#57534E">Explicit command encoders, precompiled PSOs</text>
+
+      <text x="624" y="398" text-anchor="middle" font-size="11" fill="#1F5C44">Lower CPU cost per frame; microsecond warm shader loads</text>
+    </svg>
+    <figcaption class="diagram-caption"><strong>Figure 5.1 — Legacy Ganesh + ANGLE vs. Modern Skia Graphite + Dawn.</strong> Removing the OpenGL ES translation layer eliminates redundant state validation and lets Skia submit explicit, cacheable pipeline states directly to Metal, Direct3D 12, and Vulkan.</figcaption>
+  </figure>
+
+  <h2>Shader Compilation Hitching and Persistent Pipeline Caches</h2>
+
+  <p>Even with a fast Apple Silicon GPU, you have probably noticed a brief stutter the first time you open a fresh browser profile, scroll a heavy CSS-effects page, or open a new video overlay. On the second scroll, the exact same page runs at a locked 120 frames per second. That first-frame stutter is almost always <strong>shader compilation hitching</strong>.</p>
+
+  <p>GPUs do not run high-level shader source code directly. Before the GPU can draw a rounded rectangle with a drop shadow and a linear gradient, the driver must compile the vertex and fragment shaders—along with blend modes, pixel formats, and MSAA settings—into a hardware-specific <strong>Pipeline State Object (PSO)</strong> tailored to your exact GPU silicon (for example, an Apple M3 GPU's native instruction set). Compiling a single complex PSO from scratch takes anywhere from 5 to 40 milliseconds. On a 120 Hz ProMotion display, your entire frame budget is <strong>8.3 milliseconds</strong>. Three cold shaders in one scroll frame will drop half a dozen frames in a row.</p>
+
+  <p>Chromium attacks shader hitching on two fronts:</p>
+
+  <ol>
+    <li><strong>Fewer permutations in Graphite:</strong> Ganesh generated specialized shaders for hundreds of tiny combinations of paint effects, causing a long tail of rare cold compiles. Graphite compresses those into a much smaller set of modular shader pipelines and can precompile common combinations at browser startup.</li>
+    <li><strong>Persistent Pipeline Caches:</strong> The first time Dawn or ANGLE compiles a shader into a binary GPU pipeline, Chromium writes that compiled binary blob to an on-disk cache inside your user profile (<code>GraphiteDawnCache</code> / <code>GrShaderCache</code>), keyed by shader hash and GPU driver version. The next time the browser needs that pipeline—even after a full restart—it loads the precompiled binary from disk in microseconds instead of invoking the shader compiler. (When you update macOS and Apple ships a new Metal driver version, the cache key invalidates and rebuilds once.)</li>
+  </ol>
+
+  <div class="callout numbers">
+    <div class="callout-title">By the Numbers</div>
+    <p><strong>Frame budgets &amp; GPU costs:</strong> A 60 Hz display gives you <strong>16.67 ms</strong> per frame; a 120 Hz ProMotion MacBook display cuts that to <strong>8.33 ms</strong>. A single cold GPU pipeline compile takes <strong>5–40 ms</strong>, whereas loading a binary PSO from the Persistent Pipeline Cache takes <strong>&lt; 0.2 ms</strong>. Falling back to SwiftShader CPU software rasterization is roughly <strong>10x–50x slower</strong> than native Metal and adds <strong>~10–15 MB</strong> to the macOS app bundle.</p>
+  </div>
+
+  <h2>SwiftShader and <code>libvulkan.dylib</code>: Software Fallbacks You Rarely Need</h2>
+
+  <p>When you inspect a stock Chromium macOS build's <code>Libraries/</code> directory, you will find two surprising files: <code>libvk_swiftshader.dylib</code> and <code>libvulkan.dylib</code>. macOS does not even ship Vulkan natively—so why are Vulkan libraries sitting inside a Mac browser?</p>
+
+  <p><strong>SwiftShader</strong> is a high-conformance CPU implementation of Vulkan and OpenGL ES maintained by Google. It compiles GPU shaders using an LLVM/Subzero JIT into regular CPU vector instructions (ARM NEON or x86 AVX) and rasterizes triangles on CPU cores. Chromium bundles SwiftShader for two situations: machines whose GPU drivers are so broken that Chromium's GPU blocklist refuses to touch them, and headless Linux servers or CI runners that have no physical GPU at all.</p>
+
+  <p>On macOS, SwiftShader is almost entirely dead weight. Every Apple Silicon Mac and every supported Intel Mac ships with Apple's first-party Metal driver. Unless you intentionally launch Chromium with software-rendering flags for pixel-deterministic visual regression tests, SwiftShader sits untouched on disk—yet compiling it adds minutes to local builds and roughly 10–15 MB to the final app bundle.</p>
+
+  <p><code>libvulkan.dylib</code> is the companion <strong>Vulkan Loader</strong> library that sits in front of Vulkan ICDs (Installable Client Drivers) like SwiftShader. Even if you turn off SwiftShader, Chromium's macOS build rules still bundle <code>libvulkan.dylib</code> unless the Vulkan loader dependency itself is also gated out.</p>
+
+  <div class="callout fork">
+    <div class="callout-title">In Your Fork</div>
+    <p>In <code>platforms/macos/flags.macos.gn</code>, your build explicitly sets <code>enable_swiftshader=false</code> to skip compiling and shipping SwiftShader on macOS. Upstream Chromium's <code>chrome/BUILD.gn</code> historically assumed SwiftShader was always present on macOS, which is why Ripple carries <code>core/patches/ripple/macos/respect-swiftshader-buildflag.patch</code> to wrap <code>swiftshader_binaries</code> (<code>libvk_swiftshader.dylib</code> and <code>vk_swiftshader_icd.json</code>) in <code>if (enable_swiftshader)</code>. Look closely at line 42 of that patch, though: <code>bundle_deps += [ ":vulkan_loader_binaries" ]</code> remains unconditional, so <code>libvulkan.dylib</code> is still bundled in the macOS framework even with SwiftShader disabled.</p>
+    <p>Second, pay attention to how <strong>Skia Graphite</strong> activates in a de-Googled fork. Upstream Google Chrome rolls out major graphics transitions like <code>kSkiaGraphite</code> gradually via <strong>Finch</strong> (server-side field trials) before flipping the C++ default in code. Because Ripple disables Finch and sets <code>disable_fieldtrial_testing_config=true</code> in <code>core/flags.gn</code>, server-side rollouts never reach your users automatically. Always verify on <code>chrome://gpu</code> whether Graphite/Dawn is active by default in your Chromium milestone—and if it is still gated behind a Finch trial on a target platform, enable <code>features::kSkiaGraphite</code> explicitly in C++ rather than assuming it turned itself on.</p>
+  </div>
+</section>

@@ -54,6 +54,7 @@ class BraveImportDataHandler : public ImportDataHandler,
   virtual void NotifyImportProgress(
       const user_data_importer::SourceProfile& source_profile,
       const base::DictValue& info);
+  void ForwardImportProgress(base::DictValue info);
   virtual void OnImportEnded(
       const user_data_importer::SourceProfile& source_profile);
 

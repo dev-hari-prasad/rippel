@@ -15,6 +15,7 @@
 #include "brave/components/containers/core/common/features.h"
 #include "brave/components/containers/core/mojom/containers.mojom.h"
 #include "chrome/browser/profiles/profile.h"
+#include "chrome/browser/ripple/sidebar/ripple_spaces_model.h"
 #include "chrome/browser/ui/browser_tabstrip.h"
 #include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
 #include "chrome/browser/ui/navigator/browser_navigator_params.h"
@@ -79,6 +80,16 @@ GetStoragePartitionConfigToInherit(const NavigateParams& params) {
     return containers::MaybeInheritStoragePartition(
         params.source_site_instance->GetSecurityPrincipal()
             .GetStoragePartitionConfig());
+  }
+
+  // Ripple Spaces: a tab opened with no source page (new tab, omnibox,
+  // bookmarks, external links) belongs to the window's active Space.
+  if (params.browser) {
+    if (std::optional<std::string> space_id =
+            ripple::GetActiveSpaceContainerId(params.browser)) {
+      return GetStoragePartitionConfigForContainerSpecifier(
+          params.browser->GetProfile(), ContainerId(*space_id));
+    }
   }
 
   return GetNewTabTargetStoragePartitionConfig(params);

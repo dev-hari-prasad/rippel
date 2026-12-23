@@ -5,7 +5,7 @@
 ---
 
 ## 1. Core `agent-ui/` Side Panel & Split Workspace
-- [ ] **Thread & Worktree Sidebar:** Create/switch threads (each bound to a repo path, `git worktree`, and Helium Container).
+- [ ] **Thread & Worktree Sidebar:** Create/switch threads (each bound to a repo path, `git worktree`, and Ripple Container).
 - [ ] **Provider Switcher (Mid-Thread BYOS):** Dropdown per turn (`Claude Code`, `OpenCode`, `Codex`, `Antigravity`) showing local auth status (`claude auth login`, `codex login`, etc.) and model selection.
 - [ ] **Unified Streaming Timeline:** Render `AgentEvent` deltas (`thinking`, `message.delta`, compact `tool.call` pills, `browser.signal` badges, and turn-level Git diffs).
 - [ ] **Live Agent Tab Preview & Handoff:**
@@ -24,7 +24,7 @@
 ## 3. Portable Memory, Skills & Routines (MVP)
 - [ ] **Local Markdown Memory (`~/.ripple/memory/` + `<repo>/.ripple/memory/`):** Plain editable `.md` files injected selectively across all 4 providers (plus optional local embeddings later).
 - [ ] **Skills (`SKILL.md`) Runner:** Support progressive-disclosure `SKILL.md` runbooks (e.g., `/qa-staging`, `/triage-ci`, `/release-check`) in `agent-ui/` + `orchestrator/`.
-- [ ] **History Lookup Tool:** On-demand search over Helium's local history (`SQLite` read-only query) without continuous background surveillance.
+- [ ] **History Lookup Tool:** On-demand search over Ripple's local history (`SQLite` read-only query) without continuous background surveillance.
 
 ---
 
@@ -35,4 +35,4 @@
 ---
 
 ## Exit Criteria
-- [ ] A developer can open Ripple Browser, point a thread at a local repo, run a coding fix in **Codex** or **Claude Code**, let the agent test `localhost` in a silent `1440x900` Helium Container, inspect console errors + screenshots in `agent-ui/`, approve a `Final confirm` action, and roll back cleanly if needed.
+- [ ] A developer can open Ripple Browser, point a thread at a local repo, run a coding fix in **Codex** or **Claude Code**, let the agent test `localhost` in a silent `1440x900` Ripple Container, inspect console errors + screenshots in `agent-ui/`, approve a `Final confirm` action, and roll back cleanly if needed.

@@ -17,11 +17,11 @@ class PrefService;
 
 namespace browser_sync::private_sync_prefs {
 
-inline constexpr char kConfiguration[] = "helium.private_sync.configuration";
+inline constexpr char kConfiguration[] = "ripple.private_sync.configuration";
 // The vault's last authenticated commit, encrypted with OSCrypt.
-inline constexpr char kCheckpoint[] = "helium.private_sync.checkpoint";
+inline constexpr char kCheckpoint[] = "ripple.private_sync.checkpoint";
 // Set when private sync stopped until the user retries.
-inline constexpr char kBlockedReason[] = "helium.private_sync.blocked_reason";
+inline constexpr char kBlockedReason[] = "ripple.private_sync.blocked_reason";
 
 // A configuration written by a newer browser is not read, but is kept until
 // the user disconnects or sets up private sync again.

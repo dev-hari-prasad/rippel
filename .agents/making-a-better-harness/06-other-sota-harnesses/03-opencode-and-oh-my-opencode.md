@@ -21,4 +21,4 @@ Aside explicitly credited **OpenCode** and **`oh-my-opencode`** (*"Stand on the 
    - `tool.execute.before` is the exact place to enforce Ripple Browser's URL allowlists, Vault policy checks, and `Final confirm` gates.
 2. **Non-Blocking Background Subagents:**
    - Rather than having the main agent poll child tasks in a token-burning loop, background subagents run asynchronously in child sessions and wake the parent orchestrator via completion hooks/notifications when finished.
-   - **Ripple Browser application:** One agent tab can research docs or watch a slow CI build in a background Helium Container while the main coding agent keeps editing code in parallel.
+   - **Ripple Browser application:** One agent tab can research docs or watch a slow CI build in a background Ripple Container while the main coding agent keeps editing code in parallel.

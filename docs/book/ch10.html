@@ -1,0 +1,355 @@
+<section id="ch10" class="chapter">
+  <header class="chapter-header">
+    <div class="chapter-label">Chapter 10</div>
+    <h1 class="chapter-title">Ripple’s Agent Layer, CDP, Go Sidecar &amp; WebUI</h1>
+    <p class="chapter-lead">
+      You now understand every layer of Chromium from OS processes to Metal shaders and compiler orderfiles. Now we stack Ripple’s own architecture on top—and see why an AI-native browser’s biggest bottlenecks often live in JSON serialization, sidecar disk I/O, and WebUI polling rather than C++.
+    </p>
+  </header>
+
+  <p>
+    Everything in Chapters 1 through 9 applies to any Chromium browser. Chapter 10 is about what makes <strong>Ripple</strong> different: an AI agent that can read pages, click buttons, fill credentials safely through Blink Vault, run code in isolated git worktrees, and stream its work into a browser-native Side Panel.
+  </p>
+
+  <p>
+    That architecture introduces three moving parts that upstream Chrome never had to optimize: the <strong>browser-control bridge</strong> (currently CDP), the <strong>local sidecar orchestrator</strong> (<code>orchestrator/</code> and <code>orchestrator-go/</code>), and the <strong>Preact WebUI</strong> (<code>agent-ui/</code>). Each one has a clean fast path—and a few surprisingly expensive bottlenecks hiding in plain sight.
+  </p>
+
+  <h2>How Ripple Controls the Browser Today: CDP and Its Tax</h2>
+
+  <p>
+    To let an agent inspect and act on a live webpage, Ripple’s <code>Ripplewright</code> layer connects to Chromium over the <strong>Chrome DevTools Protocol (CDP)</strong>—the same JSON-over-WebSocket protocol that Chrome DevTools and Playwright use.
+  </p>
+
+  <p>
+    Rather than opening a separate WebSocket for every tab and iframe, the orchestrator sends <code>Target.setAutoAttach({ autoAttach: true, waitForDebuggerOnStart: false, flatten: true })</code>. Flattened sessions multiplex commands for every tab and Out-of-Process Iframe (OOPIF) over a single loopback WebSocket tagged by <code>sessionId</code>. That avoids socket proliferation, but it still pays three steep costs on every agent step:
+  </p>
+
+  <ol>
+    <li>
+      <strong>Inspector Attachment Overhead:</strong> Attaching CDP to a renderer spins up Blink’s <code>InspectorAgent</code> machinery inside that tab. Enabling domains like <code>Accessibility</code>, <code>DOM</code>, and <code>Page</code> forces Blink to keep extra mirror structures updated as the page mutates.
+    </li>
+    <li>
+      <strong>The Multi-Megabyte Snapshot Roundtrip:</strong> To give the LLM a compact, clickable map of the page, <code>Ripplewright</code> calls <code>Accessibility.getFullAXTree</code> and <code>DOMSnapshot.captureSnapshot</code>. On a modern SaaS app (Linear, GitHub, Notion), those two calls serialize tens of thousands of nodes into <strong>2 to 8 MB of raw JSON</strong> inside the renderer, send it over Mojo IPC to the browser process, frame it over loopback TCP/WebSocket, and parse it back into objects inside the orchestrator—only to throw away 90% of the fields when building the compact ref list. A single snapshot routinely burns <strong>80 to 300 milliseconds</strong> of CPU.
+    </li>
+    <li>
+      <strong>OOPIF Re-Enabling Storms:</strong> Remember Site Isolation from Chapter 1: every cross-origin iframe (Stripe checkout fields, embedded docs, auth widgets) lives in its own renderer process. Whenever a page navigates or dynamically mounts iframes, CDP has to auto-attach to each child target and re-enable domains one roundtrip at a time before a complete snapshot can be stitched together.
+    </li>
+  </ol>
+
+  <h2>The Zero-Copy Moonshot: RippleLocalBridge</h2>
+
+  <p>
+    CDP was designed for an external developer tool debugging a browser from the outside. Ripple <em>is</em> the browser. You own <code>core/chromium/chrome/browser/ripple/</code>, which means you do not have to funnel every page read through DevTools JSON forever.
+  </p>
+
+  <p>
+    The long-term fast path is <strong><code>RippleLocalBridge</code></strong>: a lightweight C++ service inside the Browser process listening on a local Unix domain socket (<code>~/.ripple/bridge.sock</code>, `0600` permissions). Instead of attaching DevTools Inspector and serializing megabytes of JSON:
+  </p>
+
+  <ul>
+    <li>
+      The Browser process already receives incremental <strong><code>AXTreeUpdate</code></strong> snapshots directly from renderers via Mojo (the exact same binary accessibility tree that macOS VoiceOver reads, already stitched across OOPIFs by <code>BrowserAccessibilityManager</code>).
+    </li>
+    <li>
+      <code>RippleLocalBridge</code> filters and packs only the interactive nodes (role, name, bounding box, stable ref ID) into a compact binary frame (Protobuf or length-prefixed binary) and writes it straight to the Unix domain socket.
+    </li>
+    <li>
+      Input actions (click, type, scroll) and Blink Vault’s blind credential fill dispatch directly through <code>RenderWidgetHost</code> / <code>WebContents</code> with immediate <code>activeTab.origin === item.allowedOrigin</code> verification in C++—no DevTools banner, no Inspector memory overhead, and snapshot latencies dropping from <strong>~150 ms to under 5 ms</strong>.
+    </li>
+  </ul>
+
+  <div class="callout mental-model">
+    <div class="callout-title">Mental Model · Reading the Mail vs. Printing and Scanning It</div>
+    <p>
+      Using CDP to read a page’s accessibility tree from inside your own browser is like having the post office print every email onto paper, mail it across town via loopback TCP, and scan it back into text with OCR. <code>RippleLocalBridge</code> reads the structured <code>AXTree</code> that the Browser process already holds in memory and hands the orchestrator only the 3 KB of interactive refs the LLM actually needs.
+    </p>
+  </div>
+
+  <h2>The Sidecar: TypeScript vs. Static Go (and Two Hidden Stalls)</h2>
+
+  <p>
+    Ripple’s agent brain—thread persistence, provider harnesses for Claude Code, OpenCode, Codex, and Antigravity, MCP/REPL execution, and git worktree isolation—runs in a local sidecar on <code>127.0.0.1:4280</code>. Running it as a sidecar keeps Chromium’s C++ patch surface tiny and lets agent features ship at web speed without 90-minute Chromium rebuilds.
+  </p>
+
+  <p>
+    Originally built in TypeScript on Node 20+ (<code>orchestrator/</code>), the sidecar now has a wire-compatible static Go port (<code>orchestrator-go/</code>, compiled with <code>CGO_ENABLED=0</code> for <code>darwin/arm64</code>). From a systems perspective, that Go port is a massive upgrade for a desktop browser:
+  </p>
+
+  <table class="book-table">
+    <thead>
+      <tr>
+        <th>Metric</th>
+        <th>Node / TypeScript (<code>orchestrator/</code>)</th>
+        <th>Static Go Binary (<code>orchestrator-go/</code>)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Shipped Disk Footprint</td>
+        <td>~95–130 MB (bundled Node runtime + <code>node_modules</code>)</td>
+        <td>~12–16 MB (single self-contained arm64 binary)</td>
+      </tr>
+      <tr>
+        <td>Sidecar Cold Start</td>
+        <td>220–450 ms (V8 startup + ESM module graph)</td>
+        <td>&lt; 15 ms (instant exec + HTTP/WS listen)</td>
+      </tr>
+      <tr>
+        <td>Idle Resident RAM</td>
+        <td>75–140 MB (V8 heap + JIT code cache)</td>
+        <td>14–25 MB (compact Go runtime)</td>
+      </tr>
+      <tr>
+        <td>Concurrency Model</td>
+        <td>Single JS event loop (sync I/O stalls all WS clients)</td>
+        <td>Preemptive goroutines across cores</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>
+    Even in Go, though, two architectural habits inherited from the early prototype can quietly stall every agent turn if left unfixed:
+  </p>
+
+  <h3>1. Synchronous JSONL Reopen + index.json Rewrite Per Event</h3>
+
+  <p>
+    Threads live in <code>~/.ripple/</code> as append-only JSONL trees (linked by <code>parentId</code>) paired with a summary <code>index.json</code>. During a streaming LLM response, the orchestrator can emit 40 to 80 delta events per second. If <code>ThreadStore</code> opens the <code>.jsonl</code> file, appends a line, closes it, and rewrites the entire <code>index.json</code> synchronously on <em>every single event</em> before broadcasting to WebSocket subscribers, you turn a memory-speed stream into hundreds of blocking filesystem syscalls per turn.
+  </p>
+
+  <p>
+    The fix is textbook systems hygiene: keep an open buffered file handle per active thread (flushed on newline/batch), broadcast to WebSocket clients immediately in memory, and coalesce <code>index.json</code> rewrites onto a debounced background writer (e.g., at most once every 500 ms and on turn completion).
+  </p>
+
+  <h3>2. Synchronous Pre-Turn Shadow-Git Checkpoints</h3>
+
+  <p>
+    Ripple’s one-click rollback works by taking a shadow-Git checkpoint of the thread’s worktree (<code>.ripple/worktrees/&lt;thread-id&gt;</code>) before a turn modifies files. Spawning <code>git add</code> + <code>git write-tree</code> / <code>commit-tree</code> synchronously <em>before</em> sending the user’s prompt to the LLM adds <strong>150 to 600 ms</strong> of dead air to every single turn—even when the user just asked a read-only question like “summarize this tab.” Running the checkpoint lazily right before the first mutating file/bash tool call (or asynchronously in parallel with the initial LLM roundtrip) eliminates that latency completely from conversational turns.
+  </p>
+
+  <figure class="diagram-figure">
+    <svg viewBox="0 0 840 426" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Full Ripple Architecture across Browser C++, Sidecar Orchestrator, and Preact WebUI">
+      <defs>
+        <marker id="arrow-ch10-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 1 1 L 9 5 L 1 9 z" fill="#B84417"/>
+        </marker>
+        <marker id="arrow-ch10-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 1 1 L 9 5 L 1 9 z" fill="#1F5C44"/>
+        </marker>
+      </defs>
+
+      <!-- Header -->
+      <text x="20" y="26" font-size="14" font-weight="600" fill="#1A1918">Full Ripple Architecture: Current Bottlenecks vs. Fast-Path Fixes</text>
+      <text x="20" y="44" font-size="11.5" fill="#78716C">Three-tier system connecting Chromium C++, the local sidecar on 127.0.0.1:4280, and the Preact WebUI</text>
+
+      <!-- Column 1: Browser C++ (x=20, w=236) -->
+      <rect x="20" y="64" width="236" height="278" rx="8" fill="#EFF4FA" stroke="#1E4068" stroke-width="1.5"/>
+      <text x="138" y="88" text-anchor="middle" font-size="13" font-weight="600" fill="#1E4068">1. Ripple Browser (C++)</text>
+      <text x="138" y="104" text-anchor="middle" font-size="10.5" fill="#57534E">core/chromium/chrome/browser/ripple/</text>
+
+      <rect x="34" y="118" width="208" height="56" rx="6" fill="#FFFFFF" stroke="#1E4068" stroke-width="1"/>
+      <text x="138" y="137" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1A1918">Blink / Mojo / AXTree</text>
+      <text x="138" y="153" text-anchor="middle" font-size="10" fill="#57534E">RenderFrameHost · OOPIFs</text>
+      <text x="138" y="166" text-anchor="middle" font-size="10" fill="#57534E">PasswordProtectionBridge</text>
+
+      <rect x="34" y="186" width="208" height="62" rx="6" fill="#FDF3EF" stroke="#B84417" stroke-width="1"/>
+      <text x="138" y="205" text-anchor="middle" font-size="11" font-weight="600" fill="#B84417">Today: CDP Inspector</text>
+      <text x="138" y="221" text-anchor="middle" font-size="10" fill="#57534E">2–8 MB JSON AXTree/DOM</text>
+      <text x="138" y="236" text-anchor="middle" font-size="10" fill="#57534E">80–300 ms + OOPIF re-enable</text>
+
+      <rect x="34" y="260" width="208" height="66" rx="6" fill="#EEF7F3" stroke="#1F5C44" stroke-width="1.25"/>
+      <text x="138" y="279" text-anchor="middle" font-size="11" font-weight="600" fill="#1F5C44">Fast Path: RippleLocalBridge</text>
+      <text x="138" y="295" text-anchor="middle" font-size="10" fill="#57534E">~/.ripple/bridge.sock (binary)</text>
+      <text x="138" y="310" text-anchor="middle" font-size="10" fill="#1F5C44">&lt;5 ms · Zero Inspector overhead</text>
+
+      <!-- Column 2: Sidecar Orchestrator (x=302, w=236) -->
+      <rect x="302" y="64" width="236" height="278" rx="8" fill="#FCF6E8" stroke="#8A5200" stroke-width="1.5"/>
+      <text x="420" y="88" text-anchor="middle" font-size="13" font-weight="600" fill="#8A5200">2. Sidecar Orchestrator</text>
+      <text x="420" y="104" text-anchor="middle" font-size="10.5" fill="#57534E">orchestrator-go/ (127.0.0.1:4280)</text>
+
+      <rect x="316" y="118" width="208" height="56" rx="6" fill="#FFFFFF" stroke="#8A5200" stroke-width="1"/>
+      <text x="420" y="137" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1A1918">Providers &amp; Ripplewright</text>
+      <text x="420" y="153" text-anchor="middle" font-size="10" fill="#57534E">Claude · OpenCode · Codex</text>
+      <text x="420" y="166" text-anchor="middle" font-size="10" fill="#57534E">Worktrees · Blink Vault Policies</text>
+
+      <rect x="316" y="186" width="208" height="62" rx="6" fill="#FDF3EF" stroke="#B84417" stroke-width="1"/>
+      <text x="420" y="205" text-anchor="middle" font-size="11" font-weight="600" fill="#B84417">Today: Sync Store &amp; Git</text>
+      <text x="420" y="221" text-anchor="middle" font-size="10" fill="#57534E">Reopen JSONL + index.json/evt</text>
+      <text x="420" y="236" text-anchor="middle" font-size="10" fill="#57534E">Sync pre-turn git (150–600 ms)</text>
+
+      <rect x="316" y="260" width="208" height="66" rx="6" fill="#EEF7F3" stroke="#1F5C44" stroke-width="1.25"/>
+      <text x="420" y="279" text-anchor="middle" font-size="11" font-weight="600" fill="#1F5C44">Fast Path: Go + Async I/O</text>
+      <text x="420" y="295" text-anchor="middle" font-size="10" fill="#57534E">Buffered FD + debounced index</text>
+      <text x="420" y="310" text-anchor="middle" font-size="10" fill="#1F5C44">Lazy git checkpoint on mutation</text>
+
+      <!-- Column 3: Agent WebUI (x=584, w=236) -->
+      <rect x="584" y="64" width="236" height="278" rx="8" fill="#F5F1FA" stroke="#4C2D73" stroke-width="1.5"/>
+      <text x="702" y="88" text-anchor="middle" font-size="13" font-weight="600" fill="#4C2D73">3. Built-in WebUI (Preact)</text>
+      <text x="702" y="104" text-anchor="middle" font-size="10.5" fill="#57534E">agent-ui/ (chrome://ripple-agent)</text>
+
+      <rect x="598" y="118" width="208" height="56" rx="6" fill="#FFFFFF" stroke="#4C2D73" stroke-width="1"/>
+      <text x="702" y="137" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1A1918">Side Panel &amp; New Tab</text>
+      <text x="702" y="153" text-anchor="middle" font-size="10" fill="#57534E">4 KB Preact runtime + Tailwind</text>
+      <text x="702" y="166" text-anchor="middle" font-size="10" fill="#57534E">Approvals · Blink Vault Panel</text>
+
+      <rect x="598" y="186" width="208" height="62" rx="6" fill="#FDF3EF" stroke="#B84417" stroke-width="1"/>
+      <text x="702" y="205" text-anchor="middle" font-size="11" font-weight="600" fill="#B84417">Today: Monolith &amp; Polling</text>
+      <text x="702" y="221" text-anchor="middle" font-size="10" fill="#57534E">192 KB single JS bundle</text>
+      <text x="702" y="236" text-anchor="middle" font-size="10" fill="#57534E">1 s re-render · 5 s N+1 HTTP</text>
+
+      <rect x="598" y="260" width="208" height="66" rx="6" fill="#EEF7F3" stroke="#1F5C44" stroke-width="1.25"/>
+      <text x="702" y="279" text-anchor="middle" font-size="11" font-weight="600" fill="#1F5C44">Fast Path: Split + WS Push</text>
+      <text x="702" y="295" text-anchor="middle" font-size="10" fill="#57534E">~20 KB New Tab chunk</text>
+      <text x="702" y="310" text-anchor="middle" font-size="10" fill="#1F5C44">Zero polling · Event-driven UI</text>
+
+      <!-- Arrows between Column 1 & Column 2 -->
+      <line x1="256" y1="217" x2="300" y2="217" stroke="#B84417" stroke-width="1.5" marker-start="url(#arrow-ch10-red)" marker-end="url(#arrow-ch10-red)"/>
+      <text x="279" y="209" text-anchor="middle" font-size="9.5" font-weight="600" fill="#B84417">WS</text>
+
+      <line x1="256" y1="293" x2="300" y2="293" stroke="#1F5C44" stroke-width="1.5" marker-start="url(#arrow-ch10-green)" marker-end="url(#arrow-ch10-green)"/>
+      <text x="279" y="285" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1F5C44">UDS</text>
+
+      <!-- Arrows between Column 2 & Column 3 -->
+      <line x1="538" y1="217" x2="582" y2="217" stroke="#B84417" stroke-width="1.5" marker-start="url(#arrow-ch10-red)" marker-end="url(#arrow-ch10-red)"/>
+      <text x="561" y="209" text-anchor="middle" font-size="9.5" font-weight="600" fill="#B84417">Poll</text>
+
+      <line x1="538" y1="293" x2="582" y2="293" stroke="#1F5C44" stroke-width="1.5" marker-start="url(#arrow-ch10-green)" marker-end="url(#arrow-ch10-green)"/>
+      <text x="561" y="285" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1F5C44">Push</text>
+
+      <!-- Legend Footer -->
+      <rect x="20" y="362" width="800" height="48" rx="6" fill="#FAF9F6" stroke="#CFC9BC" stroke-width="1"/>
+      <rect x="36" y="378" width="14" height="14" rx="3" fill="#FDF3EF" stroke="#B84417" stroke-width="1.2"/>
+      <text x="58" y="389" font-size="11" fill="#1A1918"><tspan font-weight="600" fill="#B84417">Current Hot Bottlenecks:</tspan> JSON serialization, blocking disk/git I/O, and monolithic WebUI polling</text>
+
+      <rect x="526" y="378" width="14" height="14" rx="3" fill="#EEF7F3" stroke="#1F5C44" stroke-width="1.2"/>
+      <text x="548" y="389" font-size="11" fill="#1A1918"><tspan font-weight="600" fill="#1F5C44">Fast Path:</tspan> Zero-copy UDS, async Go, split Preact</text>
+    </svg>
+    <figcaption class="diagram-caption">
+      <strong>Figure 10.1 — Full Ripple Architecture.</strong> Every layer has a clear current bottleneck (terracotta) and a clean engineering fix (green). Fixing the sidecar and WebUI layers requires zero Chromium C++ recompilation and yields immediate, felt speedups.
+    </figcaption>
+  </figure>
+
+  <h2>Built-in WebUIs: Why Preact Matters—and How You Can Still Waste It</h2>
+
+  <p>
+    Ripple’s Side Panel (<code>chrome://ripple-agent</code>), Blink Vault approval cards, and custom New Tab experience live in <code>agent-ui/</code> and are built with <strong>Preact</strong> instead of React. The reasoning is pure browser engineering: every New Tab and every window’s Side Panel boots a fresh V8 context. Preact’s entire core runtime is ~4 KB gzipped—roughly 10× smaller than React + ReactDOM—so V8 parses and compiles it in under a millisecond and keeps per-window RAM overhead tiny.
+  </p>
+
+  <p>
+    Choosing Preact, however, only protects your framework floor. Three common frontend traps in <code>agent-ui/</code> can quietly erase that advantage on every single <code>Cmd+T</code>:
+  </p>
+
+  <ol>
+    <li>
+      <strong>The 192 KB Monolith Bundle:</strong> If Vite packs the New Tab page, the full Agent chat thread viewer, Markdown/syntax highlighters, Vault policy tables, and Settings modals into a single entry chunk, every fresh New Tab has to parse and evaluate ~192 KB of JavaScript before painting a blank search box. Splitting routes with dynamic <code>import()</code> trims the New Tab critical bundle to ~20 KB and defers the heavy chat/markdown modules until the Side Panel actually opens.
+    </li>
+    <li>
+      <strong>1-Second Global Re-Render Ticks:</strong> Keeping a top-level <code>setInterval(..., 1000)</code> for relative timestamps (“2m ago”) inside a root component forces Preact to diff the entire component tree every second across every open New Tab and Side Panel—burning CPU and preventing background tabs from settling cleanly. Scoping relative time to leaf <code>&lt;RelativeTime /&gt;</code> components (and pausing when <code>document.hidden</code> is true) drops idle CPU to zero.
+    </li>
+    <li>
+      <strong>5-Second N+1 HTTP Polling:</strong> Fetching the thread list every 5 seconds and then issuing per-thread status requests creates an N+1 storm against <code>127.0.0.1:4280</code>—waking up the Go sidecar, the Network Service process, and the WebUI renderer even when nothing has changed. The WebUI already holds an open WebSocket to the orchestrator; pushing compact state deltas over that WebSocket removes polling altogether.
+    </li>
+  </ol>
+
+  <div class="callout fork">
+    <div class="callout-title">In Your Fork · Zero-Rebuild Wins You Can Ship Today</div>
+    <p>
+      Notice the iteration-speed split in your repository: changing Chromium C++ in <code>core/</code> requires a multi-hour build (and ~100 GB inside <code>platforms/macos/build/</code>). Fixing <code>orchestrator-go/</code> (buffered JSONL handles, debounced <code>index.json</code>, lazy shadow-git checkpoints) and <code>agent-ui/</code> (Vite route chunk splitting, leaf-only timestamp ticks, WebSocket push instead of 5-second HTTP polling) compiles in <strong>under three seconds</strong> and makes every New Tab and every agent turn feel noticeably sharper immediately.
+    </p>
+  </div>
+
+  <h2>Putting It All Together: The Safe-First Roadmap</h2>
+
+  <p>
+    Every performance optimization we discussed across this codebase maps directly back to one of the ten subsystems you just studied. Below is the complete, safe-first execution order—starting with the highest-payoff, lowest-risk wins and working up to the deeper C++ and compiler investments:
+  </p>
+
+  <table class="book-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Optimization</th>
+        <th>Where You Learned It</th>
+        <th>Risk / Effort</th>
+        <th>Expected Payoff</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>01</strong></td>
+        <td>Fail loudly on missing PGO profiles in <code>pgo_profile.py</code> &amp; include macOS UI workload</td>
+        <td>Chapter 08</td>
+        <td>Low · 1 hr</td>
+        <td>Guarantees +10–15% Speedometer &amp; real-world speed never silently regresses</td>
+      </tr>
+      <tr>
+        <td><strong>02</strong></td>
+        <td>Split <code>agent-ui/</code> 192 KB monolith + kill 1 s root re-renders &amp; 5 s N+1 HTTP polling</td>
+        <td>Chapter 10</td>
+        <td>Low · 1 day</td>
+        <td>Instant New Tab &amp; Side Panel open; zero idle WebUI CPU burn</td>
+      </tr>
+      <tr>
+        <td><strong>03</strong></td>
+        <td>Buffered <code>ThreadStore</code> JSONL + debounced <code>index.json</code> + lazy git checkpoints in Go sidecar</td>
+        <td>Chapter 10</td>
+        <td>Low · 1–2 days</td>
+        <td>Saves 150–600 ms per turn; eliminates token-stream stutter</td>
+      </tr>
+      <tr>
+        <td><strong>04</strong></td>
+        <td>Add <code>-mcpu=apple-m1</code> (ARMv8.4 LSE atomics) &amp; release symbol stripping in macOS GN flags</td>
+        <td>Chapter 08</td>
+        <td>Low · 2 hrs</td>
+        <td>+2–4% multi-thread throughput; smaller binary &amp; faster links</td>
+      </tr>
+      <tr>
+        <td><strong>05</strong></td>
+        <td>Audit Finch-launched perf flags (<code>kBoostClosingTabs</code>, PartitionAlloc &amp; scheduler wins)</td>
+        <td>Chapter 09</td>
+        <td>Low · 1 day</td>
+        <td>Recovers upstream Chrome perf wins hidden by <code>disable_fieldtrial_testing_config</code></td>
+      </tr>
+      <tr>
+        <td><strong>06</strong></td>
+        <td>Ensure SQLite WAL mode + <code>PRAGMA mmap_size</code> on hot profile DBs &amp; audit eager KeyedServices</td>
+        <td>Chapter 07</td>
+        <td>Medium · 2 days</td>
+        <td>Faster omnibox, fewer startup UI stalls, 30–60 ms faster cold launch</td>
+      </tr>
+      <tr>
+        <td><strong>07</strong></td>
+        <td>Generate macOS startup orderfile / Temporal PGO for <code>Ripple Framework.framework</code></td>
+        <td>Chapter 08</td>
+        <td>Medium · 2–3 days</td>
+        <td>30–50% fewer cold-launch SSD page faults (~50–70 ms faster launch)</td>
+      </tr>
+      <tr>
+        <td><strong>08</strong></td>
+        <td>Verify Skia Graphite + Metal backend &amp; zero-copy <code>IOSurface</code> raster on Apple Silicon</td>
+        <td>Chapter 05</td>
+        <td>Medium · 2 days</td>
+        <td>Smoother 120 Hz ProMotion scrolling; lower GPU memory &amp; battery draw</td>
+      </tr>
+      <tr>
+        <td><strong>09</strong></td>
+        <td>Minimize uBlock/extension IPC tax on network hot path (Declarative Net Request / native filter)</td>
+        <td>Chapter 06</td>
+        <td>Med–High · 1 wk</td>
+        <td>Eliminates per-request extension process hops on ad-heavy pages</td>
+      </tr>
+      <tr>
+        <td><strong>10</strong></td>
+        <td>Build zero-copy <code>RippleLocalBridge</code> Unix socket replacing CDP JSON snapshots</td>
+        <td>Chapter 10</td>
+        <td>High · 2–3 wks</td>
+        <td>Snapshots drop from 80–300 ms to &lt;5 ms; zero DevTools Inspector overhead</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>
+    Chromium is 35 million lines of C++, but it is not magic. Every millisecond of lag has a physical cause—a page fault off the SSD, an extra Mojo IPC hop, a synchronous <code>fsync()</code>, a missed L1 cache line, or a 5 MB JSON parse. Now that you can see all ten layers at once, you can measure first, cut in the right place, and build a browser that feels genuinely effortless.
+  </p>
+</section>

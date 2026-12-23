@@ -27,6 +27,7 @@ import {
   PlayIcon,
   PlusSignIcon,
   RotateLeft01Icon,
+  Search01Icon,
   Settings02Icon,
   ShieldKeyIcon,
   SquareSlashIcon,
@@ -45,6 +46,12 @@ import VaultPanel from './VaultPanel';
 import { Badge } from './components/ui/Badge';
 import { ProviderBrandIcon } from './components/ui/BrandIcon';
 import { Button } from './components/ui/Button';
+import {
+  ContextFilePicker,
+  type ContextAttachment,
+  type OpenTabInfo,
+  type TabGroupInfo,
+} from './components/ui/ContextFilePicker';
 import { Input } from './components/ui/Controls';
 import { FolderDropdown } from './components/ui/FolderDropdown';
 import { AppIcon } from './components/ui/Icon';
@@ -64,7 +71,7 @@ const PROVIDERS: Array<{
   label: string;
   badgeColor: string;
 }> = [
-  { id: 'claude-code', label: 'Claude Code', badgeColor: 'bg-orange-500' },
+  { id: 'ripple', label: 'Ripple', badgeColor: 'bg-blue-500' },
   { id: 'opencode', label: 'OpenCode', badgeColor: 'bg-emerald-500' },
   { id: 'codex', label: 'Codex', badgeColor: 'bg-sky-500' },
   { id: 'antigravity', label: 'Antigravity', badgeColor: 'bg-violet-500' },
@@ -115,12 +122,13 @@ const DEV_TOKEN = ENV?.VITE_RIPPLE_RPC_TOKEN ?? '';
 export default function App() {
   const { theme, isDark, setTheme, toggleDark } = useTheme();
   const [token, setToken] = useState(
-    () => localStorage.getItem('ripple_rpc_token') || DEV_TOKEN,
+    () => DEV_TOKEN || localStorage.getItem('ripple_rpc_token') || '',
   );
   const [showToken, setShowToken] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
   const [showChatMenu, setShowChatMenu] = useState(false);
   const [heroMode, setHeroMode] = useState<'agent' | 'search'>('agent');
+  const [searchQuery, setSearchQuery] = useState('');
   const [showMoveToSubmenu, setShowMoveToSubmenu] = useState(false);
   const moveToTimerRef = useRef<number | null>(null);
   const [isEditingTitle, setIsEditingTitle] = useState(false);
@@ -142,19 +150,13 @@ export default function App() {
   const [commandSearch, setCommandSearch] = useState('');
   const [showSlashMenu, setShowSlashMenu] = useState(false);
   const [slashIndex, setSlashIndex] = useState(0);
-  const [attachments, setAttachments] = useState<
-    Array<{ id: string; kind: 'tab' | 'file'; label: string; detail: string }>
-  >([]);
-  const [openTabs, setOpenTabs] = useState<
-    Array<{
-      id: string;
-      title: string;
-      url: string;
-      domain: string;
-      active?: boolean;
-    }>
-  >([]);
+  const [showContextPicker, setShowContextPicker] = useState(false);
+  const [attachments, setAttachments] = useState<ContextAttachment[]>([]);
+  const [openTabs, setOpenTabs] = useState<OpenTabInfo[]>([]);
+  const [tabGroups, setTabGroups] = useState<TabGroupInfo[]>([]);
   const commandMenuRef = useRef<HTMLDivElement>(null);
+  const contextPickerRef = useRef<HTMLDivElement>(null);
+  const addTabsBtnRef = useRef<HTMLButtonElement>(null);
   const slashMenuRef = useRef<HTMLDivElement>(null);
   const plusBtnRef = useRef<HTMLButtonElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -240,7 +242,28 @@ export default function App() {
   }, [showChatMenu]);
 
   useEffect(() => {
-    if (!showCommandMenu || commandMenuView !== 'attach') return;
+    if (!showContextPicker) return;
+    const onPointerDown = (e: PointerEvent) => {
+      const target = e.target as Node;
+      if (
+        contextPickerRef.current?.contains(target) ||
+        addTabsBtnRef.current?.contains(target)
+      ) {
+        return;
+      }
+      setShowContextPicker(false);
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => document.removeEventListener('pointerdown', onPointerDown);
+  }, [showContextPicker]);
+
+  useEffect(() => {
+    if (
+      !showContextPicker &&
+      (!showCommandMenu || commandMenuView !== 'attach')
+    ) {
+      return;
+    }
     const winChrome = (
       window as unknown as {
         chrome?: {
@@ -252,7 +275,21 @@ export default function App() {
                   id?: number;
                   title?: string;
                   url?: string;
+                  favIconUrl?: string;
+                  groupId?: number;
                   active?: boolean;
+                }>,
+              ) => void,
+            ) => void;
+          };
+          tabGroups?: {
+            query?: (
+              q: Record<string, never>,
+              cb: (
+                groups: Array<{
+                  id: number;
+                  title?: string;
+                  color?: string;
                 }>,
               ) => void,
             ) => void;
@@ -277,20 +314,41 @@ export default function App() {
                 title: t.title || domain || 'Untitled tab',
                 url: t.url!,
                 domain,
+                favIconUrl: t.favIconUrl,
+                groupId:
+                  typeof t.groupId === 'number' && t.groupId >= 0
+                    ? t.groupId
+                    : undefined,
                 active: t.active,
               };
             }),
         );
       });
+      if (winChrome.tabGroups?.query) {
+        winChrome.tabGroups.query({}, (groups) => {
+          setTabGroups(
+            groups.map((g) => ({
+              id: g.id,
+              title: g.title || 'Untitled group',
+              color: g.color,
+            })),
+          );
+        });
+      }
       return;
     }
 
+    setTabGroups([
+      { id: 1, title: 'Ripple Workspace' },
+      { id: 2, title: 'Research & Docs' },
+    ]);
     setOpenTabs([
       {
         id: 'tab-current',
         title: document.title || 'Ripple Agent',
         url: window.location.href,
         domain: window.location.host || '127.0.0.1:4281',
+        groupId: 1,
         active: true,
       },
       {
@@ -298,40 +356,90 @@ export default function App() {
         title: 'Pull requests · Ripple Browser',
         url: 'https://github.com/ripple-browser/ripple/pulls',
         domain: 'github.com',
+        groupId: 1,
       },
       {
         id: 'tab-figma',
         title: 'Sidebar v4 – Design System',
         url: 'https://www.figma.com/file/ripple-ui',
         domain: 'figma.com',
+        groupId: 1,
       },
       {
         id: 'tab-mdn',
         title: 'Credential Management API',
         url: 'https://developer.mozilla.org/en-US/docs/Web/API/Credential_Management_API',
         domain: 'developer.mozilla.org',
+        groupId: 2,
       },
       {
         id: 'tab-staging',
         title: 'Staging Deployment Logs',
         url: 'https://vercel.com/ripple/staging',
         domain: 'vercel.com',
+        groupId: 2,
+      },
+      {
+        id: 'tab-github-issues',
+        title: 'Issues · Ripple Browser',
+        url: 'https://github.com/ripple-browser/ripple/issues',
+        domain: 'github.com',
       },
     ]);
-  }, [showCommandMenu, commandMenuView]);
+  }, [showContextPicker, showCommandMenu, commandMenuView]);
 
   const [threads, setThreads] = useState<ThreadMetadata[]>([]);
-  const [activeThreadId, setActiveThreadId] = useState<string | null>(null);
+  // The New Tab page hands a task over as #thread=<id>.
+  const [activeThreadId, setActiveThreadId] = useState<string | null>(() => {
+    const m = /^#thread=(.+)$/.exec(window.location.hash);
+    return m ? decodeURIComponent(m[1]) : null;
+  });
   const [events, setEvents] = useState<AgentEvent[]>([]);
-  const [provider, setProvider] = useState<ProviderId>('claude-code');
+  useEffect(() => {
+    const onHash = () => {
+      const m = /^#thread=(.+)$/.exec(window.location.hash);
+      if (m) setActiveThreadId(decodeURIComponent(m[1]));
+    };
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+  const [provider, setProvider] = useState<ProviderId>('ripple');
   const [selectedModel, setSelectedModel] = useState<string | undefined>(
-    'claude-sonnet-5-5',
+    undefined,
   );
   const [authStatuses, setAuthStatuses] = useState<ProviderAuthStatus[]>([]);
   const [resolvedApprovals, setResolvedApprovals] = useState<
     Record<string, 'approved' | 'denied'>
   >({});
-  const [prompt, setPrompt] = useState('');
+  const [prompt, setPrompt] = useState(() => {
+    const m = /^#prompt=(.+)$/.exec(window.location.hash);
+    return m ? decodeURIComponent(m[1]) : '';
+  });
+  useEffect(() => {
+    const onPromptHash = () => {
+      const m = /^#prompt=(.+)$/.exec(window.location.hash);
+      if (m) {
+        setPrompt(decodeURIComponent(m[1]));
+        requestAnimationFrame(() => promptInputRef.current?.focus());
+      }
+    };
+    window.addEventListener('hashchange', onPromptHash);
+    return () => window.removeEventListener('hashchange', onPromptHash);
+  }, []);
+  // A task typed on the New Tab page while offline arrives here to send.
+  const ntpPromptRef = useRef(sessionStorage.getItem('ripple_ntp_prompt'));
+  useEffect(() => {
+    const q = ntpPromptRef.current;
+    if (!q) return;
+    sessionStorage.removeItem('ripple_ntp_prompt');
+    setPrompt(q);
+  }, []);
+  useEffect(() => {
+    if (ntpPromptRef.current && prompt === ntpPromptRef.current) {
+      ntpPromptRef.current = null;
+      handleSendTurn();
+    }
+  }, [prompt]);
   const [paused, setPaused] = useState(false);
 
   const [pinnedIds, setPinnedIds] = useState<string[]>(() => {
@@ -474,6 +582,8 @@ export default function App() {
   }
 
   async function handleNewChat() {
+    // New chats start from the New Tab page now.
+    window.location.hash = '';
     setActiveView('chat');
     setActiveThreadId(null);
     setEvents([]);
@@ -541,7 +651,7 @@ export default function App() {
         timestamp: replyNow,
         type: 'message.delta',
         provider,
-        delta: `Simulated ${modelLabel}${permissionMode === 'ask-only' ? ' (ask only)' : ''} response:\n\nReceived "${rawPrompt}". Connect an RPC token in Connection settings to stream live orchestrator turns.`,
+        delta: `Simulated ${modelLabel}${permissionMode === 'ask-only' ? ' (ask only)' : ''} response:\n\nReceived "${rawPrompt}". Connect the orchestrator from the New Tab page (top right) to run it for real.`,
       };
       const doneEvent: AgentEvent = {
         id: `evt-${replyNow + 1}-done`,
@@ -818,6 +928,42 @@ export default function App() {
       setCommandSearch('');
     }
 
+    function toggleTabAttachment(tab: OpenTabInfo) {
+      setAttachments((prev) =>
+        prev.some((a) => a.id === tab.id)
+          ? prev.filter((a) => a.id !== tab.id)
+          : [
+              ...prev,
+              {
+                id: tab.id,
+                kind: 'tab',
+                label: tab.title,
+                detail: tab.domain,
+              },
+            ],
+      );
+      setShowContextPicker(false);
+      setShowCommandMenu(false);
+    }
+
+    function attachMultipleTabs(tabsToAttach: OpenTabInfo[]) {
+      if (tabsToAttach.length === 0) return;
+      setAttachments((prev) => {
+        const existing = new Set(prev.map((a) => a.id));
+        const additions: ContextAttachment[] = tabsToAttach
+          .filter((t) => !existing.has(t.id))
+          .map((t) => ({
+            id: t.id,
+            kind: 'tab',
+            label: t.title,
+            detail: t.domain,
+          }));
+        return [...prev, ...additions];
+      });
+      setShowContextPicker(false);
+      setShowCommandMenu(false);
+    }
+
     function openPermissionMenu() {
       setCommandMenuView('permission');
     }
@@ -1008,11 +1154,7 @@ export default function App() {
               'max-h-40 w-full resize-none bg-transparent py-0.5 text-[13.5px] leading-relaxed text-zinc-900 placeholder:text-zinc-400 dark:text-zinc-100 dark:placeholder:text-zinc-500 focus:outline-none',
               showEmptyHero ? 'min-h-[44px]' : 'min-h-[28px]',
             )}
-            placeholder={
-              showEmptyHero && heroMode === 'search'
-                ? 'Search the web or enter URL...'
-                : 'Describe a task or ask a question'
-            }
+            placeholder="Search or ask anything..."
             value={prompt}
             onInput={(e) => {
               const el = e.currentTarget;
@@ -1094,6 +1236,20 @@ export default function App() {
                 )}
               </button>
 
+              <button
+                ref={addTabsBtnRef}
+                type="button"
+                onClick={() => {
+                  setShowCommandMenu(false);
+                  setShowContextPicker((v) => !v);
+                }}
+                className="bencho-tactile inline-flex h-7 items-center gap-1.5 rounded-full border border-black/[0.08] bg-zinc-50 px-2.5 text-[11.5px] font-medium text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:border-white/[0.1] dark:bg-white/[0.05] dark:text-zinc-300 dark:hover:bg-white/[0.09] dark:hover:text-zinc-100 cursor-pointer"
+                title="Add tabs or files"
+              >
+                <AppIcon icon={PlusSignIcon} size={12} />
+                <span>Add tabs or files</span>
+              </button>
+
               {!showEmptyHero && tokenStats.input + tokenStats.output > 0 && (
                 <UsageLimitsRing
                   inputTokens={tokenStats.input}
@@ -1169,6 +1325,27 @@ export default function App() {
           </div>
         </div>
 
+        {/* Dia-style Context & File Picker Popover */}
+        {showContextPicker && (
+          <div
+            ref={contextPickerRef}
+            className={cn(
+              'absolute left-0 z-40',
+              showEmptyHero ? 'top-full mt-2' : 'bottom-full mb-2',
+            )}
+          >
+            <ContextFilePicker
+              openTabs={openTabs}
+              tabGroups={tabGroups}
+              attachments={attachments}
+              onToggleTab={toggleTabAttachment}
+              onAttachTabs={attachMultipleTabs}
+              onUploadFile={() => fileInputRef.current?.click()}
+              onClose={() => setShowContextPicker(false)}
+            />
+          </div>
+        )}
+
         {/* Searchable Command Menu */}
         {showCommandMenu && (
           <div
@@ -1187,6 +1364,17 @@ export default function App() {
               </div>
             )}
             <div className={commandMenuView !== 'root' ? 'pl-2' : undefined}>
+            {commandMenuView === 'attach' ? (
+              <ContextFilePicker
+                openTabs={openTabs}
+                tabGroups={tabGroups}
+                attachments={attachments}
+                onToggleTab={toggleTabAttachment}
+                onAttachTabs={attachMultipleTabs}
+                onUploadFile={() => fileInputRef.current?.click()}
+                onClose={() => setShowCommandMenu(false)}
+              />
+            ) : (
             <div
               className={cn(
                 'relative ripple-card ripple-popover shrink-0 rounded-2xl',
@@ -1197,136 +1385,7 @@ export default function App() {
                     : 'w-[264px] overflow-hidden',
               )}
             >
-            {commandMenuView === 'attach' ? (
-              <>
-                <div className="p-1.5 space-y-1.5">
-                  {/* Files | Tabs segmented switcher */}
-                  <div className="grid grid-cols-2 gap-1 rounded-xl border border-black/[0.06] bg-zinc-100/80 p-0.5 dark:border-white/[0.07] dark:bg-[#14161a]">
-                    <button
-                      type="button"
-                      onClick={() => setAttachSource('files')}
-                      className={cn(
-                        'bencho-tactile flex items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-medium cursor-pointer',
-                        attachSource === 'files'
-                          ? 'border border-black/[0.06] bg-white text-zinc-900 dark:border-white/[0.08] dark:bg-[#242830] dark:text-zinc-100'
-                          : 'border border-transparent text-zinc-500 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200',
-                      )}
-                    >
-                      <AppIcon icon={File02Icon} size={13} />
-                      <span>Files</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setAttachSource('tabs')}
-                      className={cn(
-                        'bencho-tactile flex items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-medium cursor-pointer',
-                        attachSource === 'tabs'
-                          ? 'border border-black/[0.06] bg-white text-zinc-900 dark:border-white/[0.08] dark:bg-[#242830] dark:text-zinc-100'
-                          : 'border border-transparent text-zinc-500 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200',
-                      )}
-                    >
-                      <AppIcon icon={BrowserIcon} size={13} />
-                      <span>Tabs</span>
-                    </button>
-                  </div>
-
-                  {attachSource === 'tabs' ? (
-                    <div className="h-52 overflow-y-auto space-y-0.5">
-                      {filteredTabs.map((tab) => {
-                        const attached = attachments.some(
-                          (a) => a.id === tab.id,
-                        );
-                        return (
-                          <button
-                            key={tab.id}
-                            type="button"
-                            onClick={() => {
-                              setAttachments((prev) =>
-                                prev.some((a) => a.id === tab.id)
-                                  ? prev.filter((a) => a.id !== tab.id)
-                                  : [
-                                      ...prev,
-                                      {
-                                        id: tab.id,
-                                        kind: 'tab',
-                                        label: tab.title,
-                                        detail: tab.domain,
-                                      },
-                                    ],
-                              );
-                              setShowCommandMenu(false);
-                            }}
-                            className={cn(
-                              'flex w-full items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-left text-xs hover:bg-zinc-100/90 dark:hover:bg-white/[0.06] cursor-pointer',
-                              attached && 'bg-zinc-100/80 dark:bg-white/[0.07]',
-                            )}
-                          >
-                            <span className="flex min-w-0 items-center gap-2">
-                              <AppIcon
-                                icon={Globe02Icon}
-                                size={13}
-                                className="shrink-0 text-zinc-500 dark:text-zinc-400"
-                              />
-                              <span className="min-w-0">
-                                <span className="block truncate font-medium text-zinc-800 dark:text-zinc-200">
-                                  {tab.title}
-                                </span>
-                                <span className="block truncate text-[10.5px] text-zinc-400 dark:text-zinc-500">
-                                  {tab.domain}
-                                </span>
-                              </span>
-                            </span>
-                            <span className="flex shrink-0 items-center gap-1.5">
-                              {tab.active && (
-                                <span
-                                  className="h-1.5 w-1.5 rounded-full bg-emerald-500"
-                                  title="Current tab"
-                                />
-                              )}
-                              {attached && (
-                                <AppIcon
-                                  icon={Tick02Icon}
-                                  size={12}
-                                  className="text-zinc-700 dark:text-zinc-200"
-                                />
-                              )}
-                            </span>
-                          </button>
-                        );
-                      })}
-                      {filteredTabs.length === 0 && (
-                        <div className="px-2 py-3 text-center text-[11px] text-zinc-400 dark:text-zinc-500">
-                          No matching open tabs
-                        </div>
-                      )}
-                    </div>
-                  ) : (
-                    <div className="h-52 flex flex-col">
-                      <div className="flex h-full w-full flex-col items-center justify-center gap-2.5 rounded-xl border border-dashed border-black/[0.16] px-4 py-4 text-center dark:border-white/[0.16]">
-                        <AppIcon
-                          icon={File02Icon}
-                          size={22}
-                          className="text-zinc-400 dark:text-zinc-500"
-                        />
-                        <div className="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">
-                          <div className="font-medium">Drop files here</div>
-                          <div className="text-[11px] text-zinc-400 dark:text-zinc-500">
-                            or
-                          </div>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => fileInputRef.current?.click()}
-                          className="bencho-tactile rounded-lg border border-black/[0.08] bg-white px-2.5 py-1 text-[11px] font-medium text-zinc-800 hover:bg-zinc-50 dark:border-white/[0.1] dark:bg-[#242830] dark:text-zinc-100 dark:hover:bg-[#2b303a] cursor-pointer"
-                        >
-                          Choose from computer
-                        </button>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </>
-            ) : commandMenuView === 'permission' ? (
+            {commandMenuView === 'permission' ? (
               <>
                 <div className="border-b border-black/[0.06] px-3 py-2 text-xs font-medium text-zinc-700 dark:border-white/[0.07] dark:text-zinc-200">
                   Permission
@@ -1395,9 +1454,22 @@ export default function App() {
                     }}
                     className="flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-xs text-zinc-700 hover:bg-zinc-100/90 dark:text-zinc-300 dark:hover:bg-white/[0.06] cursor-pointer"
                   >
-                    <span className="font-medium">Add MCP</span>
+                      <span className="font-medium">Add MCP</span>
                     <span className="text-[11px] text-zinc-400 dark:text-zinc-500">
                       +
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowCommandMenu(false);
+                      window.open('ripple://settings/ai', '_blank', 'noopener,noreferrer');
+                    }}
+                    className="flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-xs text-zinc-700 hover:bg-zinc-100/90 dark:text-zinc-300 dark:hover:bg-white/[0.06] cursor-pointer"
+                  >
+                    <span className="font-medium">AI settings</span>
+                    <span className="text-[11px] text-zinc-400 dark:text-zinc-500">
+                      ↗
                     </span>
                   </button>
                 </div>
@@ -1406,6 +1478,7 @@ export default function App() {
               renderRootCommandMenu()
             )}
             </div>
+            )}
             </div>
           </div>
         )}
@@ -1456,552 +1529,9 @@ export default function App() {
     <div
       className={cn(
         'grid h-screen bg-white text-zinc-900 dark:bg-[#16181c] dark:text-zinc-100',
-        sidebarOpen ? 'grid-cols-[228px_1fr]' : 'grid-cols-[1fr]',
+        'grid-cols-[1fr]',
       )}
     >
-      {/* Chats-Only Sidebar (No browser tabs) */}
-      {sidebarOpen && (
-        <aside className="flex flex-col justify-between border-r border-black/[0.06] bg-[#f7f7f8] dark:border-white/[0.07] dark:bg-[#111215] p-2.5">
-          <div className="flex flex-col gap-3 overflow-hidden">
-            {/* Top Row */}
-            <div className="flex items-center justify-between px-1 pt-0.5">
-              <div className="flex items-center gap-2">
-                <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900">
-                  <AppIcon fallback={Lightning} size={13} />
-                </div>
-                <span className="text-xs font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
-                  Ripple Agent
-                </span>
-              </div>
-              <div className="flex items-center gap-0.5">
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  onClick={toggleDark}
-                  title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-                >
-                  <AppIcon icon={isDark ? Sun01Icon : Moon02Icon} size={14} />
-                </Button>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  onClick={() => setSidebarOpen(false)}
-                  title="Collapse chat sidebar"
-                >
-                  <AppIcon icon={LayoutLeftIcon} size={15} />
-                </Button>
-              </div>
-            </div>
-
-            {/* Sidebar Scrollable Body: Boxed Folders + Pinned + Micro-dot CHATS */}
-            <div className="flex flex-1 flex-col gap-2.5 overflow-y-auto overflow-x-hidden">
-              {addingFolder && (
-                <div className="flex items-center gap-1 px-0.5">
-                  <Input
-                    className="h-7 text-[11.5px]"
-                    placeholder="Space name..."
-                    value={newFolderName}
-                    onChange={(e) => setNewFolderName(e.currentTarget.value)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter') createFolder();
-                      if (e.key === 'Escape') setAddingFolder(false);
-                    }}
-                  />
-                  <Button variant="primary" size="xs" onClick={createFolder}>
-                    Add
-                  </Button>
-                </div>
-              )}
-
-              {/* Boxed Folder Cards */}
-              {folderGroups.map(([folderName, items]) => {
-                const isCollapsed = Boolean(collapsedFolders[folderName]);
-                return (
-                  <div
-                    key={folderName}
-                    className="rounded-xl border border-black/[0.06] bg-white/80 p-1.5 dark:border-white/[0.08] dark:bg-white/[0.03]"
-                  >
-                    <div className="flex items-center justify-between px-1.5 py-1">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setCollapsedFolders((p) => ({
-                            ...p,
-                            [folderName]: !p[folderName],
-                          }))
-                        }
-                        className="flex min-w-0 items-center gap-1.5 text-[12px] font-medium text-zinc-700 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-zinc-100 cursor-pointer"
-                      >
-                        <AppIcon
-                          icon={Folder01Icon}
-                          size={13}
-                          className="shrink-0 text-zinc-400 dark:text-zinc-500"
-                        />
-                        <span className="truncate">{folderName}</span>
-                        <AppIcon
-                          icon={isCollapsed ? ArrowDown01Icon : ArrowUp01Icon}
-                          size={11}
-                          className="shrink-0 text-zinc-400 dark:text-zinc-500"
-                        />
-                      </button>
-
-                      {items.length > 0 ? (
-                        <span className="font-mono text-[10.5px] tabular-nums text-zinc-400 dark:text-zinc-500">
-                          {items.length}
-                        </span>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() => removeCustomFolder(folderName)}
-                          className="rounded p-0.5 text-zinc-400 hover:text-zinc-700 dark:text-zinc-500 dark:hover:text-zinc-200 cursor-pointer"
-                          title="Remove empty space"
-                        >
-                          <AppIcon icon={Cancel01Icon} size={11} />
-                        </button>
-                      )}
-                    </div>
-
-                    {!isCollapsed && items.length > 0 && (
-                      <div className="mt-0.5 space-y-0.5">
-                        {items.map((t) => {
-                          const active =
-                            activeView === 'chat' &&
-                            t.threadId === activeThreadId;
-                          return (
-                            <div key={t.threadId} className="group relative">
-                              <div
-                                role="button"
-                                tabIndex={0}
-                                onClick={() => {
-                                  setActiveThreadId(t.threadId);
-                                  setActiveView('chat');
-                                }}
-                                onKeyDown={(e) => {
-                                  if (e.key === 'Enter' || e.key === ' ') {
-                                    e.preventDefault();
-                                    setActiveThreadId(t.threadId);
-                                    setActiveView('chat');
-                                  }
-                                }}
-                                className={cn(
-                                  'bencho-tactile flex w-full items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-left text-[12px] cursor-pointer',
-                                  active
-                                    ? 'border border-black/[0.08] bg-zinc-50 font-medium text-zinc-900 dark:border-white/[0.1] dark:bg-white/[0.07] dark:text-zinc-100'
-                                    : 'border border-transparent text-zinc-700 hover:bg-black/[0.035] hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-white/[0.05] dark:hover:text-zinc-100',
-                                )}
-                              >
-                                <span className="flex min-w-0 items-center gap-2">
-                                  <ProviderBrandIcon
-                                    provider={t.provider}
-                                    size={13}
-                                    neutral
-                                  />
-                                  <span className="truncate">{t.title}</span>
-                                </span>
-
-                                <span className="flex shrink-0 items-center gap-1">
-                                  <button
-                                    type="button"
-                                    onClick={(e) => {
-                                      e.stopPropagation();
-                                      setRowMenuId((cur) =>
-                                        cur === t.threadId ? null : t.threadId,
-                                      );
-                                    }}
-                                    className="opacity-0 group-hover:opacity-100 rounded p-0.5 text-zinc-400 hover:text-zinc-800 dark:text-zinc-500 dark:hover:text-zinc-200 cursor-pointer"
-                                  >
-                                    <AppIcon
-                                      icon={MoreHorizontalIcon}
-                                      size={12}
-                                    />
-                                  </button>
-                                </span>
-                              </div>
-
-                              {rowMenuId === t.threadId && (
-                                <div className="ripple-card absolute right-1 top-8 z-30 w-44 rounded-xl p-1 text-[11.5px]">
-                                  <button
-                                    type="button"
-                                    onClick={() => togglePinThread(t.threadId)}
-                                    className="flex w-full items-center gap-2 rounded-lg px-2 py-1 text-left text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-white/[0.06] cursor-pointer"
-                                  >
-                                    <AppIcon icon={PinIcon} size={12} />
-                                    <span>Pin chat</span>
-                                  </button>
-                                  <button
-                                    type="button"
-                                    onClick={() => {
-                                      setThreadFolders((prev) => {
-                                        const next = { ...prev };
-                                        delete next[t.threadId];
-                                        localStorage.setItem(
-                                          'ripple_thread_folders',
-                                          JSON.stringify(next),
-                                        );
-                                        return next;
-                                      });
-                                      setRowMenuId(null);
-                                    }}
-                                    className="flex w-full items-center gap-2 rounded-lg px-2 py-1 text-left text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-white/[0.06] cursor-pointer"
-                                  >
-                                    <AppIcon icon={Cancel01Icon} size={12} />
-                                    <span>Remove from space</span>
-                                  </button>
-                                </div>
-                              )}
-                            </div>
-                          );
-                        })}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-
-              {/* Pinned Unboxed Rows */}
-              {pinnedThreads.length > 0 && (
-                <div className="space-y-0.5 px-0.5">
-                  {pinnedThreads.map((t) => {
-                    const active =
-                      activeView === 'chat' && t.threadId === activeThreadId;
-                    return (
-                      <div key={t.threadId} className="group relative">
-                        <div
-                          role="button"
-                          tabIndex={0}
-                          onClick={() => {
-                            setActiveThreadId(t.threadId);
-                            setActiveView('chat');
-                          }}
-                          onKeyDown={(e) => {
-                            if (e.key === 'Enter' || e.key === ' ') {
-                              e.preventDefault();
-                              setActiveThreadId(t.threadId);
-                              setActiveView('chat');
-                            }
-                          }}
-                          className={cn(
-                            'bencho-tactile flex w-full items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-left text-[12px] cursor-pointer',
-                            active
-                              ? 'bg-white font-medium text-zinc-900 border border-black/[0.07] dark:bg-[#242830] dark:text-zinc-100 dark:border-white/[0.08]'
-                              : 'text-zinc-700 hover:bg-black/[0.04] hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-white/[0.05] dark:hover:text-zinc-100',
-                          )}
-                        >
-                          <span className="flex min-w-0 items-center gap-2">
-                            <ProviderBrandIcon
-                              provider={t.provider}
-                              size={13}
-                              neutral
-                            />
-                            <span className="truncate">{t.title}</span>
-                          </span>
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setRowMenuId((cur) =>
-                                cur === t.threadId ? null : t.threadId,
-                              );
-                            }}
-                            className="opacity-0 group-hover:opacity-100 shrink-0 rounded p-0.5 text-zinc-400 hover:text-zinc-800 dark:text-zinc-500 dark:hover:text-zinc-200 cursor-pointer"
-                          >
-                            <AppIcon icon={MoreHorizontalIcon} size={12} />
-                          </button>
-                        </div>
-
-                        {rowMenuId === t.threadId && (
-                          <div className="ripple-card absolute right-1 top-8 z-30 w-40 rounded-xl p-1 text-[11.5px]">
-                            <button
-                              type="button"
-                              onClick={() => togglePinThread(t.threadId)}
-                              className="flex w-full items-center gap-2 rounded-lg px-2 py-1 text-left text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-white/[0.06] cursor-pointer"
-                            >
-                              <AppIcon icon={PinIcon} size={12} />
-                              <span>Unpin</span>
-                            </button>
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
-
-              {/* CHATS Section with micro-dot grid & timestamps */}
-              <div className="ripple-sidebar-dots flex flex-1 flex-col rounded-xl pt-1.5 pb-1">
-                <div className="mb-1 flex items-center justify-between px-2">
-                  <span className="text-[10px] font-semibold tracking-wider text-zinc-400 dark:text-zinc-500">
-                    CHATS
-                  </span>
-                  <div className="flex items-center gap-0.5">
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="h-6 w-6"
-                      onClick={() => setAddingFolder((v) => !v)}
-                      title="New space"
-                    >
-                      <AppIcon icon={FolderAddIcon} size={13} />
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="h-6 w-6"
-                      onClick={handleNewChat}
-                      title="New chat"
-                    >
-                      <AppIcon icon={Edit02Icon} size={13} />
-                    </Button>
-                  </div>
-                </div>
-
-                <div className="flex-1 space-y-0.5 px-1">
-                  {unfolderedThreads.length === 0 ? (
-                    <button
-                      type="button"
-                      onClick={handleNewChat}
-                      className={cn(
-                        'bencho-tactile flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-[12px] cursor-pointer',
-                        activeView === 'chat' && !activeThreadId
-                          ? 'bg-white font-medium text-zinc-900 border border-black/[0.07] dark:bg-white/[0.07] dark:text-zinc-100 dark:border-white/[0.08]'
-                          : 'text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200',
-                      )}
-                    >
-                      <span className="h-3.5 w-[2px] rounded-full bg-zinc-900 dark:bg-zinc-100" />
-                      <span>New chat</span>
-                    </button>
-                  ) : (
-                    unfolderedThreads.map((t) => {
-                      const active =
-                        activeView === 'chat' && t.threadId === activeThreadId;
-                      return (
-                        <div key={t.threadId} className="group relative">
-                          <div
-                            role="button"
-                            tabIndex={0}
-                            onClick={() => {
-                              setActiveThreadId(t.threadId);
-                              setActiveView('chat');
-                            }}
-                            onKeyDown={(e) => {
-                              if (e.key === 'Enter' || e.key === ' ') {
-                                e.preventDefault();
-                                setActiveThreadId(t.threadId);
-                                setActiveView('chat');
-                              }
-                            }}
-                            className={cn(
-                              'bencho-tactile flex w-full items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-left text-[12px] cursor-pointer',
-                              active
-                                ? 'bg-white font-medium text-zinc-900 border border-black/[0.07] dark:bg-white/[0.07] dark:text-zinc-100 dark:border-white/[0.08]'
-                                : 'text-zinc-600 hover:bg-black/[0.035] hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-white/[0.04] dark:hover:text-zinc-100',
-                            )}
-                          >
-                            <span className="flex min-w-0 items-center gap-2">
-                              {active && (
-                                <span className="h-3.5 w-[2px] shrink-0 rounded-full bg-zinc-900 dark:bg-zinc-100" />
-                              )}
-                              <span className="truncate">{t.title}</span>
-                            </span>
-
-                            <span className="shrink-0">
-                              <span className="font-mono text-[10.5px] tabular-nums text-zinc-400 dark:text-zinc-500 group-hover:hidden">
-                                {formatChatTime(t.updatedAt)}
-                              </span>
-                              <button
-                                type="button"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  setRowMenuId((cur) =>
-                                    cur === t.threadId ? null : t.threadId,
-                                  );
-                                }}
-                                className="hidden group-hover:inline-flex rounded p-0.5 text-zinc-400 hover:text-zinc-800 dark:text-zinc-500 dark:hover:text-zinc-200 cursor-pointer"
-                              >
-                                <AppIcon icon={MoreHorizontalIcon} size={12} />
-                              </button>
-                            </span>
-                          </div>
-
-                          {rowMenuId === t.threadId && (
-                            <div className="ripple-card absolute right-1 top-8 z-30 w-44 rounded-xl p-1 text-[11.5px]">
-                              <button
-                                type="button"
-                                onClick={() => togglePinThread(t.threadId)}
-                                className="flex w-full items-center gap-2 rounded-lg px-2 py-1 text-left text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-white/[0.06] cursor-pointer"
-                              >
-                                <AppIcon icon={PinIcon} size={12} />
-                                <span>Pin chat</span>
-                              </button>
-                              {allFolderNames.some((fn) => fn !== 'Chats') && (
-                                <div className="my-1 border-t border-black/[0.05] dark:border-white/[0.06] pt-1">
-                                  <div className="px-2 py-0.5 text-[10px] text-zinc-400 dark:text-zinc-500">
-                                    Move to space
-                                  </div>
-                                  {allFolderNames
-                                    .filter((fn) => fn !== 'Chats')
-                                    .map((fn) => (
-                                      <button
-                                        key={fn}
-                                        type="button"
-                                        onClick={() =>
-                                          assignThreadFolder(t.threadId, fn)
-                                        }
-                                        className="flex w-full items-center gap-2 rounded-lg px-2 py-1 text-left text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-white/[0.06] dark:hover:text-zinc-200 cursor-pointer"
-                                      >
-                                        <AppIcon icon={Folder01Icon} size={11} />
-                                        <span className="truncate">{fn}</span>
-                                      </button>
-                                    ))}
-                                </div>
-                              )}
-                            </div>
-                          )}
-                        </div>
-                      );
-                    })
-                  )}
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Bottom Vault & Connection Settings */}
-          <div className="space-y-1 border-t border-black/[0.06] dark:border-white/[0.07] pt-2">
-            <button
-              type="button"
-              onClick={() => setActiveView('vault')}
-              className={cn(
-                'bencho-tactile flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-[12.5px] cursor-pointer',
-                activeView === 'vault'
-                  ? 'bg-white font-medium text-zinc-900 border border-black/[0.07] dark:bg-[#242830] dark:text-zinc-100 dark:border-white/[0.08]'
-                  : 'text-zinc-600 hover:bg-black/[0.04] hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-white/[0.05] dark:hover:text-zinc-100',
-              )}
-            >
-              <AppIcon
-                icon={ShieldKeyIcon}
-                fallback={PhosphorVault}
-                size={14}
-              />
-              <span>Blink Vault</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setShowSettings((v) => !v)}
-              className="bencho-tactile flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-left text-[12px] text-zinc-500 hover:bg-black/[0.04] hover:text-zinc-800 dark:text-zinc-400 dark:hover:bg-white/[0.05] dark:hover:text-zinc-200 cursor-pointer"
-            >
-              <span className="flex items-center gap-2">
-                <AppIcon icon={Settings02Icon} size={13} />
-                <span>Connection</span>
-              </span>
-              <span
-                className={cn(
-                  'h-1.5 w-1.5 rounded-full',
-                  token ? 'bg-emerald-500' : 'bg-amber-400',
-                )}
-              />
-            </button>
-
-            {showSettings && (
-              <div className="ripple-card rounded-xl p-2.5 space-y-2.5">
-                {/* Appearance Switcher */}
-                <div className="space-y-1">
-                  <div className="text-[10px] font-medium text-zinc-400 dark:text-zinc-500">
-                    Appearance
-                  </div>
-                  <div className="grid grid-cols-3 gap-1 rounded-lg border border-black/[0.06] bg-zinc-100/80 p-0.5 dark:border-white/[0.07] dark:bg-[#14161a]">
-                    {(
-                      [
-                        { id: 'light', label: 'Light', icon: Sun01Icon },
-                        { id: 'dark', label: 'Dark', icon: Moon02Icon },
-                        { id: 'system', label: 'Auto', icon: ComputerIcon },
-                      ] as const
-                    ).map((opt) => (
-                      <button
-                        key={opt.id}
-                        type="button"
-                        onClick={() => setTheme(opt.id as ThemePreference)}
-                        className={cn(
-                          'bencho-tactile flex items-center justify-center gap-1 rounded-md py-1 text-[10.5px] font-medium cursor-pointer',
-                          theme === opt.id
-                            ? 'bg-white text-zinc-900 border border-black/[0.06] dark:bg-[#242830] dark:text-zinc-100 dark:border-white/[0.08]'
-                            : 'text-zinc-500 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200',
-                        )}
-                      >
-                        <AppIcon icon={opt.icon} size={11} />
-                        <span>{opt.label}</span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Agents */}
-                <div className="space-y-1 border-t border-black/[0.06] dark:border-white/[0.07] pt-2">
-                  <div className="text-[10px] font-medium text-zinc-400 dark:text-zinc-500">
-                    Agents
-                  </div>
-                  {PROVIDERS.map((p) => {
-                    const selected = provider === p.id;
-                    const auth = authStatuses.find((s) => s.provider === p.id);
-                    return (
-                      <button
-                        key={p.id}
-                        type="button"
-                        onClick={() => setProvider(p.id)}
-                        className={cn(
-                          'flex w-full items-center justify-between rounded-lg px-2 py-1 text-left text-[11.5px] cursor-pointer',
-                          selected
-                            ? 'bg-zinc-100 font-medium text-zinc-900 dark:bg-white/[0.08] dark:text-zinc-100'
-                            : 'text-zinc-600 hover:bg-zinc-50 dark:text-zinc-400 dark:hover:bg-white/[0.04] dark:hover:text-zinc-200',
-                        )}
-                      >
-                        <span className="flex items-center gap-1.5">
-                          <ProviderBrandIcon provider={p.id} size={13} />
-                          <span>{p.label}</span>
-                        </span>
-                        {auth?.authenticated && (
-                          <AppIcon
-                            icon={CheckmarkCircle02Icon}
-                            size={11}
-                            className="text-emerald-600 dark:text-emerald-400"
-                          />
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {/* RPC Token */}
-                <div className="space-y-1 border-t border-black/[0.06] dark:border-white/[0.07] pt-2">
-                  <div className="text-[10px] font-medium text-zinc-400 dark:text-zinc-500">
-                    RPC Token
-                  </div>
-                  <div className="relative">
-                    <Input
-                      type={showToken ? 'text' : 'password'}
-                      className="h-7 pr-7 font-mono text-[10px]"
-                      placeholder="Paste bearer token"
-                      value={token}
-                      onChange={(e) => setToken(e.currentTarget.value)}
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setShowToken((v) => !v)}
-                      className="absolute right-2 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-700 dark:text-zinc-500 dark:hover:text-zinc-200 cursor-pointer"
-                    >
-                      <AppIcon
-                        icon={showToken ? ViewOffIcon : ViewIcon}
-                        size={12}
-                      />
-                    </button>
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
-        </aside>
-      )}
 
       {/* Main Content */}
       <main className="relative flex h-screen flex-col overflow-hidden bg-white dark:bg-[#16181c]">
@@ -2009,16 +1539,16 @@ export default function App() {
         {activeView === 'vault' ? (
           <header className="flex h-11 shrink-0 items-center justify-between px-4">
             <div className="flex items-center gap-2">
-              {!sidebarOpen && (
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  onClick={() => setSidebarOpen(true)}
-                  title="Open chat sidebar"
-                >
-                  <AppIcon icon={LayoutLeftIcon} size={15} />
-                </Button>
-              )}
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => {
+                  window.location.hash = '';
+                }}
+                title="Back to New Tab"
+              >
+                <AppIcon icon={ArrowLeft01Icon} size={15} />
+              </Button>
               <span className="text-xs font-medium text-zinc-700 dark:text-zinc-200">
                 Blink Vault
               </span>
@@ -2027,16 +1557,16 @@ export default function App() {
         ) : showEmptyHero ? null : (
           <header className="pointer-events-none absolute inset-x-0 top-0 z-50 flex h-14 items-center justify-between bg-gradient-to-b from-white via-white/85 to-transparent px-4 dark:from-[#16181c] dark:via-[#16181c]/85 dark:to-transparent">
             <div className="pointer-events-auto flex items-center gap-2">
-              {!sidebarOpen && (
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  onClick={() => setSidebarOpen(true)}
-                  title="Open chat sidebar"
-                >
-                  <AppIcon icon={LayoutLeftIcon} size={15} />
-                </Button>
-              )}
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => {
+                  window.location.hash = '';
+                }}
+                title="Back to New Tab"
+              >
+                <AppIcon icon={ArrowLeft01Icon} size={15} />
+              </Button>
             </div>
 
             {activeThread && (
@@ -2253,40 +1783,6 @@ export default function App() {
           /* Spacious Empty Hero */
           <div className="flex flex-1 flex-col items-center justify-center overflow-y-auto px-6 pb-[14vh]">
             <div className="w-full max-w-[640px]">
-              <div className="mb-3 flex justify-center">
-                <div className="inline-flex items-center gap-1 rounded-xl border border-black/[0.06] bg-zinc-100/80 p-0.5 dark:border-white/[0.07] dark:bg-[#14161a]">
-                  <button
-                    type="button"
-                    onClick={() => setHeroMode('agent')}
-                    className={cn(
-                      'bencho-tactile flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium cursor-pointer',
-                      heroMode === 'agent'
-                        ? 'border border-black/[0.06] bg-white text-zinc-900 dark:border-white/[0.08] dark:bg-[#242830] dark:text-zinc-100'
-                        : 'border border-transparent text-zinc-500 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200',
-                    )}
-                  >
-                    <span>AI Agents</span>
-                    <kbd className="inline-flex h-4 min-w-[16px] items-center justify-center rounded border border-b-2 border-black/[0.14] bg-zinc-50 px-1 font-mono text-[10px] font-medium leading-none text-zinc-500 dark:border-white/[0.14] dark:bg-white/[0.06] dark:text-zinc-400">
-                      A
-                    </kbd>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setHeroMode('search')}
-                    className={cn(
-                      'bencho-tactile flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium cursor-pointer',
-                      heroMode === 'search'
-                        ? 'border border-black/[0.06] bg-white text-zinc-900 dark:border-white/[0.08] dark:bg-[#242830] dark:text-zinc-100'
-                        : 'border border-transparent text-zinc-500 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200',
-                    )}
-                  >
-                    <span>Search</span>
-                    <kbd className="inline-flex h-4 min-w-[16px] items-center justify-center rounded border border-b-2 border-black/[0.14] bg-zinc-50 px-1 font-mono text-[10px] font-medium leading-none text-zinc-500 dark:border-white/[0.14] dark:bg-white/[0.06] dark:text-zinc-400">
-                      S
-                    </kbd>
-                  </button>
-                </div>
-              </div>
               {renderComposer()}
             </div>
           </div>

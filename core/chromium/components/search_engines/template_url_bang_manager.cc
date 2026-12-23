@@ -11,7 +11,7 @@
 #include "base/json/json_reader.h"
 #include "base/no_destructor.h"
 #include "base/task/thread_pool.h"
-#include "components/helium_services/helium_services_helpers.h"
+#include "components/ripple_services/ripple_services_helpers.h"
 #include "net/http/http_status_code.h"
 #include "services/network/public/cpp/resource_request.h"
 #include "services/network/public/cpp/simple_url_loader.h"
@@ -185,7 +185,7 @@ void BangManager::LoadBangs(Callback callback) {
   backoff_.Reset();
   callback_ = std::move(callback);
 
-  if (!helium::ShouldFetchBangs(*prefs_)) {
+  if (!ripple::ShouldFetchBangs(*prefs_)) {
     OnBangsLoaded(base::MakeRefCounted<Catalogue>(std::vector<Bang>()));
     return;
   }
@@ -195,7 +195,7 @@ void BangManager::LoadBangs(Callback callback) {
 
 void BangManager::StartFetch() {
   BangCache::GetInstance().Load(
-      helium::GetServicesBaseURL(*prefs_).Resolve("/bangs.json"),
+      ripple::GetServicesBaseURL(*prefs_).Resolve("/bangs.json"),
       url_loader_factory_.get(),
       base::BindOnce(&BangManager::OnBangsLoaded,
                      weak_ptr_factory_.GetWeakPtr()));
@@ -203,7 +203,7 @@ void BangManager::StartFetch() {
 
 void BangManager::OnBangsLoaded(const Result& result) {
   backoff_.InformOfRequest(!!result);
-  if (!result && helium::ShouldFetchBangs(*prefs_)) {
+  if (!result && ripple::ShouldFetchBangs(*prefs_)) {
     retry_timer_.Start(FROM_HERE, backoff_.GetTimeUntilRelease(), this,
                        &BangManager::StartFetch);
   }

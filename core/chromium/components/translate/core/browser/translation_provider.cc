@@ -109,7 +109,7 @@ void RegisterTranslationProvider(
 }
 
 bool HasTranslationProvider() {
-  return base::FeatureList::IsEnabled(kHeliumTranslate) &&
+  return base::FeatureList::IsEnabled(kRippleTranslate) &&
          !GetProviders().empty();
 }
 

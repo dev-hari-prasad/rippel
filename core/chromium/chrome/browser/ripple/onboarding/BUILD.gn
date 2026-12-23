@@ -1,0 +1,49 @@
+# Copyright 2026 The Ripple Browser Authors
+# You can use, redistribute, and/or modify this source code under
+# the terms of the GPL-3.0 license that can be found in the LICENSE file.
+
+# First-run onboarding popup. The page itself is agent-ui/src/onboarding,
+# built into //components/ripple_onboarding and served as chrome://setup.
+source_set("onboarding") {
+  sources = [
+    "ripple_app_ranker.cc",
+    "ripple_app_ranker.h",
+    "ripple_onboarding_system.cc",
+    "ripple_onboarding_system.h",
+    "ripple_onboarding_window.cc",
+    "ripple_onboarding_window.h",
+  ]
+
+  deps = [
+    "//base",
+    "//chrome/browser/first_run",
+    "//chrome/browser/profiles:profile",
+    "//chrome/browser/ripple/sidebar:spaces",
+    "//chrome/browser/ui:browser_tabstrip",
+    "//chrome/browser/ui/browser_window",
+    "//chrome/browser/ui/tabs:tab_strip",
+    "//chrome/common",
+    "//chrome/common:constants",
+    "//components/prefs",
+    "//components/ripple_services",
+    "//content/public/browser",
+    "//net",
+    "//skia",
+    "//ui/base",
+    "//ui/gfx",
+    "//ui/views",
+    "//ui/views/controls/webview",
+    "//url",
+  ]
+
+  if (is_mac) {
+    sources += [ "ripple_onboarding_system_mac.mm" ]
+    deps += [ "//chrome/browser/mac" ]
+    frameworks = [
+      "AppKit.framework",
+      "QuartzCore.framework",
+      "Foundation.framework",
+      "ServiceManagement.framework",
+    ]
+  }
+}

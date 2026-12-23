@@ -1,18 +1,18 @@
 [
   {
     "name": "IDS_SETTINGS_PERFORMANCE_MEMORY_SAVER_MODE_SETTING_DESCRIPTION",
-    "source": "Helium frees up memory from inactive tabs. This gives active tabs and other apps more computer resources and keeps Helium fast. Your inactive tabs automatically become active again when you go back to them.",
-    "message": "Helium atbrīvo atmiņu no neaktīvajām cilnēm. Tas nodrošina aktīvajām cilnēm un citām lietotnēm vairāk datora resursu un uztur Helium ātru darbību. Neaktīvās cilnes automātiski kļūst atkal aktīvas, kad atgriežaties tajās."
+    "source": "Ripple frees up memory from inactive tabs. This gives active tabs and other apps more computer resources and keeps Ripple fast. Your inactive tabs automatically become active again when you go back to them.",
+    "message": "Ripple atbrīvo atmiņu no neaktīvajām cilnēm. Tas nodrošina aktīvajām cilnēm un citām lietotnēm vairāk datora resursu un uztur Ripple ātru darbību. Neaktīvās cilnes automātiski kļūst atkal aktīvas, kad atgriežaties tajās."
   },
   {
     "name": "IDS_SETTINGS_PERFORMANCE_BATTERY_SAVER_MODE_SETTING_DESCRIPTION",
-    "source": "Helium conserves battery power by limiting background activity and visual effects, such as smooth scrolling and video frame rates.",
-    "message": "Helium taupa akumulatora enerģiju, ierobežojot fona darbību un vizuālos efektus, piemēram, vienmērīgu ritināšanu un video kadru ātrumu."
+    "source": "Ripple conserves battery power by limiting background activity and visual effects, such as smooth scrolling and video frame rates.",
+    "message": "Ripple taupa akumulatora enerģiju, ierobežojot fona darbību un vizuālos efektus, piemēram, vienmērīgu ritināšanu un video kadru ātrumu."
   },
   {
     "name": "IDS_SETTINGS_PERFORMANCE_PRELOAD_TOGGLE_SUMMARY",
-    "source": "Helium preloads pages which makes browsing and searching faster.",
-    "message": "Helium iepriekš ielādē lapas, padarot pārlūkošanu un meklēšanu ātrāku."
+    "source": "Ripple preloads pages which makes browsing and searching faster.",
+    "message": "Ripple iepriekš ielādē lapas, padarot pārlūkošanu un meklēšanu ātrāku."
   },
   {
     "name": "IDS_SETTINGS_PERFORMANCE_TAB_DISCARDING_EXCEPTIONS_ADD_DIALOG_HELP",
@@ -31,9 +31,9 @@
   },
   {
     "name": "IDS_IMPORTED_FROM_BOOKMARK_FOLDER",
-    "source": "Imported from <ph name=\"BROWSER_NAME\">$1<ex>Helium</ex></ph>",
-    "message": "Importēts no <ph name=\"BROWSER_NAME\">$1<ex>Helium</ex></ph>",
-    "feminine": "Importēta no <ph name=\"BROWSER_NAME\">$1<ex>Helium</ex></ph>"
+    "source": "Imported from <ph name=\"BROWSER_NAME\">$1<ex>Ripple</ex></ph>",
+    "message": "Importēts no <ph name=\"BROWSER_NAME\">$1<ex>Ripple</ex></ph>",
+    "feminine": "Importēta no <ph name=\"BROWSER_NAME\">$1<ex>Ripple</ex></ph>"
   },
   {
     "name": "IDS_EXTENSIONS_IMPORTER_LOCK_TITLE",
@@ -46,88 +46,88 @@
     "message": "Lai turpinātu datu importēšanu, vispirms aizveriet pārlūkprogrammu, no kuras importējat."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES",
-    "source": "Helium services",
-    "message": "Helium pakalpojumi"
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES",
+    "source": "Ripple services",
+    "message": "Ripple pakalpojumi"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_DESCRIPTION",
-    "source": "Manage what Helium services are allowed in your browser",
-    "message": "Pārvaldiet, kuri Helium pakalpojumi ir atļauti jūsu pārlūkprogrammā"
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_DESCRIPTION",
+    "source": "Manage what Ripple services are allowed in your browser",
+    "message": "Pārvaldiet, kuri Ripple pakalpojumi ir atļauti jūsu pārlūkprogrammā"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SCHEMA_NOTICE_TITLE",
-    "source": "Updates to Helium services:",
-    "message": "Helium pakalpojumu atjauninājumi:"
+    "name": "IDS_SETTINGS_RIPPLE_SCHEMA_NOTICE_TITLE",
+    "source": "Updates to Ripple services:",
+    "message": "Ripple pakalpojumu atjauninājumi:"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SCHEMA_NOTICE_DESCRIPTION",
+    "name": "IDS_SETTINGS_RIPPLE_SCHEMA_NOTICE_DESCRIPTION",
     "source": "These changes are not active until you dismiss this notice.",
     "message": "Šīs izmaiņas nav aktīvas, kamēr neesat noraidījis šo paziņojumu.",
     "feminine": "Šīs izmaiņas nav aktīvas, kamēr neesat noraidījusi šo paziņojumu."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SCHEMA_IGNORE",
+    "name": "IDS_SETTINGS_RIPPLE_SCHEMA_IGNORE",
     "source": "Don't notify me again",
     "message": "Nepaziņot man vēlreiz"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_TOGGLE",
-    "source": "Allow connecting to Helium services",
-    "message": "Atļaut savienojumu ar Helium pakalpojumiem"
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_TOGGLE",
+    "source": "Allow connecting to Ripple services",
+    "message": "Atļaut savienojumu ar Ripple pakalpojumiem"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_TOGGLE_DESCRIPTION",
-    "source": "When enabled, Helium will be able to connect to anonymous web services to provide additional functionality. When disabled, additional features will not work.",
-    "message": "Ja iespējots, Helium varēs izveidot savienojumu ar anonīmiem tīmekļa pakalpojumiem, lai nodrošinātu papildu funkcionalitāti. Ja atspējots, papildu funkcijas nedarbosies."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_TOGGLE_DESCRIPTION",
+    "source": "When enabled, Ripple will be able to connect to anonymous web services to provide additional functionality. When disabled, additional features will not work.",
+    "message": "Ja iespējots, Ripple varēs izveidot savienojumu ar anonīmiem tīmekļa pakalpojumiem, lai nodrošinātu papildu funkcionalitāti. Ja atspējots, papildu funkcijas nedarbosies."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_OVERRIDE",
-    "source": "Use your own instance of Helium services",
-    "message": "Izmantot savu Helium pakalpojumu instanci"
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_OVERRIDE",
+    "source": "Use your own instance of Ripple services",
+    "message": "Izmantot savu Ripple pakalpojumu instanci"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_OVERRIDE_DESCRIPTION",
-    "source": "You can host your own instance of Helium services and use it in your browser instead of the default one. HTTPS only.",
-    "message": "Varat mitināt savu Helium pakalpojumu instanci un izmantot to savā pārlūkprogrammā noklusējuma instances vietā. Tikai HTTPS."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_OVERRIDE_DESCRIPTION",
+    "source": "You can host your own instance of Ripple services and use it in your browser instead of the default one. HTTPS only.",
+    "message": "Varat mitināt savu Ripple pakalpojumu instanci un izmantot to savā pārlūkprogrammā noklusējuma instances vietā. Tikai HTTPS."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_OVERRIDE_DESCRIPTION_WARNING",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_OVERRIDE_DESCRIPTION_WARNING",
     "source": "Do not use this field unless you know exactly what you are doing. Never paste URLs from other people here, they are trying to steal your data. We are not responsible for any damages caused by using a custom server and will not be able to help you.",
     "message": "Neizmantojiet šo lauku, ja precīzi nezināt, ko darāt. Nekad neielīmējiet šeit citu cilvēku norādītus URL — viņi mēģina nozagt jūsu datus. Mēs neuzņemamies atbildību par jebkādiem zaudējumiem, kas radušies, izmantojot pielāgotu serveri, un nevarēsim jums palīdzēt."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_OVERRIDE_ARIA_LABEL",
-    "source": "Custom origin URL for Helium services",
-    "message": "Pielāgots izcelsmes URL Helium pakalpojumiem"
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_OVERRIDE_ARIA_LABEL",
+    "source": "Custom origin URL for Ripple services",
+    "message": "Pielāgots izcelsmes URL Ripple pakalpojumiem"
   },
   {
-    "name": "IDS_APPMENU_TOOLTIP_HELIUM_SERVICES_UPDATE",
-    "source": "Helium services have been updated. Please review the changes.",
-    "message": "Helium pakalpojumi ir atjaunināti. Lūdzu, pārskatiet izmaiņas."
+    "name": "IDS_APPMENU_TOOLTIP_RIPPLE_SERVICES_UPDATE",
+    "source": "Ripple services have been updated. Please review the changes.",
+    "message": "Ripple pakalpojumi ir atjaunināti. Lūdzu, pārskatiet izmaiņas."
   },
   {
-    "name": "IDS_HELIUM_SERVICES_SCHEMA_MENU_ITEM",
-    "source": "Review Helium services updates",
-    "message": "Pārskatīt Helium pakalpojumu atjauninājumus"
+    "name": "IDS_RIPPLE_SERVICES_SCHEMA_MENU_ITEM",
+    "source": "Review Ripple services updates",
+    "message": "Pārskatīt Ripple pakalpojumu atjauninājumus"
   },
   {
-    "name": "IDS_APP_MENU_BUTTON_HELIUM_SERVICES_UPDATE",
+    "name": "IDS_APP_MENU_BUTTON_RIPPLE_SERVICES_UPDATE",
     "source": "Services updated",
     "message": "Pakalpojumi atjaunināti"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_SETUP_PENDING_TEXT",
-    "source": "Helium services are not available until setup is complete to ensure your privacy and consent.",
-    "message": "Helium pakalpojumi nav pieejami, kamēr nav pabeigta iestatīšana, lai nodrošinātu jūsu privātumu un piekrišanu."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_SETUP_PENDING_TEXT",
+    "source": "Ripple services are not available until setup is complete to ensure your privacy and consent.",
+    "message": "Ripple pakalpojumi nav pieejami, kamēr nav pabeigta iestatīšana, lai nodrošinātu jūsu privātumu un piekrišanu."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_SETUP_PENDING_BUTTON",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_SETUP_PENDING_BUTTON",
     "source": "Complete setup",
     "message": "Pabeigt iestatīšanu"
   },
   {
-    "name": "IDS_SEARCH_ENGINE_CHOICE_SETTINGS_SUBTITLE_HELIUM",
+    "name": "IDS_SEARCH_ENGINE_CHOICE_SETTINGS_SUBTITLE_RIPPLE",
     "source": "This list of search engines is shown in random order.",
     "message": "Šis meklētājprogrammu saraksts tiek rādīts nejaušā secībā."
   },
@@ -152,54 +152,54 @@
     "message": "Iespējot ātru lapas saites kopēšanu ar Ctrl+Shift+C"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_EXT_PROXY_TOGGLE",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_EXT_PROXY_TOGGLE",
     "source": "Proxy extension downloads and updates",
     "message": "Starpniekot paplašinājumu lejupielādes un atjauninājumus"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_EXT_PROXY_TOGGLE_DESCRIPTION",
-    "source": "When enabled, Helium will proxy extension downloads and updates to protect your privacy. When disabled, downloading and updating extensions will not work.",
-    "message": "Ja iespējots, Helium starpniekos paplašinājumu lejupielādes un atjauninājumus, lai aizsargātu jūsu privātumu. Ja atspējots, paplašinājumu lejupielāde un atjaunināšana nedarbosies."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_EXT_PROXY_TOGGLE_DESCRIPTION",
+    "source": "When enabled, Ripple will proxy extension downloads and updates to protect your privacy. When disabled, downloading and updating extensions will not work.",
+    "message": "Ja iespējots, Ripple starpniekos paplašinājumu lejupielādes un atjauninājumus, lai aizsargātu jūsu privātumu. Ja atspējots, paplašinājumu lejupielāde un atjaunināšana nedarbosies."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_BANGS_TOGGLE",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_BANGS_TOGGLE",
     "source": "Allow downloading the !bangs list",
     "message": "Atļaut !bangs saraksta lejupielādi"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_BANGS_TOGGLE_DESCRIPTION",
-    "source": "Helium will fetch a list of bangs that help you browse the Internet faster, such as !w or !gh. When disabled, bangs will not work.",
-    "message": "Helium iegūs bangs sarakstu, kas palīdz ātrāk pārlūkot internetu, piemēram, !w vai !gh. Ja atspējots, bangs nedarbosies."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_BANGS_TOGGLE_DESCRIPTION",
+    "source": "Ripple will fetch a list of bangs that help you browse the Internet faster, such as !w or !gh. When disabled, bangs will not work.",
+    "message": "Ripple iegūs bangs sarakstu, kas palīdz ātrāk pārlūkot internetu, piemēram, !w vai !gh. Ja atspējots, bangs nedarbosies."
   },
   {
-    "name": "IDS_SETTINGS_LANGUAGES_DICTIONARY_DOWNLOAD_FAILED_HELP_HELIUM",
-    "source": "Please check that Helium services are enabled (including spell check downloads) and make sure that the firewall is not blocking downloads from Helium servers.",
-    "message": "Lūdzu, pārbaudiet, vai Helium pakalpojumi ir iespējoti (ieskaitot pareizrakstības vārdnīcu lejupielādes), un pārliecinieties, ka ugunsmūris nebloķē lejupielādes no Helium serveriem."
+    "name": "IDS_SETTINGS_LANGUAGES_DICTIONARY_DOWNLOAD_FAILED_HELP_RIPPLE",
+    "source": "Please check that Ripple services are enabled (including spell check downloads) and make sure that the firewall is not blocking downloads from Ripple servers.",
+    "message": "Lūdzu, pārbaudiet, vai Ripple pakalpojumi ir iespējoti (ieskaitot pareizrakstības vārdnīcu lejupielādes), un pārliecinieties, ka ugunsmūris nebloķē lejupielādes no Ripple serveriem."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_SPELLCHECK_TOGGLE",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_SPELLCHECK_TOGGLE",
     "source": "Allow downloading dictionary files for spell checking",
     "message": "Atļaut vārdnīcu failu lejupielādi pareizrakstības pārbaudei"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_SPELLCHECK_TOGGLE_DESCRIPTION",
-    "source": "Helium will fetch dictionary files used for spell checking when requested. When disabled, spell checking will not work.",
-    "message": "Helium iegūs vārdnīcu failus, kas tiek izmantoti pareizrakstības pārbaudei. Ja atspējots, pareizrakstības pārbaude nedarbosies."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_SPELLCHECK_TOGGLE_DESCRIPTION",
+    "source": "Ripple will fetch dictionary files used for spell checking when requested. When disabled, spell checking will not work.",
+    "message": "Ripple iegūs vārdnīcu failus, kas tiek izmantoti pareizrakstības pārbaudei. Ja atspējots, pareizrakstības pārbaude nedarbosies."
   },
   {
     "name": "IDS_SETTINGS_ABOUT_PAGE_BROWSER_VERSION",
-    "source": "Version <ph name=\"HELIUM_PRODUCT_VERSION\">$1<ex>0.0.0.0</ex></ph> (<ph name=\"PRODUCT_CHANNEL\">$4<ex>Developer Build</ex></ph>, <ph name=\"CHROMIUM_NAME\">$7</ph> <ph name=\"PRODUCT_VERSION\">$2<ex>15.0.865.0</ex></ph><ph name=\"PRODUCT_VERSION_SUFFIX\">$3<ex>-r123456</ex></ph>) <ph name=\"PRODUCT_MODIFIER\">$5</ph> <ph name=\"PRODUCT_VERSION_BITS\">$6</ph>",
-    "message": "Versija <ph name=\"HELIUM_PRODUCT_VERSION\">$1<ex>0.0.0.0</ex></ph> (<ph name=\"PRODUCT_CHANNEL\">$4<ex>Developer Build</ex></ph>, <ph name=\"CHROMIUM_NAME\">$7</ph> <ph name=\"PRODUCT_VERSION\">$2<ex>15.0.865.0</ex></ph><ph name=\"PRODUCT_VERSION_SUFFIX\">$3<ex>-r123456</ex></ph>) <ph name=\"PRODUCT_MODIFIER\">$5</ph> <ph name=\"PRODUCT_VERSION_BITS\">$6</ph>"
+    "source": "Version <ph name=\"RIPPLE_PRODUCT_VERSION\">$1<ex>0.0.0.0</ex></ph> (<ph name=\"PRODUCT_CHANNEL\">$4<ex>Developer Build</ex></ph>, <ph name=\"CHROMIUM_NAME\">$7</ph> <ph name=\"PRODUCT_VERSION\">$2<ex>15.0.865.0</ex></ph><ph name=\"PRODUCT_VERSION_SUFFIX\">$3<ex>-r123456</ex></ph>) <ph name=\"PRODUCT_MODIFIER\">$5</ph> <ph name=\"PRODUCT_VERSION_BITS\">$6</ph>",
+    "message": "Versija <ph name=\"RIPPLE_PRODUCT_VERSION\">$1<ex>0.0.0.0</ex></ph> (<ph name=\"PRODUCT_CHANNEL\">$4<ex>Developer Build</ex></ph>, <ph name=\"CHROMIUM_NAME\">$7</ph> <ph name=\"PRODUCT_VERSION\">$2<ex>15.0.865.0</ex></ph><ph name=\"PRODUCT_VERSION_SUFFIX\">$3<ex>-r123456</ex></ph>) <ph name=\"PRODUCT_MODIFIER\">$5</ph> <ph name=\"PRODUCT_VERSION_BITS\">$6</ph>"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_UBO",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_UBO",
     "source": "Allow downloading filter lists for uBlock Origin",
     "message": "Atļaut filtru sarakstu lejupielādi uBlock Origin"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_UBO_DESCRIPTION",
-    "source": "Helium will fetch fresh filter lists for uBlock Origin. All requests to lists are proxied to protect your privacy. When disabled, default filter lists will be loaded from local storage, which are only updated along with Helium. Optional filter lists will be requested without proxying.",
-    "message": "Helium iegūs jaunus filtru sarakstus uBlock Origin. Visi pieprasījumi uz sarakstiem tiek starpniekoti, lai aizsargātu jūsu privātumu. Ja atspējots, noklusējuma filtru saraksti tiks ielādēti no lokālās krātuves un tie tiek atjaunināti tikai kopā ar Helium. Papildu filtru saraksti tiks pieprasīti bez starpniekošanas."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_UBO_DESCRIPTION",
+    "source": "Ripple will fetch fresh filter lists for uBlock Origin. All requests to lists are proxied to protect your privacy. When disabled, default filter lists will be loaded from local storage, which are only updated along with Ripple. Optional filter lists will be requested without proxying.",
+    "message": "Ripple iegūs jaunus filtru sarakstus uBlock Origin. Visi pieprasījumi uz sarakstiem tiek starpniekoti, lai aizsargātu jūsu privātumu. Ja atspējots, noklusējuma filtru saraksti tiks ielādēti no lokālās krātuves un tie tiek atjaunināti tikai kopā ar Ripple. Papildu filtru saraksti tiks pieprasīti bez starpniekošanas."
   },
   {
     "name": "IDS_SETTINGS_NEW_TAB_NEXT_TO_ACTIVE_BUTTON",
@@ -212,9 +212,9 @@
     "message": "Pārslēgties starp cilnēm pēdējo izmantoto secībā ar Ctrl+Tab"
   },
   {
-    "name": "IDS_COMPONENTS_SVC_STATUS_ERROR_HELIUM_SERVICES",
-    "source": "Component updates are disabled. See Helium services in settings.",
-    "message": "Komponentu atjauninājumi ir atspējoti. Skatiet Helium pakalpojumus iestatījumos."
+    "name": "IDS_COMPONENTS_SVC_STATUS_ERROR_RIPPLE_SERVICES",
+    "source": "Component updates are disabled. See Ripple services in settings.",
+    "message": "Komponentu atjauninājumi ir atspējoti. Skatiet Ripple pakalpojumus iestatījumos."
   },
   {
     "name": "IDS_TAB_CXMENU_HIBERNATE",
@@ -227,22 +227,22 @@
     "message": "Pārvaldiet vietņu atļaujas un satura iestatījumus (sīkfaili, uznirstošie logi un citi)"
   },
   {
-    "name": "IDS_SETTINGS_ALLOWED_THIRD_PARTY_COOKIES_DESCRIPTION_HELIUM",
+    "name": "IDS_SETTINGS_ALLOWED_THIRD_PARTY_COOKIES_DESCRIPTION_RIPPLE",
     "source": "Affects the sites listed here. Inserting “[*.]” before a domain name creates an exception for the entire domain. For example, adding “[*.]example.com” means that third-party cookies can also be active for second.example.com, because it’s part of example.com.",
     "message": "Ietekmē šeit norādītās vietnes. Ievietojot «[*.]» pirms domēna nosaukuma, tiek izveidots izņēmums visam domēnam. Piemēram, pievienojot «[*.]example.com», trešo pušu sīkfaili būs aktīvi arī vietnē second.example.com, jo tā ir daļa no example.com."
   },
   {
-    "name": "IDS_SETTINGS_SUGGEST_PREF_DESC_HELIUM",
-    "source": "When you type in the address bar, Helium sends what you type to your default search engine to get suggestions. This is off in Incognito.",
-    "message": "Kad rakstāt adrešu joslā, Helium nosūta ievadīto tekstu jūsu noklusējuma meklētājprogrammai, lai iegūtu ieteikumus. Inkognito režīmā tas ir izslēgts."
+    "name": "IDS_SETTINGS_SUGGEST_PREF_DESC_RIPPLE",
+    "source": "When you type in the address bar, Ripple sends what you type to your default search engine to get suggestions. This is off in Incognito.",
+    "message": "Kad rakstāt adrešu joslā, Ripple nosūta ievadīto tekstu jūsu noklusējuma meklētājprogrammai, lai iegūtu ieteikumus. Inkognito režīmā tas ir izslēgts."
   },
   {
-    "name": "IDS_SETTINGS_SUGGEST_PREF_HELIUM",
+    "name": "IDS_SETTINGS_SUGGEST_PREF_RIPPLE",
     "source": "Suggestions from the search engine",
     "message": "Meklētājprogrammas ieteikumi"
   },
   {
-    "name": "IDS_SETTINGS_AUTO_PIN_NEW_TAB_GROUPS_HELIUM",
+    "name": "IDS_SETTINGS_AUTO_PIN_NEW_TAB_GROUPS_RIPPLE",
     "source": "Automatically pin new tab groups to the bookmarks bar",
     "message": "Automātiski piespraust jaunās ciļņu grupas grāmatzīmju joslai"
   },
@@ -262,9 +262,9 @@
     "message": "Galvenā izvēlne"
   },
   {
-    "name": "IDS_DOWNLOAD_BUBBLE_INTERRUPTED_SUBPAGE_SUMMARY_HELIUM_SERVICES_DISABLED",
-    "source": "Extension downloads are disabled. Enable this feature in Helium services settings and try again.",
-    "message": "Paplašinājumu lejupielādes ir atspējotas. Iespējojiet šo funkciju Helium pakalpojumu iestatījumos un mēģiniet vēlreiz."
+    "name": "IDS_DOWNLOAD_BUBBLE_INTERRUPTED_SUBPAGE_SUMMARY_RIPPLE_SERVICES_DISABLED",
+    "source": "Extension downloads are disabled. Enable this feature in Ripple services settings and try again.",
+    "message": "Paplašinājumu lejupielādes ir atspējotas. Iespējojiet šo funkciju Ripple pakalpojumu iestatījumos un mēģiniet vēlreiz."
   },
   {
     "name": "IDS_DOWNLOAD_BUBBLE_INTERRUPTED_EXTENSION_DL_DISABLED",
@@ -277,14 +277,14 @@
     "message": "Mainīt fona attēlu"
   },
   {
-    "name": "IDS_NEW_TAB_OTR_SUBTITLE_HELIUM",
-    "source": "Helium will not save anything about your browsing in Incognito, but downloads and bookmarks will stick around. Your browsing won't leave any traces on this device, and other users won't be able to see your activity.",
-    "message": "Helium nesaglabās neko par jūsu pārlūkošanu inkognito režīmā, bet lejupielādes un grāmatzīmes tiks saglabātas. Jūsu pārlūkošana neatstās pēdas šajā ierīcē, un citi lietotāji nevarēs redzēt jūsu darbības."
+    "name": "IDS_NEW_TAB_OTR_SUBTITLE_RIPPLE",
+    "source": "Ripple will not save anything about your browsing in Incognito, but downloads and bookmarks will stick around. Your browsing won't leave any traces on this device, and other users won't be able to see your activity.",
+    "message": "Ripple nesaglabās neko par jūsu pārlūkošanu inkognito režīmā, bet lejupielādes un grāmatzīmes tiks saglabātas. Jūsu pārlūkošana neatstās pēdas šajā ierīcē, un citi lietotāji nevarēs redzēt jūsu darbības."
   },
   {
-    "name": "IDS_EXTENSIONS_INSTALL_LOCATION_HELIUM",
-    "source": "Helium component",
-    "message": "Helium komponents"
+    "name": "IDS_EXTENSIONS_INSTALL_LOCATION_RIPPLE",
+    "source": "Ripple component",
+    "message": "Ripple komponents"
   },
   {
     "name": "IDS_SETTINGS_BROWSER_LAYOUT",
@@ -368,8 +368,8 @@
   },
   {
     "name": "IDS_SETTINGS_DEFAULT_BROWSER_SECONDARY",
-    "source": "Helium cannot be set as default, because no <ph name=\"DESKTOP_FILENAME\">$1<ex>helium.desktop</ex></ph> file was found in any of: ~/.local/share/applications, /usr/share/applications, /usr/local/share/applications.",
-    "message": "Helium nevar iestatīt kā noklusējuma pārlūkprogrammu, jo nevienā no šīm atrašanās vietām netika atrasts fails <ph name=\"DESKTOP_FILENAME\">$1<ex>helium.desktop</ex></ph>: ~/.local/share/applications, /usr/share/applications, /usr/local/share/applications."
+    "source": "Ripple cannot be set as default, because no <ph name=\"DESKTOP_FILENAME\">$1<ex>ripple.desktop</ex></ph> file was found in any of: ~/.local/share/applications, /usr/share/applications, /usr/local/share/applications.",
+    "message": "Ripple nevar iestatīt kā noklusējuma pārlūkprogrammu, jo nevienā no šīm atrašanās vietām netika atrasts fails <ph name=\"DESKTOP_FILENAME\">$1<ex>ripple.desktop</ex></ph>: ~/.local/share/applications, /usr/share/applications, /usr/local/share/applications."
   },
   {
     "name": "IDS_SETTINGS_CHOOSE_CUSTOM_AVATAR_FILE",
@@ -428,8 +428,8 @@
   },
   {
     "name": "IDS_IMPORT_FULL_DISK_ACCESS_DIALOG_MESSAGE",
-    "source": "Helium needs Full Disk Access to import your Bookmarks from Safari.",
-    "message": "Lai importētu jūsu grāmatzīmes no Safari, Helium nepieciešama pilna piekļuve diskam."
+    "source": "Ripple needs Full Disk Access to import your Bookmarks from Safari.",
+    "message": "Lai importētu jūsu grāmatzīmes no Safari, Ripple nepieciešama pilna piekļuve diskam."
   },
   {
     "name": "IDS_IMPORT_FULL_DISK_ACCESS_DIALOG_LINK",
@@ -442,7 +442,7 @@
     "message": "Atvērt Sistēmas preferences"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_OVERRIDE_INVALID_ORIGIN",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_OVERRIDE_INVALID_ORIGIN",
     "source": "Invalid origin",
     "message": "Nederīga izcelsme"
   },
@@ -677,24 +677,24 @@
     "message": "Atvērta jauna cilne"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_UPDATE",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_UPDATE",
     "source": "Allow automatic browser updates",
     "message": "Atļaut automātiskus pārlūka atjauninājumus"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_UPDATE_DESCRIPTION",
-    "source": "Helium will automatically check for updates and install them. This includes browser and component updates. We recommend keeping this setting enabled to ensure you get the latest features and security updates.",
-    "message": "Helium automātiski pārbaudīs atjauninājumus un instalēs tos. Tas ietver pārlūka un komponentu atjauninājumus. Iesakām paturēt šo iestatījumu iespējotu, lai jūs saņemtu jaunākās funkcijas un drošības atjauninājumus."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_UPDATE_DESCRIPTION",
+    "source": "Ripple will automatically check for updates and install them. This includes browser and component updates. We recommend keeping this setting enabled to ensure you get the latest features and security updates.",
+    "message": "Ripple automātiski pārbaudīs atjauninājumus un instalēs tos. Tas ietver pārlūka un komponentu atjauninājumus. Iesakām paturēt šo iestatījumu iespējotu, lai jūs saņemtu jaunākās funkcijas un drošības atjauninājumus."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_UPDATE",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_UPDATE",
     "source": "Allow automatic component updates",
     "message": "Atļaut automātiskus komponentu atjauninājumus"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_UPDATE_DESCRIPTION",
-    "source": "Helium will automatically check for component updates and install them. We recommend keeping this setting enabled. On Linux, browser updates are handled by your distro's package manager. Please check for Helium package updates at least every week.",
-    "message": "Helium automātiski pārbaudīs komponentu atjauninājumus un instalēs tos. Iesakām paturēt šo iestatījumu iespējotu. Linux sistēmā pārlūka atjauninājumus pārvalda jūsu distributīva pakotņu pārvaldnieks. Lūdzu, pārbaudiet Helium pakotnes atjauninājumus vismaz reizi nedēļā."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_UPDATE_DESCRIPTION",
+    "source": "Ripple will automatically check for component updates and install them. We recommend keeping this setting enabled. On Linux, browser updates are handled by your distro's package manager. Please check for Ripple package updates at least every week.",
+    "message": "Ripple automātiski pārbaudīs komponentu atjauninājumus un instalēs tos. Iesakām paturēt šo iestatījumu iespējotu. Linux sistēmā pārlūka atjauninājumus pārvalda jūsu distributīva pakotņu pārvaldnieks. Lūdzu, pārbaudiet Ripple pakotnes atjauninājumus vismaz reizi nedēļā."
   },
   {
     "name": "IDS_TAB_CXMENU_HIBERNATE_OTHER_TABS",
@@ -817,64 +817,64 @@
     "message": "Piespiedu kārtā rādīt konteksta izvēlni ar Shift+labo klikšķi"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_CRASH_REPORTING_TITLE",
+    "name": "IDS_SETTINGS_RIPPLE_CRASH_REPORTING_TITLE",
     "source": "Crash reporting",
     "message": "Avāriju ziņošana"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_CRASH_REPORTING_DESCRIPTION",
-    "source": "Choose whether Helium can ask to send crash reports or send them automatically. Disabling reports will delete all pending reports.",
-    "message": "Izvēlieties, vai Helium var lūgt nosūtīt avāriju ziņojumus vai nosūtīt tos automātiski. Ziņojumu atspējošana izdzēsīs visus neizsūtītos ziņojumus."
+    "name": "IDS_SETTINGS_RIPPLE_CRASH_REPORTING_DESCRIPTION",
+    "source": "Choose whether Ripple can ask to send crash reports or send them automatically. Disabling reports will delete all pending reports.",
+    "message": "Izvēlieties, vai Ripple var lūgt nosūtīt avāriju ziņojumus vai nosūtīt tos automātiski. Ziņojumu atspējošana izdzēsīs visus neizsūtītos ziņojumus."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_CRASH_REPORTING_DISABLED",
+    "name": "IDS_SETTINGS_RIPPLE_CRASH_REPORTING_DISABLED",
     "source": "Disabled",
     "message": "Atspējots"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_CRASH_REPORTING_ASK",
+    "name": "IDS_SETTINGS_RIPPLE_CRASH_REPORTING_ASK",
     "source": "Ask after a crash",
     "message": "Jautāt pēc avārijas"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_CRASH_REPORTING_AUTOMATIC",
+    "name": "IDS_SETTINGS_RIPPLE_CRASH_REPORTING_AUTOMATIC",
     "source": "Send automatically",
     "message": "Sūtīt automātiski"
   },
   {
-    "name": "IDS_HELIUM_CRASH_REPORTING_DIALOG_TITLE",
+    "name": "IDS_RIPPLE_CRASH_REPORTING_DIALOG_TITLE",
     "source": "{COUNT, plural, =1 {Would you like to send a crash report?} other {Would you like to send # crash reports?}}",
     "message": "{COUNT, plural, =1 {Vai vēlaties nosūtīt avārijas ziņojumu?} zero {Vai vēlaties nosūtīt # avārijas ziņojumu?} one {Vai vēlaties nosūtīt # avārijas ziņojumu?} other {Vai vēlaties nosūtīt # avārijas ziņojumus?}}"
   },
   {
-    "name": "IDS_HELIUM_CRASH_REPORTING_DIALOG_DESCRIPTION",
-    "source": "Helium closed unexpectedly. A crash report could help us fix the issue you ran into and prevent it from happening again.",
-    "message": "Helium negaidīti aizvērās. Avārijas ziņojums varētu palīdzēt mums novērst problēmu, ar kuru saskārāties, un neļaut tai atkārtoties."
+    "name": "IDS_RIPPLE_CRASH_REPORTING_DIALOG_DESCRIPTION",
+    "source": "Ripple closed unexpectedly. A crash report could help us fix the issue you ran into and prevent it from happening again.",
+    "message": "Ripple negaidīti aizvērās. Avārijas ziņojums varētu palīdzēt mums novērst problēmu, ar kuru saskārāties, un neļaut tai atkārtoties."
   },
   {
-    "name": "IDS_HELIUM_CRASH_REPORTING_DIALOG_PRIVACY",
-    "source": "A crash report may incidentally include some sensitive data present in Helium's memory at the time of crash.",
-    "message": "Avārijas ziņojumā var nejauši tikt iekļauti daži sensitīvi dati, kas avārijas brīdī atradās Helium atmiņā."
+    "name": "IDS_RIPPLE_CRASH_REPORTING_DIALOG_PRIVACY",
+    "source": "A crash report may incidentally include some sensitive data present in Ripple's memory at the time of crash.",
+    "message": "Avārijas ziņojumā var nejauši tikt iekļauti daži sensitīvi dati, kas avārijas brīdī atradās Ripple atmiņā."
   },
   {
-    "name": "IDS_HELIUM_CRASH_REPORTING_DIALOG_OPTIONAL",
+    "name": "IDS_RIPPLE_CRASH_REPORTING_DIALOG_OPTIONAL",
     "source": "Nothing has been sent yet. Sending a crash report is optional.",
     "message": "Vēl nekas nav nosūtīts. Avārijas ziņojuma nosūtīšana ir izvēles iespēja."
   },
   {
-    "name": "IDS_HELIUM_CRASH_REPORTING_DIALOG_SEND_REPORT",
+    "name": "IDS_RIPPLE_CRASH_REPORTING_DIALOG_SEND_REPORT",
     "source": "{COUNT, plural, =1 {Send Report} other {Send # Reports}}",
     "message": "{COUNT, plural, =1 {Nosūtīt ziņojumu} zero {Nosūtīt # ziņojumu} one {Nosūtīt # ziņojumu} other {Nosūtīt # ziņojumus}}"
   },
   {
-    "name": "IDS_HELIUM_CRASH_REPORTING_DIALOG_SEND_REPORT",
+    "name": "IDS_RIPPLE_CRASH_REPORTING_DIALOG_SEND_REPORT",
     "source": "{COUNT, plural, =1 {Send report} other {Send # reports}}",
     "message": "{COUNT, plural, =1 {Nosūtīt ziņojumu} zero {Nosūtīt # ziņojumu} one {Nosūtīt # ziņojumu} other {Nosūtīt # ziņojumus}}"
   },
   {
     "name": "IDS_CRASH_DISABLED_MESSAGE",
-    "source": "Crash reporting is disabled in Helium settings or by policy.",
-    "message": "Avāriju ziņošana ir atspējota Helium iestatījumos vai ar politiku."
+    "source": "Crash reporting is disabled in Ripple settings or by policy.",
+    "message": "Avāriju ziņošana ir atspējota Ripple iestatījumos vai ar politiku."
   },
   {
     "name": "IDS_CRASH_BUG_LINK_LABEL",
@@ -903,8 +903,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PAGE_TITLE",
-    "source": "Helium Setup",
-    "message": "Helium iestatīšana"
+    "source": "Ripple Setup",
+    "message": "Ripple iestatīšana"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_BUTTON_USE_DEFAULTS",
@@ -918,18 +918,18 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PARTNER_TITLE",
-    "source": "Helium Partner",
-    "message": "Helium partneris"
+    "source": "Ripple Partner",
+    "message": "Ripple partneris"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PARTNER_TOOLTIP",
-    "source": "Paying for this service will support the development of Helium.",
-    "message": "Maksājot par šo pakalpojumu, jūs atbalstīsiet Helium izstrādi."
+    "source": "Paying for this service will support the development of Ripple.",
+    "message": "Maksājot par šo pakalpojumu, jūs atbalstīsiet Ripple izstrādi."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_WELCOME_GREETING",
-    "source": "Meet Helium",
-    "message": "Iepazīstieties ar Helium"
+    "source": "Meet Ripple",
+    "message": "Iepazīstieties ar Ripple"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_FINISH_TITLE",
@@ -939,8 +939,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_TITLE",
-    "source": "Helium services",
-    "message": "Helium pakalpojumi"
+    "source": "Ripple services",
+    "message": "Ripple pakalpojumi"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_SUBTITLE",
@@ -949,13 +949,13 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_CONNECTION_TITLE",
-    "source": "Allow connecting to Helium services",
-    "message": "Atļaut savienojumu ar Helium pakalpojumiem"
+    "source": "Allow connecting to Ripple services",
+    "message": "Atļaut savienojumu ar Ripple pakalpojumiem"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_CONNECTION_DESC",
-    "source": "Helium services provide additional functionality, such as: extension downloads, native !bangs, filter list updates, and browser updates. When disabled, none of these features will work, but Helium will not make any web requests.",
-    "message": "Helium pakalpojumi nodrošina papildu funkcionalitāti, piemēram: paplašinājumu lejupielādes, vietējos !bangs, filtru sarakstu atjauninājumus un pārlūkprogrammas atjauninājumus. Kad tie ir atspējoti, neviena no šīm funkcijām nedarbosies, taču Helium neveiks nekādus tīmekļa pieprasījumus."
+    "source": "Ripple services provide additional functionality, such as: extension downloads, native !bangs, filter list updates, and browser updates. When disabled, none of these features will work, but Ripple will not make any web requests.",
+    "message": "Ripple pakalpojumi nodrošina papildu funkcionalitāti, piemēram: paplašinājumu lejupielādes, vietējos !bangs, filtru sarakstu atjauninājumus un pārlūkprogrammas atjauninājumus. Kad tie ir atspējoti, neviena no šīm funkcijām nedarbosies, taču Ripple neveiks nekādus tīmekļa pieprasījumus."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_BANGS_TITLE",
@@ -964,8 +964,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_BANGS_DESC",
-    "source": "Helium will fetch a list of bangs that help you browse the Internet faster, such as !w or !gh. When disabled, bangs will not work.",
-    "message": "Helium ielādēs bangs sarakstu, kas palīdz ātrāk pārlūkot internetu, piemēram, !w vai !gh. Kad atspējots, bangs nedarbosies."
+    "source": "Ripple will fetch a list of bangs that help you browse the Internet faster, such as !w or !gh. When disabled, bangs will not work.",
+    "message": "Ripple ielādēs bangs sarakstu, kas palīdz ātrāk pārlūkot internetu, piemēram, !w vai !gh. Kad atspējots, bangs nedarbosies."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_EXTENSIONS_TITLE",
@@ -974,8 +974,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_EXTENSIONS_DESC",
-    "source": "When enabled, Helium will proxy extension downloads and updates to protect your privacy. When disabled, downloading and updating extensions will not work.",
-    "message": "Kad iespējots, Helium novirzīs paplašinājumu lejupielādes un atjauninājumus caur starpniekserveri, lai aizsargātu jūsu privātumu. Kad atspējots, paplašinājumu lejupielāde un atjaunināšana nedarbosies."
+    "source": "When enabled, Ripple will proxy extension downloads and updates to protect your privacy. When disabled, downloading and updating extensions will not work.",
+    "message": "Kad iespējots, Ripple novirzīs paplašinājumu lejupielādes un atjauninājumus caur starpniekserveri, lai aizsargātu jūsu privātumu. Kad atspējots, paplašinājumu lejupielāde un atjaunināšana nedarbosies."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_UBLOCK_TITLE",
@@ -984,8 +984,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_UBLOCK_DESC",
-    "source": "Helium will fetch fresh filter lists for uBlock Origin. All requests to lists are proxied to protect your privacy. When disabled, default filter lists will be loaded from local storage, which are only updated along with Helium. Optional filter lists will be requested without proxying.",
-    "message": "Helium ielādēs jaunus filtru sarakstus programmai uBlock Origin. Visi pieprasījumi sarakstiem tiek novirzīti caur starpniekserveri, lai aizsargātu jūsu privātumu. Kad atspējots, noklusējuma filtru saraksti tiks ielādēti no vietējās krātuves, un tie tiek atjaunināti tikai kopā ar Helium. Neobligātie filtru saraksti tiks pieprasīti bez starpniekservera."
+    "source": "Ripple will fetch fresh filter lists for uBlock Origin. All requests to lists are proxied to protect your privacy. When disabled, default filter lists will be loaded from local storage, which are only updated along with Ripple. Optional filter lists will be requested without proxying.",
+    "message": "Ripple ielādēs jaunus filtru sarakstus programmai uBlock Origin. Visi pieprasījumi sarakstiem tiek novirzīti caur starpniekserveri, lai aizsargātu jūsu privātumu. Kad atspējots, noklusējuma filtru saraksti tiks ielādēti no vietējās krātuves, un tie tiek atjaunināti tikai kopā ar Ripple. Neobligātie filtru saraksti tiks pieprasīti bez starpniekservera."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_AUTOUPDATES_TITLE",
@@ -994,8 +994,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_AUTOUPDATES_DESC",
-    "source": "Helium will automatically check for updates and install them. This includes browser and component updates. We recommend keeping this setting enabled to ensure you get the latest features and security updates.",
-    "message": "Helium automātiski pārbaudīs, vai ir atjauninājumi, un tos instalēs. Tas ietver pārlūkprogrammas un komponentu atjauninājumus. Iesakām atstāt šo iestatījumu iespējotu, lai nodrošinātu, ka saņemat jaunākās funkcijas un drošības atjauninājumus."
+    "source": "Ripple will automatically check for updates and install them. This includes browser and component updates. We recommend keeping this setting enabled to ensure you get the latest features and security updates.",
+    "message": "Ripple automātiski pārbaudīs, vai ir atjauninājumi, un tos instalēs. Tas ietver pārlūkprogrammas un komponentu atjauninājumus. Iesakām atstāt šo iestatījumu iespējotu, lai nodrošinātu, ka saņemat jaunākās funkcijas un drošības atjauninājumus."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_AUTOUPDATES_TITLE_LINUX",
@@ -1004,8 +1004,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_AUTOUPDATES_DESC_LINUX",
-    "source": "Helium will automatically check for component updates and install them. We recommend keeping this setting enabled. On Linux, browser updates are handled by your distro's package manager. Please check for Helium package updates at least every week.",
-    "message": "Helium automātiski pārbaudīs, vai ir komponentu atjauninājumi, un tos instalēs. Iesakām atstāt šo iestatījumu iespējotu. Operētājsistēmā Linux pārlūkprogrammas atjauninājumus pārvalda jūsu distribūcijas pakotņu pārvaldnieks. Lūdzu, pārbaudiet Helium pakotņu atjauninājumus vismaz reizi nedēļā."
+    "source": "Ripple will automatically check for component updates and install them. We recommend keeping this setting enabled. On Linux, browser updates are handled by your distro's package manager. Please check for Ripple package updates at least every week.",
+    "message": "Ripple automātiski pārbaudīs, vai ir komponentu atjauninājumi, un tos instalēs. Iesakām atstāt šo iestatījumu iespējotu. Operētājsistēmā Linux pārlūkprogrammas atjauninājumus pārvalda jūsu distribūcijas pakotņu pārvaldnieks. Lūdzu, pārbaudiet Ripple pakotņu atjauninājumus vismaz reizi nedēļā."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_SPELLCHECK_TITLE",
@@ -1014,18 +1014,18 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_SPELLCHECK_DESC",
-    "source": "Helium will fetch dictionary files used for spell checking when requested. When disabled, spell checking will not work.",
-    "message": "Helium pēc pieprasījuma ielādēs vārdnīcas failus, kas tiek izmantoti pareizrakstības pārbaudei. Kad atspējots, pareizrakstības pārbaude nedarbosies."
+    "source": "Ripple will fetch dictionary files used for spell checking when requested. When disabled, spell checking will not work.",
+    "message": "Ripple pēc pieprasījuma ielādēs vārdnīcas failus, kas tiek izmantoti pareizrakstības pārbaudei. Kad atspējots, pareizrakstības pārbaude nedarbosies."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_INSTANCE_TITLE",
-    "source": "Use your own instance of Helium services",
-    "message": "Izmantot savu Helium pakalpojumu instanci"
+    "source": "Use your own instance of Ripple services",
+    "message": "Izmantot savu Ripple pakalpojumu instanci"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_INSTANCE_DESC",
-    "source": "You can host your own instance of Helium services and use it in your browser instead of the pre-hosted server. If you have one, you can set it in Helium settings.",
-    "message": "Jūs varat mitināt savu Helium pakalpojumu instanci un izmantot to savā pārlūkprogrammā iepriekš mitinātā servera vietā. Ja jums tāda ir, varat to iestatīt Helium iestatījumos."
+    "source": "You can host your own instance of Ripple services and use it in your browser instead of the pre-hosted server. If you have one, you can set it in Ripple settings.",
+    "message": "Jūs varat mitināt savu Ripple pakalpojumu instanci un izmantot to savā pārlūkprogrammā iepriekš mitinātā servera vietā. Ja jums tāda ir, varat to iestatīt Ripple iestatījumos."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SEARCH_CATEGORIES_PRIVATE",
@@ -1044,8 +1044,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SEARCH_CATEGORIES_CUSTOM",
-    "source": "A custom search engine. Its privacy wasn't verified by Helium.",
-    "message": "Pielāgota meklētājprogramma. Helium tās privātumu nav pārbaudījis."
+    "source": "A custom search engine. Its privacy wasn't verified by Ripple.",
+    "message": "Pielāgota meklētājprogramma. Ripple tās privātumu nav pārbaudījis."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SEARCH_ENGINES_BING",
@@ -1059,19 +1059,19 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_DEFAULT_BROWSER_TITLE",
-    "source": "Ready to switch to Helium?",
-    "message": "Vai esat gatavs pāriet uz Helium?",
-    "feminine": "Vai esat gatava pāriet uz Helium?"
+    "source": "Ready to switch to Ripple?",
+    "message": "Vai esat gatavs pāriet uz Ripple?",
+    "feminine": "Vai esat gatava pāriet uz Ripple?"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_DEFAULT_BROWSER_YES_DESC",
-    "source": "Make Helium my default browser.",
-    "message": "Padarīt Helium par manu noklusējuma pārlūkprogrammu."
+    "source": "Make Ripple my default browser.",
+    "message": "Padarīt Ripple par manu noklusējuma pārlūkprogrammu."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_DEFAULT_BROWSER_NO_DESC",
-    "source": "Just trying Helium for now.",
-    "message": "Pagaidām tikai izmēģinu Helium."
+    "source": "Just trying Ripple for now.",
+    "message": "Pagaidām tikai izmēģinu Ripple."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PASSWORD_TITLE",
@@ -1100,8 +1100,8 @@
   },
   {
     "name": "IDS_SETTINGS_NOISE_LINK_DESCRIPTION",
-    "source": "Manage how Helium protects you against fingerprinting",
-    "message": "Pārvaldiet, kā Helium aizsargā jūs pret pirkstu nospiedumu noteikšanu"
+    "source": "Manage how Ripple protects you against fingerprinting",
+    "message": "Pārvaldiet, kā Ripple aizsargā jūs pret pirkstu nospiedumu noteikšanu"
   },
   {
     "name": "IDS_SETTINGS_NOISE_TOGGLE_DESCRIPTION",
@@ -1110,13 +1110,13 @@
   },
   {
     "name": "IDS_SETTINGS_NOISE_DESCRIPTION",
-    "source": "When fingerprinting protection is enabled, Helium adds noise to certain browser features to make it harder for sites to track and profile you. Each site sees consistent randomized information during your browsing session to reduce the chances of detection.",
-    "message": "Kad aizsardzība pret pirkstu nospiedumu noteikšanu ir ieslēgta, Helium pievieno troksni noteiktām pārlūkprogrammas funkcijām, lai vietnēm būtu grūtāk jūs izsekot un veidot jūsu profilu. Katra vietne pārlūkošanas sesijas laikā redz nemainīgu nejaušinātu informāciju, lai samazinātu atklāšanas iespējamību."
+    "source": "When fingerprinting protection is enabled, Ripple adds noise to certain browser features to make it harder for sites to track and profile you. Each site sees consistent randomized information during your browsing session to reduce the chances of detection.",
+    "message": "Kad aizsardzība pret pirkstu nospiedumu noteikšanu ir ieslēgta, Ripple pievieno troksni noteiktām pārlūkprogrammas funkcijām, lai vietnēm būtu grūtāk jūs izsekot un veidot jūsu profilu. Katra vietne pārlūkošanas sesijas laikā redz nemainīgu nejaušinātu informāciju, lai samazinātu atklāšanas iespējamību."
   },
   {
     "name": "IDS_SETTINGS_NOISE_DISCLAIMER",
-    "source": "Fingerprinting cannot be fully prevented, but Helium's analysis defenses make it harder to recover the original fingerprint.",
-    "message": "Pirkstu nospiedumu noteikšanu nav iespējams pilnībā novērst, taču Helium pretanalīzes aizsardzība apgrūtina sākotnējā pirksta nospieduma atgūšanu."
+    "source": "Fingerprinting cannot be fully prevented, but Ripple's analysis defenses make it harder to recover the original fingerprint.",
+    "message": "Pirkstu nospiedumu noteikšanu nav iespējams pilnībā novērst, taču Ripple pretanalīzes aizsardzība apgrūtina sākotnējā pirksta nospieduma atgūšanu."
   },
   {
     "name": "IDS_SETTINGS_NOISE_CUSTOM_DESCRIPTION",
@@ -1134,32 +1134,32 @@
     "message": "Izņēmumi, kas atļauj aizsardzību pret pirkstu nospiedumu noteikšanu"
   },
   {
-    "name": "IDS_PAGE_INFO_HELIUM_NOISE_HEADER",
+    "name": "IDS_PAGE_INFO_RIPPLE_NOISE_HEADER",
     "source": "Fingerprinting protection",
     "message": "Aizsardzība pret pirkstu nospiedumu noteikšanu"
   },
   {
-    "name": "IDS_PAGE_INFO_HELIUM_NOISE_TOOLTIP",
+    "name": "IDS_PAGE_INFO_RIPPLE_NOISE_TOOLTIP",
     "source": "Manage fingerprinting protection for this site",
     "message": "Pārvaldīt šīs vietnes aizsardzību pret pirkstu nospiedumu noteikšanu"
   },
   {
-    "name": "IDS_PAGE_INFO_HELIUM_NOISE_DESCRIPTION",
-    "source": "When fingerprinting protection is enabled, Helium adds noise to certain browser features to make it harder for sites to track and profile you.",
-    "message": "Kad aizsardzība pret pirkstu nospiedumu noteikšanu ir ieslēgta, Helium pievieno troksni noteiktām pārlūkprogrammas funkcijām, lai vietnēm būtu grūtāk jūs izsekot un veidot jūsu profilu."
+    "name": "IDS_PAGE_INFO_RIPPLE_NOISE_DESCRIPTION",
+    "source": "When fingerprinting protection is enabled, Ripple adds noise to certain browser features to make it harder for sites to track and profile you.",
+    "message": "Kad aizsardzība pret pirkstu nospiedumu noteikšanu ir ieslēgta, Ripple pievieno troksni noteiktām pārlūkprogrammas funkcijām, lai vietnēm būtu grūtāk jūs izsekot un veidot jūsu profilu."
   },
   {
-    "name": "IDS_PAGE_INFO_HELIUM_NOISE_BREAKAGE",
+    "name": "IDS_PAGE_INFO_RIPPLE_NOISE_BREAKAGE",
     "source": "Turning off the protection will reduce your privacy, but may fix site features that require fingerprinting.",
     "message": "Aizsardzības izslēgšana samazinās jūsu privātumu, taču var novērst problēmas ar vietnes funkcijām, kurām nepieciešama pirkstu nospiedumu noteikšana."
   },
   {
-    "name": "IDS_PAGE_INFO_HELIUM_NOISE_GLOBALLY_DISABLED",
-    "source": "Fingerprinting protection is turned off in Helium settings.",
-    "message": "Aizsardzība pret pirkstu nospiedumu noteikšanu ir izslēgta Helium iestatījumos."
+    "name": "IDS_PAGE_INFO_RIPPLE_NOISE_GLOBALLY_DISABLED",
+    "source": "Fingerprinting protection is turned off in Ripple settings.",
+    "message": "Aizsardzība pret pirkstu nospiedumu noteikšanu ir izslēgta Ripple iestatījumos."
   },
   {
-    "name": "IDS_PAGE_INFO_HELIUM_NOISE_SETTINGS_BUTTON",
+    "name": "IDS_PAGE_INFO_RIPPLE_NOISE_SETTINGS_BUTTON",
     "source": "Manage fingerprinting protection",
     "message": "Pārvaldīt aizsardzību pret pirkstu nospiedumu noteikšanu"
   },
@@ -1270,8 +1270,8 @@
   },
   {
     "name": "IDS_SETTINGS_NETWORK_AND_SECURITY_DESCRIPTION",
-    "source": "Manage how Helium connects to sites, what privacy signals are allowed, and more",
-    "message": "Pārvaldīt, kā Helium savienojas ar vietnēm, kādi privātuma signāli ir atļauti, un citus iestatījumus"
+    "source": "Manage how Ripple connects to sites, what privacy signals are allowed, and more",
+    "message": "Pārvaldīt, kā Ripple savienojas ar vietnēm, kādi privātuma signāli ir atļauti, un citus iestatījumus"
   },
   {
     "name": "IDS_SETTINGS_PRIVACY_SIGNALS_SECTION_TITLE",
@@ -1335,23 +1335,23 @@
   },
   {
     "name": "IDS_KEYCHAIN_STARTUP_ERROR",
-    "source": "Helium couldn't access the macOS Keychain. To protect your data, the browser will close. If prompted by macOS, allow access to Helium's encryption key. Quit any other copies of Helium, then reopen it.",
-    "message": "Helium nevarēja piekļūt macOS Keychain. Lai aizsargātu jūsu datus, pārlūkprogramma tiks aizvērta. Ja macOS to pieprasa, atļaujiet piekļuvi Helium šifrēšanas atslēgai. Aizveriet visas pārējās Helium kopijas un pēc tam atveriet Helium vēlreiz."
+    "source": "Ripple couldn't access the macOS Keychain. To protect your data, the browser will close. If prompted by macOS, allow access to Ripple's encryption key. Quit any other copies of Ripple, then reopen it.",
+    "message": "Ripple nevarēja piekļūt macOS Keychain. Lai aizsargātu jūsu datus, pārlūkprogramma tiks aizvērta. Ja macOS to pieprasa, atļaujiet piekļuvi Ripple šifrēšanas atslēgai. Aizveriet visas pārējās Ripple kopijas un pēc tam atveriet Ripple vēlreiz."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_WELCOME_BODY",
-    "source": "Configure Helium to match your taste and import data from other browsers. Make it feel like home or jump straight to browsing.",
-    "message": "Pielāgojiet Helium savai gaumei un importējiet datus no citām pārlūkprogrammām. Iekārtojieties kā mājās vai uzreiz sāciet pārlūkošanu."
+    "source": "Configure Ripple to match your taste and import data from other browsers. Make it feel like home or jump straight to browsing.",
+    "message": "Pielāgojiet Ripple savai gaumei un importējiet datus no citām pārlūkprogrammām. Iekārtojieties kā mājās vai uzreiz sāciet pārlūkošanu."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_WELCOME_FOOTER",
-    "source": "If you use defaults, Helium services will be automatically enabled.",
-    "message": "Ja izmantosiet noklusējuma iestatījumus, Helium pakalpojumi tiks automātiski iespējoti."
+    "source": "If you use defaults, Ripple services will be automatically enabled.",
+    "message": "Ja izmantosiet noklusējuma iestatījumus, Ripple pakalpojumi tiks automātiski iespējoti."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_FINISH_BODY",
-    "source": "The setup is complete, thank you for choosing Helium. Time to enjoy the internet again.",
-    "message": "Iestatīšana ir pabeigta. Paldies, ka izvēlējāties Helium. Laiks atkal izbaudīt internetu."
+    "source": "The setup is complete, thank you for choosing Ripple. Time to enjoy the internet again.",
+    "message": "Iestatīšana ir pabeigta. Paldies, ka izvēlējāties Ripple. Laiks atkal izbaudīt internetu."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SEARCH_TITLE",
@@ -1365,13 +1365,13 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_DEFAULT_BROWSER_SUBTITLE",
-    "source": "Better privacy, speed, and comfort. All in one click. Wanna make links open in Helium by default?",
-    "message": "Labāks privātums, ātrums un ērtības. Viss ar vienu klikšķi. Vai vēlaties, lai saites pēc noklusējuma atvērtos pārlūkprogrammā Helium?"
+    "source": "Better privacy, speed, and comfort. All in one click. Wanna make links open in Ripple by default?",
+    "message": "Labāks privātums, ātrums un ērtības. Viss ar vienu klikšķi. Vai vēlaties, lai saites pēc noklusējuma atvērtos pārlūkprogrammā Ripple?"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PASSWORD_SUBTITLE",
-    "source": "Helium doesn't have a built-in password manager. Would you like to install one from the Web Store?",
-    "message": "Helium nav iebūvēta paroļu pārvaldnieka. Vai vēlaties to instalēt no interneta veikala?"
+    "source": "Ripple doesn't have a built-in password manager. Would you like to install one from the Web Store?",
+    "message": "Ripple nav iebūvēta paroļu pārvaldnieka. Vai vēlaties to instalēt no interneta veikala?"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PASSWORD_MANAGERS_PROTON_PASS",
@@ -1385,8 +1385,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PASSWORD_MANAGERS_ONE_PASSWORD",
-    "source": "Popular, paid, and closed-source password manager. Offers data storage in Europe or US. May not work correctly with Helium without extra configuration.",
-    "message": "Populārs maksas paroļu pārvaldnieks ar slēgtu pirmkodu. Piedāvā datu glabāšanu Eiropā vai ASV. Bez papildu konfigurēšanas var nedarboties pareizi pārlūkprogrammā Helium."
+    "source": "Popular, paid, and closed-source password manager. Offers data storage in Europe or US. May not work correctly with Ripple without extra configuration.",
+    "message": "Populārs maksas paroļu pārvaldnieks ar slēgtu pirmkodu. Piedāvā datu glabāšanu Eiropā vai ASV. Bez papildu konfigurēšanas var nedarboties pareizi pārlūkprogrammā Ripple."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PASSWORD_MANAGERS_ICLOUD_PASSWORDS",
@@ -1419,7 +1419,7 @@
     "message": "Tulkot"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_PUSH_SERVER_CUSTOM",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_PUSH_SERVER_CUSTOM",
     "source": "Other",
     "message": "Cits"
   },

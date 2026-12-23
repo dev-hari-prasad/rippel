@@ -1,0 +1,323 @@
+<section id="ch07" class="chapter">
+  <header class="chapter-header">
+    <div class="chapter-label">Chapter 07</div>
+    <h1 class="chapter-title">Cold Startup, Profiles, and SQLite</h1>
+    <p class="chapter-lead">
+      Between the click on your dock icon and the first painted window, Chromium has to fault megabytes of machine code off disk, boot eighty profile subsystems, and open a handful of SQLite databases. Every millisecond you waste here is felt before a single webpage even starts loading.
+    </p>
+  </header>
+
+  <p>
+    Ask a user whether a browser feels fast, and half of their answer is formed in the first half-second after they click the icon. A browser that renders Speedometer 3 ten percent faster than its rivals still feels heavy if it sits bouncing in the macOS Dock for 600 milliseconds before showing an empty window.
+  </p>
+
+  <p>
+    Cold startup is a completely different engineering problem from page rendering. When a page is loading, your bottlenecks are usually the network, V8 compilation, and Blink layout. During cold startup, none of those have even started yet. The browser is fighting the operating system’s dynamic linker, SSD read latency, serial C++ initialization graphs, and disk-backed SQLite databases.
+  </p>
+
+  <h2>The First 500 Milliseconds: dyld and Page Faults</h2>
+
+  <p>
+    When you double-click <code>Ripple.app</code> on macOS, the tiny outer executable (<code>Contents/MacOS/Ripple</code>, only a few hundred kilobytes) does almost nothing. Its job is to locate <code>Ripple Framework.framework</code>—the real Chromium binary, weighing roughly 240 to 270 megabytes on arm64—and ask macOS’s dynamic linker, <code>dyld</code>, to load it into the process via <code>dlopen()</code>.
+  </p>
+
+  <p>
+    Here is the first thing that surprises people who have not worked on large native binaries: macOS does <em>not</em> read all 250 MB of the framework off the SSD at launch. Reading a quarter-gigabyte sequentially would still take 60 to 100 milliseconds even on a fast NVMe drive, and 90% of that code (WebRTC codecs, PDFium, DevTools frontend handlers, obscure CSS parsers) is never touched during startup.
+  </p>
+
+  <p>
+    Instead, <code>dyld</code> calls <code>mmap()</code> to map the framework’s segments into the process’s virtual address space. The Mach-O binary is now “in memory” on paper, but the physical RAM pages backing it are empty. When the CPU jumps to the first function inside <code>Ripple Framework</code>, the hardware Memory Management Unit (MMU) sees that the virtual address has no physical page mapped yet and triggers a <strong>major page fault</strong>. The CPU traps into the XNU kernel, the kernel issues an SSD read for that 16 KB page (on Apple Silicon; 4 KB on x86-64), copies the bytes into RAM, updates the page table, and resumes the thread.
+  </p>
+
+  <div class="callout mental-model">
+    <div class="callout-title">Mental Model · Page Faults as Warehouse Trips</div>
+    <p>
+      Think of your 250 MB binary as a warehouse holding 16,000 numbered boxes (16 KB pages). When the browser starts, <code>dyld</code> hands the CPU a catalog of where every box lives, but leaves the boxes on the shelves. Every time startup code calls a function in a box that has not been fetched yet, work stops while the kernel walks to the SSD and hauls that 16 KB box into RAM.
+    </p>
+    <p>
+      If the 800 functions needed for startup happen to live in 50 contiguous boxes, the OS fetches them in a handful of large, pipelined reads—taking 15 to 25 milliseconds. If those same 800 functions are scattered across 600 different boxes because the linker laid them out alphabetically by source file, the kernel suffers 600 separate stalls and pulls 9.6 MB of mostly cold neighboring code along for the ride. (Chapter 8 shows how orderfiles fix this exact problem.)
+    </p>
+  </div>
+
+  <p>
+    Before <code>ChromeMain()</code> can even run its first line, <code>dyld</code> also has to process <strong>chained fixups</strong> (rebasing pointers to the randomized ASLR load address) and run C++ static initializers (<code>__mod_init_func</code>). Chromium enforces a strict ban on static initializers in production builds—CI literally fails if a patch introduces one—because every static constructor forces the kernel to fault in cold pages before <code>main()</code> even begins.
+  </p>
+
+  <h2>BrowserMainLoop, ProfileImpl, and StartupBrowserCreatorImpl</h2>
+
+  <p>
+    Once <code>ChromeMain()</code> enters the browser process, startup follows a rigid, mostly single-threaded pipeline on the UI thread. Understanding the three main actors here tells you exactly where startup time disappears:
+  </p>
+
+  <ol>
+    <li>
+      <strong><code>BrowserMainLoop</code></strong> (in <code>content/browser/browser_main_loop.cc</code>) owns the core machinery of the browser process. It sets up the main thread’s message pump (<code>CFRunLoop</code> on macOS), spins up the <code>ThreadPool</code> worker threads and the dedicated <code>IOThread</code>, initializes Mojo IPC, and launches the GPU process and Network Service process in the background so they are warming up while the UI thread keeps working.
+    </li>
+    <li>
+      <strong><code>ProfileManager</code> and <code>ProfileImpl</code></strong> (in <code>chrome/browser/profiles/</code>) load the user’s profile directory (<code>~/Library/Application Support/Ripple/Default/</code>). This reads the JSON <code>Local State</code> and <code>Preferences</code> files from disk, parses them into <code>PrefService</code>, and initializes the profile’s dependency graph of services.
+    </li>
+    <li>
+      <strong><code>StartupBrowserCreatorImpl</code></strong> (in <code>chrome/browser/ui/startup/</code>) decides which windows and tabs to open—either the New Tab page, a command-line URL, or a restored previous session—constructs the native <code>BrowserView</code> window, creates the first <code>WebContents</code>, and kicks off the initial navigation.
+    </li>
+  </ol>
+
+  <p>
+    Only when <code>BrowserView::Show()</code> paints its first frame to macOS’s WindowServer does the user see a window. Anything that runs synchronously on the UI thread before that call directly delays first paint.
+  </p>
+
+  <h2>KeyedServices: The Hidden Startup Traffic Jam</h2>
+
+  <p>
+    A Chromium <code>Profile</code> is not a monolithic class with fifty fields. Because Chromium has dozens of independent subsystems—History, Bookmarks, Autofill, Extensions, Password Store, Theme, Omnibox TemplateURLs, Content Settings, Safe Browsing, Download Manager—putting all of them directly on <code>ProfileImpl</code> would create an unmaintainable tangle of circular includes and destruction-order bugs.
+  </p>
+
+  <p>
+    Chromium solves this with the <strong>KeyedService</strong> pattern (<code>BrowserContextKeyedServiceFactory</code>). Every subsystem registers a factory that declares its dependencies (for example, “<code>HistoryService</code> depends on <code>BookmarkModel</code>”). When a profile is created, <code>DependencyManager</code> topologically sorts the graph so services initialize in dependency order and shut down in exact reverse order.
+  </p>
+
+  <p>
+    The trap is a single virtual method on every factory:
+  </p>
+
+  <pre><code>bool ServiceIsCreatedWithBrowserContext() const override {
+  return true;  // Danger: forces instantiation during ProfileImpl startup!
+}</code></pre>
+
+  <p>
+    When a factory returns <code>false</code> (the safe default), its service is created lazily the first time some feature actually calls <code>MyServiceFactory::GetForProfile(profile)</code>. When a factory overrides it to return <code>true</code>, Chromium constructs that service eagerly inside <code>ProfileImpl::DoFinalInit()</code>—right on the critical path before the first window appears.
+  </p>
+
+  <p>
+    Over fifteen years of Chrome development, dozens of teams flipped that method to <code>true</code> because their feature wanted to listen to events from millisecond zero. Individually, each service costs only 1 to 5 milliseconds. Stacked serially on the UI thread, forty eager KeyedServices easily burn 100 to 150 milliseconds before the user sees a single pixel.
+  </p>
+
+  <p>
+    The proper escape hatch is <strong><code>AfterStartupTaskUtils</code></strong>. Any subsystem that needs to run “shortly after launch” (loading non-critical extension background pages, checking for component updates, pruning expired history, warming up secondary caches) posts its initialization task through <code>AfterStartupTaskUtils::PostTask()</code>. Chromium holds that queue paused until two milestones are reached: the first browser window has painted, and the initial navigation has committed (or a fallback timeout fires). The moment the browser is interactive, the queue drains onto background threads with zero impact on perceived launch speed.
+  </p>
+
+  <figure class="diagram-figure">
+    <svg viewBox="0 0 840 376" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cold Startup Critical Path comparing Eager Init versus Deferred Init with mmap SQLite">
+      <defs>
+        <marker id="arrow-ch07-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 1 1 L 9 5 L 1 9 z" fill="#57534E"/>
+        </marker>
+        <marker id="arrow-ch07-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 1 1 L 9 5 L 1 9 z" fill="#1F5C44"/>
+        </marker>
+      </defs>
+
+      <!-- Header -->
+      <text x="20" y="26" font-size="14" font-weight="600" fill="#1A1918">Cold Startup Critical Path: Eager vs. Deferred Initialization</text>
+      <text x="20" y="44" font-size="11.5" fill="#78716C">Single-threaded UI critical path from Dock click (0 ms) to first visible BrowserView frame on macOS</text>
+
+      <!-- Track 1: Eager (Bottleneck) -->
+      <rect x="20" y="64" width="800" height="114" rx="7" fill="#FAF9F6" stroke="#CFC9BC" stroke-width="1.25"/>
+      <text x="34" y="84" font-size="12" font-weight="600" fill="#B84417">EAGER STARTUP (Default Unoptimized Path — ~480 ms to First Paint)</text>
+
+      <!-- Track 1 Blocks (Scale: x=34 is 0ms, 1.48px per ms -> 500ms = 740px -> x=774) -->
+      <!-- 0-95ms: dyld + page faults (w=140) -->
+      <rect x="34" y="96" width="140" height="44" rx="5" fill="#FDF3EF" stroke="#B84417" stroke-width="1.25"/>
+      <text x="104" y="114" text-anchor="middle" font-size="11.5" font-weight="600" fill="#B84417">dyld + Faults</text>
+      <text x="104" y="130" text-anchor="middle" font-size="10.5" fill="#57534E">95 ms (scattered)</text>
+
+      <!-- 95-240ms: BrowserMainLoop + 40 Eager KeyedServices (w=214) -->
+      <rect x="178" y="96" width="214" height="44" rx="5" fill="#FDF3EF" stroke="#B84417" stroke-width="1.25"/>
+      <text x="285" y="114" text-anchor="middle" font-size="11.5" font-weight="600" fill="#B84417">ProfileImpl + 40 KeyedServices</text>
+      <text x="285" y="130" text-anchor="middle" font-size="10.5" fill="#57534E">145 ms serial init</text>
+
+      <!-- 240-325ms: Sync SQLite Reads (w=126) -->
+      <rect x="396" y="96" width="126" height="44" rx="5" fill="#FCF6E8" stroke="#8A5200" stroke-width="1.25"/>
+      <text x="459" y="114" text-anchor="middle" font-size="11.5" font-weight="600" fill="#8A5200">SQLite Rollback</text>
+      <text x="459" y="130" text-anchor="middle" font-size="10.5" fill="#57534E">85 ms disk reads</text>
+
+      <!-- 325-415ms: Top Chrome WebUI Preload + Eager Tabs (w=134) -->
+      <rect x="526" y="96" width="134" height="44" rx="5" fill="#F5F1FA" stroke="#4C2D73" stroke-width="1.25"/>
+      <text x="593" y="114" text-anchor="middle" font-size="11.5" font-weight="600" fill="#4C2D73">WebUI Preload</text>
+      <text x="593" y="130" text-anchor="middle" font-size="10.5" fill="#57534E">90 ms + session</text>
+
+      <!-- 415-480ms: BrowserView Paint (w=96) -->
+      <rect x="664" y="96" width="96" height="44" rx="5" fill="#EFF4FA" stroke="#1E4068" stroke-width="1.25"/>
+      <text x="712" y="114" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1E4068">First Paint</text>
+      <text x="712" y="130" text-anchor="middle" font-size="10.5" fill="#57534E">~480 ms</text>
+
+      <text x="34" y="164" font-size="10.5" fill="#78716C">User stares at a bouncing Dock icon until x = 480 ms; UI thread is saturated by non-visual setup.</text>
+
+      <!-- Track 2: Deferred + mmap (Fast Path) -->
+      <rect x="20" y="196" width="800" height="122" rx="7" fill="#FAF9F6" stroke="#CFC9BC" stroke-width="1.25"/>
+      <text x="34" y="216" font-size="12" font-weight="600" fill="#1F5C44">DEFERRED + MMAP STARTUP (Optimized Path — ~210 ms to First Paint)</text>
+
+      <!-- 0-40ms: Orderfile dyld (w=66) -->
+      <rect x="34" y="228" width="66" height="44" rx="5" fill="#EEF7F3" stroke="#1F5C44" stroke-width="1.25"/>
+      <text x="67" y="246" text-anchor="middle" font-size="11" font-weight="600" fill="#1F5C44">dyld</text>
+      <text x="67" y="262" text-anchor="middle" font-size="10" fill="#57534E">40 ms</text>
+
+      <!-- 40-115ms: Minimal ProfileImpl (w=112) -->
+      <rect x="104" y="228" width="112" height="44" rx="5" fill="#EEF7F3" stroke="#1F5C44" stroke-width="1.25"/>
+      <text x="160" y="246" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1F5C44">Core Profile</text>
+      <text x="160" y="262" text-anchor="middle" font-size="10.5" fill="#57534E">75 ms minimal</text>
+
+      <!-- 115-150ms: WAL + mmap SQLite (w=72) -->
+      <rect x="220" y="228" width="72" height="44" rx="5" fill="#EEF7F3" stroke="#1F5C44" stroke-width="1.25"/>
+      <text x="256" y="246" text-anchor="middle" font-size="11" font-weight="600" fill="#1F5C44">WAL/mmap</text>
+      <text x="256" y="262" text-anchor="middle" font-size="10" fill="#57534E">35 ms</text>
+
+      <!-- 150-210ms: First Paint (w=88) -->
+      <rect x="296" y="228" width="88" height="44" rx="5" fill="#EFF4FA" stroke="#1E4068" stroke-width="1.5"/>
+      <text x="340" y="246" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1E4068">First Paint</text>
+      <text x="340" y="262" text-anchor="middle" font-size="10.5" fill="#1E4068">~210 ms</text>
+
+      <!-- Vertical First Paint Milestone Line -->
+      <line x1="388" y1="220" x2="388" y2="310" stroke="#1F5C44" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+      <!-- Post-Startup Deferred Queue (x=398 to 760) -->
+      <rect x="398" y="228" width="362" height="44" rx="5" fill="#FFFFFF" stroke="#1F5C44" stroke-width="1.25" stroke-dasharray="5 3"/>
+      <text x="579" y="246" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1F5C44">AfterStartupTaskUtils Queue (Post-Paint Idle)</text>
+      <text x="579" y="262" text-anchor="middle" font-size="10.5" fill="#57534E">Lazy Session Restore · Background KeyedServices · Component Checks</text>
+
+      <!-- Savings Callout Badge -->
+      <rect x="398" y="282" width="230" height="24" rx="4" fill="#EEF7F3" stroke="#1F5C44" stroke-width="1"/>
+      <text x="513" y="298" text-anchor="middle" font-size="11" font-weight="600" fill="#1F5C44">~270 ms saved before window appears</text>
+
+      <text x="34" y="298" font-size="10.5" fill="#1F5C44" font-weight="500">Window is interactive &amp; accepting input</text>
+
+      <!-- Time Axis -->
+      <line x1="34" y1="342" x2="774" y2="342" stroke="#CFC9BC" stroke-width="1.25"/>
+      <line x1="34" y1="336" x2="34" y2="348" stroke="#78716C" stroke-width="1.25"/>
+      <text x="34" y="362" text-anchor="middle" font-size="10.5" fill="#78716C">0 ms</text>
+
+      <line x1="182" y1="336" x2="182" y2="348" stroke="#78716C" stroke-width="1.25"/>
+      <text x="182" y="362" text-anchor="middle" font-size="10.5" fill="#78716C">100 ms</text>
+
+      <line x1="330" y1="336" x2="330" y2="348" stroke="#78716C" stroke-width="1.25"/>
+      <text x="330" y="362" text-anchor="middle" font-size="10.5" fill="#78716C">200 ms</text>
+
+      <line x1="478" y1="336" x2="478" y2="348" stroke="#78716C" stroke-width="1.25"/>
+      <text x="478" y="362" text-anchor="middle" font-size="10.5" fill="#78716C">300 ms</text>
+
+      <line x1="626" y1="336" x2="626" y2="348" stroke="#78716C" stroke-width="1.25"/>
+      <text x="626" y="362" text-anchor="middle" font-size="10.5" fill="#78716C">400 ms</text>
+
+      <line x1="774" y1="336" x2="774" y2="348" stroke="#78716C" stroke-width="1.25"/>
+      <text x="774" y="362" text-anchor="middle" font-size="10.5" fill="#78716C">500 ms</text>
+    </svg>
+    <figcaption class="diagram-caption">
+      <strong>Figure 7.1 — Cold Startup Critical Path.</strong> Top: eager initialization serializes scattered binary page faults, forty Profile KeyedServices, synchronous SQLite reads, and Top Chrome WebUI preloading before the first window paints. Bottom: deferring non-visual subsystems behind <code>AfterStartupTaskUtils</code> and reading SQLite via WAL + <code>mmap</code> cuts time-to-first-paint roughly in half.
+    </figcaption>
+  </figure>
+
+  <h2>SQLite Under the Hood: WAL Mode and PRAGMA mmap_size</h2>
+
+  <p>
+    Open your profile folder (<code>Default/</code>) and you will find more than a dozen SQLite databases. Five of them sit directly on the hot path of startup, omnibox typing, and page navigation:
+  </p>
+
+  <table class="book-table">
+    <thead>
+      <tr>
+        <th>Database File</th>
+        <th>Owner Process</th>
+        <th>Typical Size</th>
+        <th>When It Gets Hit</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>History</code></td>
+        <td>Browser (DB thread)</td>
+        <td>15–120 MB</td>
+        <td>Every omnibox keystroke, every committed navigation</td>
+      </tr>
+      <tr>
+        <td><code>Favicons</code></td>
+        <td>Browser (DB thread)</td>
+        <td>10–60 MB</td>
+        <td>Startup tab strip, bookmarks bar, history UI</td>
+      </tr>
+      <tr>
+        <td><code>Top Sites</code></td>
+        <td>Browser (DB thread)</td>
+        <td>1–5 MB</td>
+        <td>Every New Tab page open</td>
+      </tr>
+      <tr>
+        <td><code>Login Data</code></td>
+        <td>Browser (PasswordStore)</td>
+        <td>0.5–5 MB</td>
+        <td>Every page with a form + Ripple Blink Vault lookups</td>
+      </tr>
+      <tr>
+        <td><code>Cookies</code></td>
+        <td>Network Service</td>
+        <td>2–30 MB</td>
+        <td>Every HTTP request &amp; response with <code>Set-Cookie</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>
+    Chromium moves most SQLite I/O off the UI thread onto dedicated background sequences (<code>base::ThreadPool::CreateSequencedTaskRunner({base::MayBlock()})</code>). That prevents the UI thread from literally blocking on a disk read syscall, <em>unless</em> the UI thread is waiting for the query result before it can render—which happens constantly for omnibox suggestions, tab favicons, and cookie lookups before a network request leaves the machine.
+  </p>
+
+  <p>
+    Two SQLite configuration settings determine whether those queries finish in 0.2 milliseconds or stall for 20 milliseconds:
+  </p>
+
+  <h3>1. Rollback Journal vs. WAL Mode</h3>
+
+  <p>
+    In SQLite’s traditional <strong>rollback journal</strong> mode (<code>PRAGMA journal_mode = DELETE</code> or <code>TRUNCATE</code>), every write transaction must first copy the original database pages into a separate <code>-journal</code> file, call <code>fsync()</code> so the backup is durable on disk, overwrite the main database file, <code>fsync()</code> again, and finally delete or truncate the journal. Worse, while a writer holds the lock, <strong>readers are blocked</strong>. On macOS, APFS <code>F_FULLFSYNC</code> flushes the NVMe drive’s volatile write cache to NAND flash—a single commit can stall for 5 to 15 milliseconds, stalling every omnibox lookup waiting behind it.
+  </p>
+
+  <p>
+    Switching a database to <strong>Write-Ahead Logging</strong> (<code>PRAGMA journal_mode = WAL</code>) flips the model. Writes are simply appended sequentially to a <code>-wal</code> file—one sequential write instead of scattered random overwrites—while readers continue reading a consistent snapshot from the main database file and earlier WAL frames concurrently. Readers never block writers, and writers never block readers. Periodically (when the WAL reaches 1,000 pages, or during idle time), SQLite checkpoints the accumulated frames back into the main database in a single batch.
+  </p>
+
+  <h3>2. Memory-Mapped I/O with PRAGMA mmap_size</h3>
+
+  <p>
+    Even when a SQLite page is already sitting warm in macOS’s Unified Buffer Cache (RAM), standard SQLite still issues a <code>pread()</code> system call to copy that 4 KB page from kernel memory into SQLite’s own userspace pager cache. That means every lookup pays for a kernel context switch <em>and</em> stores two copies of the same page in RAM (once in the OS page cache, once in SQLite’s heap).
+  </p>
+
+  <p>
+    When Chromium enables <strong><code>PRAGMA mmap_size</code></strong> (for example, 32 MB or 64 MB via <code>sql::DatabaseOptions::mmap_enabled</code>), SQLite maps the database file straight into the process’s virtual address space. Reading a B-tree node becomes a plain C++ pointer dereference—zero syscalls, zero memory copies, and zero double-buffering. When the OS is under memory pressure, XNU can cleanly evict unmodified mapped pages without touching swap. Chromium wraps this in a safety check (<code>sql::MetaTable::GetMmapStatus()</code>) so if an I/O error ever triggers <code>SIGBUS</code> on a corrupted disk, it falls back cleanly to standard reads on the next launch.
+  </p>
+
+  <div class="callout numbers">
+    <div class="callout-title">By the Numbers · Cold vs. Warm Startup on Apple Silicon</div>
+    <p>
+      On an M-series MacBook with an internal NVMe SSD, a <strong>cold launch</strong> (first launch after reboot, OS file cache empty) of a Chromium 159 build typically spends <strong>80–120 ms</strong> in <code>dyld</code> and initial page faults, <strong>90–140 ms</strong> in <code>BrowserMainLoop</code> + <code>ProfileImpl</code>, and <strong>50–90 ms</strong> opening SQLite databases and painting the first <code>BrowserView</code>—landing around <strong>280–420 ms</strong> to first paint. A <strong>warm launch</strong> (framework pages still resident in macOS’s file cache) drops to <strong>120–180 ms</strong> because the SSD reads vanish.
+    </p>
+  </div>
+
+  <h2>Top Chrome WebUI Preloading: The Cold-Start Tradeoff</h2>
+
+  <p>
+    Several pieces of Chromium’s outer UI—Tab Search, the Side Panel, the Bookmarks popup—are not written in C++ Views. They are miniature web apps rendered by Blink inside a hidden <code>WebContents</code> (known as <strong>Top Chrome WebUI</strong>). Rendering a WebUI from scratch when the user clicks a toolbar button requires spinning up or attaching a renderer process, parsing HTML/CSS/JS, and compositing the first frame, which takes 120 to 180 milliseconds—just slow enough to feel noticeably sluggish.
+  </p>
+
+  <p>
+    Upstream Chrome’s answer is <code>kPreloadTopChromeWebUI</code>: as soon as <code>BrowserView</code> finishes initializing during startup, Chromium quietly spawns a hidden WebUI <code>WebContents</code> in the background so the first click is instantaneous (under 20 ms). The catch is that you pay for it on <em>every</em> launch whether you ever click that button or not: roughly 25 to 40 MB of extra renderer RAM and 50 to 80 ms of extra CPU and Mojo IPC contention right when the user is trying to load their first webpage.
+  </p>
+
+  <p>
+    For a minimalist browser that rarely opens Side Panels, disabling preloading is an easy startup and RAM win. For an AI-first browser like Ripple, where users open the <code>chrome://ripple-agent</code> Side Panel in almost every session, the tradeoff is more nuanced: you want the cold launch fast, <em>and</em> you want the Side Panel instant. The sweet spot is keeping startup preloading off (so first paint is never delayed) and instead pre-warming the lightweight Preact WebUI inside <code>AfterStartupTaskUtils</code> once the browser goes idle—giving you both a fast launch and a sub-20 ms Side Panel open.
+  </p>
+
+  <div class="callout fork">
+    <div class="callout-title">In Your Fork · Startup Patches Already Active</div>
+    <p>
+      Ripple ships three major startup-shaping patches that Ripple inherits directly in <code>core/patches/ripple/core/</code>:
+    </p>
+    <ul>
+      <li>
+        <code>lazy-session-restore.patch</code> (699 lines): When you reopen the browser with 30 tabs from your last session, upstream Chromium eagerly loads multiple background tabs at once, hammering CPU, SSD, and network during launch. This patch restores only the active tab on startup and keeps the remaining 29 tabs as lightweight unloaded stubs until you actually click them—saving hundreds of megabytes of RAM and seconds of startup contention.
+      </li>
+      <li>
+        <code>disable-top-chrome-webui-preload.patch</code>: Flips <code>kPreloadTopChromeWebUI</code> in <code>chrome/browser/ui/ui_features.cc</code> from <code>FEATURE_ENABLED_BY_DEFAULT</code> to <code>FEATURE_DISABLED_BY_DEFAULT</code>, eliminating the hidden startup WebUI renderer tax.
+      </li>
+      <li>
+        <code>component-updates.patch</code> (414 lines): Strips out Google’s background component updater polling on startup (which otherwise wakes up early to check for Widevine, CRLSets, and optimization-guide downloads), keeping startup disk and network activity quiet.
+      </li>
+    </ul>
+  </div>
+</section>

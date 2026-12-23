@@ -7,36 +7,36 @@
 #include "base/functional/bind.h"
 #include "base/values.h"
 #include "chrome/browser/profiles/profile.h"
-#include "components/helium_services/pref_names.h"
-#include "components/helium_services/schema.h"
+#include "components/ripple_services/pref_names.h"
+#include "components/ripple_services/schema.h"
 #include "components/prefs/pref_service.h"
 
-HeliumServicesSchemaHandler::HeliumServicesSchemaHandler(Profile* profile)
+RippleServicesSchemaHandler::RippleServicesSchemaHandler(Profile* profile)
     : pref_service_(profile->GetPrefs()) {}
 
-HeliumServicesSchemaHandler::~HeliumServicesSchemaHandler() = default;
+RippleServicesSchemaHandler::~RippleServicesSchemaHandler() = default;
 
-void HeliumServicesSchemaHandler::RegisterMessages() {
+void RippleServicesSchemaHandler::RegisterMessages() {
   web_ui()->RegisterMessageCallback(
       "getServicesSchemaChangelog",
-      base::BindRepeating(&HeliumServicesSchemaHandler::HandleChangelogRequest,
+      base::BindRepeating(&RippleServicesSchemaHandler::HandleChangelogRequest,
                           base::Unretained(this)));
   web_ui()->RegisterMessageCallback(
       "updateServicesSchemaVersion",
       base::BindRepeating(
-          &HeliumServicesSchemaHandler::HandleChangelogAcknowledgment,
+          &RippleServicesSchemaHandler::HandleChangelogAcknowledgment,
           base::Unretained(this)));
 }
 
-void HeliumServicesSchemaHandler::HandleChangelogRequest(
+void RippleServicesSchemaHandler::HandleChangelogRequest(
     const base::ListValue& args) {
   CHECK_EQ(1U, args.size());
   const auto& callback_id = args[0].GetString();
   base::ListValue out;
 
-  if (helium::ShouldShowSchemaNotification(*pref_service_)) {
-    int user_version = pref_service_->GetInteger(prefs::kHeliumSchemaVersion);
-    auto& changelog = helium::GetChangelog();
+  if (ripple::ShouldShowSchemaNotification(*pref_service_)) {
+    int user_version = pref_service_->GetInteger(prefs::kRippleSchemaVersion);
+    auto& changelog = ripple::GetChangelog();
 
     for (auto it = changelog.upper_bound(user_version); it != changelog.end();
          ++it) {
@@ -48,11 +48,11 @@ void HeliumServicesSchemaHandler::HandleChangelogRequest(
   ResolveJavascriptCallback(base::Value(callback_id), std::move(out));
 }
 
-void HeliumServicesSchemaHandler::HandleChangelogAcknowledgment(
+void RippleServicesSchemaHandler::HandleChangelogAcknowledgment(
     const base::ListValue& args) {
   CHECK_EQ(1U, args.size());
   bool ignore_alerts = args[0].GetBool();
 
-  helium::AcceptCurrentSchema(*pref_service_);
-  pref_service_->SetBoolean(prefs::kHeliumDisableSchemaAlerts, ignore_alerts);
+  ripple::AcceptCurrentSchema(*pref_service_);
+  pref_service_->SetBoolean(prefs::kRippleDisableSchemaAlerts, ignore_alerts);
 }

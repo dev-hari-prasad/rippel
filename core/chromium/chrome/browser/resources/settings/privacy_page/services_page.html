@@ -45,18 +45,18 @@
     }
 </style>
 
-<settings-subpage page-title="$i18n{heliumServicesTitle}" route-path$="[[routePath]]">
+<settings-subpage page-title="$i18n{rippleServicesTitle}" route-path$="[[routePath]]">
 <div class="cr-col first">
     <template is="dom-if" if="[[!userConsentedPref_.value]]">
         <div class="cr-row" id="onboarding-notice">
             <div id="onboarding-text">
                   <cr-icon icon="cr:security" aria-hidden="true"></cr-icon>
-                  <span>$i18n{heliumServicesSetupPendingText}</span>
+                  <span>$i18n{rippleServicesSetupPendingText}</span>
             </div>
             <cr-button
                 class="action-button"
                 on-click="onServicesPendingButtonClick_">
-                $i18n{heliumServicesSetupPendingButton}
+                $i18n{rippleServicesSetupPendingButton}
             </cr-button>
         </div>
     </template>
@@ -64,72 +64,72 @@
     <template is="dom-if" if="[[userConsentedPref_.value]]">
         <template is="dom-if" if="[[changes_.length]]">
           <div id="changelog-notice">
-            <div id="changelog-title">$i18n{heliumSchemaUpdatedTitle}</div>
+            <div id="changelog-title">$i18n{rippleSchemaUpdatedTitle}</div>
             <ul>
                 <template is="dom-repeat" items="[[changes_]]" as="change">
                     <li>[[change]]</li>
                 </template>
             </ul>
             <div id="changelog-description">
-                $i18n{heliumSchemaUpdatedDescription}
+                $i18n{rippleSchemaUpdatedDescription}
             </div>
             <div id="changelog-notice-actions">
-                <cr-button on-click="onAcknowledgedChangelog_">$i18n{heliumGotIt}</cr-button>
+                <cr-button on-click="onAcknowledgedChangelog_">$i18n{rippleGotIt}</cr-button>
                 <cr-checkbox id="checkbox" checked="{{ignoreChecked_}}">
-                    $i18n{heliumSchemaIgnore}
+                    $i18n{rippleSchemaIgnore}
                 </cr-checkbox>
             </div>
           </div>
         </template>
     <settings-toggle-button id="servicesToggleButton"
-        pref-key="helium.services.enabled"
-        label="$i18n{heliumServicesToggle}"
-        sub-label="$i18n{heliumServicesToggleDescription}">
+        pref-key="ripple.services.enabled"
+        label="$i18n{rippleServicesToggle}"
+        sub-label="$i18n{rippleServicesToggleDescription}">
     </settings-toggle-button>
     <div class="cr-col">
         <cr-collapse id="servicesCollapse" opened="[[servicesEnabledPref_.value]]">
             <settings-toggle-button id="extProxyToggleButton"
-                pref-key="helium.services.ext_proxy"
-                label="$i18n{heliumExtProxyToggle}"
-                sub-label="$i18n{heliumExtProxyToggleDescription}">
+                pref-key="ripple.services.ext_proxy"
+                label="$i18n{rippleExtProxyToggle}"
+                sub-label="$i18n{rippleExtProxyToggleDescription}">
             </settings-toggle-button>
             <settings-toggle-button id="bangToggleButton"
-                pref-key="helium.services.bangs"
-                label="$i18n{heliumBangsToggle}"
-                sub-label="$i18n{heliumBangsToggleDescription}">
+                pref-key="ripple.services.bangs"
+                label="$i18n{rippleBangsToggle}"
+                sub-label="$i18n{rippleBangsToggleDescription}">
             </settings-toggle-button>
             <if expr="use_renderer_spellchecker">
                 <settings-toggle-button id="spellcheckToggleButton"
-                    pref-key="helium.services.spellcheck_files"
-                    label="$i18n{heliumSpellcheckToggle}"
-                    sub-label="$i18n{heliumSpellcheckToggleDescription}">
+                    pref-key="ripple.services.spellcheck_files"
+                    label="$i18n{rippleSpellcheckToggle}"
+                    sub-label="$i18n{rippleSpellcheckToggleDescription}">
                 </settings-toggle-button>
             </if>
             <settings-toggle-button id="updatesToggleButton"
-                pref-key="helium.services.browser_updates"
-                label="$i18n{heliumUpdatesToggle}"
-                sub-label="$i18n{heliumUpdatesToggleDescription}">
+                pref-key="ripple.services.browser_updates"
+                label="$i18n{rippleUpdatesToggle}"
+                sub-label="$i18n{rippleUpdatesToggleDescription}">
             </settings-toggle-button>
             <settings-toggle-button id="filterlistToggleButton"
-                pref-key="helium.services.ublock_assets"
-                label="$i18n{heliumUboToggle}"
-                sub-label="$i18n{heliumUboToggleDescription}">
+                pref-key="ripple.services.ublock_assets"
+                label="$i18n{rippleUboToggle}"
+                sub-label="$i18n{rippleUboToggleDescription}">
             </settings-toggle-button>
             <template is="dom-if" if="[[webPushAvailable_]]">
             <settings-toggle-button id="webPushToggleButton"
-                pref-key="helium.services.web_push"
-                label="$i18n{heliumWebPushToggle}"
-                sub-label="$i18n{heliumWebPushToggleDescription}">
+                pref-key="ripple.services.web_push"
+                label="$i18n{rippleWebPushToggle}"
+                sub-label="$i18n{rippleWebPushToggleDescription}">
             </settings-toggle-button>
             <cr-collapse opened="[[webPushPref_.value]]">
                 <div id="pushServer">
                     <cr-radio-group selected="[[pushServerMode_]]"
                         on-selected-changed="onPushServerModeChange_">
-                        <cr-radio-button name="helium"
-                            label="$i18n{heliumPushServerHelium}">
+                        <cr-radio-button name="ripple"
+                            label="$i18n{ripplePushServerRipple}">
                         </cr-radio-button>
                         <cr-radio-button name="custom"
-                            label="$i18n{heliumPushServerCustom}">
+                            label="$i18n{ripplePushServerCustom}">
                         </cr-radio-button>
                     </cr-radio-group>
                     <cr-input
@@ -141,9 +141,9 @@
                         on-change="onPushServerChange_"
                         type="url"
                         maxlength="256"
-                        aria-label="$i18n{heliumPushServerLabel}"
+                        aria-label="$i18n{ripplePushServerLabel}"
                         auto-validate
-                        error-message="$i18n{heliumPushServerInvalid}"
+                        error-message="$i18n{ripplePushServerInvalid}"
                         spellcheck="false">
                     </cr-input>
                 </div>
@@ -154,14 +154,14 @@
     </template>
     <div class="cr-row hr">
       <div class="flex label-wrapper" aria-hidden="true">
-        <div class="label">$i18n{heliumCrashReportingTitle}</div>
+        <div class="label">$i18n{rippleCrashReportingTitle}</div>
         <div class="cr-secondary-text label">
-          $i18n{heliumCrashReportingDescription}
+          $i18n{rippleCrashReportingDescription}
         </div>
       </div>
       <settings-dropdown-menu id="crashReportingControl"
-        label="$i18n{heliumCrashReportingTitle}"
-        pref-key="synthetic.settings.helium.crash_reporting_mode"
+        label="$i18n{rippleCrashReportingTitle}"
+        pref-key="synthetic.settings.ripple.crash_reporting_mode"
         menu-options="[[crashReportingOptions_]]"
         no-set-pref
         on-settings-control-change="onCrashReportingChange_">
@@ -173,15 +173,15 @@
 <div class="cr-row">
   <div class="flex">
     <div class="flex label-wrapper">
-        <div class="label">$i18n{heliumOriginOverride}</div>
+        <div class="label">$i18n{rippleOriginOverride}</div>
         <div class="cr-secondary-text label">
-            $i18n{heliumOriginOverrideDescription}
+            $i18n{rippleOriginOverrideDescription}
             <br><br>
-            <b>$i18n{heliumOriginOverrideDescriptionWarning}</b>
+            <b>$i18n{rippleOriginOverrideDescriptionWarning}</b>
         </div>
     </div>
     <cr-input
-        id="heliumOriginOverride"
+        id="rippleOriginOverride"
         placeholder="https://services.helium.imput.net"
         value="[[originOverridePref_.value]]"
         pattern="https://.*"
@@ -189,9 +189,9 @@
         on-change="onOriginOverrideChange_"
         type="url"
         maxlength="128"
-        aria-label="$i18n{heliumOriginOverrideLabel}"
+        aria-label="$i18n{rippleOriginOverrideLabel}"
         auto-validate
-        error-message="$i18n{heliumOriginOverrideInvalidOrigin}"
+        error-message="$i18n{rippleOriginOverrideInvalidOrigin}"
         spellcheck="false">
     </cr-input>
   </div>

@@ -1,4 +1,4 @@
-name: Build macOS binaries of Helium
+name: Build macOS binaries of Ripple
 on:
   workflow_dispatch:
     inputs:
@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   build:
-    name: Build macOS binaries of Helium
+    name: Build macOS binaries of Ripple
     strategy:
       matrix:
         arch: [arm64, x86_64]
@@ -31,7 +31,7 @@ jobs:
 
   release:
     needs: build
-    name: Release macOS binaries of Helium
+    name: Release macOS binaries of Ripple
     runs-on: ${{ inputs.runner }}
     if: ${{ inputs.do-release }}
     permissions:
@@ -73,7 +73,7 @@ jobs:
             find ./release_asset/ -name '*.delta'
             echo EOF
           } >> "$GITHUB_OUTPUT"
-      - name: Release Helium binaries
+      - name: Release Ripple binaries
         uses: imputnet/immutable-release@v1
         with:
           tag: ${{ steps.bake.outputs.release_tag_version }}

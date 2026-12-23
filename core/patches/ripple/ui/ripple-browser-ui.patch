@@ -1,0 +1,1604 @@
+--- a/chrome/browser/BUILD.gn
++++ b/chrome/browser/BUILD.gn
+@@ -1071,6 +1071,8 @@
+   }
+ 
+   deps = [
++    "//chrome/browser/ripple/omnibox:features",
++    "//chrome/browser/ripple/sidebar:features",
+     ":active_use_util",
+     ":after_startup_task_utils",
+     ":bad_message",
+--- a/chrome/browser/about_flags.cc
++++ b/chrome/browser/about_flags.cc
+@@ -67,6 +67,8 @@
+ #include "chrome/browser/preloading/prefetch/search_prefetch/field_trial_settings.h"
+ #include "chrome/browser/preloading/preloading_features.h"
+ #include "chrome/browser/preloading/search_preload/search_preload_features.h"
++#include "chrome/browser/ripple/omnibox/ripple_omnibox_features.h"
++#include "chrome/browser/ripple/sidebar/ripple_sidebar_features.h"
+ #include "chrome/browser/sharing_hub/sharing_hub_features.h"
+ #include "chrome/browser/site_isolation/about_flags.h"
+ #include "chrome/browser/task_manager/common/task_manager_features.h"
+--- a/chrome/browser/bookmarks/BUILD.gn
++++ b/chrome/browser/bookmarks/BUILD.gn
+@@ -61,6 +61,7 @@
+   ]
+ 
+   deps = [
++    "//chrome/browser/ripple/sidebar:features",
+     ":bookmarks",
+     "//chrome/browser:browser_process",
+     "//chrome/browser/commerce",
+--- a/chrome/browser/bookmarks/bookmark_bar_utils.cc
++++ b/chrome/browser/bookmarks/bookmark_bar_utils.cc
+@@ -6,6 +6,7 @@
+ 
+ #include "base/feature_list.h"
+ #include "build/build_config.h"
++#include "chrome/browser/ripple/sidebar/ripple_sidebar_features.h"
+ #include "chrome/browser/profiles/profile.h"
+ #include "components/bookmarks/common/bookmark_bar_visibility_state.h"
+ #include "components/bookmarks/common/bookmark_pref_names.h"
+@@ -92,6 +93,10 @@
+ }
+ 
+ bool ShouldShowTabGroupsInBookmarkBar(Profile* profile) {
++  // Ripple shows tab groups as Spaces in the sidebar, not in the bookmarks bar.
++  if (ripple::IsRippleSpacesEnabled()) {
++    return false;
++  }
+   return profile->GetPrefs()->GetBoolean(
+       bookmarks::prefs::kShowTabGroupsInBookmarkBar);
+ }
+--- a/chrome/browser/profiles/profile_impl.cc
++++ b/chrome/browser/profiles/profile_impl.cc
+@@ -425,8 +425,10 @@
+ #endif
+   registry->RegisterStringPref(prefs::kHomePage, std::string(),
+                                home_page_flags);
++  // Ripple: the new tab page is the Agent UI. The tab keeps showing
++  // chrome://newtab (and an empty omnibox), so it reads as the built-in page.
+   registry->RegisterStringPref(prefs::kNewTabPageLocationOverride,
+-                               std::string());
++                               "http://127.0.0.1:4281/");
+ 
+ #if BUILDFLAG(ENABLE_PRINTING)
+   registry->RegisterBooleanPref(prefs::kPrintingEnabled, true);
+--- a/chrome/browser/ui/BUILD.gn
++++ b/chrome/browser/ui/BUILD.gn
+@@ -1511,6 +1511,7 @@
+   deps = [
+     "//base",
+     "//chrome/browser:browser_process",
++    "//chrome/browser/ripple/sidebar:features",
+     "//chrome/browser/ui:ui_features",
+     "//chrome/common:chrome_features",
+     "//chrome/common:constants",
+--- a/chrome/browser/ui/browser_ui_prefs.cc
++++ b/chrome/browser/ui/browser_ui_prefs.cc
+@@ -96,8 +96,8 @@
+   registry->RegisterTimePref(prefs::kDefaultBrowserFirstShownTime,
+                              base::Time());
+   registry->RegisterBooleanPref(prefs::kRippleDefaultBrowserRejected, false);
+-  registry->RegisterIntegerPref(prefs::kRippleUiDensity,
+-                                std::to_underlying(RippleUiDensity::kDefault));
++  registry->RegisterIntegerPref(
++      prefs::kRippleUiDensity, std::to_underlying(RippleUiDensity::kSpacious));
+ 
+ #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC)
+ @@ -140,7 +140,8 @@
+ 
+   registry->RegisterBooleanPref(prefs::kRippleRoundedFrame, true);
+ 
+-  registry->RegisterBooleanPref(prefs::kRippleNativeFrameMaterials, false);
++  // Ripple: translucent (vibrancy) window by default.
++  registry->RegisterBooleanPref(prefs::kRippleNativeFrameMaterials, true);
+ 
+   registry->RegisterBooleanPref(prefs::kRippleCenteredLocationBar, false);
+ 
+--- a/chrome/browser/ui/layout_constants.cc
++++ b/chrome/browser/ui/layout_constants.cc
+@@ -8,6 +8,7 @@
+ 
+ #include "base/notreached.h"
+ #include "build/build_config.h"
++#include "chrome/browser/ripple/sidebar/ripple_sidebar_features.h"
+ #include "chrome/browser/browser_process.h"
+ #include "chrome/browser/ui/tabs/features.h"
+ #include "chrome/browser/ui/ui_features.h"
+@@ -192,12 +193,21 @@
+     case LayoutConstant::kMainBackgroundRegionCornerRadius:
+     case LayoutConstant::kToolbarCornerRadius:
+     case LayoutConstant::kVerticalTabCornerRadius:
+-      return 8;
++      // Ripple: Arc's softer tab rows.
++      return ripple::IsRippleSidebarEnabled() ? 10 : 8;
+     case LayoutConstant::kVerticalTabHeight:
++      // Ripple: Arc's roomier sidebar rows.
++      if (ripple::IsRippleSidebarEnabled()) {
++        return spacious ? 36 : 34;
++      }
+       // Spacious density matches the height of horizontal tabs.
+       return spacious ? GetLayoutConstant(LayoutConstant::kLocationBarHeight)
+                       : 30;
+     case LayoutConstant::kVerticalTabPinnedHeight:
++      // Ripple: Arc's big favorite tiles.
++      if (ripple::IsRippleSidebarEnabled()) {
++        return 44;
++      }
+       // Pinned tabs are square.
+       return GetLayoutConstant(LayoutConstant::kVerticalTabMinWidth);
+     case LayoutConstant::kVerticalTabMinWidth:
+--- a/chrome/browser/ui/tabs/BUILD.gn
++++ b/chrome/browser/ui/tabs/BUILD.gn
+@@ -384,6 +384,7 @@
+     ]
+ 
+     deps = [
++      "//chrome/browser/ripple/sidebar:features",
+       ":tab_group",
+       ":tab_model",
+       ":tab_strip",
+--- a/chrome/browser/ui/tabs/tab_menu_model.cc
++++ b/chrome/browser/ui/tabs/tab_menu_model.cc
+@@ -661,6 +661,21 @@
+     BuildSendTabToSelfItem(context_tab, tabs);
+   }
+ 
++  // Ripple: keep a one-click way back to horizontal tabs (Ripple removed it).
++  if (controller) {
++    AddSeparator(ui::NORMAL_SEPARATOR);
++#if BUILDFLAG(IS_MAC)
++    AddItemWithStringId(TabStripModel::CommandToggleVertical,
++                        showing_vertical_tabs
++                            ? IDS_SWITCH_TO_HORIZONTAL_TAB_MAC
++                            : IDS_SWITCH_TO_VERTICAL_TAB_MAC);
++#else
++    AddItemWithStringId(TabStripModel::CommandToggleVertical,
++                        showing_vertical_tabs ? IDS_SWITCH_TO_HORIZONTAL_TAB
++                                              : IDS_SWITCH_TO_VERTICAL_TAB);
++#endif
++  }
++
+   // Append extension items for the 'tab' context if the feature is enabled.
+ #if BUILDFLAG(ENABLE_EXTENSIONS)
+   if (base::FeatureList::IsEnabled(
+--- a/chrome/browser/ui/tabs/tab_strip_prefs.cc
++++ b/chrome/browser/ui/tabs/tab_strip_prefs.cc
+@@ -8,6 +8,7 @@
+ #include "chrome/browser/profiles/profile.h"
+ #include "chrome/browser/ui/actions/chrome_action_id.h"
+ #include "chrome/browser/ui/layout_constants.h"
++#include "chrome/browser/ripple/sidebar/ripple_sidebar_features.h"
+ #include "chrome/browser/ui/ripple/ripple_layout_state_controller.h"
+ #include "chrome/browser/ui/tabs/features.h"
+ #include "chrome/browser/ui/tabs/vertical_tab_strip_state.h"
+@@ -35,8 +36,12 @@
+   registry->RegisterTimePref(prefs::kVerticalTabsEverythingMenuLastPressed,
+                              base::Time());
+ 
+-  registry->RegisterIntegerPref(prefs::kRippleLayout,
+-                                std::to_underlying(RippleLayoutType::kClassic));
++  // Ripple starts in the vertical layout when its sidebar is on.
++  registry->RegisterIntegerPref(
++      prefs::kRippleLayout,
++      std::to_underlying(ripple::IsRippleSidebarEnabled()
++                             ? RippleLayoutType::kVertical
++                             : RippleLayoutType::kClassic));
+   registry->RegisterBooleanPref(prefs::kRippleVerticalRightAligned, false);
+   registry->RegisterBooleanPref(prefs::kRippleZenMode, false);
+   registry->RegisterBooleanPref(prefs::kRippleZenModeSidebarPinned, false);
+--- a/chrome/browser/ui/ui_features.cc
++++ b/chrome/browser/ui/ui_features.cc
+@@ -26,7 +26,8 @@
+ // TODO: Re-enable once Ripple's browser commands are migrated to actions.
+ BASE_FEATURE(kUseActionsForBrowserCommands, base::FEATURE_DISABLED_BY_DEFAULT);
+ 
+-BASE_FEATURE(kRippleNativeFrameMaterials, base::FEATURE_DISABLED_BY_DEFAULT);
++// Ripple: offer the translucent (vibrancy) window in Settings by default.
++BASE_FEATURE(kRippleNativeFrameMaterials, base::FEATURE_ENABLED_BY_DEFAULT);
+ 
+ BASE_FEATURE(kRippleHidePageActions, base::FEATURE_DISABLED_BY_DEFAULT);
+ 
+--- a/chrome/browser/ui/views/frame/BUILD.gn
++++ b/chrome/browser/ui/views/frame/BUILD.gn
+@@ -2014,7 +2014,9 @@
+       "//base:i18n",
+       "//chrome/app:command_ids",
+       "//chrome/app:generated_resources",
++      "//chrome/browser/ripple/sidebar:toolbar_layout",
+       "//chrome/browser/ui/views/ripple:native_frame_materials",
++      "//chrome/browser/ui:view_ids",
+       "//chrome/browser:app_controller_mac",
+       "//chrome/browser:global_keyboard_shortcuts_mac",
+       "//chrome/browser/apps/app_shim",
+@@ -3052,6 +3054,8 @@
+     "//ui/views",
+   ]
+   deps = [
++    "//chrome/browser/ripple/sidebar:features",
++    "//chrome/browser/ripple/sidebar:toolbar_layout",
+     ":browser_view_header",
+     ":custom_corners",
+     ":custom_corners_background",
+--- a/chrome/browser/ui/views/frame/browser_native_widget_mac.mm
++++ b/chrome/browser/ui/views/frame/browser_native_widget_mac.mm
+@@ -12,6 +12,8 @@
+ #include "base/metrics/user_metrics_action.h"
+ #include "base/notimplemented.h"
+ #include "base/task/sequenced_task_runner.h"
++#include "chrome/browser/ripple/sidebar/ripple_sidebar_toolbar_layout.h"
++#include "chrome/browser/ui/view_ids.h"
+ #include "chrome/app/chrome_command_ids.h"
+ #include "chrome/browser/app_controller_mac.h"
+ #include "chrome/browser/apps/app_shim/app_shim_host_mac.h"
+@@ -236,6 +238,13 @@
+         std::max(top_element_info.tabstrip_preferred_height,
+                  top_element_info.toolbar_minimum_height) +
+         browser_view_->browser_widget()->GetFrameView()->GetTopInset(true);
++    // Ripple: when the toolbar heads the sidebar, the window controls sit in
++    // its first row, next to the sidebar toggle.
++    const views::View* toolbar = browser_view_->GetViewByID(VIEW_ID_TOOLBAR);
++    if (toolbar &&
++        toolbar->GetProperty(ripple::kSidebarToolbarLeadingInsetKey) >= 0) {
++      *titlebar_height = ripple::kSidebarToolbarRowOneHeight;
++    }
+     if (!browser_view_->ShouldDrawTabStrip()) {
+       *titlebar_height += kWebAppMenuMargin * 2;
+     }
+--- a/chrome/browser/ui/views/frame/layout/browser_view_tabbed_layout_impl.cc
++++ b/chrome/browser/ui/views/frame/layout/browser_view_tabbed_layout_impl.cc
+@@ -3,6 +3,9 @@
+ // found in the LICENSE file.
+ 
+ #include "chrome/browser/ui/views/frame/layout/browser_view_tabbed_layout_impl.h"
++
++#include "chrome/browser/ripple/sidebar/ripple_sidebar_features.h"
++#include "chrome/browser/ripple/sidebar/ripple_sidebar_toolbar_layout.h"
+ 
+ #include <algorithm>
+ #include <memory>
+@@ -874,6 +877,31 @@
+     return VerticalTabStripCollapsedState::kCollapsed;
+   }
+   return VerticalTabStripCollapsedState::kExpanded;
++}
++
++bool BrowserViewTabbedLayoutImpl::UpdateRippleSidebarToolbar(
++    const BrowserLayoutParams& params) const {
++  // Ripple: keep the toolbar (address/search bar) permanently across the top
++  // even when vertical tabs are active, instead of docking it inside the
++  // narrow sidebar column.
++  if (views().toolbar &&
++      views().toolbar->GetProperty(ripple::kSidebarToolbarLeadingInsetKey) !=
++          -1) {
++    views().toolbar->SetProperty(ripple::kSidebarToolbarLeadingInsetKey, -1);
++  }
++  return false;
+ }
+ 
+ int BrowserViewTabbedLayoutImpl::GetCollapsedVerticalTabStripRelativeTop()
+@@ -886,6 +914,11 @@
+ 
+   const auto& params = layout_data_->revised_params;
+ 
++  // Ripple: the sidebar starts under the two-row toolbar at its head.
++  if (UpdateRippleSidebarToolbar(params)) {
++    return views().toolbar->GetPreferredSize().height();
++  }
++
+   if (delegate().IsToolbarVisible()) {
+     return GetBoundsWithExclusion(params, views().toolbar).height();
+   }
+@@ -966,6 +999,7 @@
+   const BrowserLayoutParams top_container_parent_params = params;
+   const bool vertical_right_aligned =
+       delegate().IsVerticalTabStripRightAligned();
++  const bool ripple_sidebar_toolbar = UpdateRippleSidebarToolbar(params);
+ 
+   const int target_organizer_width =
+       layout_data_->tab_strip_type == TabStripType::kHorizontal
+@@ -1164,10 +1198,18 @@
+         layout.AddChild(views().top_container, gfx::Rect());
+ 
+     // Calculate the params for laying out the top container.
+-    const BrowserLayoutParams& parent_params =
++    BrowserLayoutParams parent_params =
+         layout_data_->tab_strip_type == TabStripType::kVertical
+             ? top_container_parent_params
+             : params;
++    // Ripple: the top container (the toolbar) is the head of the sidebar
++    // column; the page runs up to the top of the window beside it.
++    if (ripple_sidebar_toolbar) {
++      parent_params.InsetHorizontal(
++          std::max(0, parent_params.visual_client_area.width() -
++                          vertical_tab_strip_bounds.width()),
++          /*leading=*/false);
++    }
+     auto top_container_params =
+         parent_params.InLocalCoordinates(parent_params.visual_client_area);
+ 
+@@ -1176,7 +1218,21 @@
+     top_container_layout.bounds = GetTopContainerBoundsInParent(
+         top_container_local_bounds, parent_params);
+ 
+-    if (layout_data_->tab_strip_type == TabStripType::kVertical &&
++    if (ripple_sidebar_toolbar) {
++      // No bookmarks bar under the sidebar head.
++      auto& top_container_children = top_container_layout.children;
++      for (views::View* hidden :
++           {static_cast<views::View*>(views().bookmark_bar.get()),
++            views().top_container_separator.get()}) {
++        auto child = top_container_children.find(hidden);
++        if (child != top_container_children.end()) {
++          child->second.visibility = false;
++          child->second.bounds = gfx::Rect();
++        }
++      }
++      top_container_layout.bounds.set_height(
++          views().toolbar->GetPreferredSize().height());
++    } else if (layout_data_->tab_strip_type == TabStripType::kVertical &&
+         !zen.floating_vertical_tab_strip) {
+       auto& top_container_children = top_container_layout.children;
+       auto bookmarks_child = top_container_children.find(views().bookmark_bar);
+@@ -1221,7 +1277,9 @@
+       }
+     }
+ 
+-    params.SetTop(top_container_layout.bounds.bottom());
++    if (!ripple_sidebar_toolbar) {
++      params.SetTop(top_container_layout.bounds.bottom());
++    }
+ 
+     if (zen.enabled) {
+       AdjustTopContainerForZenMode(top_container_layout, params,
+@@ -1686,8 +1744,11 @@
+           GetRippleLayout() != RippleLayoutType::kClassic;
+       const int exclusion = is_not_classic ? kTopToolbarExclusion : 0;
+ 
++      const bool ripple_sidebar_toolbar =
++          views().toolbar->GetProperty(
++              ripple::kSidebarToolbarLeadingInsetKey) >= 0;
+       toolbar_bounds =
+-          needs_exclusion
++          needs_exclusion && !ripple_sidebar_toolbar
+               ? GetBoundsWithExclusion(params, views().toolbar, exclusion)
+               : gfx::Rect(params.visual_client_area.x(),
+                           params.visual_client_area.y(),
+--- a/chrome/browser/ui/views/frame/layout/browser_view_tabbed_layout_impl.h
++++ b/chrome/browser/ui/views/frame/layout/browser_view_tabbed_layout_impl.h
+@@ -102,6 +102,9 @@
+   OrganizerPanelAnimation CalculateOrganizerPanelAnimation() const;
+   VerticalTabStripAnimation CalculateVerticalTabStripAnimation();
+   int GetCollapsedVerticalTabStripRelativeTop() const;
++  // Ripple: whether the toolbar heads the expanded sidebar (Arc-style) instead
++  // of spanning the window. Also tells the toolbar, via a view property.
++  bool UpdateRippleSidebarToolbar(const BrowserLayoutParams& params) const;
+   SeparatorInfo CalculateSeparatorInfo() const;
+   SidePanelContentAnimation CalculateSidePanelContentAnimation() const;
+ 
+--- a/chrome/browser/ui/views/location_bar/BUILD.gn
++++ b/chrome/browser/ui/views/location_bar/BUILD.gn
+@@ -122,6 +122,7 @@
+       "//chrome/browser/extensions",
+       "//chrome/browser/extensions/api/debugger:warning_status",
+       "//chrome/browser/extensions/api/omnibox",
++      "//chrome/browser/ripple/omnibox",
+       "//chrome/browser/glic",
+       "//chrome/browser/page_info",
+       "//chrome/browser/record_replay:impl",
+--- a/chrome/browser/ui/views/location_bar/location_bar_view.cc
++++ b/chrome/browser/ui/views/location_bar/location_bar_view.cc
+@@ -27,6 +27,7 @@
+ #include "chrome/browser/command_updater.h"
+ #include "chrome/browser/page_info/merchant_trust_service_factory.h"
+ #include "chrome/browser/profiles/profile.h"
++#include "chrome/browser/ripple/omnibox/ripple_adblock_button.h"
+ #include "chrome/browser/search_engines/template_url_service_factory.h"
+ #include "chrome/browser/themes/theme_service.h"
+ #include "chrome/browser/themes/theme_service_factory.h"
+@@ -580,6 +581,7 @@
+   clear_all_button->SetTooltipText(
+       l10n_util::GetStringUTF16(IDS_OMNIBOX_CLEAR_ALL));
+   clear_all_button_ = AddChildView(std::move(clear_all_button));
++  ripple_adblock_button_ = ripple::MaybeAddAdblockButton(this, browser_);
+   RefreshClearAllButtonIcon();
+ 
+   auto ai_mode_hint_label = std::make_unique<views::Label>(
+@@ -986,6 +988,12 @@
+           /*max_fraction=*/0, intra_item_padding, edge_padding, view);
+     }
+   };
++
++  // Ripple: the content blocker sits at the far right, like Brave Shields.
++  if (ripple_adblock_button_) {
++    add_trailing_decoration(ripple_adblock_button_, /*intra_item_padding=*/0,
++                            trailing_decorations_edge_padding);
++  }
+ 
+   if (features::IsPageActionsElevatedToolbarEnabled()) {
+     if (page_action_container_ && page_action_container_->GetVisible()) {
+--- a/chrome/browser/ui/views/location_bar/location_bar_view.h
++++ b/chrome/browser/ui/views/location_bar/location_bar_view.h
+@@ -642,6 +642,8 @@
+   // An [x] that appears in touch mode (when the OSK is visible) and allows the
+   // user to clear all text.
+   raw_ptr<views::ImageButton> clear_all_button_ = nullptr;
++  // Ripple: the content blocker button at the right end, if enabled.
++  raw_ptr<views::View> ripple_adblock_button_ = nullptr;
+ 
+   // A label to show the AI Mode hint text.
+   raw_ptr<views::Label> ai_mode_hint_label_ = nullptr;
+--- a/chrome/browser/ui/views/tabs/common/BUILD.gn
++++ b/chrome/browser/ui/views/tabs/common/BUILD.gn
+@@ -101,6 +101,8 @@
+   ]
+ 
+   deps = [
++    "//chrome/browser/ripple/sidebar",
++    "//chrome/browser/ripple/sidebar:features",
+     "//base:i18n",
+     "//cc/paint",
+     "//chrome/app/theme:theme_resources",
+--- a/chrome/browser/ui/views/tabs/common/ripple_pinned_tab_container_view_vertical_layout.cc
++++ b/chrome/browser/ui/views/tabs/common/ripple_pinned_tab_container_view_vertical_layout.cc
+@@ -8,6 +8,7 @@
+ #include <optional>
+ 
+ #include "base/numerics/safe_conversions.h"
++#include "chrome/browser/ripple/sidebar/ripple_sidebar_features.h"
+ #include "chrome/browser/ui/layout_constants.h"
+ #include "chrome/browser/ui/tabs/vertical_tab_strip_state_controller.h"
+ #include "chrome/browser/ui/views/tabs/common/pinned_tab_container_view.h"
+@@ -102,10 +103,14 @@
+     if (collapse_state == tabs::VerticalTabStripCollapseState::kCollapsed) {
+       slots_per_row = 1;
+     } else {
+-      const int max_slots_per_row = std::max(
++      int max_slots_per_row = std::max(
+           1, (*row_width - slot_width) /
+                      (slot_width + PinnedTabContainerView::kTabPadding) +
+                  1);
++      // Ripple: favorites (Essentials) grid is capped at 3 tiles per row.
++      if (ripple::IsRippleSidebarEnabled()) {
++        max_slots_per_row = std::min(max_slots_per_row, 3);
++      }
+       const int num_rows =
+           (total_slots + max_slots_per_row - 1) / max_slots_per_row;
+       slots_per_row = (total_slots + num_rows - 1) / num_rows;
+--- a/chrome/browser/ui/views/tabs/common/pinned_tab_container_view.cc
++++ b/chrome/browser/ui/views/tabs/common/pinned_tab_container_view.cc
+@@ -5,6 +5,7 @@
+ #include "chrome/browser/ui/views/tabs/common/pinned_tab_container_view.h"
+ 
+ #include "base/i18n/rtl.h"
++#include "chrome/browser/ripple/sidebar/ripple_sidebar_features.h"
+ #include "chrome/browser/ui/color/chrome_color_id.h"
+ #include "chrome/browser/ui/layout_constants.h"
+ #include "chrome/browser/ui/views/tabs/common/dragged_tabs_container.h"
+@@ -86,10 +87,13 @@
+     const int corner_radius =
+         GetLayoutConstant(LayoutConstant::kVerticalTabCornerRadius) +
+         kBorderPadding + kBorderThickness;
+-    SetBorder(views::CreatePaddedBorder(
+-        views::CreateRoundedRectBorder(kBorderThickness, corner_radius,
+-                                       kColorToolbarContentAreaSeparator),
+-        gfx::Insets(kBorderPadding)));
++    // Ripple: favorites are free-standing tiles, with no outline.
++    if (!ripple::IsRippleSidebarEnabled()) {
++      SetBorder(views::CreatePaddedBorder(
++          views::CreateRoundedRectBorder(kBorderThickness, corner_radius,
++                                         kColorToolbarContentAreaSeparator),
++          gfx::Insets(kBorderPadding)));
++    }
+ 
+     auto* state_controller =
+         collection_node_->GetController()->GetStateController();
+--- a/chrome/browser/ui/views/tabs/common/tab_group_header_view.cc
++++ b/chrome/browser/ui/views/tabs/common/tab_group_header_view.cc
+@@ -8,6 +8,8 @@
+ #include "base/task/single_thread_task_runner.h"
+ #include "build/build_config.h"
+ #include "build/buildflag.h"
++#include "chrome/browser/ripple/sidebar/ripple_sidebar_features.h"
++#include "chrome/browser/ripple/sidebar/ripple_space_icons.h"
+ #include "chrome/app/vector_icons/vector_icons.h"
+ #include "chrome/browser/ui/browser_element_identifiers.h"
+ #include "chrome/browser/ui/color/chrome_color_id.h"
+@@ -719,6 +721,11 @@
+           : tab_groups::GetHoverCardAccessibilityText(data));
+ }
+ 
++bool TabGroupHeaderView::IsRippleFolder() const {
++  return orientation_ == TabStripOrientation::kVertical &&
++         ripple::IsRippleSidebarEnabled() && !IsEphemeralGroup();
++}
++
+ SkColor TabGroupHeaderView::GetBackgroundColor() const {
+   if (!GetColorProvider()) {
+     return SK_ColorBLACK;
+@@ -751,6 +758,10 @@
+ SkColor TabGroupHeaderView::GetForegroundColor() const {
+   if (!GetColorProvider()) {
+     return SK_ColorBLACK;
++  }
++  // Ripple: folders read like tab rows, not colored chips.
++  if (IsRippleFolder()) {
++    return GetColorProvider()->GetColor(kColorTabForegroundInactiveFrameActive);
+   }
+   if (IsEphemeralGroup()) {
+     const bool frame_active = GetWidget() && GetWidget()->ShouldPaintAsActive();
+@@ -786,8 +797,13 @@
+   // Update save tab group related items, the sync icon and attention
+   // indicator.
+   sync_icon_->SetVisible(is_shared_);
+-  if (is_shared_) {
++  if (IsRippleFolder()) {
++    // Ask/Arc folder row: [folder] Name ............ [chevron]
++    sync_icon_->SetVisible(true);
+     sync_icon_->SetImage(ui::ImageModel::FromVectorIcon(
++        *ripple::GetSpaceIcon("folder").icon, content_color, kIconSize));
++  } else if (is_shared_) {
++    sync_icon_->SetImage(ui::ImageModel::FromVectorIcon(
+         features::IsRoundedIconsEnabled() ? kGroupCustomIcon
+                                           : kPeopleGroupOldIcon,
+         content_color, kIconSize));
+@@ -830,6 +846,10 @@
+   if (!GetColorProvider()) {
+     return;
+   }
++  if (IsRippleFolder()) {
++    SetBackground(nullptr);
++    return;
++  }
+   SetBackground(views::CreateRoundedRectBackground(
+       GetBackgroundColor(),
+       TabGroupStyle::GetHeaderCornerRadii(
+--- a/chrome/browser/ui/views/tabs/common/tab_group_header_view.h
++++ b/chrome/browser/ui/views/tabs/common/tab_group_header_view.h
+@@ -164,6 +164,8 @@
+   bool IsEphemeralGroup() const;
+   void UpdateBackground();
+ 
++  // Ripple draws vertical groups as plain folder rows.
++  bool IsRippleFolder() const;
+   SkColor GetBackgroundColor() const;
+   SkColor GetForegroundColor() const;
+   SkColor GetContentForegroundColor() const;
+--- a/chrome/browser/ui/views/tabs/common/tab_group_line_view.cc
++++ b/chrome/browser/ui/views/tabs/common/tab_group_line_view.cc
+@@ -2,6 +2,7 @@
+ // Use of this source code is governed by a BSD-style license that can be
+ // found in the LICENSE file.
+ 
++#include "chrome/browser/ripple/sidebar/ripple_sidebar_features.h"
+ #include "chrome/browser/ui/views/tabs/common/tab_group_line_view.h"
+ 
+ #include <optional>
+@@ -79,6 +80,10 @@
+ }
+ 
+ void TabGroupLineView::PaintVertical(gfx::Canvas* canvas, SkColor color) {
++  // Ripple: folders indent their tabs instead of drawing a colored line.
++  if (ripple::IsRippleSidebarEnabled()) {
++    return;
++  }
+   cc::PaintFlags flags;
+   flags.setAntiAlias(true);
+   flags.setColor(color);
+--- a/chrome/browser/ui/views/tabs/common/tab_strip_view.cc
++++ b/chrome/browser/ui/views/tabs/common/tab_strip_view.cc
+@@ -25,6 +25,7 @@
+ #include "chrome/browser/ui/tabs/tab_style.h"
+ #include "chrome/browser/ui/ui_features.h"
+ #include "chrome/browser/ui/views/frame/browser_view.h"
++#include "chrome/browser/ripple/sidebar/ripple_space_header_view.h"
+ #include "chrome/browser/ui/views/frame/frame_separator.h"
+ #include "chrome/browser/ui/views/tabs/common/pinned_tab_container_view.h"
+ #include "chrome/browser/ui/views/tabs/common/tab_collection_node.h"
+@@ -250,6 +251,23 @@
+   unpinned_tabs_scroll_view_ = AddChildView(std::make_unique<views::ScrollView>(
+       views::ScrollView::ScrollWithLayers::kEnabled));
+   SetScrollViewProperties(unpinned_tabs_scroll_view_);
++
++  if (orientation_ == TabStripOrientation::kVertical) {
++    BrowserWindowInterface* browser =
++        collection_node_->GetController()->GetBrowserView()->browser();
++    if (ripple::RippleSpaceHeaderView::ShouldShow(browser)) {
++      ripple_space_header_ =
++          AddChildView(std::make_unique<ripple::RippleSpaceHeaderView>(
++              browser, base::BindRepeating(
++                           [](TabStripView* view) {
++                             if (auto* c = view->GetUnpinnedTabsContainer()) {
++                               c->InvalidateLayout();
++                             }
++                             view->InvalidateLayout();
++                           },
++                           base::Unretained(this))));
++    }
++  }
+ 
+   if (orientation_ == TabStripOrientation::kHorizontal) {
+     unpinned_tab_scroll_type_recorder_ =
+--- a/chrome/browser/ui/views/tabs/common/tab_strip_view.h
++++ b/chrome/browser/ui/views/tabs/common/tab_strip_view.h
+@@ -194,6 +194,8 @@
+       pinned_right_overflow_indicator_ = nullptr;
+   raw_ptr<views::Separator> tabs_separator_ = nullptr;
+   raw_ptr<views::ScrollView> unpinned_tabs_scroll_view_ = nullptr;
++  // Ripple: the active Space's title row, vertical only.
++  raw_ptr<views::View> ripple_space_header_ = nullptr;
+   raw_ptr<UnpinnedTabContainerView> unpinned_tabs_container_view_ = nullptr;
+   raw_ptr<HorizontalTabStripOverflowIndicatorView>
+       unpinned_left_overflow_indicator_ = nullptr;
+--- a/chrome/browser/ui/views/tabs/common/tab_strip_view_layout.cc
++++ b/chrome/browser/ui/views/tabs/common/tab_strip_view_layout.cc
+@@ -7,6 +7,7 @@
+ #include <algorithm>
+ 
+ #include "base/logging.h"
++#include "chrome/browser/ripple/sidebar/ripple_space_header_view.h"
+ #include "chrome/browser/ui/layout_constants.h"
+ #include "chrome/browser/ui/tabs/tab_style.h"
+ #include "chrome/browser/ui/views/tabs/common/pinned_tab_container_view.h"
+@@ -316,6 +317,45 @@
+                                      pinned_tabs_scroll_view->GetVisible(),
+                                      pinned_container_bounds);
+ 
+   if (pinned_container_bounds.height()) {
+-    y += pinned_container_bounds.height() + pinned_bottom_padding;
++    y += pinned_container_bounds.height() + 4;
++  }
++
++  // Ripple / Zen exact vertical hierarchy:
++  //   1. Essentials / Pinned grid (above)
++  //   2. Persistent per-Space Folders (pinned per-Space items, ABOVE Clear)
++  //   3. Hairline divider + hover-revealed Clear / Undo button
++  //   4. "+ New Tab" row (RIGHT ABOVE unpinned Today tabs!)
++  //   5. Unpinned Today tabs
++  bool has_folders_visible = false;
++  if (views::View* folders = tab_strip_view->ripple_folders_section_) {
++    const bool show = !tab_strip_view->is_collapsed_ && folders->GetVisible();
++    const int folders_width = std::max(
++        0, size_bounds.width().value() - 2 * region_horizontal_padding);
++    const int folders_height =
++        show ? folders->GetPreferredSize(views::SizeBounds(folders_width, {}))
++                   .height()
++             : 0;
++    has_folders_visible = show && folders_height > 0;
++    layouts.child_layouts.emplace_back(
++        folders, has_folders_visible,
++        gfx::Rect(region_horizontal_padding, y, folders_width, folders_height));
++    if (has_folders_visible) {
++      y += folders_height + 4;
++      remaining_height = std::max(remaining_height - folders_height - 4, 0);
++    }
++  }
++
++  if (views::View* header = tab_strip_view->ripple_space_header_) {
++    auto* space_header =
++        views::AsViewClass<ripple::RippleSpaceHeaderView>(header);
++    const bool has_action = space_header && space_header->HasActionAvailable();
++    const bool show = !tab_strip_view->is_collapsed_ &&
++                      (pinned_container_bounds.height() > 0 ||
++                       has_folders_visible || has_action);
++    const int header_height =
++        show ? header->GetPreferredSize(size_bounds).height() : 0;
++    layouts.child_layouts.emplace_back(
++        header, show,
++        gfx::Rect(region_horizontal_padding, y,
++                  size_bounds.width().value() - 2 * region_horizontal_padding,
++                  header_height));
++    if (show) {
++      y += header_height + 4;
++      remaining_height = std::max(remaining_height - header_height - 4, 0);
++    }
++  }
++
++  if (views::View* new_tab = tab_strip_view->ripple_new_tab_button_) {
++    const int row_width = std::max(
++        0, size_bounds.width().value() - 2 * region_horizontal_padding);
++    const int new_tab_height =
++        new_tab->GetPreferredSize(views::SizeBounds(row_width, {})).height();
++    layouts.child_layouts.emplace_back(
++        new_tab, true,
++        gfx::Rect(region_horizontal_padding, y, row_width, new_tab_height));
++    y += new_tab_height + 2;
++  }
++
++  if (size_bounds.height().is_bounded()) {
++    remaining_height = std::max(0, size_bounds.height().value() - y);
+   }
+--- a/chrome/browser/ui/views/tabs/common/unpinned_tab_container_view.cc
++++ b/chrome/browser/ui/views/tabs/common/unpinned_tab_container_view.cc
+@@ -9,6 +9,7 @@
+ 
+ #include "base/check_op.h"
+ #include "base/functional/callback.h"
++#include "chrome/browser/ripple/sidebar/ripple_spaces_model.h"
+ #include "chrome/browser/ui/animation/browser_animation_controller.h"
+ #include "chrome/browser/ui/animation/browser_animation_types.h"
+ #include "chrome/browser/ui/layout_constants.h"
+@@ -294,6 +295,35 @@
+   if (focused_group_id.has_value() &&
+       GetGroupIdForChild(child) != focused_group_id.value()) {
+     return false;
++  }
++  // Ripple: only the window's active Space is shown.
++  if (const TabCollectionNode* parent =
++          UnpinnedTabContainerView().collection_node_) {
++    for (const auto& node : parent->children()) {
++      if (node->view() == child) {
++        // Walk the view nodes instead of the model collection: mid-update
++        // (e.g. a split being dissolved) the collection may already be gone.
++        std::vector<const TabCollectionNode*> pending = {node.get()};
++        bool has_tab = false;
++        while (!pending.empty()) {
++          const TabCollectionNode* current = pending.back();
++          pending.pop_back();
++          const tabs::ConstChildPtr data = current->GetNodeData();
++          if (std::holds_alternative<tabs::ConstDanglingUntriagedTabInterface>(
++                  data)) {
++            has_tab = true;
++            if (ripple::IsInActiveSpace(data)) {
++              return true;
++            }
++          } else {
++            for (const auto& grandchild : current->children()) {
++              pending.push_back(grandchild.get());
++            }
++          }
++        }
++        return !has_tab;
++      }
++    }
+   }
+   return true;
+ }
+--- a/chrome/browser/ui/views/tabs/common/vertical_tab_style_views.cc
++++ b/chrome/browser/ui/views/tabs/common/vertical_tab_style_views.cc
+@@ -7,6 +7,7 @@
+ #include <optional>
+ #include <string>
+ 
++#include "chrome/browser/ripple/sidebar/ripple_sidebar_features.h"
+ #include "chrome/browser/ui/views/ripple/native_frame_materials.h"
+ #include "chrome/browser/themes/theme_properties.h"
+ #include "chrome/browser/ui/layout_constants.h"
+@@ -157,6 +158,20 @@
+ 
+   canvas->ClipPath(fill_path, true);
+ 
++  // Ripple: favorites are translucent tiles, like Arc's and Zen's.
++  if (ripple::IsRippleSidebarEnabled() && delegate_->IsPinned() &&
++      selection_state == TabStyle::TabSelectionState::kInactive &&
++      !hovered && delegate_->GetView()->GetColorProvider()) {
++    const SkColor tile = delegate_->GetView()->GetColorProvider()->GetColor(
++        kColorTabBackgroundActiveFrameActive);
++    cc::PaintFlags flags;
++    flags.setAntiAlias(true);
++    flags.setColor(SkColorSetA(tile, 0x59));  // 35%
++    canvas->DrawRect(gfx::ScaleToEnclosingRect(
++                         delegate_->GetView()->GetLocalBounds(), scale),
++                     flags);
++  }
++
+   if (ShouldPaintTabBackgroundColor(selection_state, fill_id.has_value(),
+                                     hovered)) {
+     cc::PaintFlags flags;
+--- a/chrome/browser/ui/views/tabs/vertical/BUILD.gn
++++ b/chrome/browser/ui/views/tabs/vertical/BUILD.gn
+@@ -47,6 +47,7 @@
+   ]
+ 
+   deps = [
++    "//chrome/browser/ripple/sidebar",
+     "//chrome/browser:primitives",
+     "//chrome/browser/glic",
+     "//chrome/browser/glic/browser_ui:glow",
+--- a/chrome/browser/ui/views/tabs/vertical/vertical_tab_strip_bottom_container.cc
++++ b/chrome/browser/ui/views/tabs/vertical/vertical_tab_strip_bottom_container.cc
+@@ -5,6 +5,7 @@
+ #include "chrome/browser/ui/views/tabs/vertical/vertical_tab_strip_bottom_container.h"
+ 
+ #include "base/functional/bind.h"
++#include "chrome/browser/ripple/sidebar/ripple_sidebar_footer.h"
+ #include "chrome/browser/ui/browser_element_identifiers.h"
+ #include "chrome/browser/ui/tabs/vertical_tab_strip_state_controller.h"
+ #include "chrome/browser/ui/views/frame/browser_view.h"
+@@ -34,6 +35,7 @@
+           record_new_tab_button_pressed);
+ 
+   new_tab_button_ = AddChildView(std::move(new_tab_button));
++  ripple_spaces_bar_ = ripple::MaybeAddSpacesBar(this, browser_);
+ 
+   OnCollapseStateChanged(state_controller->GetCollapseState());
+   collapsed_state_change_subscription_ =
+@@ -62,7 +63,11 @@
+ void VerticalTabStripBottomContainer::OnCollapseStateChanged(
+     tabs::VerticalTabStripCollapseState state) {
+-  // Updating the styles immediately at start of the animation by including
+-  // collapsing state.
+-  UpdateButtonStyles(state != tabs::VerticalTabStripCollapseState::kExpanded);
++  // In Ripple sidebar mode, keep the expanded horizontal spaces bar until the
++  // collapse animation completes so it doesn't flip to a tall column at t=0.
++  const bool collapsed =
++      ripple_spaces_bar_
++          ? state == tabs::VerticalTabStripCollapseState::kCollapsed
++          : state != tabs::VerticalTabStripCollapseState::kExpanded;
++  UpdateButtonStyles(collapsed);
+ }
+ 
+@@ -80,6 +82,12 @@
+ }
+ 
+ void VerticalTabStripBottomContainer::UpdateButtonStyles(bool collapsed) {
++  if (ripple_spaces_bar_) {
++    ripple::UpdateBottomContainerLayout(this, new_tab_button_,
++                                        ripple_spaces_bar_, collapsed);
++    return;
++  }
++
+   auto orientation = collapsed ? views::LayoutOrientation::kVertical
+                                : views::LayoutOrientation::kHorizontal;
+ 
+--- a/chrome/browser/ui/views/tabs/vertical/vertical_tab_strip_bottom_container.h
++++ b/chrome/browser/ui/views/tabs/vertical/vertical_tab_strip_bottom_container.h
+@@ -46,6 +46,8 @@
+ 
+   raw_ptr<BrowserWindowInterface> browser_ = nullptr;
+   raw_ptr<VerticalNewTabButton> new_tab_button_ = nullptr;
++  // Ripple: the Spaces bar under the new tab button, if enabled.
++  raw_ptr<views::View> ripple_spaces_bar_ = nullptr;
+   base::CallbackListSubscription collapsed_state_change_subscription_;
+   base::CallbackListSubscription new_tab_button_pressed_subscription_;
+ 
+--- a/chrome/browser/ui/views/toolbar/BUILD.gn
++++ b/chrome/browser/ui/views/toolbar/BUILD.gn
+@@ -228,6 +228,7 @@
+   }
+ 
+   deps = [
++    "//chrome/browser/ripple/sidebar:toolbar_layout",
+     ":toolbar",
+     "//base:i18n",
+     "//build:branding_buildflags",
+--- a/chrome/browser/ui/views/toolbar/toolbar_view.cc
++++ b/chrome/browser/ui/views/toolbar/toolbar_view.cc
+@@ -3,6 +3,8 @@
+ // found in the LICENSE file.
+ 
+ #include "chrome/browser/ui/views/toolbar/toolbar_view.h"
++
++#include "chrome/browser/ripple/sidebar/ripple_sidebar_toolbar_layout.h"
+ 
+ #include <algorithm>
+ #include <memory>
+@@ -344,18 +346,42 @@
+  public:
+   using GetCenteredBoundsCallback =
+       base::RepeatingCallback<gfx::Rect(gfx::Rect, int)>;
++
++  using RippleLayoutCallback = base::RepeatingCallback<views::ProposedLayout(
++      const views::SizeBounds&)>;
+ 
+   CenteredLocationBarLayout(views::View* location_bar,
+                             GetCenteredBoundsCallback callback,
+-                            base::RepeatingCallback<bool()> is_compact)
++                            base::RepeatingCallback<bool()> is_compact,
++                            RippleLayoutCallback ripple_layout)
+       : ResponsiveToolbarLayout(std::move(is_compact)),
+         location_bar_(location_bar),
+-        callback_(std::move(callback)) {}
++        callback_(std::move(callback)),
++        ripple_layout_(std::move(ripple_layout)) {}
+ 
+   ~CenteredLocationBarLayout() override = default;
+ 
+  protected:
++  // Ripple: two rows at the head of the sidebar.
++  bool IsRippleSidebar() const {
++    return host_view() &&
++           host_view()->GetProperty(ripple::kSidebarToolbarLeadingInsetKey) >=
++               0;
++  }
++
++  views::ProposedLayout CalculateProposedLayout(
++      const views::SizeBounds& bounds) const override {
++    if (IsRippleSidebar()) {
++      return ripple_layout_.Run(bounds);
++    }
++    return ResponsiveToolbarLayout::CalculateProposedLayout(bounds);
++  }
++
+   void LayoutImpl() override {
++    if (IsRippleSidebar()) {
++      ApplyLayout(GetProposedLayout(host_view()->size()));
++      return;
++    }
+     views::ProposedLayout layout = GetProposedLayout(host_view()->size());
+     views::ChildLayout* const location_bar_layout =
+         layout.GetLayoutFor(location_bar_);
+@@ -369,6 +395,7 @@
+  private:
+   const raw_ptr<views::View> location_bar_;
+   GetCenteredBoundsCallback callback_;
++  RippleLayoutCallback ripple_layout_;
+ };
+ 
+ }  // namespace
+@@ -1712,7 +1739,9 @@
+       // back button) plus margins.
+       // TODO(crbug.com/40663413): Figure out why the height reports incorrectly
+       // on some installations.
+-      if (layout_manager_ && location_bar_->IsVisible()) {
++      // Ripple: the sidebar toolbar has two rows, so it isn't capped.
++      if (layout_manager_ && location_bar_->IsVisible() &&
++          GetProperty(ripple::kSidebarToolbarLeadingInsetKey) < 0) {
+         const int max_height = std::max(location_bar_->PreferredSize().height(),
+                                         GetBackForwardButtonSize().height()) +
+                                layout_manager_->interior_margin().height();
+@@ -1740,7 +1769,8 @@
+       // back button) plus margins.
+       // TODO(crbug.com/40663413): Figure out why the height reports incorrectly
+       // on some installations.
+-      if (layout_manager_ && location_bar_->IsVisible()) {
++      if (layout_manager_ && location_bar_->IsVisible() &&
++          GetProperty(ripple::kSidebarToolbarLeadingInsetKey) < 0) {
+         const int max_height =
+             std::max(location_bar_->MinimumSize().height(),
+                      GetBackForwardButtonSize(/*minimum_size=*/true).height()) +
+@@ -1865,6 +1895,48 @@
+ // also so that it selects all content in the location bar.
+ views::View* ToolbarView::GetDefaultFocusableChild() {
+   return location_bar_view_;
++}
++
++views::ProposedLayout ToolbarView::CalculateRippleSidebarLayout(
++    const views::SizeBounds& bounds) const {
++  std::vector<const views::View*> nav;
++  for (const views::View* view :
++       {static_cast<const views::View*>(back_.get()),
++        static_cast<const views::View*>(forward_.get()),
++        static_cast<const views::View*>(reload_.get())}) {
++    if (view) {
++      nav.push_back(view);
++    }
++  }
++  return ripple::CalculateSidebarToolbarLayout(
++      this, location_bar_view_, vertical_tabs_collapse_button_, nav,
++      GetProperty(ripple::kSidebarToolbarLeadingInsetKey), bounds);
++}
++
++void ToolbarView::AfterPropertyChange(const void* key, int64_t old_value) {
++  views::AccessiblePaneView::AfterPropertyChange(key, old_value);
++  if (key != ripple::kSidebarToolbarLeadingInsetKey ||
++      display_mode_ != DisplayMode::kNormal) {
++    return;
++  }
++  const bool was_sidebar = static_cast<int>(old_value) >= 0;
++  const bool is_sidebar =
++      GetProperty(ripple::kSidebarToolbarLeadingInsetKey) >= 0;
++  if (was_sidebar != is_sidebar) {
++    // In the sidebar the toolbar is part of the sidebar surface.
++    if (is_sidebar) {
++      SetBackground(std::make_unique<CustomCornersBackground>(
++          *this, *browser_view_,
++          /*primary_color=*/CustomCornersBackground::FrameTheme(),
++          /*corner_color=*/CustomCornersBackground::FrameTheme()));
++    } else {
++      SetBackground(std::make_unique<CustomCornersBackground>(
++          *this, *browser_view_,
++          /*primary_color=*/CustomCornersBackground::ToolbarTheme(),
++          /*corner_color=*/CustomCornersBackground::FrameTheme()));
++    }
++  }
++  InvalidateLayout();
+ }
+ 
+ void ToolbarView::InitLayout() {
+@@ -1877,6 +1949,8 @@
+           base::BindRepeating(&ToolbarView::GetCenteredLocationBarBounds,
+                               base::Unretained(this)),
+           base::BindRepeating(&ToolbarView::IsCompactLayout,
++                              base::Unretained(this)),
++          base::BindRepeating(&ToolbarView::CalculateRippleSidebarLayout,
+                               base::Unretained(this))));
+ 
+   layout_manager_->SetOrientation(views::LayoutOrientation::kHorizontal)
+--- a/chrome/browser/ui/views/toolbar/toolbar_view.h
++++ b/chrome/browser/ui/views/toolbar/toolbar_view.h
+@@ -9,6 +9,8 @@
+ #include <optional>
+ #include <vector>
+ 
++#include "ui/views/layout/proposed_layout.h"
++
+ #include "base/gtest_prod_util.h"
+ #include "base/memory/raw_ptr.h"
+ #include "base/memory/weak_ptr.h"
+@@ -267,6 +269,7 @@
+       const views::SizeBounds& available_size) const override;
+   gfx::Size GetMinimumSize() const override;
+   void Layout(PassKey) override;
++  void AfterPropertyChange(const void* key, int64_t old_value) override;
+   void OnThemeChanged() override;
+   bool AcceleratorPressed(const ui::Accelerator& acc) override;
+   void ChildPreferredSizeChanged(views::View* child) override;
+@@ -320,6 +323,9 @@
+ 
+   // Declarative layout for child controls.
+   void InitLayout();
++  // Ripple: the two-row layout used at the head of the sidebar.
++  views::ProposedLayout CalculateRippleSidebarLayout(
++      const views::SizeBounds& bounds) const;
+ 
+   // Logic that must be done on initialization and then on layout.
+   void LayoutCommon();
+--- a/extensions/browser/extension_prefs.cc
++++ b/extensions/browser/extension_prefs.cc
+@@ -2310,8 +2310,9 @@
+ void ExtensionPrefs::RegisterProfilePrefs(
+     user_prefs::PrefRegistrySyncable* registry) {
+   registry->RegisterDictionaryPref(pref_names::kExtensions);
++  // Ripple shows uBlock Origin in the address bar instead of pinning it.
+   registry->RegisterListPref(pref_names::kPinnedExtensions,
+-                             base::ListValue().Append(ripple::kUBlockOriginComponentId),
++                             base::ListValue(),
+                              user_prefs::PrefRegistrySyncable::SYNCABLE_PREF);
+   registry->RegisterListPref(pref_names::kDeletedComponentExtensions);
+   registry->RegisterDictionaryPref(kExtensionsBlocklistUpdate);
+--- a/chrome/browser/ui/views/omnibox/rounded_omnibox_results_frame.cc
++++ b/chrome/browser/ui/views/omnibox/rounded_omnibox_results_frame.cc
+@@ -162,6 +162,8 @@ class TopBackgroundView : public views::View {
+  public:
+   explicit TopBackgroundView(const LocationBar* location_bar)
+       : location_bar_(location_bar) {}
++
++  const LocationBar* location_bar() const { return location_bar_; }
+ 
+   void OnThemeChanged() override {
+     views::View::OnThemeChanged();
+@@ -391,6 +393,26 @@ void RoundedOmniboxResultsFrame::Layout(PassKey) {
+     gfx::Rect top_bounds(contents_host_->GetContentsBounds());
+     top_bounds.set_height(GetNonResultSectionHeight(true));
+     top_bounds.Inset(GetLocationBarAlignmentInsets());
++    // Ripple: when the popup is wider than the docked sidebar location bar,
++    // keep the transparent cutout clipped to the actual location bar bounds so
++    // the right half of the top row stays solid instead of bleeding webpage
++    // pixels through.
++    if (const LocationBar* location_bar =
++            static_cast<TopBackgroundView*>(top_background_.get())
++                ->location_bar()) {
++      const int lb_width = location_bar->Bounds().width();
++      if (lb_width > 0 && lb_width < top_bounds.width()) {
++        top_bounds.set_width(lb_width);
++        if (GetWidget()) {
++          gfx::Point lb_origin = location_bar->BoundsInScreen().origin();
++          views::View::ConvertPointFromScreen(contents_host_, &lb_origin);
++          if (lb_origin.x() >= 0 &&
++              lb_origin.x() + lb_width <= contents_host_->width()) {
++            top_bounds.set_x(lb_origin.x());
++          }
++        }
++      }
++    }
+     top_background_->SetBoundsRect(top_bounds);
+   }
+--- a/chrome/browser/ui/views/frame/vertical_tab_strip_region_view.cc
++++ b/chrome/browser/ui/views/frame/vertical_tab_strip_region_view.cc
+@@ -17,6 +17,7 @@
+ #include "base/metrics/user_metrics_action.h"
+ #include "base/numerics/safe_conversions.h"
+ #include "base/time/time.h"
++#include "chrome/browser/ripple/sidebar/ripple_sidebar_features.h"
+ #include "chrome/browser/ui/actions/chrome_action_id.h"
+ #include "chrome/browser/ui/animation/browser_animation_controller.h"
+ #include "chrome/browser/ui/animation/browser_animation_types.h"
+@@ -169,7 +170,8 @@
+   bottom_button_container_->SetProperty(
+       views::kFlexBehaviorKey,
+       views::FlexSpecification(views::MinimumFlexSizeRule::kPreferred,
+-                               views::MaximumFlexSizeRule::kUnbounded));
++                               views::MaximumFlexSizeRule::kUnbounded)
++          .WithOrder(2));
+   bottom_button_container_->SetProperty(
+       views::kMarginsKey,
+       gfx::Insets::TLBR(kBottomContainerGap, region_horizontal_padding,
+@@ -208,7 +210,8 @@
+       kExpandOnHoverShadowElevation, kExpandOnHoverShadowAlpha));
+   shadow_frame_->SetProperty(views::kViewIgnoredByLayoutKey, true);
+ 
+-  if (base::FeatureList::IsEnabled(features::kTabGroupsFocusing)) {
++  if (base::FeatureList::IsEnabled(features::kTabGroupsFocusing) ||
++      ripple::IsRippleSpacesEnabled()) {
+     focus_swipe_controller_ =
+         std::make_unique<VerticalTabStripFocusSwipeController>(this);
+   }
++@@ -595,6 +595,24 @@
++       if (motion == TabStripAnimations::kExpand) {
++         update_state_controller_collapsed_callback_.Run(false);
++       }
+++      if (ripple::IsRippleSidebarEnabled() &&
+++          (motion == TabStripAnimations::kExpand ||
+++           motion == TabStripAnimations::kCollapse)) {
+++        layer()->SetMasksToBounds(true);
+++        if (content_area_view_ && content_area_view_->layer()) {
+++          auto* animator = content_area_view_->layer()->GetAnimator();
+++          animator->AbortAllAnimations();
+++          if (motion == TabStripAnimations::kExpand) {
+++            content_area_view_->layer()->SetOpacity(0.35f);
+++            ui::ScopedLayerAnimationSettings settings(animator);
+++            settings.SetTransitionDuration(base::Milliseconds(130));
+++            settings.SetTweenType(gfx::Tween::EASE_OUT);
+++            content_area_view_->layer()->SetOpacity(1.0f);
+++          } else {
+++            content_area_view_->layer()->SetOpacity(1.0f);
+++          }
+++        }
+++      }
++       hover_card_animation_lock_ =
++           hover_card_controller()->GetHoverCardHideLock();
++@@ -622,9 +640,34 @@
++       if (motion == TabStripAnimations::kCollapse) {
++         update_state_controller_collapsed_callback_.Run(true);
++       }
+++      if (ripple::IsRippleSidebarEnabled() &&
+++          (motion == TabStripAnimations::kCollapse ||
+++           motion == TabStripAnimations::kExpand)) {
+++        layer()->SetMasksToBounds(false);
+++        if (content_area_view_ && content_area_view_->layer()) {
+++          auto* animator = content_area_view_->layer()->GetAnimator();
+++          animator->AbortAllAnimations();
+++          if (motion == TabStripAnimations::kCollapse) {
+++            content_area_view_->layer()->SetOpacity(0.35f);
+++            ui::ScopedLayerAnimationSettings settings(animator);
+++            settings.SetTransitionDuration(base::Milliseconds(120));
+++            settings.SetTweenType(gfx::Tween::EASE_OUT);
+++            content_area_view_->layer()->SetOpacity(1.0f);
+++          } else {
+++            content_area_view_->layer()->SetOpacity(1.0f);
+++          }
+++        }
+++      }
++       InvalidateLayout();
++       break;
++     }
++     case BrowserAnimationUpdate::kCanceled:
++       hover_card_animation_lock_.reset();
++       if (tab_strip_view()) {
++         tab_strip_view()->SetIsAnimatingSize(false);
++       }
+++      if (ripple::IsRippleSidebarEnabled()) {
+++        layer()->SetMasksToBounds(false);
+++        if (content_area_view_ && content_area_view_->layer()) {
+++          content_area_view_->layer()->GetAnimator()->AbortAllAnimations();
+++          content_area_view_->layer()->SetOpacity(1.0f);
+++        }
+++      }
++@@ -820,10 +863,27 @@
++   if (blending_with_organizer_tray) {
++     available.set_width(blend_target_width);
++   }
+++  // Keep Ripple's inner sidebar layout fixed at the uncollapsed width during
+++  // expand/collapse animations so tabs, pinned tiles, folders, and the spaces
+++  // bar never reflow or jump mid-slide (clipped cleanly via layer bounds).
+++  gfx::Rect content_bounds = available;
+++  if (ripple::IsRippleSidebarEnabled() && !blending_with_organizer_tray &&
+++      browser_view()) {
+++    const auto* anim_controller =
+++        BrowserAnimationController::From(browser_view()->browser());
+++    const auto motion =
+++        anim_controller
+++            ? anim_controller->GetCurrentMotion(
+++                  TabStripAnimations::kVerticalTabStrip)
+++            : std::nullopt;
+++    if (motion == TabStripAnimations::kExpand ||
+++        motion == TabStripAnimations::kCollapse) {
+++      content_bounds.set_width(
+++          std::max(available.width(),
+++                   target_collapse_state_.uncollapsed_width -
+++                       interior_margin_.width()));
+++    }
+++  }
++   layout.child_layouts.push_back(
++       {.child_view = content_area_view_.get(),
++        .visible = !create_space_view_ && organizer_panel_show_percent_ < 1.0,
++-       .bounds = available});
+++       .bounds = content_bounds});
++ 
+@@ -857,7 +860,8 @@
+   view->SetProperty(
+       views::kFlexBehaviorKey,
+       views::FlexSpecification(views::MinimumFlexSizeRule::kScaleToMinimum,
+-                               views::MaximumFlexSizeRule::kPreferred));
++                               views::MaximumFlexSizeRule::kPreferred)
++          .WithOrder(1));
+   view->SetProperty(views::kMarginsKey,
+                     gfx::Insets::TLBR(0, 0, kBottomContainerGap, 0));
+ 
+@@ -910,8 +914,11 @@
+ void VerticalTabStripRegionView::UpdateInteriorMargin() {
+-  const int padding = GetLayoutConstant(
+-      LayoutConstant::kVerticalTabStripUncollapsedVerticalPadding);
++  const int padding =
++      ripple::IsRippleSidebarEnabled()
++          ? GetLayoutConstant(LayoutConstant::kVerticalTabStripHorizontalPadding)
++          : GetLayoutConstant(
++                LayoutConstant::kVerticalTabStripUncollapsedVerticalPadding);
+ 
+--- a/chrome/browser/ui/views/tabs/shared/rounded_scroll_bar.cc
++++ b/chrome/browser/ui/views/tabs/shared/rounded_scroll_bar.cc
+@@ -43,7 +43,7 @@
+   SetFlipCanvasOnPaintForRTLUI(true);
+   SetPaintToLayer();
+   layer()->SetFillsBoundsOpaquely(false);
+-  StartHideCountdown();
++  layer()->SetOpacity(0.0f);
+   layer()->SetAnimator(ui::LayerAnimator::CreateImplicitAnimator());
+ }
+ 
+--- a/chrome/browser/ui/views/tabs/vertical/vertical_tab_strip_focus_swipe_controller.cc
++++ b/chrome/browser/ui/views/tabs/vertical/vertical_tab_strip_focus_swipe_controller.cc
+@@ -8,9 +8,12 @@
+ 
+ #include "base/feature_list.h"
+ #include "base/i18n/rtl.h"
++#include "chrome/browser/ripple/sidebar/ripple_sidebar_features.h"
++#include "chrome/browser/ripple/sidebar/ripple_space_controller.h"
+ #include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
+ #include "chrome/browser/ui/tabs/tab_strip_model.h"
+ #include "chrome/browser/ui/ui_features.h"
++#include "chrome/browser/ui/views/frame/browser_view.h"
+ #include "chrome/browser/ui/views/frame/vertical_tab_strip_region_view.h"
+ #include "ui/events/event.h"
+ 
+@@ -28,10 +31,12 @@
+ 
+ #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
+ void VerticalTabStripFocusSwipeController::OnMouseEvent(ui::MouseEvent* event) {
+-  if (!base::FeatureList::IsEnabled(features::kTabGroupsFocusing) ||
+-      region_view_->IsDragging() ||
+-      !region_view_->tab_strip_model()->GetFocusedGroup().has_value() ||
+-      !event->IsMouseWheelEvent()) {
++  const bool can_swipe_focus =
++      base::FeatureList::IsEnabled(features::kTabGroupsFocusing) &&
++      region_view_->tab_strip_model()->GetFocusedGroup().has_value();
++  const bool can_swipe_spaces = ripple::IsRippleSpacesEnabled();
++  if ((!can_swipe_focus && !can_swipe_spaces) ||
++      region_view_->IsDragging() || !event->IsMouseWheelEvent()) {
+     return;
+   }
+ 
+@@ -42,9 +47,11 @@
+ #elif BUILDFLAG(IS_MAC)
+ void VerticalTabStripFocusSwipeController::OnScrollEvent(
+     ui::ScrollEvent* event) {
+-  if (!base::FeatureList::IsEnabled(features::kTabGroupsFocusing) ||
+-      region_view_->IsDragging() ||
+-      !region_view_->tab_strip_model()->GetFocusedGroup().has_value()) {
++  const bool can_swipe_focus =
++      base::FeatureList::IsEnabled(features::kTabGroupsFocusing) &&
++      region_view_->tab_strip_model()->GetFocusedGroup().has_value();
++  const bool can_swipe_spaces = ripple::IsRippleSpacesEnabled();
++  if ((!can_swipe_focus && !can_swipe_spaces) || region_view_->IsDragging()) {
+     ResetGesture();
+     return;
+   }
+@@ -138,7 +145,16 @@
+         forward = !forward;
+       }
+       has_triggered_in_current_gesture_ = true;
+-      RotateTabGroupFocus(forward);
++      if (base::FeatureList::IsEnabled(features::kTabGroupsFocusing) &&
++          region_view_->tab_strip_model()->GetFocusedGroup().has_value()) {
++        RotateTabGroupFocus(forward);
++      } else if (ripple::IsRippleSpacesEnabled()) {
++        if (auto* bv = region_view_->browser_view(); bv && bv->browser()) {
++          if (auto* spaces = ripple::RippleSpaceController::From(bv->browser())) {
++            spaces->SwitchRelative(forward ? 1 : -1);
++          }
++        }
++      }
+     }
+   }
+ }
+--- a/ui/views/bubble/bubble_dialog_delegate_view.cc
++++ b/ui/views/bubble/bubble_dialog_delegate_view.cc
+@@ -354,7 +354,9 @@
+   void OnWidgetThemeChanged(Widget* widget) override {
+     // TODO(dfried): Consider merging BubbleWidget with ThemeCopyingWidget
+     // instead of observing the theme here.
+-    owner_->GetWidget()->ThemeChanged();
++    if (Widget* bubble_widget = owner_->GetWidget()) {
++      bubble_widget->ThemeChanged();
++    }
+   }
+ 
+ #if !BUILDFLAG(IS_MAC)
+--- a/chrome/browser/ui/views/frame/layout/browser_view_tabbed_layout_impl.cc
++++ b/chrome/browser/ui/views/frame/layout/browser_view_tabbed_layout_impl.cc
+@@ -1760,6 +1760,21 @@
+       toolbar_bounds =
+           SlideBoundsFromTop(toolbar_bounds, zen.top_chrome_ratio);
+       params.SetTop(toolbar_bounds.bottom());
+       needs_exclusion = false;
+     }
++    int sidebar_edge = -1;
++    if (toolbar_visible &&
++        layout_data_->tab_strip_type == TabStripType::kVertical &&
++        !delegate().IsVerticalTabStripRightAligned() &&
++        !zen.floating_vertical_tab_strip &&
++        layout_data_->horizontal_layout.vertical_tab_strip_width > 0) {
++      sidebar_edge = layout_data_->horizontal_layout.vertical_tab_strip_width -
++                     toolbar_bounds.x();
++    }
++    if (views().toolbar->GetProperty(ripple::kTopToolbarSidebarEdgeKey) !=
++        sidebar_edge) {
++      views().toolbar->SetProperty(ripple::kTopToolbarSidebarEdgeKey,
++                                   sidebar_edge);
++      views().toolbar->InvalidateLayout();
++    }
+     layout.AddChild(views().toolbar, toolbar_bounds,
+                     toolbar_visible && toolbar_bounds.height() > 0);
+--- a/chrome/browser/ui/views/toolbar/toolbar_view.cc
++++ b/chrome/browser/ui/views/toolbar/toolbar_view.cc
+@@ -350,15 +350,20 @@
+   using RippleLayoutCallback = base::RepeatingCallback<views::ProposedLayout(
+       const views::SizeBounds&)>;
+ 
++  using RippleTopAlignCallback =
++      base::RepeatingCallback<void(views::ProposedLayout&, int)>;
++
+   CenteredLocationBarLayout(views::View* location_bar,
+                             GetCenteredBoundsCallback callback,
+                             base::RepeatingCallback<bool()> is_compact,
+-                            RippleLayoutCallback ripple_layout)
++                            RippleLayoutCallback ripple_layout,
++                            RippleTopAlignCallback ripple_top_align)
+       : ResponsiveToolbarLayout(std::move(is_compact)),
+         location_bar_(location_bar),
+         callback_(std::move(callback)),
+-        ripple_layout_(std::move(ripple_layout)) {}
++        ripple_layout_(std::move(ripple_layout)),
++        ripple_top_align_(std::move(ripple_top_align)) {}
+@@ -383,16 +388,24 @@
+     views::ProposedLayout layout = GetProposedLayout(host_view()->size());
+-    views::ChildLayout* const location_bar_layout =
+-        layout.GetLayoutFor(location_bar_);
+-    if (location_bar_layout && location_bar_layout->visible) {
+-      location_bar_layout->bounds =
+-          callback_.Run(location_bar_layout->bounds, layout.host_size.width());
++    const int sidebar_edge =
++        host_view()
++            ? host_view()->GetProperty(ripple::kTopToolbarSidebarEdgeKey)
++            : -1;
++    if (sidebar_edge >= 0 && ripple_top_align_) {
++      ripple_top_align_.Run(layout, sidebar_edge);
++    } else {
++      views::ChildLayout* const location_bar_layout =
++          layout.GetLayoutFor(location_bar_);
++      if (location_bar_layout && location_bar_layout->visible) {
++        location_bar_layout->bounds =
++            callback_.Run(location_bar_layout->bounds, layout.host_size.width());
++      }
+     }
+     ApplyLayout(layout);
+   }
+ 
+  private:
+   const raw_ptr<views::View> location_bar_;
+   GetCenteredBoundsCallback callback_;
+   RippleLayoutCallback ripple_layout_;
++  RippleTopAlignCallback ripple_top_align_;
+ };
+@@ -1950,6 +1963,14 @@
+           base::BindRepeating(&ToolbarView::CalculateRippleSidebarLayout,
+-                              base::Unretained(this))));
+--- a/ui/gfx/canvas.cc
++++ b/ui/gfx/canvas.cc
+@@ -17,6 +17,8 @@
+ #include "third_party/skia/include/core/SkPath.h"
++#include "third_party/skia/include/core/SkPathBuilder.h"
++#include "third_party/skia/include/core/SkRRect.h"
+@@ -332,6 +334,30 @@
+ void Canvas::DrawRoundRect(const RectF& rect,
+                            float radius,
+                            const cc::PaintFlags& flags) {
+-  canvas_->drawRoundRect(RectFToSkRect(rect), SkFloatToScalar(radius),
+-                         SkFloatToScalar(radius), flags);
++  const SkRect r = RectFToSkRect(rect);
++  const float min_dim = std::min(r.width(), r.height());
++  if (radius >= 4.0f && min_dim > 0.0f && radius < min_dim * 0.48f) {
++    // Apple continuous-curvature squircle (4-cubic G2 superellipse).
++    const float p = std::min(radius * 1.25f, min_dim * 0.5f);
++    const float c = p * 0.68f;
++    const float l = r.left();
++    const float t = r.top();
++    const float ri = r.right();
++    const float b = r.bottom();
++    SkPathBuilder pb;
++    pb.moveTo(l + p, t);
++    pb.lineTo(ri - p, t);
++    pb.cubicTo(ri - p + c, t, ri, t + p - c, ri, t + p);
++    pb.lineTo(ri, b - p);
++    pb.cubicTo(ri, b - p + c, ri - p + c, b, ri - p, b);
++    pb.lineTo(l + p, b);
++    pb.cubicTo(l + p - c, b, l, b - p + c, l, b - p);
++    pb.lineTo(l, t + p);
++    pb.cubicTo(l, t + p - c, l + p - c, t, l + p, t);
++    pb.close();
++    canvas_->drawPath(pb.detach(), flags);
++    return;
++  }
++  canvas_->drawRoundRect(r, SkFloatToScalar(radius), SkFloatToScalar(radius),
++                         flags);
+ }
+--- a/ui/views/background.cc
++++ b/ui/views/background.cc
+@@ -80,9 +80,17 @@
+     const gfx::RoundedCornersF radii = radii_.value_or(
+         gfx::RoundedCornersF(std::min(bounds.width(), bounds.height()) / 2.0f));
+-    const SkPath path = SkPath::RRect(gfx::RoundedRectToSkRRect(bounds, radii));
+ 
+     cc::PaintFlags flags;
+     flags.setAntiAlias(true);
+     flags.setStyle(cc::PaintFlags::kFill_Style);
+     flags.setColor(color().ResolveToSkColor(view->GetColorProvider()));
++    if (radii.upper_left() == radii.upper_right() &&
++        radii.upper_left() == radii.lower_right() &&
++        radii.upper_left() == radii.lower_left()) {
++      canvas->DrawRoundRect(gfx::RectF(bounds), radii.upper_left(), flags);
++      return;
++    }
++    const SkPath path = SkPath::RRect(gfx::RoundedRectToSkRRect(bounds, radii));
+     canvas->DrawPath(path, flags);
+   }
+--- a/ui/views/controls/focus_ring.cc
++++ b/ui/views/controls/focus_ring.cc
+@@ -261,15 +261,27 @@
+   cc::PaintFlags paint;
+   paint.setAntiAlias(true);
+   paint.setStyle(cc::PaintFlags::kStroke_Style);
++  auto draw_ring = [&](const cc::PaintFlags& flags) {
++    if (ring_rect.isSimple() &&
++        std::abs(ring_rect.getSimpleRadii().x() -
++                 ring_rect.getSimpleRadii().y()) < 0.01f) {
++      canvas->DrawRoundRect(gfx::SkRectToRectF(ring_rect.rect()),
++                            ring_rect.getSimpleRadii().x(), flags);
++    } else {
++      canvas->sk_canvas()->drawRRect(ring_rect, flags);
++    }
++  };
+   if (!ShouldSetOutsetFocusRing()) {
+     if (parent()->GetProperty(kDrawFocusRingBackgroundOutline)) {
+       paint.setStrokeWidth(halo_thickness_ + 2 * kOutlineThickness);
+       paint.setColor(GetCascadingBackgroundColor(this));
+-      canvas->sk_canvas()->drawRRect(ring_rect, paint);
++      draw_ring(paint);
+     }
+   }
+   paint.setColor(GetPaintColor(this, !invalid_));
+   paint.setStrokeWidth(halo_thickness_);
+-  canvas->sk_canvas()->drawRRect(ring_rect, paint);
++  draw_ring(paint);
+ }
++                              base::Unretained(this)),
++          base::BindRepeating(
++              [](ToolbarView* toolbar, views::ProposedLayout& layout,
++                 int sidebar_edge) {
++                ripple::ApplySidebarAlignedTopToolbarLayout(
++                    layout, toolbar->location_bar_view_,
++                    toolbar->vertical_tabs_collapse_button_, toolbar->back_,
++                    toolbar->forward_, toolbar->reload_, sidebar_edge);
++              },
++              base::Unretained(this))));
+--- a/chrome/browser/ui/views/tabs/common/tab_view.cc
++++ b/chrome/browser/ui/views/tabs/common/tab_view.cc
+@@ -20,6 +20,7 @@
+ #include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
+ #include "chrome/browser/ui/color/chrome_color_id.h"
++#include "chrome/browser/ripple/sidebar/ripple_press_animation.h"
+ #include "chrome/browser/ui/layout_constants.h"
+ #include "chrome/browser/ui/tabs/alert/tab_alert.h"
+@@ -688,6 +689,9 @@
+   if (event.IsOnlyLeftMouseButton() ||
+       (event.IsOnlyRightMouseButton() && event.flags() & ui::EF_FROM_TOUCH)) {
++    if (orientation_ == TabStripOrientation::kVertical) {
++      ripple::ApplyZenPressScale(this, true, 0.985f);
++    }
+     // Changing the selection may cause our bounds to change. If that happens
+@@ -727,6 +731,9 @@
+ void TabView::OnMouseReleased(const ui::MouseEvent& event) {
+   CHECK(collection_node_);
++  if (orientation_ == TabStripOrientation::kVertical) {
++    ripple::ApplyZenPressScale(this, false);
++  }
+ 
+   auto* controller = collection_node_->GetController();
+@@ -801,6 +808,9 @@
+ bool TabView::OnMouseDragged(const ui::MouseEvent& event) {
++  if (orientation_ == TabStripOrientation::kVertical) {
++    ripple::ApplyZenPressScale(this, false);
++  }
+   // Protect against key presses when the tab is animating out. Drag events may
+--- a/components/remote_cocoa/app_shim/browser_native_widget_window_mac.mm
++++ b/components/remote_cocoa/app_shim/browser_native_widget_window_mac.mm
+@@ -5,17 +5,70 @@
+ #import "components/remote_cocoa/app_shim/browser_native_widget_window_mac.h"
+ 
+ #import <AppKit/AppKit.h>
++#import <objc/runtime.h>
+ 
+ #include "base/command_line.h"
+ #include "base/mac/mac_util.h"
+ #include "components/remote_cocoa/app_shim/native_widget_ns_window_bridge.h"
+ #include "components/remote_cocoa/common/native_widget_ns_window_host.mojom.h"
+ 
++@interface NSObject (RippleThemeWidgetHover)
++- (BOOL)_hasKeyAppearanceInView:(NSView*)view;
++- (BOOL)_mouseInGroup:(id)sender;
++- (id)_containingThemeFrameFromView:(NSView*)view;
++@end
++
+ namespace {
+ // Workaround for https://crbug.com/1369643
+ const double kThinControllerHeight = 0.5;
++
++using HasKeyAppearanceInViewIMP = BOOL (*)(id, SEL, NSView*);
++HasKeyAppearanceInViewIMP gOriginalHasKeyAppearanceInView = nullptr;
++
++// Keep traffic light buttons grey in Ripple browser windows unless hovered.
++BOOL RippleThemeWidgetCellHasKeyAppearanceInView(id self,
++                                                 SEL _cmd,
++                                                 NSView* view) {
++  if ([view.window isKindOfClass:[BrowserNativeWidgetWindow class]]) {
++    BOOL hovered = NO;
++    if ([view.superview respondsToSelector:@selector(_mouseInGroup:)]) {
++      hovered = [view.superview _mouseInGroup:view];
++    } else if ([self respondsToSelector:@selector(
++                   _containingThemeFrameFromView:)]) {
++      id themeFrame = [self _containingThemeFrameFromView:view];
++      if ([themeFrame respondsToSelector:@selector(_mouseInGroup:)]) {
++        hovered = [themeFrame _mouseInGroup:view];
++      }
++    }
++    if (!hovered) {
++      return NO;
++    }
++  }
++  return gOriginalHasKeyAppearanceInView
++             ? gOriginalHasKeyAppearanceInView(self, _cmd, view)
++             : NO;
++}
++
++void SwizzleTrafficLightsKeyAppearance() {
++  static dispatch_once_t onceToken;
++  dispatch_once(&onceToken, ^{
++    Class cellClass = NSClassFromString(@"_NSThemeWidgetCell");
++    if (!cellClass) {
++      return;
++    }
++    Method method =
++        class_getInstanceMethod(cellClass, @selector(_hasKeyAppearanceInView:));
++    if (!method) {
++      return;
++    }
++    gOriginalHasKeyAppearanceInView =
++        reinterpret_cast<HasKeyAppearanceInViewIMP>(method_setImplementation(
++            method,
++            reinterpret_cast<IMP>(RippleThemeWidgetCellHasKeyAppearanceInView)));
++  });
++}
+ }  // namespace
+ @interface NSWindow (PrivateBrowserNativeWidgetAPI)
+ + (Class)frameViewClassForStyleMask:(NSUInteger)windowStyle;
+@@ -172,6 +225,7 @@
+ // NSWindow (PrivateAPI) overrides.
+ 
+ + (Class)frameViewClassForStyleMask:(NSUInteger)windowStyle {
++  SwizzleTrafficLightsKeyAppearance();
+   // - NSThemeFrame and its subclasses will be nil if it's missing at runtime.
+   if ([BrowserWindowFrame class])
+     return [BrowserWindowFrame class];

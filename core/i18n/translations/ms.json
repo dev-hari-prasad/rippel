@@ -1,18 +1,18 @@
 [
   {
     "name": "IDS_SETTINGS_PERFORMANCE_MEMORY_SAVER_MODE_SETTING_DESCRIPTION",
-    "source": "Helium frees up memory from inactive tabs. This gives active tabs and other apps more computer resources and keeps Helium fast. Your inactive tabs automatically become active again when you go back to them.",
-    "message": "Helium membebaskan memori daripada tab tidak aktif. Ini memberikan tab aktif dan aplikasi lain lebih banyak sumber komputer dan memastikan Helium kekal pantas. Tab tidak aktif anda akan menjadi aktif semula secara automatik apabila anda kembali kepadanya."
+    "source": "Ripple frees up memory from inactive tabs. This gives active tabs and other apps more computer resources and keeps Ripple fast. Your inactive tabs automatically become active again when you go back to them.",
+    "message": "Ripple membebaskan memori daripada tab tidak aktif. Ini memberikan tab aktif dan aplikasi lain lebih banyak sumber komputer dan memastikan Ripple kekal pantas. Tab tidak aktif anda akan menjadi aktif semula secara automatik apabila anda kembali kepadanya."
   },
   {
     "name": "IDS_SETTINGS_PERFORMANCE_BATTERY_SAVER_MODE_SETTING_DESCRIPTION",
-    "source": "Helium conserves battery power by limiting background activity and visual effects, such as smooth scrolling and video frame rates.",
-    "message": "Helium menjimatkan kuasa bateri dengan mengehadkan aktiviti latar belakang dan kesan visual, seperti penatalan lancar dan kadar bingkai video."
+    "source": "Ripple conserves battery power by limiting background activity and visual effects, such as smooth scrolling and video frame rates.",
+    "message": "Ripple menjimatkan kuasa bateri dengan mengehadkan aktiviti latar belakang dan kesan visual, seperti penatalan lancar dan kadar bingkai video."
   },
   {
     "name": "IDS_SETTINGS_PERFORMANCE_PRELOAD_TOGGLE_SUMMARY",
-    "source": "Helium preloads pages which makes browsing and searching faster.",
-    "message": "Helium memuat awal halaman yang menjadikan penyemakan imbas dan carian lebih pantas."
+    "source": "Ripple preloads pages which makes browsing and searching faster.",
+    "message": "Ripple memuat awal halaman yang menjadikan penyemakan imbas dan carian lebih pantas."
   },
   {
     "name": "IDS_SETTINGS_PERFORMANCE_TAB_DISCARDING_EXCEPTIONS_ADD_DIALOG_HELP",
@@ -31,8 +31,8 @@
   },
   {
     "name": "IDS_IMPORTED_FROM_BOOKMARK_FOLDER",
-    "source": "Imported from <ph name=\"BROWSER_NAME\">$1<ex>Helium</ex></ph>",
-    "message": "Diimport daripada <ph name=\"BROWSER_NAME\">$1<ex>Helium</ex></ph>"
+    "source": "Imported from <ph name=\"BROWSER_NAME\">$1<ex>Ripple</ex></ph>",
+    "message": "Diimport daripada <ph name=\"BROWSER_NAME\">$1<ex>Ripple</ex></ph>"
   },
   {
     "name": "IDS_EXTENSIONS_IMPORTER_LOCK_TITLE",
@@ -45,87 +45,87 @@
     "message": "Untuk meneruskan pengimportan data, tutup pelayar yang anda import terlebih dahulu."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES",
-    "source": "Helium services",
-    "message": "Perkhidmatan Helium"
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES",
+    "source": "Ripple services",
+    "message": "Perkhidmatan Ripple"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_DESCRIPTION",
-    "source": "Manage what Helium services are allowed in your browser",
-    "message": "Urus perkhidmatan Helium yang dibenarkan dalam pelayar anda"
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_DESCRIPTION",
+    "source": "Manage what Ripple services are allowed in your browser",
+    "message": "Urus perkhidmatan Ripple yang dibenarkan dalam pelayar anda"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SCHEMA_NOTICE_TITLE",
-    "source": "Updates to Helium services:",
-    "message": "Kemas kini kepada perkhidmatan Helium:"
+    "name": "IDS_SETTINGS_RIPPLE_SCHEMA_NOTICE_TITLE",
+    "source": "Updates to Ripple services:",
+    "message": "Kemas kini kepada perkhidmatan Ripple:"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SCHEMA_NOTICE_DESCRIPTION",
+    "name": "IDS_SETTINGS_RIPPLE_SCHEMA_NOTICE_DESCRIPTION",
     "source": "These changes are not active until you dismiss this notice.",
     "message": "Perubahan ini tidak aktif sehingga anda mengetepikan notis ini."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SCHEMA_IGNORE",
+    "name": "IDS_SETTINGS_RIPPLE_SCHEMA_IGNORE",
     "source": "Don't notify me again",
     "message": "Jangan maklumkan saya lagi"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_TOGGLE",
-    "source": "Allow connecting to Helium services",
-    "message": "Benarkan sambungan ke perkhidmatan Helium"
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_TOGGLE",
+    "source": "Allow connecting to Ripple services",
+    "message": "Benarkan sambungan ke perkhidmatan Ripple"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_TOGGLE_DESCRIPTION",
-    "source": "When enabled, Helium will be able to connect to anonymous web services to provide additional functionality. When disabled, additional features will not work.",
-    "message": "Apabila didayakan, Helium akan dapat menyambung ke perkhidmatan web tanpa nama untuk menyediakan fungsi tambahan. Apabila dinyahdayakan, ciri tambahan tidak akan berfungsi."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_TOGGLE_DESCRIPTION",
+    "source": "When enabled, Ripple will be able to connect to anonymous web services to provide additional functionality. When disabled, additional features will not work.",
+    "message": "Apabila didayakan, Ripple akan dapat menyambung ke perkhidmatan web tanpa nama untuk menyediakan fungsi tambahan. Apabila dinyahdayakan, ciri tambahan tidak akan berfungsi."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_OVERRIDE",
-    "source": "Use your own instance of Helium services",
-    "message": "Gunakan instans perkhidmatan Helium anda sendiri"
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_OVERRIDE",
+    "source": "Use your own instance of Ripple services",
+    "message": "Gunakan instans perkhidmatan Ripple anda sendiri"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_OVERRIDE_DESCRIPTION",
-    "source": "You can host your own instance of Helium services and use it in your browser instead of the default one. HTTPS only.",
-    "message": "Anda boleh mengehoskan instans perkhidmatan Helium anda sendiri dan menggunakannya dalam pelayar anda sebagai ganti yang lalai. HTTPS sahaja."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_OVERRIDE_DESCRIPTION",
+    "source": "You can host your own instance of Ripple services and use it in your browser instead of the default one. HTTPS only.",
+    "message": "Anda boleh mengehoskan instans perkhidmatan Ripple anda sendiri dan menggunakannya dalam pelayar anda sebagai ganti yang lalai. HTTPS sahaja."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_OVERRIDE_DESCRIPTION_WARNING",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_OVERRIDE_DESCRIPTION_WARNING",
     "source": "Do not use this field unless you know exactly what you are doing. Never paste URLs from other people here, they are trying to steal your data. We are not responsible for any damages caused by using a custom server and will not be able to help you.",
     "message": "Jangan gunakan medan ini melainkan anda tahu dengan tepat apa yang anda lakukan. Jangan sekali-kali tampal URL daripada orang lain di sini, mereka cuba mencuri data anda. Kami tidak bertanggungjawab atas sebarang kerosakan yang disebabkan oleh penggunaan pelayan tersuai dan tidak akan dapat membantu anda."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_OVERRIDE_ARIA_LABEL",
-    "source": "Custom origin URL for Helium services",
-    "message": "URL asal tersuai untuk perkhidmatan Helium"
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_OVERRIDE_ARIA_LABEL",
+    "source": "Custom origin URL for Ripple services",
+    "message": "URL asal tersuai untuk perkhidmatan Ripple"
   },
   {
-    "name": "IDS_APPMENU_TOOLTIP_HELIUM_SERVICES_UPDATE",
-    "source": "Helium services have been updated. Please review the changes.",
-    "message": "Perkhidmatan Helium telah dikemas kini. Sila semak perubahan."
+    "name": "IDS_APPMENU_TOOLTIP_RIPPLE_SERVICES_UPDATE",
+    "source": "Ripple services have been updated. Please review the changes.",
+    "message": "Perkhidmatan Ripple telah dikemas kini. Sila semak perubahan."
   },
   {
-    "name": "IDS_HELIUM_SERVICES_SCHEMA_MENU_ITEM",
-    "source": "Review Helium services updates",
-    "message": "Semak kemas kini perkhidmatan Helium"
+    "name": "IDS_RIPPLE_SERVICES_SCHEMA_MENU_ITEM",
+    "source": "Review Ripple services updates",
+    "message": "Semak kemas kini perkhidmatan Ripple"
   },
   {
-    "name": "IDS_APP_MENU_BUTTON_HELIUM_SERVICES_UPDATE",
+    "name": "IDS_APP_MENU_BUTTON_RIPPLE_SERVICES_UPDATE",
     "source": "Services updated",
     "message": "Perkhidmatan dikemas kini"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_SETUP_PENDING_TEXT",
-    "source": "Helium services are not available until setup is complete to ensure your privacy and consent.",
-    "message": "Perkhidmatan Helium tidak tersedia sehingga persediaan selesai untuk memastikan privasi dan persetujuan anda."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_SETUP_PENDING_TEXT",
+    "source": "Ripple services are not available until setup is complete to ensure your privacy and consent.",
+    "message": "Perkhidmatan Ripple tidak tersedia sehingga persediaan selesai untuk memastikan privasi dan persetujuan anda."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_SETUP_PENDING_BUTTON",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_SETUP_PENDING_BUTTON",
     "source": "Complete setup",
     "message": "Selesaikan persediaan"
   },
   {
-    "name": "IDS_SEARCH_ENGINE_CHOICE_SETTINGS_SUBTITLE_HELIUM",
+    "name": "IDS_SEARCH_ENGINE_CHOICE_SETTINGS_SUBTITLE_RIPPLE",
     "source": "This list of search engines is shown in random order.",
     "message": "Senarai enjin carian ini ditunjukkan dalam susunan rawak."
   },
@@ -150,54 +150,54 @@
     "message": "Dayakan penyalinan pantas pautan halaman dengan Ctrl+Shift+C"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_EXT_PROXY_TOGGLE",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_EXT_PROXY_TOGGLE",
     "source": "Proxy extension downloads and updates",
     "message": "Gunakan proksi untuk muat turun dan kemas kini sambungan"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_EXT_PROXY_TOGGLE_DESCRIPTION",
-    "source": "When enabled, Helium will proxy extension downloads and updates to protect your privacy. When disabled, downloading and updating extensions will not work.",
-    "message": "Apabila didayakan, Helium akan menggunakan proksi bagi muat turun dan kemas kini sambungan untuk melindungi privasi anda. Apabila dinyahdayakan, memuat turun dan mengemas kini sambungan tidak akan berfungsi."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_EXT_PROXY_TOGGLE_DESCRIPTION",
+    "source": "When enabled, Ripple will proxy extension downloads and updates to protect your privacy. When disabled, downloading and updating extensions will not work.",
+    "message": "Apabila didayakan, Ripple akan menggunakan proksi bagi muat turun dan kemas kini sambungan untuk melindungi privasi anda. Apabila dinyahdayakan, memuat turun dan mengemas kini sambungan tidak akan berfungsi."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_BANGS_TOGGLE",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_BANGS_TOGGLE",
     "source": "Allow downloading the !bangs list",
     "message": "Benarkan memuat turun senarai !bangs"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_BANGS_TOGGLE_DESCRIPTION",
-    "source": "Helium will fetch a list of bangs that help you browse the Internet faster, such as !w or !gh. When disabled, bangs will not work.",
-    "message": "Helium akan mendapatkan senarai bangs yang membantu anda menyemak imbas Internet dengan lebih pantas, seperti !w atau !gh. Apabila dinyahdayakan, bangs tidak akan berfungsi."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_BANGS_TOGGLE_DESCRIPTION",
+    "source": "Ripple will fetch a list of bangs that help you browse the Internet faster, such as !w or !gh. When disabled, bangs will not work.",
+    "message": "Ripple akan mendapatkan senarai bangs yang membantu anda menyemak imbas Internet dengan lebih pantas, seperti !w atau !gh. Apabila dinyahdayakan, bangs tidak akan berfungsi."
   },
   {
-    "name": "IDS_SETTINGS_LANGUAGES_DICTIONARY_DOWNLOAD_FAILED_HELP_HELIUM",
-    "source": "Please check that Helium services are enabled (including spell check downloads) and make sure that the firewall is not blocking downloads from Helium servers.",
-    "message": "Sila pastikan perkhidmatan Helium didayakan (termasuk muat turun semakan ejaan) dan pastikan tembok api tidak menyekat muat turun daripada pelayan Helium."
+    "name": "IDS_SETTINGS_LANGUAGES_DICTIONARY_DOWNLOAD_FAILED_HELP_RIPPLE",
+    "source": "Please check that Ripple services are enabled (including spell check downloads) and make sure that the firewall is not blocking downloads from Ripple servers.",
+    "message": "Sila pastikan perkhidmatan Ripple didayakan (termasuk muat turun semakan ejaan) dan pastikan tembok api tidak menyekat muat turun daripada pelayan Ripple."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_SPELLCHECK_TOGGLE",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_SPELLCHECK_TOGGLE",
     "source": "Allow downloading dictionary files for spell checking",
     "message": "Benarkan memuat turun fail kamus untuk semakan ejaan"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_SPELLCHECK_TOGGLE_DESCRIPTION",
-    "source": "Helium will fetch dictionary files used for spell checking when requested. When disabled, spell checking will not work.",
-    "message": "Helium akan mendapatkan fail kamus yang digunakan untuk semakan ejaan apabila diminta. Apabila dinyahdayakan, semakan ejaan tidak akan berfungsi."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_SPELLCHECK_TOGGLE_DESCRIPTION",
+    "source": "Ripple will fetch dictionary files used for spell checking when requested. When disabled, spell checking will not work.",
+    "message": "Ripple akan mendapatkan fail kamus yang digunakan untuk semakan ejaan apabila diminta. Apabila dinyahdayakan, semakan ejaan tidak akan berfungsi."
   },
   {
     "name": "IDS_SETTINGS_ABOUT_PAGE_BROWSER_VERSION",
-    "source": "Version <ph name=\"HELIUM_PRODUCT_VERSION\">$1<ex>0.0.0.0</ex></ph> (<ph name=\"PRODUCT_CHANNEL\">$4<ex>Developer Build</ex></ph>, <ph name=\"CHROMIUM_NAME\">$7</ph> <ph name=\"PRODUCT_VERSION\">$2<ex>15.0.865.0</ex></ph><ph name=\"PRODUCT_VERSION_SUFFIX\">$3<ex>-r123456</ex></ph>) <ph name=\"PRODUCT_MODIFIER\">$5</ph> <ph name=\"PRODUCT_VERSION_BITS\">$6</ph>",
-    "message": "Versi <ph name=\"HELIUM_PRODUCT_VERSION\">$1<ex>0.0.0.0</ex></ph> (<ph name=\"PRODUCT_CHANNEL\">$4<ex>Developer Build</ex></ph>, <ph name=\"CHROMIUM_NAME\">$7</ph> <ph name=\"PRODUCT_VERSION\">$2<ex>15.0.865.0</ex></ph><ph name=\"PRODUCT_VERSION_SUFFIX\">$3<ex>-r123456</ex></ph>) <ph name=\"PRODUCT_MODIFIER\">$5</ph> <ph name=\"PRODUCT_VERSION_BITS\">$6</ph>"
+    "source": "Version <ph name=\"RIPPLE_PRODUCT_VERSION\">$1<ex>0.0.0.0</ex></ph> (<ph name=\"PRODUCT_CHANNEL\">$4<ex>Developer Build</ex></ph>, <ph name=\"CHROMIUM_NAME\">$7</ph> <ph name=\"PRODUCT_VERSION\">$2<ex>15.0.865.0</ex></ph><ph name=\"PRODUCT_VERSION_SUFFIX\">$3<ex>-r123456</ex></ph>) <ph name=\"PRODUCT_MODIFIER\">$5</ph> <ph name=\"PRODUCT_VERSION_BITS\">$6</ph>",
+    "message": "Versi <ph name=\"RIPPLE_PRODUCT_VERSION\">$1<ex>0.0.0.0</ex></ph> (<ph name=\"PRODUCT_CHANNEL\">$4<ex>Developer Build</ex></ph>, <ph name=\"CHROMIUM_NAME\">$7</ph> <ph name=\"PRODUCT_VERSION\">$2<ex>15.0.865.0</ex></ph><ph name=\"PRODUCT_VERSION_SUFFIX\">$3<ex>-r123456</ex></ph>) <ph name=\"PRODUCT_MODIFIER\">$5</ph> <ph name=\"PRODUCT_VERSION_BITS\">$6</ph>"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_UBO",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_UBO",
     "source": "Allow downloading filter lists for uBlock Origin",
     "message": "Benarkan memuat turun senarai penapis untuk uBlock Origin"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_UBO_DESCRIPTION",
-    "source": "Helium will fetch fresh filter lists for uBlock Origin. All requests to lists are proxied to protect your privacy. When disabled, default filter lists will be loaded from local storage, which are only updated along with Helium. Optional filter lists will be requested without proxying.",
-    "message": "Helium akan mendapatkan senarai penapis terkini untuk uBlock Origin. Semua permintaan kepada senarai diproksi untuk melindungi privasi anda. Apabila dinyahdayakan, senarai penapis lalai akan dimuatkan daripada storan tempatan, yang hanya dikemas kini bersama Helium. Senarai penapis pilihan akan diminta tanpa proksi."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_UBO_DESCRIPTION",
+    "source": "Ripple will fetch fresh filter lists for uBlock Origin. All requests to lists are proxied to protect your privacy. When disabled, default filter lists will be loaded from local storage, which are only updated along with Ripple. Optional filter lists will be requested without proxying.",
+    "message": "Ripple akan mendapatkan senarai penapis terkini untuk uBlock Origin. Semua permintaan kepada senarai diproksi untuk melindungi privasi anda. Apabila dinyahdayakan, senarai penapis lalai akan dimuatkan daripada storan tempatan, yang hanya dikemas kini bersama Ripple. Senarai penapis pilihan akan diminta tanpa proksi."
   },
   {
     "name": "IDS_SETTINGS_NEW_TAB_NEXT_TO_ACTIVE_BUTTON",
@@ -210,9 +210,9 @@
     "message": "Kitar melalui tab mengikut susunan paling baru digunakan dengan Ctrl+Tab"
   },
   {
-    "name": "IDS_COMPONENTS_SVC_STATUS_ERROR_HELIUM_SERVICES",
-    "source": "Component updates are disabled. See Helium services in settings.",
-    "message": "Kemas kini komponen dinyahdayakan. Lihat perkhidmatan Helium dalam tetapan."
+    "name": "IDS_COMPONENTS_SVC_STATUS_ERROR_RIPPLE_SERVICES",
+    "source": "Component updates are disabled. See Ripple services in settings.",
+    "message": "Kemas kini komponen dinyahdayakan. Lihat perkhidmatan Ripple dalam tetapan."
   },
   {
     "name": "IDS_TAB_CXMENU_HIBERNATE",
@@ -225,22 +225,22 @@
     "message": "Urus kebenaran laman dan tetapan kandungan (kuki, pop timbul dan banyak lagi)"
   },
   {
-    "name": "IDS_SETTINGS_ALLOWED_THIRD_PARTY_COOKIES_DESCRIPTION_HELIUM",
+    "name": "IDS_SETTINGS_ALLOWED_THIRD_PARTY_COOKIES_DESCRIPTION_RIPPLE",
     "source": "Affects the sites listed here. Inserting “[*.]” before a domain name creates an exception for the entire domain. For example, adding “[*.]example.com” means that third-party cookies can also be active for second.example.com, because it’s part of example.com.",
     "message": "Mempengaruhi laman yang disenaraikan di sini. Memasukkan \"[*.]\" sebelum nama domain mencipta pengecualian untuk keseluruhan domain. Contohnya, menambah \"[*.]example.com\" bermakna kuki pihak ketiga juga boleh aktif untuk second.example.com, kerana ia sebahagian daripada example.com."
   },
   {
-    "name": "IDS_SETTINGS_SUGGEST_PREF_DESC_HELIUM",
-    "source": "When you type in the address bar, Helium sends what you type to your default search engine to get suggestions. This is off in Incognito.",
-    "message": "Apabila anda menaip dalam bar alamat, Helium menghantar apa yang anda taip ke enjin carian lalai anda untuk mendapatkan cadangan. Ini dimatikan dalam Inkognito."
+    "name": "IDS_SETTINGS_SUGGEST_PREF_DESC_RIPPLE",
+    "source": "When you type in the address bar, Ripple sends what you type to your default search engine to get suggestions. This is off in Incognito.",
+    "message": "Apabila anda menaip dalam bar alamat, Ripple menghantar apa yang anda taip ke enjin carian lalai anda untuk mendapatkan cadangan. Ini dimatikan dalam Inkognito."
   },
   {
-    "name": "IDS_SETTINGS_SUGGEST_PREF_HELIUM",
+    "name": "IDS_SETTINGS_SUGGEST_PREF_RIPPLE",
     "source": "Suggestions from the search engine",
     "message": "Cadangan daripada enjin carian"
   },
   {
-    "name": "IDS_SETTINGS_AUTO_PIN_NEW_TAB_GROUPS_HELIUM",
+    "name": "IDS_SETTINGS_AUTO_PIN_NEW_TAB_GROUPS_RIPPLE",
     "source": "Automatically pin new tab groups to the bookmarks bar",
     "message": "Semat kumpulan tab baharu secara automatik ke bar penanda halaman"
   },
@@ -260,9 +260,9 @@
     "message": "Menu Utama"
   },
   {
-    "name": "IDS_DOWNLOAD_BUBBLE_INTERRUPTED_SUBPAGE_SUMMARY_HELIUM_SERVICES_DISABLED",
-    "source": "Extension downloads are disabled. Enable this feature in Helium services settings and try again.",
-    "message": "Muat turun sambungan dinyahdayakan. Dayakan ciri ini dalam tetapan perkhidmatan Helium dan cuba lagi."
+    "name": "IDS_DOWNLOAD_BUBBLE_INTERRUPTED_SUBPAGE_SUMMARY_RIPPLE_SERVICES_DISABLED",
+    "source": "Extension downloads are disabled. Enable this feature in Ripple services settings and try again.",
+    "message": "Muat turun sambungan dinyahdayakan. Dayakan ciri ini dalam tetapan perkhidmatan Ripple dan cuba lagi."
   },
   {
     "name": "IDS_DOWNLOAD_BUBBLE_INTERRUPTED_EXTENSION_DL_DISABLED",
@@ -275,14 +275,14 @@
     "message": "Tukar kertas dinding"
   },
   {
-    "name": "IDS_NEW_TAB_OTR_SUBTITLE_HELIUM",
-    "source": "Helium will not save anything about your browsing in Incognito, but downloads and bookmarks will stick around. Your browsing won't leave any traces on this device, and other users won't be able to see your activity.",
-    "message": "Helium tidak akan menyimpan apa-apa tentang penyemakan imbas anda dalam Inkognito, tetapi muat turun dan penanda halaman akan kekal. Penyemakan imbas anda tidak akan meninggalkan sebarang jejak pada peranti ini, dan pengguna lain tidak akan dapat melihat aktiviti anda."
+    "name": "IDS_NEW_TAB_OTR_SUBTITLE_RIPPLE",
+    "source": "Ripple will not save anything about your browsing in Incognito, but downloads and bookmarks will stick around. Your browsing won't leave any traces on this device, and other users won't be able to see your activity.",
+    "message": "Ripple tidak akan menyimpan apa-apa tentang penyemakan imbas anda dalam Inkognito, tetapi muat turun dan penanda halaman akan kekal. Penyemakan imbas anda tidak akan meninggalkan sebarang jejak pada peranti ini, dan pengguna lain tidak akan dapat melihat aktiviti anda."
   },
   {
-    "name": "IDS_EXTENSIONS_INSTALL_LOCATION_HELIUM",
-    "source": "Helium component",
-    "message": "Komponen Helium"
+    "name": "IDS_EXTENSIONS_INSTALL_LOCATION_RIPPLE",
+    "source": "Ripple component",
+    "message": "Komponen Ripple"
   },
   {
     "name": "IDS_SETTINGS_BROWSER_LAYOUT",
@@ -366,8 +366,8 @@
   },
   {
     "name": "IDS_SETTINGS_DEFAULT_BROWSER_SECONDARY",
-    "source": "Helium cannot be set as default, because no <ph name=\"DESKTOP_FILENAME\">$1<ex>helium.desktop</ex></ph> file was found in any of: ~/.local/share/applications, /usr/share/applications, /usr/local/share/applications.",
-    "message": "Helium tidak dapat ditetapkan sebagai lalai, kerana tiada fail <ph name=\"DESKTOP_FILENAME\">$1<ex>helium.desktop</ex></ph> ditemui dalam mana-mana: ~/.local/share/applications, /usr/share/applications, /usr/local/share/applications."
+    "source": "Ripple cannot be set as default, because no <ph name=\"DESKTOP_FILENAME\">$1<ex>ripple.desktop</ex></ph> file was found in any of: ~/.local/share/applications, /usr/share/applications, /usr/local/share/applications.",
+    "message": "Ripple tidak dapat ditetapkan sebagai lalai, kerana tiada fail <ph name=\"DESKTOP_FILENAME\">$1<ex>ripple.desktop</ex></ph> ditemui dalam mana-mana: ~/.local/share/applications, /usr/share/applications, /usr/local/share/applications."
   },
   {
     "name": "IDS_SETTINGS_CHOOSE_CUSTOM_AVATAR_FILE",
@@ -426,8 +426,8 @@
   },
   {
     "name": "IDS_IMPORT_FULL_DISK_ACCESS_DIALOG_MESSAGE",
-    "source": "Helium needs Full Disk Access to import your Bookmarks from Safari.",
-    "message": "Helium memerlukan Akses Cakera Penuh untuk mengimport Penanda Halaman anda daripada Safari."
+    "source": "Ripple needs Full Disk Access to import your Bookmarks from Safari.",
+    "message": "Ripple memerlukan Akses Cakera Penuh untuk mengimport Penanda Halaman anda daripada Safari."
   },
   {
     "name": "IDS_IMPORT_FULL_DISK_ACCESS_DIALOG_LINK",
@@ -440,7 +440,7 @@
     "message": "Buka Keutamaan Sistem"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_OVERRIDE_INVALID_ORIGIN",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_OVERRIDE_INVALID_ORIGIN",
     "source": "Invalid origin",
     "message": "Asal tidak sah"
   },
@@ -675,24 +675,24 @@
     "message": "Tab baharu dibuka"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_UPDATE",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_UPDATE",
     "source": "Allow automatic browser updates",
     "message": "Benarkan kemas kini automatik untuk penyemak imbas"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_UPDATE_DESCRIPTION",
-    "source": "Helium will automatically check for updates and install them. This includes browser and component updates. We recommend keeping this setting enabled to ensure you get the latest features and security updates.",
-    "message": "Helium akan menyemak kemas kini secara automatik dan memasangnya. Ini termasuk kemas kini penyemak imbas dan komponen. Kami mengesyorkan agar tetapan ini terus didayakan untuk memastikan anda mendapat ciri dan kemas kini keselamatan terkini."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_UPDATE_DESCRIPTION",
+    "source": "Ripple will automatically check for updates and install them. This includes browser and component updates. We recommend keeping this setting enabled to ensure you get the latest features and security updates.",
+    "message": "Ripple akan menyemak kemas kini secara automatik dan memasangnya. Ini termasuk kemas kini penyemak imbas dan komponen. Kami mengesyorkan agar tetapan ini terus didayakan untuk memastikan anda mendapat ciri dan kemas kini keselamatan terkini."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_UPDATE",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_UPDATE",
     "source": "Allow automatic component updates",
     "message": "Benarkan kemas kini komponen automatik"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_UPDATE_DESCRIPTION",
-    "source": "Helium will automatically check for component updates and install them. We recommend keeping this setting enabled. On Linux, browser updates are handled by your distro's package manager. Please check for Helium package updates at least every week.",
-    "message": "Helium akan menyemak kemas kini komponen secara automatik dan memasangnya. Kami mengesyorkan agar tetapan ini terus didayakan. Pada Linux, kemas kini penyemak imbas dikendalikan oleh pengurus pakej distro anda. Sila semak kemas kini pakej Helium sekurang-kurangnya setiap minggu."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_UPDATE_DESCRIPTION",
+    "source": "Ripple will automatically check for component updates and install them. We recommend keeping this setting enabled. On Linux, browser updates are handled by your distro's package manager. Please check for Ripple package updates at least every week.",
+    "message": "Ripple akan menyemak kemas kini komponen secara automatik dan memasangnya. Kami mengesyorkan agar tetapan ini terus didayakan. Pada Linux, kemas kini penyemak imbas dikendalikan oleh pengurus pakej distro anda. Sila semak kemas kini pakej Ripple sekurang-kurangnya setiap minggu."
   },
   {
     "name": "IDS_TAB_CXMENU_HIBERNATE_OTHER_TABS",
@@ -815,64 +815,64 @@
     "message": "Paksa menu konteks dengan Shift+Klik Kanan"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_CRASH_REPORTING_TITLE",
+    "name": "IDS_SETTINGS_RIPPLE_CRASH_REPORTING_TITLE",
     "source": "Crash reporting",
     "message": "Pelaporan ranap"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_CRASH_REPORTING_DESCRIPTION",
-    "source": "Choose whether Helium can ask to send crash reports or send them automatically. Disabling reports will delete all pending reports.",
-    "message": "Pilih sama ada Helium boleh meminta untuk menghantar laporan ranap atau menghantarnya secara automatik. Melumpuhkan laporan akan memadamkan semua laporan yang menunggu."
+    "name": "IDS_SETTINGS_RIPPLE_CRASH_REPORTING_DESCRIPTION",
+    "source": "Choose whether Ripple can ask to send crash reports or send them automatically. Disabling reports will delete all pending reports.",
+    "message": "Pilih sama ada Ripple boleh meminta untuk menghantar laporan ranap atau menghantarnya secara automatik. Melumpuhkan laporan akan memadamkan semua laporan yang menunggu."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_CRASH_REPORTING_DISABLED",
+    "name": "IDS_SETTINGS_RIPPLE_CRASH_REPORTING_DISABLED",
     "source": "Disabled",
     "message": "Dilumpuhkan"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_CRASH_REPORTING_ASK",
+    "name": "IDS_SETTINGS_RIPPLE_CRASH_REPORTING_ASK",
     "source": "Ask after a crash",
     "message": "Tanya selepas ranap"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_CRASH_REPORTING_AUTOMATIC",
+    "name": "IDS_SETTINGS_RIPPLE_CRASH_REPORTING_AUTOMATIC",
     "source": "Send automatically",
     "message": "Hantar secara automatik"
   },
   {
-    "name": "IDS_HELIUM_CRASH_REPORTING_DIALOG_TITLE",
+    "name": "IDS_RIPPLE_CRASH_REPORTING_DIALOG_TITLE",
     "source": "{COUNT, plural, =1 {Would you like to send a crash report?} other {Would you like to send # crash reports?}}",
     "message": "{COUNT, plural, =1 {Adakah anda ingin menghantar laporan ranap?} other {Adakah anda ingin menghantar # laporan ranap?}}"
   },
   {
-    "name": "IDS_HELIUM_CRASH_REPORTING_DIALOG_DESCRIPTION",
-    "source": "Helium closed unexpectedly. A crash report could help us fix the issue you ran into and prevent it from happening again.",
-    "message": "Helium ditutup secara tidak dijangka. Laporan ranap boleh membantu kami membaiki masalah yang anda hadapi dan menghalangnya daripada berlaku lagi."
+    "name": "IDS_RIPPLE_CRASH_REPORTING_DIALOG_DESCRIPTION",
+    "source": "Ripple closed unexpectedly. A crash report could help us fix the issue you ran into and prevent it from happening again.",
+    "message": "Ripple ditutup secara tidak dijangka. Laporan ranap boleh membantu kami membaiki masalah yang anda hadapi dan menghalangnya daripada berlaku lagi."
   },
   {
-    "name": "IDS_HELIUM_CRASH_REPORTING_DIALOG_PRIVACY",
-    "source": "A crash report may incidentally include some sensitive data present in Helium's memory at the time of crash.",
-    "message": "Laporan ranap mungkin secara tidak sengaja menyertakan sebahagian data sensitif yang terdapat dalam memori Helium pada masa ranap."
+    "name": "IDS_RIPPLE_CRASH_REPORTING_DIALOG_PRIVACY",
+    "source": "A crash report may incidentally include some sensitive data present in Ripple's memory at the time of crash.",
+    "message": "Laporan ranap mungkin secara tidak sengaja menyertakan sebahagian data sensitif yang terdapat dalam memori Ripple pada masa ranap."
   },
   {
-    "name": "IDS_HELIUM_CRASH_REPORTING_DIALOG_OPTIONAL",
+    "name": "IDS_RIPPLE_CRASH_REPORTING_DIALOG_OPTIONAL",
     "source": "Nothing has been sent yet. Sending a crash report is optional.",
     "message": "Tiada apa-apa yang telah dihantar lagi. Menghantar laporan ranap adalah pilihan."
   },
   {
-    "name": "IDS_HELIUM_CRASH_REPORTING_DIALOG_SEND_REPORT",
+    "name": "IDS_RIPPLE_CRASH_REPORTING_DIALOG_SEND_REPORT",
     "source": "{COUNT, plural, =1 {Send Report} other {Send # Reports}}",
     "message": "{COUNT, plural, =1 {Hantar Laporan} other {Hantar # Laporan}}"
   },
   {
-    "name": "IDS_HELIUM_CRASH_REPORTING_DIALOG_SEND_REPORT",
+    "name": "IDS_RIPPLE_CRASH_REPORTING_DIALOG_SEND_REPORT",
     "source": "{COUNT, plural, =1 {Send report} other {Send # reports}}",
     "message": "{COUNT, plural, =1 {Hantar laporan} other {Hantar # laporan}}"
   },
   {
     "name": "IDS_CRASH_DISABLED_MESSAGE",
-    "source": "Crash reporting is disabled in Helium settings or by policy.",
-    "message": "Pelaporan ranap dilumpuhkan dalam tetapan Helium atau oleh dasar."
+    "source": "Crash reporting is disabled in Ripple settings or by policy.",
+    "message": "Pelaporan ranap dilumpuhkan dalam tetapan Ripple atau oleh dasar."
   },
   {
     "name": "IDS_CRASH_BUG_LINK_LABEL",
@@ -901,8 +901,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PAGE_TITLE",
-    "source": "Helium Setup",
-    "message": "Persediaan Helium"
+    "source": "Ripple Setup",
+    "message": "Persediaan Ripple"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_BUTTON_USE_DEFAULTS",
@@ -916,18 +916,18 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PARTNER_TITLE",
-    "source": "Helium Partner",
-    "message": "Rakan Kongsi Helium"
+    "source": "Ripple Partner",
+    "message": "Rakan Kongsi Ripple"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PARTNER_TOOLTIP",
-    "source": "Paying for this service will support the development of Helium.",
-    "message": "Membayar untuk perkhidmatan ini akan menyokong pembangunan Helium."
+    "source": "Paying for this service will support the development of Ripple.",
+    "message": "Membayar untuk perkhidmatan ini akan menyokong pembangunan Ripple."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_WELCOME_GREETING",
-    "source": "Meet Helium",
-    "message": "Kenali Helium"
+    "source": "Meet Ripple",
+    "message": "Kenali Ripple"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_FINISH_TITLE",
@@ -936,8 +936,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_TITLE",
-    "source": "Helium services",
-    "message": "Perkhidmatan Helium"
+    "source": "Ripple services",
+    "message": "Perkhidmatan Ripple"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_SUBTITLE",
@@ -946,13 +946,13 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_CONNECTION_TITLE",
-    "source": "Allow connecting to Helium services",
-    "message": "Benarkan penyambungan ke perkhidmatan Helium"
+    "source": "Allow connecting to Ripple services",
+    "message": "Benarkan penyambungan ke perkhidmatan Ripple"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_CONNECTION_DESC",
-    "source": "Helium services provide additional functionality, such as: extension downloads, native !bangs, filter list updates, and browser updates. When disabled, none of these features will work, but Helium will not make any web requests.",
-    "message": "Perkhidmatan Helium menyediakan fungsi tambahan, seperti: muat turun pelanjutan, !bangs asli, kemas kini senarai penapis, dan kemas kini pelayar. Apabila dilumpuhkan, tiada ciri ini akan berfungsi, tetapi Helium tidak akan membuat sebarang permintaan web."
+    "source": "Ripple services provide additional functionality, such as: extension downloads, native !bangs, filter list updates, and browser updates. When disabled, none of these features will work, but Ripple will not make any web requests.",
+    "message": "Perkhidmatan Ripple menyediakan fungsi tambahan, seperti: muat turun pelanjutan, !bangs asli, kemas kini senarai penapis, dan kemas kini pelayar. Apabila dilumpuhkan, tiada ciri ini akan berfungsi, tetapi Ripple tidak akan membuat sebarang permintaan web."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_BANGS_TITLE",
@@ -961,8 +961,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_BANGS_DESC",
-    "source": "Helium will fetch a list of bangs that help you browse the Internet faster, such as !w or !gh. When disabled, bangs will not work.",
-    "message": "Helium akan mengambil senarai bangs yang membantu anda menyemak imbas Internet dengan lebih pantas, seperti !w atau !gh. Apabila dilumpuhkan, bangs tidak akan berfungsi."
+    "source": "Ripple will fetch a list of bangs that help you browse the Internet faster, such as !w or !gh. When disabled, bangs will not work.",
+    "message": "Ripple akan mengambil senarai bangs yang membantu anda menyemak imbas Internet dengan lebih pantas, seperti !w atau !gh. Apabila dilumpuhkan, bangs tidak akan berfungsi."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_EXTENSIONS_TITLE",
@@ -971,8 +971,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_EXTENSIONS_DESC",
-    "source": "When enabled, Helium will proxy extension downloads and updates to protect your privacy. When disabled, downloading and updating extensions will not work.",
-    "message": "Apabila didayakan, Helium akan memproksi muat turun dan kemas kini pelanjutan untuk melindungi privasi anda. Apabila dilumpuhkan, memuat turun dan mengemas kini pelanjutan tidak akan berfungsi."
+    "source": "When enabled, Ripple will proxy extension downloads and updates to protect your privacy. When disabled, downloading and updating extensions will not work.",
+    "message": "Apabila didayakan, Ripple akan memproksi muat turun dan kemas kini pelanjutan untuk melindungi privasi anda. Apabila dilumpuhkan, memuat turun dan mengemas kini pelanjutan tidak akan berfungsi."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_UBLOCK_TITLE",
@@ -981,8 +981,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_UBLOCK_DESC",
-    "source": "Helium will fetch fresh filter lists for uBlock Origin. All requests to lists are proxied to protect your privacy. When disabled, default filter lists will be loaded from local storage, which are only updated along with Helium. Optional filter lists will be requested without proxying.",
-    "message": "Helium akan mengambil senarai penapis terkini untuk uBlock Origin. Semua permintaan ke senarai diproksi untuk melindungi privasi anda. Apabila dilumpuhkan, senarai penapis lalai akan dimuatkan daripada storan setempat, yang hanya dikemas kini bersama-sama Helium. Senarai penapis pilihan akan diminta tanpa pemproksian."
+    "source": "Ripple will fetch fresh filter lists for uBlock Origin. All requests to lists are proxied to protect your privacy. When disabled, default filter lists will be loaded from local storage, which are only updated along with Ripple. Optional filter lists will be requested without proxying.",
+    "message": "Ripple akan mengambil senarai penapis terkini untuk uBlock Origin. Semua permintaan ke senarai diproksi untuk melindungi privasi anda. Apabila dilumpuhkan, senarai penapis lalai akan dimuatkan daripada storan setempat, yang hanya dikemas kini bersama-sama Ripple. Senarai penapis pilihan akan diminta tanpa pemproksian."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_AUTOUPDATES_TITLE",
@@ -991,8 +991,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_AUTOUPDATES_DESC",
-    "source": "Helium will automatically check for updates and install them. This includes browser and component updates. We recommend keeping this setting enabled to ensure you get the latest features and security updates.",
-    "message": "Helium akan menyemak kemas kini secara automatik dan memasangnya. Ini termasuk kemas kini pelayar dan komponen. Kami mengesyorkan agar tetapan ini kekal didayakan untuk memastikan anda mendapat ciri terkini dan kemas kini keselamatan."
+    "source": "Ripple will automatically check for updates and install them. This includes browser and component updates. We recommend keeping this setting enabled to ensure you get the latest features and security updates.",
+    "message": "Ripple akan menyemak kemas kini secara automatik dan memasangnya. Ini termasuk kemas kini pelayar dan komponen. Kami mengesyorkan agar tetapan ini kekal didayakan untuk memastikan anda mendapat ciri terkini dan kemas kini keselamatan."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_AUTOUPDATES_TITLE_LINUX",
@@ -1001,8 +1001,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_AUTOUPDATES_DESC_LINUX",
-    "source": "Helium will automatically check for component updates and install them. We recommend keeping this setting enabled. On Linux, browser updates are handled by your distro's package manager. Please check for Helium package updates at least every week.",
-    "message": "Helium akan menyemak kemas kini komponen secara automatik dan memasangnya. Kami mengesyorkan agar tetapan ini kekal didayakan. Pada Linux, kemas kini pelayar dikendalikan oleh pengurus pakej distro anda. Sila semak kemas kini pakej Helium sekurang-kurangnya setiap minggu."
+    "source": "Ripple will automatically check for component updates and install them. We recommend keeping this setting enabled. On Linux, browser updates are handled by your distro's package manager. Please check for Ripple package updates at least every week.",
+    "message": "Ripple akan menyemak kemas kini komponen secara automatik dan memasangnya. Kami mengesyorkan agar tetapan ini kekal didayakan. Pada Linux, kemas kini pelayar dikendalikan oleh pengurus pakej distro anda. Sila semak kemas kini pakej Ripple sekurang-kurangnya setiap minggu."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_SPELLCHECK_TITLE",
@@ -1011,18 +1011,18 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_SPELLCHECK_DESC",
-    "source": "Helium will fetch dictionary files used for spell checking when requested. When disabled, spell checking will not work.",
-    "message": "Helium akan mengambil fail kamus yang digunakan untuk semakan ejaan apabila diminta. Apabila dilumpuhkan, semakan ejaan tidak akan berfungsi."
+    "source": "Ripple will fetch dictionary files used for spell checking when requested. When disabled, spell checking will not work.",
+    "message": "Ripple akan mengambil fail kamus yang digunakan untuk semakan ejaan apabila diminta. Apabila dilumpuhkan, semakan ejaan tidak akan berfungsi."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_INSTANCE_TITLE",
-    "source": "Use your own instance of Helium services",
-    "message": "Gunakan tika perkhidmatan Helium anda sendiri"
+    "source": "Use your own instance of Ripple services",
+    "message": "Gunakan tika perkhidmatan Ripple anda sendiri"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_INSTANCE_DESC",
-    "source": "You can host your own instance of Helium services and use it in your browser instead of the pre-hosted server. If you have one, you can set it in Helium settings.",
-    "message": "Anda boleh menghoskan tika perkhidmatan Helium anda sendiri dan menggunakannya dalam pelayar anda dan bukannya pelayan yang telah dihoskan. Jika anda mempunyainya, anda boleh menetapkannya dalam tetapan Helium."
+    "source": "You can host your own instance of Ripple services and use it in your browser instead of the pre-hosted server. If you have one, you can set it in Ripple settings.",
+    "message": "Anda boleh menghoskan tika perkhidmatan Ripple anda sendiri dan menggunakannya dalam pelayar anda dan bukannya pelayan yang telah dihoskan. Jika anda mempunyainya, anda boleh menetapkannya dalam tetapan Ripple."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SEARCH_CATEGORIES_PRIVATE",
@@ -1041,8 +1041,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SEARCH_CATEGORIES_CUSTOM",
-    "source": "A custom search engine. Its privacy wasn't verified by Helium.",
-    "message": "Enjin carian tersuai. Privasinya tidak disahkan oleh Helium."
+    "source": "A custom search engine. Its privacy wasn't verified by Ripple.",
+    "message": "Enjin carian tersuai. Privasinya tidak disahkan oleh Ripple."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SEARCH_ENGINES_BING",
@@ -1056,18 +1056,18 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_DEFAULT_BROWSER_TITLE",
-    "source": "Ready to switch to Helium?",
-    "message": "Bersedia untuk beralih ke Helium?"
+    "source": "Ready to switch to Ripple?",
+    "message": "Bersedia untuk beralih ke Ripple?"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_DEFAULT_BROWSER_YES_DESC",
-    "source": "Make Helium my default browser.",
-    "message": "Jadikan Helium pelayar lalai saya."
+    "source": "Make Ripple my default browser.",
+    "message": "Jadikan Ripple pelayar lalai saya."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_DEFAULT_BROWSER_NO_DESC",
-    "source": "Just trying Helium for now.",
-    "message": "Hanya mencuba Helium buat masa ini."
+    "source": "Just trying Ripple for now.",
+    "message": "Hanya mencuba Ripple buat masa ini."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PASSWORD_TITLE",
@@ -1096,8 +1096,8 @@
   },
   {
     "name": "IDS_SETTINGS_NOISE_LINK_DESCRIPTION",
-    "source": "Manage how Helium protects you against fingerprinting",
-    "message": "Urus cara Helium melindungi anda daripada cap jari"
+    "source": "Manage how Ripple protects you against fingerprinting",
+    "message": "Urus cara Ripple melindungi anda daripada cap jari"
   },
   {
     "name": "IDS_SETTINGS_NOISE_TOGGLE_DESCRIPTION",
@@ -1106,13 +1106,13 @@
   },
   {
     "name": "IDS_SETTINGS_NOISE_DESCRIPTION",
-    "source": "When fingerprinting protection is enabled, Helium adds noise to certain browser features to make it harder for sites to track and profile you. Each site sees consistent randomized information during your browsing session to reduce the chances of detection.",
-    "message": "Apabila perlindungan cap jari didayakan, Helium menambah hingar pada ciri pelayar tertentu untuk menyukarkan tapak menjejak dan memprofil anda. Setiap tapak melihat maklumat rawak yang konsisten sepanjang sesi penyemakan imbas anda untuk mengurangkan kemungkinan pengesanan."
+    "source": "When fingerprinting protection is enabled, Ripple adds noise to certain browser features to make it harder for sites to track and profile you. Each site sees consistent randomized information during your browsing session to reduce the chances of detection.",
+    "message": "Apabila perlindungan cap jari didayakan, Ripple menambah hingar pada ciri pelayar tertentu untuk menyukarkan tapak menjejak dan memprofil anda. Setiap tapak melihat maklumat rawak yang konsisten sepanjang sesi penyemakan imbas anda untuk mengurangkan kemungkinan pengesanan."
   },
   {
     "name": "IDS_SETTINGS_NOISE_DISCLAIMER",
-    "source": "Fingerprinting cannot be fully prevented, but Helium's analysis defenses make it harder to recover the original fingerprint.",
-    "message": "Pengambilan cap jari tidak dapat dihalang sepenuhnya, tetapi pertahanan analisis Helium menyukarkan pemulihan cap jari asal."
+    "source": "Fingerprinting cannot be fully prevented, but Ripple's analysis defenses make it harder to recover the original fingerprint.",
+    "message": "Pengambilan cap jari tidak dapat dihalang sepenuhnya, tetapi pertahanan analisis Ripple menyukarkan pemulihan cap jari asal."
   },
   {
     "name": "IDS_SETTINGS_NOISE_CUSTOM_DESCRIPTION",
@@ -1130,32 +1130,32 @@
     "message": "Pengatasan untuk membenarkan perlindungan cap jari"
   },
   {
-    "name": "IDS_PAGE_INFO_HELIUM_NOISE_HEADER",
+    "name": "IDS_PAGE_INFO_RIPPLE_NOISE_HEADER",
     "source": "Fingerprinting protection",
     "message": "Perlindungan cap jari"
   },
   {
-    "name": "IDS_PAGE_INFO_HELIUM_NOISE_TOOLTIP",
+    "name": "IDS_PAGE_INFO_RIPPLE_NOISE_TOOLTIP",
     "source": "Manage fingerprinting protection for this site",
     "message": "Urus perlindungan cap jari untuk tapak ini"
   },
   {
-    "name": "IDS_PAGE_INFO_HELIUM_NOISE_DESCRIPTION",
-    "source": "When fingerprinting protection is enabled, Helium adds noise to certain browser features to make it harder for sites to track and profile you.",
-    "message": "Apabila perlindungan cap jari didayakan, Helium menambah hingar pada ciri pelayar tertentu untuk menyukarkan tapak menjejak dan memprofil anda."
+    "name": "IDS_PAGE_INFO_RIPPLE_NOISE_DESCRIPTION",
+    "source": "When fingerprinting protection is enabled, Ripple adds noise to certain browser features to make it harder for sites to track and profile you.",
+    "message": "Apabila perlindungan cap jari didayakan, Ripple menambah hingar pada ciri pelayar tertentu untuk menyukarkan tapak menjejak dan memprofil anda."
   },
   {
-    "name": "IDS_PAGE_INFO_HELIUM_NOISE_BREAKAGE",
+    "name": "IDS_PAGE_INFO_RIPPLE_NOISE_BREAKAGE",
     "source": "Turning off the protection will reduce your privacy, but may fix site features that require fingerprinting.",
     "message": "Mematikan perlindungan ini akan mengurangkan privasi anda, tetapi mungkin membaiki ciri tapak yang memerlukan cap jari."
   },
   {
-    "name": "IDS_PAGE_INFO_HELIUM_NOISE_GLOBALLY_DISABLED",
-    "source": "Fingerprinting protection is turned off in Helium settings.",
-    "message": "Perlindungan cap jari dimatikan dalam tetapan Helium."
+    "name": "IDS_PAGE_INFO_RIPPLE_NOISE_GLOBALLY_DISABLED",
+    "source": "Fingerprinting protection is turned off in Ripple settings.",
+    "message": "Perlindungan cap jari dimatikan dalam tetapan Ripple."
   },
   {
-    "name": "IDS_PAGE_INFO_HELIUM_NOISE_SETTINGS_BUTTON",
+    "name": "IDS_PAGE_INFO_RIPPLE_NOISE_SETTINGS_BUTTON",
     "source": "Manage fingerprinting protection",
     "message": "Urus perlindungan cap jari"
   },
@@ -1266,8 +1266,8 @@
   },
   {
     "name": "IDS_SETTINGS_NETWORK_AND_SECURITY_DESCRIPTION",
-    "source": "Manage how Helium connects to sites, what privacy signals are allowed, and more",
-    "message": "Urus cara Helium menyambung ke tapak, isyarat privasi yang dibenarkan dan banyak lagi"
+    "source": "Manage how Ripple connects to sites, what privacy signals are allowed, and more",
+    "message": "Urus cara Ripple menyambung ke tapak, isyarat privasi yang dibenarkan dan banyak lagi"
   },
   {
     "name": "IDS_SETTINGS_PRIVACY_SIGNALS_SECTION_TITLE",
@@ -1331,23 +1331,23 @@
   },
   {
     "name": "IDS_KEYCHAIN_STARTUP_ERROR",
-    "source": "Helium couldn't access the macOS Keychain. To protect your data, the browser will close. If prompted by macOS, allow access to Helium's encryption key. Quit any other copies of Helium, then reopen it.",
-    "message": "Helium tidak dapat mengakses macOS Keychain. Untuk melindungi data anda, pelayar akan ditutup. Jika diminta oleh macOS, benarkan akses kepada kunci penyulitan Helium. Tutup semua salinan Helium yang lain, kemudian buka semula Helium."
+    "source": "Ripple couldn't access the macOS Keychain. To protect your data, the browser will close. If prompted by macOS, allow access to Ripple's encryption key. Quit any other copies of Ripple, then reopen it.",
+    "message": "Ripple tidak dapat mengakses macOS Keychain. Untuk melindungi data anda, pelayar akan ditutup. Jika diminta oleh macOS, benarkan akses kepada kunci penyulitan Ripple. Tutup semua salinan Ripple yang lain, kemudian buka semula Ripple."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_WELCOME_BODY",
-    "source": "Configure Helium to match your taste and import data from other browsers. Make it feel like home or jump straight to browsing.",
-    "message": "Konfigurasikan Helium mengikut cita rasa anda dan import data daripada pelayar lain. Sesuaikannya untuk keselesaan anda atau terus mula menyemak imbas."
+    "source": "Configure Ripple to match your taste and import data from other browsers. Make it feel like home or jump straight to browsing.",
+    "message": "Konfigurasikan Ripple mengikut cita rasa anda dan import data daripada pelayar lain. Sesuaikannya untuk keselesaan anda atau terus mula menyemak imbas."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_WELCOME_FOOTER",
-    "source": "If you use defaults, Helium services will be automatically enabled.",
-    "message": "Jika anda menggunakan tetapan lalai, perkhidmatan Helium akan didayakan secara automatik."
+    "source": "If you use defaults, Ripple services will be automatically enabled.",
+    "message": "Jika anda menggunakan tetapan lalai, perkhidmatan Ripple akan didayakan secara automatik."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_FINISH_BODY",
-    "source": "The setup is complete, thank you for choosing Helium. Time to enjoy the internet again.",
-    "message": "Persediaan selesai, terima kasih kerana memilih Helium. Masanya untuk menikmati internet semula."
+    "source": "The setup is complete, thank you for choosing Ripple. Time to enjoy the internet again.",
+    "message": "Persediaan selesai, terima kasih kerana memilih Ripple. Masanya untuk menikmati internet semula."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SEARCH_TITLE",
@@ -1361,13 +1361,13 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_DEFAULT_BROWSER_SUBTITLE",
-    "source": "Better privacy, speed, and comfort. All in one click. Wanna make links open in Helium by default?",
-    "message": "Privasi, kelajuan dan keselesaan yang lebih baik. Semuanya dengan satu klik. Mahu pautan dibuka dalam Helium secara lalai?"
+    "source": "Better privacy, speed, and comfort. All in one click. Wanna make links open in Ripple by default?",
+    "message": "Privasi, kelajuan dan keselesaan yang lebih baik. Semuanya dengan satu klik. Mahu pautan dibuka dalam Ripple secara lalai?"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PASSWORD_SUBTITLE",
-    "source": "Helium doesn't have a built-in password manager. Would you like to install one from the Web Store?",
-    "message": "Helium tidak mempunyai pengurus kata laluan terbina dalam. Adakah anda mahu memasangnya daripada Web Store?"
+    "source": "Ripple doesn't have a built-in password manager. Would you like to install one from the Web Store?",
+    "message": "Ripple tidak mempunyai pengurus kata laluan terbina dalam. Adakah anda mahu memasangnya daripada Web Store?"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PASSWORD_MANAGERS_PROTON_PASS",
@@ -1381,8 +1381,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PASSWORD_MANAGERS_ONE_PASSWORD",
-    "source": "Popular, paid, and closed-source password manager. Offers data storage in Europe or US. May not work correctly with Helium without extra configuration.",
-    "message": "Pengurus kata laluan yang popular, berbayar dan sumber tertutup. Menawarkan storan data di Eropah atau AS. Mungkin tidak berfungsi dengan betul dalam Helium tanpa konfigurasi tambahan."
+    "source": "Popular, paid, and closed-source password manager. Offers data storage in Europe or US. May not work correctly with Ripple without extra configuration.",
+    "message": "Pengurus kata laluan yang popular, berbayar dan sumber tertutup. Menawarkan storan data di Eropah atau AS. Mungkin tidak berfungsi dengan betul dalam Ripple tanpa konfigurasi tambahan."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PASSWORD_MANAGERS_ICLOUD_PASSWORDS",
@@ -1415,7 +1415,7 @@
     "message": "Terjemah"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_PUSH_SERVER_CUSTOM",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_PUSH_SERVER_CUSTOM",
     "source": "Other",
     "message": "Lain-lain"
   },

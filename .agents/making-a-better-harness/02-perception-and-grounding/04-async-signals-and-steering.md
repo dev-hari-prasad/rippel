@@ -30,4 +30,4 @@ In Aside's harness, the CDP listener continuously monitors browser-level events 
 
 Because Ripple Browser drives **4 external agents** (**Claude Code**, **OpenCode**, **Codex**, **Antigravity**):
 - **In interactive JS REPL (`Ripplewright`):** Attach a concise `[signals]` footer to every REPL execution result summarizing any popups, downloads, console errors, or URL redirects that occurred during that snippet!
-- **Between turns (`Session Router`):** When an async event occurs while an agent is streaming or paused (e.g., user completed an MFA check in the Helium tab), push a steering notification into the active adapter (`codex app-server` message, `claude-agent-sdk` follow-up turn, or `opencode` prompt).
+- **Between turns (`Session Router`):** When an async event occurs while an agent is streaming or paused (e.g., user completed an MFA check in the Ripple tab), push a steering notification into the active adapter (`codex app-server` message, `claude-agent-sdk` follow-up turn, or `opencode` prompt).

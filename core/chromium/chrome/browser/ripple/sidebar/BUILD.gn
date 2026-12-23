@@ -1,0 +1,191 @@
+# Copyright 2026 The Ripple Browser Authors
+# You can use, redistribute, and/or modify this source code under
+# the terms of the GPL-3.0 license that can be found in the LICENSE file.
+
+# The Ripple sidebar: Arc/Zen/Dia style additions to the native vertical tab
+# strip. See //chrome/browser/ripple/sidebar/DESIGN.md.
+
+source_set("features") {
+  sources = [
+    "ripple_sidebar_features.cc",
+    "ripple_sidebar_features.h",
+  ]
+  deps = [
+    "//base",
+    "//brave/components/containers/core/common:features",
+  ]
+}
+
+# The toolbar as the head of the sidebar. Views only, so ToolbarView's target
+# can depend on it.
+source_set("toolbar_layout") {
+  sources = [
+    "ripple_sidebar_toolbar_layout.cc",
+    "ripple_sidebar_toolbar_layout.h",
+  ]
+  public_deps = [ "//ui/base" ]
+  deps = [
+    "//base",
+    "//ui/gfx/geometry",
+    "//ui/views",
+  ]
+}
+
+source_set("split_pane_toolbar") {
+  sources = [
+    "ripple_split_pane_drag.cc",
+    "ripple_split_pane_drag.h",
+    "ripple_split_pane_toolbar.cc",
+    "ripple_split_pane_toolbar.h",
+  ]
+  public_deps = [
+    "//components/viz/common",
+    "//content/public/browser",
+    "//ui/menus",
+    "//ui/views",
+  ]
+  deps = [
+    "//base",
+    "//chrome/app/vector_icons",
+    "//chrome/browser/profiles:profile",
+    "//chrome/browser/ui/browser_window",
+    "//chrome/browser/ui/color:color_headers",
+    "//chrome/browser/ui/tabs:tab_enums",
+    "//chrome/browser/ui/tabs:tab_strip",
+    "//chrome/common:constants",
+    "//components/split_tabs",
+    "//components/tabs:public",
+    "//components/url_formatter",
+    "//components/vector_icons",
+    "//ui/base",
+    "//ui/base/clipboard",
+    "//ui/base/metadata",
+    "//ui/color",
+    "//ui/compositor",
+    "//ui/gfx",
+    "//ui/views/controls/webview",
+  ]
+}
+
+# Spaces state shared with the navigator and the tab strip views. Kept free of
+# views and TabStripModel so that those targets can depend on it.
+source_set("spaces") {
+  sources = [
+    "ripple_folders_model.cc",
+    "ripple_folders_model.h",
+    "ripple_pinned_tab_state.cc",
+    "ripple_pinned_tab_state.h",
+    "ripple_spaces_model.cc",
+    "ripple_spaces_model.h",
+  ]
+  public_deps = [
+    "//components/tabs:public",
+    "//skia",
+    "//ui/base/unowned_user_data",
+    "//url",
+  ]
+  deps = [
+    "//base",
+    "//brave/components/containers/content/browser",
+    "//brave/components/containers/core/common:features",
+    "//chrome/browser/ui/browser_window",
+    "//components/pref_registry",
+    "//components/prefs",
+    "//content/public/browser",
+  ]
+}
+
+source_set("sidebar") {
+  sources = [
+    "ripple_create_space_view.cc",
+    "ripple_create_space_view.h",
+    "ripple_drag_preview_view.cc",
+    "ripple_drag_preview_view.h",
+    "ripple_favorites_drop_zone_view.cc",
+    "ripple_favorites_drop_zone_view.h",
+    "ripple_folders_section_view.cc",
+    "ripple_folders_section_view.h",
+    "ripple_media_library.cc",
+    "ripple_media_library.h",
+    "ripple_new_tab_button.cc",
+    "ripple_new_tab_button.h",
+    "ripple_press_animation.cc",
+    "ripple_press_animation.h",
+    "ripple_sidebar_footer.cc",
+    "ripple_sidebar_footer.h",
+    "ripple_space_controller.cc",
+    "ripple_space_controller.h",
+    "ripple_space_header_view.cc",
+    "ripple_space_icons.cc",
+    "ripple_space_icons.h",
+    "ripple_space_header_view.h",
+    "ripple_spaces_bar_view.cc",
+    "ripple_spaces_bar_view.h",
+    "ripple_theme_picker_view.cc",
+    "ripple_theme_picker_view.h",
+    "ripple_universal_search_view.cc",
+    "ripple_universal_search_view.h",
+  ]
+
+  public_deps = [
+    "//components/constrained_window",
+    "//ui/menus",
+    ":features",
+    ":spaces",
+  ]
+
+  deps = [
+    "//base",
+    "//brave/components/containers/core/browser",
+    "//brave/components/containers/core/mojom",
+    "//chrome/app/vector_icons",
+    "//chrome/browser/favicon",
+    "//chrome/browser/history",
+    "//chrome/browser/lifetime",
+    "//chrome/browser/bookmarks",
+    "//chrome/browser/profiles:profile",
+    "//chrome/browser/themes",
+    "//chrome/browser/ui:chrome_pages",
+    "//chrome/browser/ui:browser_commands",
+    "//chrome/browser/ui:layout_constants",
+    "//chrome/browser/ui:ui_features",
+    "//chrome/browser/ui/browser_window",
+    "//chrome/browser/ui/color:color_headers",
+    "//chrome/browser/ui/tabs:tab_enums",
+    "//chrome/browser/ui/tabs:tab_group",
+    "//chrome/browser/ui/tabs:tab_strip",
+    "//chrome/browser/ui/tabs:tab_strip_model_observer",
+    "//chrome/common:constants",
+    "//components/favicon/core",
+    "//components/bookmarks/browser",
+    "//components/download/public/common:public",
+    "//components/history/core/browser",
+    "//components/keyed_service/core",
+    "//components/prefs",
+    "//components/split_tabs",
+    "//components/tabs:public",
+    "//components/vector_icons",
+    "//components/viz/common",
+    "//content/public/browser",
+    "//skia",
+    "//ui/base",
+    "//ui/base/clipboard",
+    "//ui/base/metadata",
+    "//ui/color",
+    "//ui/compositor",
+    "//ui/gfx",
+    "//ui/gfx/codec",
+    "//ui/gfx/geometry",
+    "//ui/views",
+  ]
+
+  if (is_mac) {
+    sources += [ "ripple_media_library_mac.mm" ]
+    frameworks = [
+      "AppKit.framework",
+      "CoreServices.framework",
+      "Foundation.framework",
+      "QuickLookThumbnailing.framework",
+    ]
+  }
+}

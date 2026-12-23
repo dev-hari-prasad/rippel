@@ -1,0 +1,234 @@
+<section id="ch02" class="chapter">
+  <header class="chapter-header">
+    <div class="chapter-label">Chapter 02</div>
+    <h1 class="chapter-title">From Click to Pixels: Life of a Navigation</h1>
+    <p class="chapter-lead">When you press Enter in the address bar, Chromium launches a millisecond-by-millisecond relay across four processes and the physical internet. Knowing where those 350 milliseconds actually go shows you how to cut half of them off.</p>
+  </header>
+
+  <p>From the user's seat, clicking a link feels like a single event. Inside Chromium, it is a tightly choreographed distributed transaction. Between the instant your finger releases the trackpad and the instant the first headline appears on screen, work bounces across the Browser Process, the Network Service, a remote server potentially thousands of miles away, a brand-new sandboxed Renderer Process, and the GPU Process.</p>
+
+  <p>Most developers assume slow page loads are caused by bloated JavaScript bundles. Sometimes they are. Often, though, 200 to 400 milliseconds vanish <em>before Blink has parsed a single byte of HTML</em>—burned on DNS lookups, cryptographic handshakes, and cold-booting a fresh OS process. To make a browser feel instantaneous, you have to trace the entire critical path with a stopwatch.</p>
+
+  <h2>The Navigation Relay, Millisecond by Millisecond</h2>
+
+  <p>Suppose you are reading a documentation page and click a link to a different site—say, <code>https://stripe.com/docs</code>—on a typical Wi-Fi connection with a 30-millisecond round-trip time (RTT) to the server. Here is what happens on a cold navigation when nothing is cached or pre-warmed.</p>
+
+  <h3>0–5 ms: UI Thread and <code>NavigationRequest</code></h3>
+  <p>If you typed a URL in the omnibox and pressed Enter, the Browser Process's UI thread parses your input to decide whether it is a URL or a search query. If you clicked a link inside a page, the current Renderer sends a Mojo message up to the Browser Process requesting a navigation. Either way, the Browser Process's UI thread creates a <code>NavigationRequest</code>—the state machine that will shepherd this navigation from start to finish.</p>
+
+  <p>Before going to the network, Chromium checks whether the <em>current</em> page registered a <code>beforeunload</code> JavaScript handler (the "You have unsaved changes" dialog). If it did, the Browser Process must send a Mojo message down to the old Renderer and wait for JavaScript to run and reply. If the old page is busy doing heavy work, that single check can stall your new navigation for tens or hundreds of milliseconds. If no handler is registered—the common case—Chromium skips this hop entirely.</p>
+
+  <h3>5–45 ms: Network Service and DNS Resolution</h3>
+  <p>The Browser Process hands the URL to the <strong>Network Service Process</strong> over Mojo, which opens a <code>URLLoader</code>. First, the Network Service checks the HTTP Disk Cache. On a cache hit with fresh headers, the network stack can short-circuit immediately. On a cache miss, it needs an IP address for <code>stripe.com</code>.</p>
+
+  <p>If Chromium's in-memory host cache already holds a valid DNS record, resolution takes under 1 millisecond. On a cold domain, the Network Service queries your system resolver or configured DNS-over-HTTPS (DoH) endpoint. That round trip typically costs <strong>15 to 50 milliseconds</strong>—and occasionally 100+ ms on congested coffee-shop Wi-Fi.</p>
+
+  <h3>45–125 ms: TCP + TLS 1.3 (or QUIC / HTTP/3)</h3>
+  <p>With an IP address in hand, the Network Service still cannot send an HTTP <code>GET</code> request. It has to establish an encrypted transport connection:</p>
+  <ul>
+    <li><strong>Over TCP + TLS 1.3 (HTTP/1.1 or HTTP/2):</strong> First comes the TCP three-way handshake (<code>SYN</code> → <code>SYN-ACK</code> → <code>ACK</code>), which costs <strong>1 full RTT</strong>. Then comes the TLS 1.3 cryptographic handshake (<code>ClientHello</code> → <code>ServerHello</code> + certificate), costing a <strong>second RTT</strong>. At 30 ms per RTT plus ~10–20 ms of CPU crypto verification, you have spent <strong>70 to 80 milliseconds</strong> before the first byte of your HTTP request even leaves your laptop.</li>
+    <li><strong>Over QUIC (HTTP/3):</strong> Built on UDP, QUIC merges transport setup and TLS 1.3 key exchange into a single <strong>1-RTT</strong> handshake—and if you have visited that origin recently, QUIC's <strong>0-RTT</strong> session resumption lets Chromium attach the HTTP <code>GET</code> right inside the very first packet.</li>
+  </ul>
+
+  <h3>125–185 ms: HTTP Request and Response Headers (TTFB)</h3>
+  <p>The Network Service sends the HTTP request (with cookies attached for that origin) and waits for the server to compute the response and return the HTTP status line and headers. That wait—Time to First Byte (TTFB)—takes another 1 RTT of network travel plus server compute time, typically <strong>40 to 100 ms</strong> for a fast CDN-backed site.</p>
+
+  <p>Notice a subtle architectural win here: Chromium does <em>not</em> wait for the entire HTML file to finish downloading before moving on. The moment the response headers arrive—confirming the final URL after any <code>301</code>/<code>302</code> redirects and verifying <code>Content-Type: text/html</code> (not a file download)—the Network Service pauses the body stream in a buffer and notifies the Browser Process's <code>NavigationRequest</code>.</p>
+
+  <h3>185–285 ms: Picking or Spawning a Renderer</h3>
+  <p>Now the Browser Process knows the exact final site (<code>https://stripe.com</code>). Under Site Isolation (Chapter 1), it cannot reuse the old site's Renderer Process. It checks whether an existing Renderer Process is already assigned to <code>stripe.com</code>. If not, the Browser Process must spawn a brand-new OS process.</p>
+
+  <p>Why does spawning one empty Renderer Process cost <strong>50 to 150 milliseconds</strong>? Because "starting a process" in a modern browser is far heavier than running <code>/bin/echo</code>:</p>
+  <ol>
+    <li><strong>OS process creation &amp; binary mapping:</strong> The kernel creates a new virtual address space, maps Chromium's ~250 MB dynamic framework binary (<code>Chromium Framework</code>) into its page tables, and runs dynamic linker fixups.</li>
+    <li><strong>Sandbox lockdown:</strong> The child process compiles and applies its macOS Seatbelt sandbox profile, permanently dropping filesystem, socket, and window-server privileges.</li>
+    <li><strong>Mojo bootstrap:</strong> The new process establishes its initial Mach-port channel back to the Browser Process's IO thread.</li>
+    <li><strong>Blink + V8 cold start:</strong> The renderer initializes Blink's thread-local storage, allocator partitions (PartitionAlloc), and spins up a fresh <strong>V8 Isolate</strong>—allocating heap regions and deserializing the V8 built-in snapshot so JavaScript globals like <code>Array</code>, <code>Promise</code>, and <code>Map</code> exist.</li>
+  </ol>
+
+  <p>On an idle Apple Silicon Mac, that sequence takes 45–80 ms. On an Intel laptop, a battery-throttled efficiency core, or a machine running a heavy compile, it routinely stretches to 100–150 ms. And during that entire window, your HTML bytes are already sitting in RAM inside the Network Service with nowhere to go.</p>
+
+  <h3>285–375 ms: <code>CommitNavigation</code> and Streaming HTML</h3>
+  <p>The moment the new Renderer Process reports ready, the Browser Process sends a <code>CommitNavigation</code> Mojo message—handing the Renderer a direct <strong>Mojo Data Pipe</strong> consumer handle connected straight to the Network Service's response buffer. The Browser Process updates the address bar and tab title, swaps out the old page's frame tree, and Blink's streaming HTML parser begins tokenizing bytes immediately while the rest of the HTML continues arriving over the wire. Roughly 60–90 milliseconds later, after the first CSS stylesheet is parsed and layout runs, Viz puts the first painted frame on your screen.</p>
+
+  <figure class="diagram-figure">
+    <svg viewBox="0 0 840 398" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cold Navigation vs Preconnect and Spare Renderer Pool Waterfall">
+      <defs>
+        <marker id="arrow-ch02-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1F5C44"/>
+        </marker>
+        <marker id="arrow-ch02-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#57534E"/>
+        </marker>
+      </defs>
+
+      <!-- Canvas -->
+      <rect x="0" y="0" width="840" height="398" rx="8" fill="#FAF9F6"/>
+      <text x="24" y="28" font-family="Inter, sans-serif" font-size="11" font-weight="600" letter-spacing="0.08em" fill="#78716C">NAVIGATION WATERFALL — COLD START VS. LOCAL PRECONNECT + SPARE RENDERER</text>
+
+      <!-- Timeline coordinate system:
+           Pre-click zone: x=36..176 (-100ms to 0ms, 1.4 px/ms)
+           Click line (t=0): x=176
+           Post-click zone: x=176..806 (0ms to 450ms, 1.4 px/ms -> 450 * 1.4 = 630px; 176+630 = 806)
+      -->
+
+      <!-- Pre-click shaded background -->
+      <rect x="36" y="44" width="140" height="296" fill="#F3F1EB" rx="4"/>
+      <text x="106" y="61" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#78716C">HOVER / POINTERDOWN</text>
+
+      <!-- Vertical gridlines for 0, 50, 100, 150, 200, 250, 300, 350, 400, 450 ms -->
+      <!-- x = 176 + ms * 1.4 -->
+      <line x1="176" y1="44" x2="176" y2="340" stroke="#B84417" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <line x1="246" y1="68" x2="246" y2="340" stroke="#E5E1D8" stroke-width="1"/>
+      <line x1="316" y1="68" x2="316" y2="340" stroke="#E5E1D8" stroke-width="1"/>
+      <line x1="386" y1="68" x2="386" y2="340" stroke="#E5E1D8" stroke-width="1"/>
+      <line x1="456" y1="68" x2="456" y2="340" stroke="#E5E1D8" stroke-width="1"/>
+      <line x1="526" y1="68" x2="526" y2="340" stroke="#E5E1D8" stroke-width="1"/>
+      <line x1="596" y1="68" x2="596" y2="340" stroke="#E5E1D8" stroke-width="1"/>
+      <line x1="666" y1="68" x2="666" y2="340" stroke="#E5E1D8" stroke-width="1"/>
+      <line x1="736" y1="68" x2="736" y2="340" stroke="#E5E1D8" stroke-width="1"/>
+      <line x1="806" y1="68" x2="806" y2="340" stroke="#E5E1D8" stroke-width="1"/>
+
+      <!-- Click label -->
+      <rect x="143" y="42" width="66" height="19" rx="3" fill="#FDF3EF" stroke="#B84417" stroke-width="1"/>
+      <text x="176" y="55" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#B84417">CLICK 0ms</text>
+
+      <!-- Axis labels at bottom -->
+      <text x="106" y="356" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#78716C">-100 ms</text>
+      <text x="176" y="356" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#B84417">0</text>
+      <text x="246" y="356" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#78716C">50</text>
+      <text x="316" y="356" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#78716C">100</text>
+      <text x="386" y="356" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#78716C">150</text>
+      <text x="456" y="356" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#78716C">200</text>
+      <text x="526" y="356" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#78716C">250</text>
+      <text x="596" y="356" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#78716C">300</text>
+      <text x="666" y="356" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#78716C">350</text>
+      <text x="736" y="356" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#78716C">400</text>
+      <text x="806" y="356" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#78716C">450 ms</text>
+
+      <!-- ================= TRACK A: COLD NAVIGATION ================= -->
+      <text x="188" y="88" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="#1A1918">A. Cold Navigation (No Preconnect, No Spare Renderer)</text>
+      <text x="798" y="88" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#B84417">~375 ms to First Paint</text>
+
+      <!-- Bar A1: UI (0..5ms -> 176..183) -->
+      <rect x="176" y="99" width="7" height="36" rx="2" fill="#EFF4FA" stroke="#1E4068" stroke-width="1"/>
+      <!-- Bar A2: DNS (5..45ms -> 183..239, w=56) -->
+      <rect x="183" y="99" width="56" height="36" rx="4" fill="#FCF6E8" stroke="#8A5200" stroke-width="1.2"/>
+      <text x="211" y="115" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#8A5200">DNS</text>
+      <text x="211" y="128" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#57534E">40ms</text>
+
+      <!-- Bar A3: TCP + TLS 1.3 (45..125ms -> 239..351, w=112) -->
+      <rect x="240" y="99" width="111" height="36" rx="4" fill="#FCF6E8" stroke="#8A5200" stroke-width="1.2"/>
+      <text x="295" y="115" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#8A5200">TCP + TLS 1.3</text>
+      <text x="295" y="128" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#57534E">80ms (2 RTT)</text>
+
+      <!-- Bar A4: HTTP TTFB (125..185ms -> 351..435, w=84) -->
+      <rect x="352" y="99" width="83" height="36" rx="4" fill="#EFF4FA" stroke="#1E4068" stroke-width="1.2"/>
+      <text x="393" y="115" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#1E4068">HTTP TTFB</text>
+      <text x="393" y="128" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#57534E">60ms</text>
+
+      <!-- Bar A5: Cold Renderer Spawn (185..285ms -> 435..575, w=140) -->
+      <rect x="436" y="99" width="139" height="36" rx="4" fill="#FDF3EF" stroke="#B84417" stroke-width="1.4"/>
+      <text x="505" y="115" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#B84417">Cold Renderer Spawn</text>
+      <text x="505" y="128" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#B84417">100ms (Fork+V8)</text>
+
+      <!-- Bar A6: Commit + Parse + First Paint (285..375ms -> 575..701, w=126) -->
+      <rect x="576" y="99" width="125" height="36" rx="4" fill="#F5F1FA" stroke="#4C2D73" stroke-width="1.2"/>
+      <text x="638" y="115" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#4C2D73">Commit + Parse + Paint</text>
+      <text x="638" y="128" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#57534E">90ms</text>
+
+      <!-- First Paint marker A -->
+      <circle cx="701" cy="117" r="4.5" fill="#B84417"/>
+      <text x="712" y="121" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#B84417">First Paint</text>
+
+      <!-- Divider between tracks -->
+      <line x1="36" y1="162" x2="806" y2="162" stroke="#CFC9BC" stroke-width="1"/>
+
+      <!-- ================= TRACK B: PRECONNECT + SPARE RENDERER ================= -->
+      <text x="188" y="188" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="#1A1918">B. Local Preconnect + Warm Spare Renderer Pool</text>
+      <text x="798" y="188" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#1F5C44">~155 ms to First Paint</text>
+
+      <!-- Pre-click bar 1: Local Preconnect (DNS+TCP+TLS) x=42..170 -->
+      <rect x="42" y="200" width="128" height="24" rx="4" fill="#EEF7F3" stroke="#1F5C44" stroke-width="1.1"/>
+      <text x="106" y="216" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#1F5C44">DNS + TCP + TLS Ready</text>
+
+      <!-- Pre-click bar 2: Spare Renderer Warm x=42..170 -->
+      <rect x="42" y="229" width="128" height="24" rx="4" fill="#EEF7F3" stroke="#1F5C44" stroke-width="1.1"/>
+      <text x="106" y="245" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#1F5C44">Spare Renderer Warm</text>
+
+      <!-- Bar B1: UI (0..5ms -> 176..183) -->
+      <rect x="176" y="204" width="7" height="36" rx="2" fill="#EFF4FA" stroke="#1E4068" stroke-width="1"/>
+
+      <!-- Bar B2: HTTP TTFB immediately on warm socket (5..65ms -> 183..267, w=84) -->
+      <rect x="183" y="204" width="84" height="36" rx="4" fill="#EFF4FA" stroke="#1E4068" stroke-width="1.2"/>
+      <text x="225" y="220" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#1E4068">HTTP TTFB</text>
+      <text x="225" y="233" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#57534E">60ms (Warm)</text>
+
+      <!-- Bar B3: Grab Spare Renderer (65..67ms -> 267..271) -->
+      <rect x="268" y="204" width="5" height="36" rx="1.5" fill="#1F5C44"/>
+
+      <!-- Bar B4: Commit + Parse + First Paint (67..155ms -> 273..393, w=120) -->
+      <rect x="274" y="204" width="119" height="36" rx="4" fill="#F5F1FA" stroke="#4C2D73" stroke-width="1.2"/>
+      <text x="333" y="220" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#4C2D73">Commit + Parse + Paint</text>
+      <text x="333" y="233" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#57534E">88ms</text>
+
+      <!-- First Paint marker B -->
+      <circle cx="393" cy="222" r="4.5" fill="#1F5C44"/>
+      <text x="404" y="226" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#1F5C44">First Paint (155 ms)</text>
+
+      <!-- Tiny callout pointing to 2ms spare grab -->
+      <line x1="270" y1="242" x2="270" y2="262" stroke="#1F5C44" stroke-width="1.1"/>
+      <text x="270" y="275" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#1F5C44">Grab Spare: 2 ms</text>
+
+      <!-- Time Saved Bracket (x=393 to x=701 at y=296) -->
+      <line x1="393" y1="250" x2="393" y2="314" stroke="#1F5C44" stroke-width="1.1" stroke-dasharray="3 2"/>
+      <line x1="701" y1="142" x2="701" y2="314" stroke="#B84417" stroke-width="1.1" stroke-dasharray="3 2"/>
+      <line x1="398" y1="304" x2="696" y2="304" stroke="#1F5C44" stroke-width="1.6" marker-start="url(#arrow-ch02-green)" marker-end="url(#arrow-ch02-green)"/>
+      <rect x="448" y="291" width="198" height="26" rx="5" fill="#EEF7F3" stroke="#1F5C44" stroke-width="1.2"/>
+      <text x="547" y="308" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#1F5C44">~220 ms Saved (58% Faster)</text>
+
+      <!-- Footer note -->
+      <text x="420" y="382" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#57534E">On high-RTT Wi-Fi or cellular links (80–120 ms RTT), eliminating DNS + 2 RTTs + cold spawn saves 300–450 ms per click.</text>
+    </svg>
+    <figcaption class="diagram-caption"><strong>Figure 2.1 — Cold Navigation vs. Local Preconnect + Spare Renderer Pool.</strong> Moving DNS, TLS, and OS process creation off the critical path cuts more than half the time to first paint without touching a single line of website JavaScript.</figcaption>
+  </figure>
+
+  <h2>How Chromium Cheats Physics</h2>
+
+  <p>You cannot speed up the speed of light in fiber, and you cannot skip OS sandboxing. What you <em>can</em> do is move predictable, side-effect-free work out of the critical path so it finishes before the user even commits to a click. Chromium has three distinct mechanisms for this, and confusing them is one of the most common mistakes browser forks make.</p>
+
+  <h3>1. The Spare Renderer Pool (<code>SpareRenderProcessHostManager</code>)</h3>
+  <p>Because spawning a fresh Renderer Process takes 50–150 ms and depends on nothing about the destination URL, Chromium does not have to wait for a navigation to start one. The <code>SpareRenderProcessHostManager</code> keeps a warm, completely blank, already-sandboxed Renderer Process sitting idle in the background.</p>
+
+  <p>When you navigate to a new site, the Browser Process checks out that warm spare in under <strong>2 milliseconds</strong>, locks it to the destination site's Site Isolation policy, and immediately kicks off spawning the <em>next</em> spare asynchronously so the pool stays full. The memory cost is modest—roughly 25–35 MB for one idle spare—and Chromium's memory-pressure monitor automatically drops the spare if your Mac starts running low on RAM.</p>
+
+  <p>Upstream Chromium 159 also includes <code>kPrewarm</code>, which goes one step further by pre-initializing Blink's document and V8 contexts inside a spare renderer before navigation arrives, shaving another 15–30 ms off cold commits.</p>
+
+  <h3>2. Local Preconnect (Using the 100 ms Human Reaction Window)</h3>
+  <p>Watch your own hand the next time you click a link. Your cursor hovers over the link for 100–300 ms, then you press the trackpad down (<code>pointerdown</code>), and roughly <strong>80 to 120 milliseconds later</strong> you release it (<code>mouseup</code>), which is when the browser actually fires the navigation.</p>
+
+  <p>That 100-millisecond gap between intent and release is a gift. With <strong>local preconnect</strong>, the browser starts DNS resolution and the TCP + TLS 1.3 (or QUIC) handshake to the link's origin the moment <code>pointerdown</code> (or a confident hover) fires—or when you type a top-ranked domain from your local history in the omnibox. Crucially, preconnect sends <em>zero</em> HTTP requests, executes zero JavaScript, and touches zero third-party Google servers. It only opens an encrypted socket to the exact host you are about to visit. If you change your mind and drag the mouse away, the idle socket quietly times out with zero side effects.</p>
+
+  <h3>3. Speculation Rules vs. Server-Side Prediction</h3>
+  <p>Beyond preconnect sits <strong>preloading</strong>: actually fetching HTML (<em>prefetch</em>) or rendering the next page in a hidden background tab (<em>prerender</em>) before you click. Modern websites opt into this declaratively via the <strong>Speculation Rules API</strong> (<code>&lt;script type="speculationrules"&gt;</code>), telling the browser "if the user hovers on any product card, prefetch its HTML." When a prerender hits, clicking a link swaps the hidden framebuffer to screen in under 20 milliseconds—it feels like a native app.</p>
+
+  <p>The reason privacy-focused browsers get nervous about "preloading" is that Chrome historically bundled local preconnect and Speculation Rules under the same settings umbrella as <strong>Google server-side prediction</strong>—features like Search Suggest, Chrome's Private Prefetch Proxy, and omnibox zero-suggest triggers that phone home to Google servers as you type. Those two worlds have nothing in common technically, and conflating them throws away 200 ms of local speed for no privacy gain.</p>
+
+  <div class="callout numbers">
+    <div class="callout-title">Why 150 ms vs. 375 ms Changes How a Browser Feels</div>
+    <p>Human perception research (and decades of UI latency measurements) shows a sharp perceptual cliff around <strong>100–150 milliseconds</strong>. Under 150 ms, the brain experiences a click and the resulting visual change as a single direct manipulation—the browser feels crisp and lightweight. Once navigation crosses 300–400 ms, you consciously register a blank pause, even if the page finishes loading quickly afterward. Every 100 ms you shave off the pre-HTML critical path is felt on <em>every single link click of the day</em>.</p>
+  </div>
+
+  <div class="callout fork">
+    <div class="callout-title">In Your Fork: Untangling Local Speed from Google Telemetry</div>
+    <p>Look at two patches currently sitting in your Ripple/Ripple patch queue:</p>
+    <ul>
+      <li><code>core/patches/inox-patchset/modify-default-prefs.patch</code> edits <code>chrome/browser/preloading/preloading_prefs.h</code> to flip <code>NetworkPredictionOptions::kDefault</code> from <code>kWifiOnlyDeprecated</code> to <code>kDisabled</code>.</li>
+      <li><code>core/patches/ripple/core/disable-google-features.patch</code> flips <code>BASE_FEATURE(kPrewarm, base::FEATURE_ENABLED_BY_DEFAULT)</code> to <code>FEATURE_DISABLED_BY_DEFAULT</code> (alongside <code>kPrewarmZeroSuggestTrigger</code> and <code>kPrewarmPageLoadAndTabSwitchAfterPaintTrigger</code>).</li>
+    </ul>
+    <p>Both patches exist for an admirable reason: keeping the browser from phoning Google's prediction servers or leaking browsing habits. The side effect, however, is that disabling <code>NetworkPredictionOptions</code> and <code>kPrewarm</code> wholesale also turns off <strong>strictly local</strong> preconnect on pointerdown/hover and renderer prewarming—leaving 150–350 ms of cold-navigation latency on the table.</p>
+    <p>When tuning Ripple's navigation speed, the right surgical cut is to keep Google's server-side search/prefetch proxies permanently dead while re-enabling local-only <code>SpareRenderProcessHostManager</code> warming and pointerdown preconnect directly to the target origin.</p>
+  </div>
+
+  <p>At millisecond 155 (or 375 on a cold start), the Renderer Process finally has a live Mojo Data Pipe streaming raw HTML bytes into Blink. How Blink turns a stream of UTF-8 text into 120-frames-per-second glass on a MacBook Pro display is the story of Chapter 3.</p>
+</section>

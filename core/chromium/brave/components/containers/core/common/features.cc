@@ -9,6 +9,7 @@ namespace containers::features {
 
 // Enable Container Tabs. Allows users to open websites in contained tabs,
 // keeping different identities separate within the same browser profile.
-BASE_FEATURE(kContainers, base::FEATURE_DISABLED_BY_DEFAULT);
+// Ripple: on by default, containers back the sidebar Spaces.
+BASE_FEATURE(kContainers, base::FEATURE_ENABLED_BY_DEFAULT);
 
 }  // namespace containers::features

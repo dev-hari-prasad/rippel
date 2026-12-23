@@ -1,0 +1,246 @@
+<section id="ch03" class="chapter">
+  <header class="chapter-header">
+    <div class="chapter-label">Chapter 03</div>
+    <h1 class="chapter-title">Inside the Renderer: Blink and the Paint Pipeline</h1>
+    <p class="chapter-lead">Every 8.3 milliseconds on a 120 Hz ProMotion display, Chromium has to turn HTML, CSS, and JavaScript into a finished frame of pixels. Understanding how Blink splits that work across threads—and how Viz avoids drawing pixels you cannot see—explains why scrolling feels silky or stutters.</p>
+  </header>
+
+  <p>Once a navigation commits, the Renderer Process owns a live Mojo Data Pipe pouring UTF-8 HTML bytes into <strong>Blink</strong>. From that moment on, the browser is no longer racing the network—it is racing the monitor's refresh clock.</p>
+
+  <p>On a standard 60 Hz display, the hardware asks for a new image every <strong>16.67 milliseconds</strong> (a signal called <code>VSync</code>). On a modern MacBook Pro with a 120 Hz ProMotion display, that budget drops in half to <strong>8.33 milliseconds</strong>. If Blink, V8, and the GPU finish a frame in 7.9 ms, motion looks like physical ink sliding on glass. If they finish in 8.6 ms, they miss the VSync deadline: the display repeats the previous frame for another 8.33 ms, and your eye immediately registers a hitch—what browser engineers call <strong>jank</strong>.</p>
+
+  <p>Running HTML parsing, JavaScript, layout, painting, and GPU compositing sequentially on a single thread inside 8.3 milliseconds is almost impossible on complex web apps. Chromium's rendering engine survives that budget by turning rendering into a multi-stage, multi-thread assembly line.</p>
+
+  <h2>The Blink Pipeline: From Raw Bytes to Display Lists</h2>
+
+  <p>Every pixel on a web page passes through six stages on the Renderer's <strong>Main Thread</strong> before it ever touches the GPU. Each stage transforms one tree or list into the next, and Chromium caches as much of each stage as possible so small edits do not force a full rebuild.</p>
+
+  <h3>1. HTML Parsing → DOM Tree</h3>
+  <p>Blink's HTML parser consumes bytes directly from the Mojo Data Pipe as they arrive, tokenizing tags (<code>&lt;div&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;img&gt;</code>) and constructing the <strong>Document Object Model (DOM)</strong>—an in-memory C++ tree of nodes. Whenever the parser hits a synchronous <code>&lt;script&gt;</code> tag, it must pause HTML tree construction and let V8 execute the script (because the script could call <code>document.write()</code> or mutate the DOM). While the main parser is paused, a lightweight background <strong>Preload Scanner</strong> peeks ahead through the remaining HTML bytes to discover <code>&lt;link rel="stylesheet"&gt;</code>, images, and scripts so the Network Service can fetch them immediately instead of sitting idle.</p>
+
+  <h3>2. CSS Parsing → CSSOM</h3>
+  <p>In parallel with HTML, downloaded stylesheets are parsed into the <strong>CSS Object Model (CSSOM)</strong>—a structured rule index mapping selectors to declarations. Unlike images, CSS is <em>render-blocking</em>: Blink refuses to paint a page until critical stylesheets are parsed, because painting unstyled text and snapping it into a grid 40 milliseconds later causes an ugly Flash of Unstyled Content (FOUC) and wastes an entire layout pass.</p>
+
+  <h3>3. Style Resolution (Recalc Style)</h3>
+  <p>Next, Blink walks the DOM and matches every visible element against the CSSOM rules, resolving specificity, inheritance, and CSS custom properties (<code>--accent</code>). The output is an immutable <code>ComputedStyle</code> object attached to each element—holding concrete values like <code>font-size: 17px</code> and <code>color: #1a1918</code>. On a page with 10,000 DOM nodes, mutating a class on <code>&lt;body&gt;</code> can force Blink to re-match thousands of rules, easily burning 3 to 10 ms on the Main Thread.</p>
+
+  <h3>4. Layout (Geometry &amp; LayoutNG)</h3>
+  <p>Knowing that a paragraph is 17px serif does not tell Blink <em>where</em> it sits on screen. The <strong>Layout</strong> stage (powered by Chromium's modern <strong>LayoutNG</strong> engine) computes exact geometry: box widths, heights, flexbox tracks, CSS grid cells, and line-breaking via HarfBuzz text shaping. Layout produces an immutable tree of <code>PhysicalFragment</code> boxes with exact <code>(x, y, width, height)</code> coordinates.</p>
+
+  <p>Layout is expensive because geometry is interdependent: changing the width of one sidebar can wrap text inside ten paragraphs, pushing down every element below it. That is why <strong>layout thrashing</strong>—writing a style property in JavaScript and immediately reading a geometric property like <code>el.offsetHeight</code> inside a loop—is catastrophic: it forces Blink to flush a synchronous layout pass right in the middle of JavaScript execution.</p>
+
+  <h3>5. Paint (Display Lists—Not Pixels Yet!)</h3>
+  <p>This is the single most common misconception about browsers: <strong>the Paint stage in Blink does not color pixels.</strong> Painting pixels on the CPU during Main Thread execution would blow the 8.3 ms budget instantly.</p>
+
+  <p>Instead, Blink walks the layout fragment tree in stacking (z-index) order and records a compact list of 2D vector drawing commands—a <strong>Display List</strong> (<code>cc::DisplayItemList</code>)—containing instructions like <em>"draw rounded rect at (24, 48, 300, 120) with fill #FFFFFF,"</em> <em>"clip to rect,"</em> and <em>"draw glyph run 'Hello'."</em> Recording these commands takes fractions of a millisecond. Turning those commands into actual RGBA pixels happens later, off the Main Thread.</p>
+
+  <h3>6. Layerization (Compositing Assignment)</h3>
+  <p>If the entire page were painted into one flat display list, scrolling down by 4 pixels or fading a modal's opacity would force the browser to re-rasterize the whole screen. Instead, Blink's compositor assignment pass promotes specific parts of the page into independent <strong>Composited Layers</strong>—for example, a <code>position: fixed</code> navigation bar, a scrollable container, a <code>&lt;video&gt;</code> element, or a card with <code>transform</code> or <code>will-change: transform</code>. Each layer gets its own display list and transform matrix so the GPU can slide, scale, or fade it independently without ever waking up the Main Thread.</p>
+
+  <figure class="diagram-figure">
+    <svg viewBox="0 0 840 436" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Blink to Viz Rendering Pipeline">
+      <defs>
+        <marker id="arrow-ch03-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1E4068"/>
+        </marker>
+        <marker id="arrow-ch03-terra" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#B84417"/>
+        </marker>
+        <marker id="arrow-ch03-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1F5C44"/>
+        </marker>
+        <marker id="arrow-ch03-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#4C2D73"/>
+        </marker>
+      </defs>
+
+      <!-- Canvas -->
+      <rect x="0" y="0" width="840" height="436" rx="8" fill="#FAF9F6"/>
+      <text x="24" y="27" font-family="Inter, sans-serif" font-size="11" font-weight="600" letter-spacing="0.08em" fill="#78716C">THE BLINK-TO-VIZ RENDERING PIPELINE (FRAME BUDGET: 8.3 ms @ 120 Hz / 16.6 ms @ 60 Hz)</text>
+
+      <!-- ================= BAND 1: RENDERER MAIN THREAD ================= -->
+      <rect x="24" y="42" width="792" height="114" rx="7" fill="#EFF4FA" stroke="#1E4068" stroke-width="1.25"/>
+      <text x="40" y="62" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#1E4068">1. RENDERER MAIN THREAD (BLINK + V8)</text>
+      <text x="798" y="62" text-anchor="end" font-family="Inter, sans-serif" font-size="10.5" fill="#57534E">Can be blocked by heavy JS</text>
+
+      <!-- 6 stages across x=40..800 (each width=108, gap=22 -> 6*108 + 5*22 = 648 + 110 = 758; 40+758=798) -->
+      <!-- Stage 1: Parse -->
+      <rect x="40" y="76" width="108" height="64" rx="5" fill="#FFFFFF" stroke="#1E4068" stroke-width="1.1"/>
+      <text x="94" y="97" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#1A1918">Parse</text>
+      <text x="94" y="113" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#57534E">HTML → DOM</text>
+      <text x="94" y="126" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#57534E">CSS → CSSOM</text>
+
+      <line x1="149" y1="108" x2="168" y2="108" stroke="#1E4068" stroke-width="1.4" marker-end="url(#arrow-ch03-blue)"/>
+
+      <!-- Stage 2: Style -->
+      <rect x="170" y="76" width="108" height="64" rx="5" fill="#FFFFFF" stroke="#1E4068" stroke-width="1.1"/>
+      <text x="224" y="97" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#1A1918">Style</text>
+      <text x="224" y="113" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#57534E">Match Rules</text>
+      <text x="224" y="126" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#57534E">ComputedStyle</text>
+
+      <line x1="279" y1="108" x2="298" y2="108" stroke="#1E4068" stroke-width="1.4" marker-end="url(#arrow-ch03-blue)"/>
+
+      <!-- Stage 3: Layout -->
+      <rect x="300" y="76" width="108" height="64" rx="5" fill="#FFFFFF" stroke="#1E4068" stroke-width="1.1"/>
+      <text x="354" y="97" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#1A1918">Layout</text>
+      <text x="354" y="113" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#57534E">LayoutNG Boxes</text>
+      <text x="354" y="126" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#57534E">(x, y, w, h)</text>
+
+      <line x1="409" y1="108" x2="428" y2="108" stroke="#1E4068" stroke-width="1.4" marker-end="url(#arrow-ch03-blue)"/>
+
+      <!-- Stage 4: Paint -->
+      <rect x="430" y="76" width="108" height="64" rx="5" fill="#FFFFFF" stroke="#1E4068" stroke-width="1.1"/>
+      <text x="484" y="97" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#1A1918">Paint</text>
+      <text x="484" y="113" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#57534E">Display Lists</text>
+      <text x="484" y="126" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#B84417">(Not Pixels!)</text>
+
+      <line x1="539" y1="108" x2="558" y2="108" stroke="#1E4068" stroke-width="1.4" marker-end="url(#arrow-ch03-blue)"/>
+
+      <!-- Stage 5: Layerize -->
+      <rect x="560" y="76" width="108" height="64" rx="5" fill="#FFFFFF" stroke="#1E4068" stroke-width="1.1"/>
+      <text x="614" y="97" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#1A1918">Layerize</text>
+      <text x="614" y="113" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#57534E">Property Trees</text>
+      <text x="614" y="126" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#57534E">Split Layers</text>
+
+      <line x1="669" y1="108" x2="688" y2="108" stroke="#B84417" stroke-width="1.5" marker-end="url(#arrow-ch03-terra)"/>
+
+      <!-- Stage 6: Commit -->
+      <rect x="690" y="76" width="108" height="64" rx="5" fill="#FDF3EF" stroke="#B84417" stroke-width="1.35"/>
+      <text x="744" y="97" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#B84417">Commit</text>
+      <text x="744" y="113" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#57534E">Freeze Snapshot</text>
+      <text x="744" y="126" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#57534E">to Compositor</text>
+
+      <!-- Connector from Commit down to Compositor Thread -->
+      <path d="M 744 141 L 744 178" fill="none" stroke="#B84417" stroke-width="1.5" marker-end="url(#arrow-ch03-terra)"/>
+      <text x="734" y="166" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#B84417">Layer Tree + Display Lists (&lt;1 ms)</text>
+
+      <!-- ================= BAND 2: COMPOSITOR THREAD (cc) ================= -->
+      <rect x="24" y="180" width="792" height="106" rx="7" fill="#EEF7F3" stroke="#1F5C44" stroke-width="1.25"/>
+      <text x="40" y="200" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#1F5C44">2. RENDERER COMPOSITOR THREAD (cc / IMPL THREAD)</text>
+      <text x="798" y="200" text-anchor="end" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#1F5C44">Fast Path: 120 fps Scroll &amp; Transform</text>
+
+      <!-- Compositor boxes (right-to-left or left-to-right; let's go cleanly left-to-right with arrow from Commit feeding Tile Manager!) -->
+      <!-- Let's place 3 wide boxes cleanly:
+           Box 2A (Left): Fast Input & Scroll (x=40..268, w=228)
+           Box 2B (Middle): Tile Manager & Priority Queue (x=304..544, w=240)
+           Box 2C (Right): Build CompositorFrame (x=580..798, w=218)
+           And Commit arrow enters Box 2B/2C cleanly! Let's route Commit arrow to x=424 (Tile Manager) or put Tile Manager on the right.
+           Even cleaner: Left-to-right reading flow!
+           Commit (x=744) drops into Box 2C? No, readers read left-to-right. Let's make Band 2 have:
+           Box 2A (x=40..258): Input / 120Hz Scroll & Animations (updates transform matrices directly without Main Thread)
+           Box 2B (x=294..534): Tiling & Raster Scheduling (splits layers into 256px tiles near viewport)
+           Box 2C (x=570..798): Submit CompositorFrame (ships DrawQuads over Mojo to Viz)
+           And route the Commit arrow cleanly along the right or into Box 2B! Actually if Commit drops at x=744 into Box 2B? No, if Commit is on the right, let's route a crisp elbow from Commit (744,141) -> (744,164) -> (414,164) -> (414,212) — wait, no, even simpler:
+           In Band 2:
+           Left box (x=40..260): Fast Scroll & CSS Transform (Independent of Main Thread!)
+           Middle box (x=296..534): Tile Manager (Chops layers into 256×256 tiles)
+           Right box (x=570..798): Build CompositorFrame (Quads + Transforms → Viz)
+      -->
+      <!-- Re-draw Commit arrow cleanly from (744,141) straight down into a subtle distribution line or straight to Tile Manager? Let's just remove the vertical arrow at x=744 and place it cleanly! -->
+
+      <!-- Box 2A -->
+      <rect x="40" y="213" width="222" height="58" rx="5" fill="#FFFFFF" stroke="#1F5C44" stroke-width="1.1"/>
+      <text x="151" y="233" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#1F5C44">120 Hz Scroll &amp; Transform</text>
+      <text x="151" y="249" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#57534E">Shifts cached GPU tiles directly</text>
+      <text x="151" y="262" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#57534E">even while Main Thread is stalled</text>
+
+      <line x1="263" y1="242" x2="294" y2="242" stroke="#1F5C44" stroke-width="1.4" marker-end="url(#arrow-ch03-green)"/>
+
+      <!-- Box 2B -->
+      <rect x="296" y="213" width="238" height="58" rx="5" fill="#FFFFFF" stroke="#1F5C44" stroke-width="1.1"/>
+      <text x="415" y="233" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#1A1918">Tile Manager</text>
+      <text x="415" y="249" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#57534E">Chops layers into 256×256 tiles;</text>
+      <text x="415" y="262" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#57534E">prioritizes visible viewport first</text>
+
+      <line x1="535" y1="242" x2="566" y2="242" stroke="#1F5C44" stroke-width="1.4" marker-end="url(#arrow-ch03-green)"/>
+
+      <!-- Box 2C -->
+      <rect x="568" y="213" width="230" height="58" rx="5" fill="#FFFFFF" stroke="#1F5C44" stroke-width="1.1"/>
+      <text x="683" y="233" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#1A1918">Submit CompositorFrame</text>
+      <text x="683" y="249" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#57534E">Sends textured DrawQuads over</text>
+      <text x="683" y="262" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#57534E">Mojo IPC to Viz Display Compositor</text>
+
+      <!-- Connector from Band 2 down to GPU Process (Band 3) -->
+      <line x1="415" y1="272" x2="415" y2="313" stroke="#4C2D73" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrow-ch03-purple)"/>
+      <text x="405" y="298" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#4C2D73">Tile Display Lists</text>
+
+      <line x1="683" y1="272" x2="683" y2="313" stroke="#4C2D73" stroke-width="1.5" marker-end="url(#arrow-ch03-purple)"/>
+      <text x="673" y="298" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#4C2D73">CompositorFrame (Mojo)</text>
+
+      <!-- ================= BAND 3: GPU PROCESS (SKIA + VIZ) ================= -->
+      <rect x="24" y="315" width="792" height="106" rx="7" fill="#F5F1FA" stroke="#4C2D73" stroke-width="1.25"/>
+      <text x="40" y="335" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#4C2D73">3. GPU PROCESS (SKIA / METAL + VIZ DISPLAY COMPOSITOR)</text>
+      <text x="798" y="335" text-anchor="end" font-family="Inter, sans-serif" font-size="10.5" fill="#57534E">Combines Browser UI + All Renderers</text>
+
+      <!-- Box 3A: GPU Raster -->
+      <rect x="40" y="348" width="222" height="58" rx="5" fill="#FFFFFF" stroke="#4C2D73" stroke-width="1.1"/>
+      <text x="151" y="368" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#1A1918">GPU Rasterization</text>
+      <text x="151" y="384" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#57534E">Skia + Metal execute Display Lists</text>
+      <text x="151" y="397" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#57534E">into GPU textures (actual pixels!)</text>
+
+      <line x1="263" y1="377" x2="294" y2="377" stroke="#4C2D73" stroke-width="1.4" marker-end="url(#arrow-ch03-purple)"/>
+
+      <!-- Box 3B: Viz + Occlusion Culling -->
+      <rect x="296" y="348" width="280" height="58" rx="5" fill="#FFFFFF" stroke="#4C2D73" stroke-width="1.25"/>
+      <text x="436" y="368" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#4C2D73">Viz + Occlusion Culling</text>
+      <text x="436" y="384" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#57534E">Aggregates UI + iframes; deletes quads</text>
+      <text x="436" y="397" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#57534E">hidden behind opaque foreground layers</text>
+
+      <line x1="577" y1="377" x2="608" y2="377" stroke="#4C2D73" stroke-width="1.4" marker-end="url(#arrow-ch03-purple)"/>
+
+      <!-- Box 3C: Display / VSync -->
+      <rect x="610" y="348" width="188" height="58" rx="5" fill="#1A1918" stroke="#1A1918" stroke-width="1"/>
+      <text x="704" y="368" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#FAF9F6">Display Swap</text>
+      <text x="704" y="384" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#CFC9BC">CoreAnimation / Metal</text>
+      <text x="704" y="397" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#F4A261">VSync: 8.3 ms (120 Hz)</text>
+    </svg>
+    <figcaption class="diagram-caption"><strong>Figure 3.1 — The Blink-to-Viz Rendering Pipeline.</strong> The Main Thread builds lightweight Display Lists and commits a frozen snapshot to the Compositor Thread. GPU Rasterization turns those lists into pixels, and Viz aggregates every process's quads—culling hidden layers—before swapping to the display on VSync.</figcaption>
+  </figure>
+
+  <h2>Main Thread vs. Compositor Thread: Why Scrolling Stays 120 fps</h2>
+
+  <p>Once the Main Thread finishes its <strong>Commit</strong>—handing a frozen copy of the layer tree and display lists to the <strong>Compositor Thread</strong> (often called <code>cc</code> or the <code>impl</code> thread inside Chromium's codebase)—something remarkable happens: the Compositor Thread can produce new frames completely on its own.</p>
+
+  <p>When you swipe two fingers on your trackpad to scroll a long article, the OS delivers the scroll event to the Browser Process, which routes it straight to the Renderer's <strong>Compositor Thread</strong>. Because the Compositor Thread already holds the page's rasterized GPU tiles, it simply updates the scroll layer's Y-offset matrix and ships a new <code>CompositorFrame</code> to Viz. Even if a heavy React hydration script is locking up the Main Thread for 400 milliseconds, your scroll stays glued to your fingers at a rock-solid 120 frames per second. The exact same fast path powers CSS <code>transform</code> and <code>opacity</code> animations.</p>
+
+  <p>So when does scrolling stutter? Almost always for one of two reasons:</p>
+  <ol>
+    <li><strong>Non-passive input listeners.</strong> If a page attaches a <code>wheel</code> or <code>touchstart</code> JavaScript listener without <code>{ passive: true }</code>, the Compositor Thread cannot scroll immediately—it has to wait for the Main Thread to execute the listener just in case the script calls <code>event.preventDefault()</code>. If the Main Thread is busy, scrolling stalls.</li>
+    <li><strong>Main-thread animations.</strong> Animating layout-affecting properties like <code>top</code>, <code>left</code>, <code>width</code>, or <code>height</code> (or painting complex SVG filters on every frame) cannot run on the Compositor Thread. Every single 8.3 ms frame has to run Style → Layout → Paint → Commit on the Main Thread.</li>
+  </ol>
+
+  <div class="callout warning">
+    <div class="callout-title">Rule of Thumb for Smooth UIs (Web and Browser Chrome Alike)</div>
+    <p>Never animate geometry (<code>width</code>, <code>height</code>, <code>top</code>, <code>left</code>) when <code>transform</code> and <code>opacity</code> can express the same motion. And never read layout metrics (<code>getBoundingClientRect()</code>, <code>offsetHeight</code>) immediately after mutating styles in a loop. Both mistakes drag work off the 120 Hz GPU compositor and back onto the crowded Main Thread.</p>
+  </div>
+
+  <h2>Tiling, Rasterization, and Viz Occlusion Culling</h2>
+
+  <p>A long web page might be 1,440 pixels wide and 25,000 pixels tall. Rasterizing that entire canvas into a single GPU bitmap at 2× Retina resolution would burn roughly <strong>576 megabytes of VRAM</strong> for a single tab. Instead, the Compositor Thread's <strong>Tile Manager</strong> slices every composited layer into small square <strong>Tiles</strong> (typically 256×256 or 512×512 pixels). It rasterizes tiles currently inside the viewport first, pre-rasterizes a narrow band just above and below the viewport so fast scrolling does not flash white ("checkerboarding"), and evicts far-off tiles from GPU memory.</p>
+
+  <p>Rasterization itself happens inside the <strong>GPU Process</strong>: Skia translates each tile's Display List into Metal/ANGLE GPU commands, painting vector shapes, text glyphs, and images directly into GPU textures. Finally, the Compositor Thread sends a lightweight <code>CompositorFrame</code>—a list of <code>DrawQuad</code>s referencing those textures—to <strong>Viz</strong>, the display compositor.</p>
+
+  <p>Before Viz hands those quads to Apple Metal, it runs one of the most underrated optimizations in all of Chromium: <strong>Occlusion Culling</strong> (<code>components/viz/service/display/occlusion_culler.cc</code>). Viz walks the entire stack of layers from front to back—Browser chrome, rounded web contents, floating modals, window background—and tracks an <em>occluding region</em> of pixels already covered by 100% opaque layers. Any quad sitting completely behind that opaque region is simply deleted before the GPU ever shades it.</p>
+
+  <p>Without occlusion culling, a full-screen 4K/Retina browser window would ask the GPU to shade the desktop vibrancy background, then the window frame, then the tab container, then the web page background, then the content cards—drawing every pixel three or four times per frame (<strong>GPU overdraw</strong>). At 120 Hz on a Retina display, unnecessary overdraw burns measurable watts of battery and heats up the GPU even when you are just reading static text.</p>
+
+  <p>There is a catch: <strong>occlusion culling only works when Viz can mathematically prove a layer is opaque.</strong> If a browser UI view switches from a solid-color layer (<code>ui::LAYER_SOLID_COLOR</code>) to a transparent textured layer (<code>ui::LAYER_TEXTURED</code> with <code>SetFillsBoundsOpaquely(false)</code>) so macOS vibrancy can bleed through, Viz must treat it as see-through and draw what lies behind it. Similarly, if the web contents frame has rounded corners, naive occlusion culling treats the entire rounded rectangle as non-opaque unless you compute an interior rectangular approximation that stays strictly inside the rounded mask.</p>
+
+  <h2>Frame Throttling: Stopping Offscreen Ads from Burning Battery</h2>
+
+  <p>Even with a fast compositor, modern web pages are noisy neighbors. A typical news site embeds five to fifteen cross-origin <code>&lt;iframe&gt;</code> ad slots, video widgets, and analytics frames—many of them running <code>requestAnimationFrame</code> loops or CSS animations offscreen at 120 Hz. Left unchecked, those invisible iframes wake up multiple Renderer Processes 120 times per second.</p>
+
+  <p>Chromium counters this with <strong>Frame Throttling</strong> (including <code>kThrottleUnimportantFrameRate</code>). When Viz and Blink detect that a cross-origin iframe is offscreen, tiny, or has not received user interaction, Chromium drops its <code>BeginMainFrame</code> cadence from 120 Hz down to 30 Hz—or pauses frame production altogether while scrolled out of the viewport. On battery-heavy news and social sites, frame throttling routinely cuts idle renderer CPU usage by 30% to 60% with zero visible impact on the content you are actually reading.</p>
+
+  <div class="callout fork">
+    <div class="callout-title">In Your Fork: Rounded-Corner Occlusion, Native Materials &amp; Throttling</div>
+    <p>Three specific details in your Ripple/Ripple Chromium 159 fork sit right at the heart of this chapter:</p>
+    <ul>
+      <li><strong>Complex Rounded-Corner Occluders (<code>core/patches/ripple/ui/rounded-frame-complex-occluder.patch</code>):</strong> Because Ripple/Ripple frames web content with crisp rounded corners, naive occlusion culling would skip culling behind the web viewport. This patch enhances <code>GetOccludingRegionForRRectF</code> in <code>components/viz/service/display/occlusion_culler.cc</code> to decompose a rounded rectangle into three interior rectangles (<code>R1</code>, <code>R2</code>, <code>R3</code>) and compare their covered area against a conservative inset rectangle—ensuring Viz still culls hidden background quads behind rounded web frames without ever clipping a corner.</li>
+      <li><strong>Native Frame Materials vs. Overdraw (<code>core/patches/ripple/ui/native-frame-materials.patch</code>):</strong> To support macOS native translucent window vibrancy, Ripple patches <code>MultiContentsBackgroundView</code> to switch from <code>ui::LAYER_SOLID_COLOR</code> to <code>ui::LAYER_TEXTURED</code> and call <code>layer()-&gt;SetFillsBoundsOpaquely(false)</code> when native frame materials are active. That gives you genuine macOS glass around the tab strip, while relying directly on the rounded-corner occluder above so the opaque web page still culls the expensive backdrop behind the viewport.</li>
+      <li><strong>Unimportant Frame Throttling (<code>kThrottleUnimportantFrameRate</code>):</strong> Keeping frame throttling enabled for cross-origin and offscreen iframes ensures that Ripple's 120 Hz ProMotion responsiveness goes toward the active page and agent Side Panel—not invisible ad trackers burning CPU in the background.</li>
+    </ul>
+  </div>
+
+  <p>So far we have treated JavaScript as a black box sitting inside the Renderer Process that occasionally blocks the Main Thread. In Chapter 4, we open that box and trace how <strong>V8</strong> turns plain-text JavaScript into optimized ARM64 machine code—and how its garbage collector keeps hundreds of megabytes of objects from freezing your frames.</p>
+</section>

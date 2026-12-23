@@ -3,7 +3,7 @@
 # Copyright 2026 The Helium Authors
 # You can use, redistribute, and/or modify this source code under
 # the terms of the GPL-3.0 license that can be found in the LICENSE file.
-"""Downloads the PGO profile that Helium published for this Chromium version, if there is one."""
+"""Downloads the PGO profile that Ripple published for this Chromium version, if there is one."""
 
 import argparse
 import http.client
@@ -17,7 +17,7 @@ from pathlib import Path
 URL = 'https://pgo.helium.computer'
 
 # Cloudflare turns away the default one of urllib
-USER_AGENT = 'helium-pgo-resolve/1'
+USER_AGENT = 'ripple-pgo-resolve/1'
 
 CHROMIUM_VERSION = (Path(__file__).resolve().parents[1] /
                     'chromium_version.txt').read_text(encoding='utf-8').strip()

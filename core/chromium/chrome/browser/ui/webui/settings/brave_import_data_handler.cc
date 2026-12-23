@@ -119,6 +119,10 @@ void BraveImportDataHandler::NotifyImportProgress(
   if (!event) {
     return;
   }
+  // Ripple onboarding shows one chip per item (Passwords, History, ...).
+  content::GetUIThreadTaskRunner({})->PostTask(
+      FROM_HERE, base::BindOnce(&BraveImportDataHandler::ForwardImportProgress,
+                                weak_factory_.GetWeakPtr(), info.Clone()));
   if (*event == "ImportItemEnded") {
     import_did_succeed_ = true;
   } else if (*event == "ImportEnded") {
@@ -126,6 +130,13 @@ void BraveImportDataHandler::NotifyImportProgress(
         FROM_HERE, base::BindOnce(&BraveImportDataHandler::OnImportEnded,
                                   weak_factory_.GetWeakPtr(), source_profile));
   }
+}
+
+void BraveImportDataHandler::ForwardImportProgress(base::DictValue info) {
+  if (!IsJavascriptAllowed()) {
+    return;
+  }
+  FireWebUIListener("import-item-progress", info);
 }
 
 void BraveImportDataHandler::HandleImportData(const base::ListValue& args) {

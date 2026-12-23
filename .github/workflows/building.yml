@@ -1,4 +1,4 @@
-name: Building macOS binaries of Helium
+name: Building macOS binaries of Ripple
 
 defaults:
   run:
@@ -39,7 +39,7 @@ jobs:
       - name: Upload resources
         uses: actions/upload-artifact@v4
         with:
-          name: helium_macos_resources_${{ inputs.arch }}
+          name: ripple_macos_resources_${{ inputs.arch }}
           path: platforms/macos/upload_build_resources/
 
   build_job_01:

@@ -30,6 +30,6 @@ Aside's Jun Kim specifically cited **Dia**, **Perplexity Comet**, and **ChatGPT 
 ## Ripple Browser's Structural Advantages Over All Three
 
 1. **BYOS + Local Orchestrator:** Zero vendor lock-in; users bring Claude Code, OpenCode, Codex, and Antigravity.
-2. **Helium Minimalism:** No multi-GB bundled model runtimes or bloat (`core/` is 18 MB of clean Chromium patches).
+2. **Ripple Minimalism:** No multi-GB bundled model runtimes or bloat (`core/` is 18 MB of clean Chromium patches).
 3. **Coding-Agent Native (`Ripplewright` REPL):** Beats brittle extension DOM clicking with Playwright-syntax code execution + `1440x900` silent background tabs.
-4. **Strict Trust Boundaries:** Blind Vault autofill, `Final confirm` risk gates, and Helium Containers isolate untrusted sites from signed-in work profiles.
+4. **Strict Trust Boundaries:** Blind Vault autofill, `Final confirm` risk gates, and Ripple Containers isolate untrusted sites from signed-in work profiles.

@@ -23,7 +23,7 @@ if [ "$_check" = "sanity" ]; then
 fi
 
 he resources
-python3 "$_main_repo/utils/helium_version.py" \
+python3 "$_main_repo/utils/ripple_version.py" \
     --tree "$_main_repo" --platform-tree "$_root_dir" --chromium-tree "$_src_dir"
 he merge
 he push | tee setup.log
@@ -34,7 +34,7 @@ if [ "$_check" = "substitution" ]; then
         -r "$_main_repo/domain_regex.list" \
         -f "$_main_repo/domain_substitution.list" "$_src_dir"
 
-    grep -q Helium "$_src_dir/components/omnibox_strings.grdp"
+    grep -q Ripple "$_src_dir/components/omnibox_strings.grdp"
     exit 0
 fi
 

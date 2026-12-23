@@ -4,7 +4,7 @@
 # You can use, redistribute, and/or modify this source code under
 # the terms of the GPL-3.0 license that can be found in the LICENSE file.
 """
-Trains a PGO profile on an instrumented Helium build.
+Trains a PGO profile on an instrumented Ripple build.
 
     setup.py --for train --tools <tools>
     <tools>/venv/bin/python train.py run -C <build dir> --tools <tools> --work-dir <work dir>
@@ -160,7 +160,7 @@ def run(args):
     (args.work_dir / 'chromium_version.txt').write_text(f'{CHROMIUM_VERSION}\n', encoding='utf-8')
     args.driver_profiles = driver_profiles(args)
 
-    browser_config = common.write_browser_config('helium', args.build_dir,
+    browser_config = common.write_browser_config('ripple', args.build_dir,
                                                  args.work_dir / 'browser.json')
     for name in args.workloads:
         print(f'running {name}', flush=True)

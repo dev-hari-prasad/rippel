@@ -29,13 +29,13 @@
 #include "chrome/browser/ui/global_error/global_error_service_factory.h"
 #include "chrome/browser/ui/webui/help/version_updater.h"
 #include "chrome/grit/branded_strings.h"
-#include "components/helium_services/helium_services_helpers.h"
+#include "components/ripple_services/ripple_services_helpers.h"
 #include "content/public/browser/browser_thread.h"
 #include "third_party/sparkle/Sparkle/Sparkle.h"
 #include "ui/base/l10n/l10n_util.h"
 
-@class HeliumSparkleDelegate;
-@class HeliumSparkleUserDriver;
+@class RippleSparkleDelegate;
+@class RippleSparkleUserDriver;
 
 namespace {
 
@@ -46,7 +46,7 @@ const PrefService* GetUpdatePrefs() {
   }
 
   for (Profile* profile : profile_manager->GetLoadedProfiles()) {
-    if (helium::ShouldAccessUpdateService(*profile->GetPrefs())) {
+    if (ripple::ShouldAccessUpdateService(*profile->GetPrefs())) {
       return profile->GetPrefs();
     }
   }
@@ -54,14 +54,14 @@ const PrefService* GetUpdatePrefs() {
   return nullptr;
 }
 
-// Adds "Update Helium" to the app menu while an update waits for approval.
+// Adds "Update Ripple" to the app menu while an update waits for approval.
 class UpdateApprovalError : public GlobalError {
  public:
   Severity GetSeverity() override { return SEVERITY_LOW; }
   bool HasMenuItem() override { return true; }
-  int MenuItemCommandID() override { return IDC_HELIUM_APPROVE_UPDATE; }
+  int MenuItemCommandID() override { return IDC_RIPPLE_APPROVE_UPDATE; }
   std::u16string MenuItemLabel() override {
-    return l10n_util::GetStringUTF16(IDS_HELIUM_APPROVE_UPDATE_MENU_ITEM);
+    return l10n_util::GetStringUTF16(IDS_RIPPLE_APPROVE_UPDATE_MENU_ITEM);
   }
   void ExecuteMenuItem(BrowserWindowInterface* browser) override;
   bool HasBubbleView() override { return false; }
@@ -117,8 +117,8 @@ class SparkleUpdater {
   void SetApprovalErrorShown(bool shown);
 
   SPUUpdater* __strong updater_;
-  HeliumSparkleDelegate* __strong delegate_;
-  HeliumSparkleUserDriver* __strong user_driver_;
+  RippleSparkleDelegate* __strong delegate_;
+  RippleSparkleUserDriver* __strong user_driver_;
 
   VersionUpdater::Status status_ = VersionUpdater::CHECKING;
   int progress_ = 0;
@@ -167,10 +167,10 @@ class VersionUpdaterSparkle : public VersionUpdater {
 
 }  // namespace
 
-@interface HeliumSparkleDelegate : NSObject <SPUUpdaterDelegate>
+@interface RippleSparkleDelegate : NSObject <SPUUpdaterDelegate>
 @end
 
-@implementation HeliumSparkleDelegate
+@implementation RippleSparkleDelegate
 
 - (BOOL)updater:(SPUUpdater*)updater
     mayPerformUpdateCheck:(SPUUpdateCheck)updateCheck
@@ -181,13 +181,13 @@ class VersionUpdaterSparkle : public VersionUpdater {
 - (NSString*)feedURLStringForUpdater:(SPUUpdater*)updater {
   const PrefService* prefs = GetUpdatePrefs();
   return prefs ? base::SysUTF8ToNSString(
-                     helium::GetBrowserUpdateURL(*prefs).spec())
+                     ripple::GetBrowserUpdateURL(*prefs).spec())
                : nil;
 }
 
 - (NSSet<NSString*>*)allowedChannelsForUpdater:(SPUUpdater*)updater {
   return [NSSet
-      setWithObject:base::SysUTF8ToNSString(helium::GetSelectedChannel())];
+      setWithObject:base::SysUTF8ToNSString(ripple::GetSelectedChannel())];
 }
 
 - (void)updater:(SPUUpdater*)updater didFindValidUpdate:(SUAppcastItem*)item {
@@ -231,10 +231,10 @@ class VersionUpdaterSparkle : public VersionUpdater {
 @end
 
 // No Sparkle UI. Always reply at once: Sparkle ignores new checks until then.
-@interface HeliumSparkleUserDriver : NSObject <SPUUserDriver>
+@interface RippleSparkleUserDriver : NSObject <SPUUserDriver>
 @end
 
-@implementation HeliumSparkleUserDriver {
+@implementation RippleSparkleUserDriver {
   uint64_t _expectedLength;
   uint64_t _receivedLength;
 }
@@ -341,8 +341,8 @@ void SparkleUpdater::Start() {
     return;
   }
 
-  delegate_ = [[HeliumSparkleDelegate alloc] init];
-  user_driver_ = [[HeliumSparkleUserDriver alloc] init];
+  delegate_ = [[RippleSparkleDelegate alloc] init];
+  user_driver_ = [[RippleSparkleUserDriver alloc] init];
   updater_ = [[SPUUpdater alloc] initWithHostBundle:NSBundle.mainBundle
                                   applicationBundle:NSBundle.mainBundle
                                          userDriver:user_driver_
@@ -419,7 +419,7 @@ void SparkleUpdater::AwaitApproval(NSString* version,
   approval_reply_ = reply;
   SetApprovalErrorShown(true);
   SetStatus(VersionUpdater::FAILED, 0,
-            l10n_util::GetStringFUTF16(IDS_HELIUM_APPROVE_UPDATE_STATUS,
+            l10n_util::GetStringFUTF16(IDS_RIPPLE_APPROVE_UPDATE_STATUS,
                                        base::SysNSStringToUTF16(version)));
 }
 
@@ -482,7 +482,7 @@ std::unique_ptr<VersionUpdater> VersionUpdater::Create(
   return std::make_unique<VersionUpdaterSparkle>();
 }
 
-namespace helium {
+namespace ripple {
 
 void StartSparkleUpdater() {
   SparkleUpdater::Get().Start();
@@ -496,4 +496,4 @@ bool RelaunchToInstallSparkleUpdate() {
   return SparkleUpdater::Get().InstallPendingUpdate();
 }
 
-}  // namespace helium
+}  // namespace ripple

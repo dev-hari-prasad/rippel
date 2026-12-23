@@ -31,4 +31,4 @@ Aside explicitly notes an important nuance in *Aside vs. Claude in Chrome*:
 Combine Aside's **Final confirm** toggle with `cua-driver`'s `AuthorizationHost` risk classes:
 - **Read-only tools** (`snapshot`, `screenshot`, `console_logs`): auto-allowed.
 - **State-mutating / destructive / financial tools** (`submit` on checkout, `delete`, `post`, `send_email`, `fill_card`): pause and surface a 1-click **Approve / Deny** prompt in `agent-ui/` (`tool.approval_required`).
-- **Incognito / Untrusted Mode:** One click launches the agent task in an ephemeral incognito Helium partition with Vault completely disabled.
+- **Incognito / Untrusted Mode:** One click launches the agent task in an ephemeral incognito Ripple partition with Vault completely disabled.

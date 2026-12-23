@@ -14,7 +14,7 @@ from _common import ENCODING
 # Files placed by the last mount, one per line. Copies also have a tab and
 # their sha256. A line in brackets names the directory the files below it
 # came from.
-_MANIFEST = '.helium_mount'
+_MANIFEST = '.ripple_mount'
 
 
 def digest_of(data):

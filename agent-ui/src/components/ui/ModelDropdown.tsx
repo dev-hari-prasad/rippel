@@ -21,23 +21,16 @@ export interface ModelOption {
 
 const MODEL_OPTIONS: ModelOption[] = [
   {
-    id: 'sonnet-5-5',
-    provider: 'claude-code',
-    label: 'Sonnet 5.5',
-    model: 'claude-sonnet-5-5',
+    id: 'ripple-auto',
+    provider: 'ripple',
+    label: 'Ripple Auto',
     isNew: true,
   },
   {
-    id: 'opus-5-5',
-    provider: 'claude-code',
-    label: 'Opus 5.5',
-    model: 'claude-opus-5-5',
-  },
-  {
-    id: 'fable-5-2',
-    provider: 'claude-code',
-    label: 'Fable 5.2',
-    model: 'claude-fable-5-2',
+    id: 'ripple-chatgpt',
+    provider: 'ripple',
+    label: 'ChatGPT plan',
+    model: 'chatgpt',
   },
   {
     id: 'sol-6-2',
@@ -57,13 +50,6 @@ const MODEL_OPTIONS: ModelOption[] = [
     id: 'opencode-default',
     provider: 'opencode',
     label: 'OpenCode',
-  },
-  {
-    id: 'haiku-5-5',
-    provider: 'claude-code',
-    label: 'Haiku 5.5',
-    model: 'claude-haiku-5-5',
-    extra: true,
   },
   {
     id: 'astra-6',

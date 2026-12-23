@@ -7,9 +7,9 @@
 
 from pathlib import PurePosixPath
 
-HELIUM_LICENSE = 'terms of the GPL-3.0 license'
+RIPPLE_LICENSE = 'terms of the GPL-3.0 license'
 
-_LICENSE_MARKS = (HELIUM_LICENSE, 'Mozilla Public')
+_LICENSE_MARKS = (RIPPLE_LICENSE, 'Mozilla Public')
 _HEADER_LINES = 10
 
 # Chromium doesn't put license headers in these
@@ -25,7 +25,7 @@ def needs_license_header(path):
 
 
 def has_license_header(text):
-    """Returns whether text starts with a Helium or MPL license header"""
+    """Returns whether text starts with a Ripple or MPL license header"""
     head = '\n'.join(text.split('\n', _HEADER_LINES)[:_HEADER_LINES])
     return any(mark in head for mark in _LICENSE_MARKS)
 

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Built by `npm run build:onboarding` in agent-ui/. See BUILD.gn. -->
+<grit latest_public_release="0" current_release="1">
+  <outputs>
+    <output filename="grit/ripple_onboarding_resources.h" type="rc_header">
+      <emit emit_type='prepend'></emit>
+    </output>
+    <output filename="grit/ripple_onboarding_resources_map.cc" type="resource_file_map_source" />
+    <output filename="grit/ripple_onboarding_resources_map.h" type="resource_map_header" />
+    <output filename="ripple_onboarding_resources.pak" type="data_package" />
+  </outputs>
+  <release seq="1">
+    <includes>
+      <include name="IDR_RIPPLE_ONBOARDING_HTML" file="resources/onboarding.html" resource_path="onboarding.html" type="BINDATA" />
+      <include name="IDR_RIPPLE_ONBOARDING_JS" file="resources/onboarding.js" resource_path="onboarding.js" type="BINDATA" />
+      <include name="IDR_RIPPLE_ONBOARDING_CSS" file="resources/onboarding.css" resource_path="onboarding.css" type="BINDATA" />
+    </includes>
+  </release>
+</grit>

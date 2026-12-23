@@ -3,7 +3,7 @@
 # Copyright 2025 The Helium Authors
 # You can use, redistribute, and/or modify this source code under
 # the terms of the GPL-3.0 license that can be found in the LICENSE file.
-"""Script to replace instances of Chrome/Chromium with Helium"""
+"""Script to replace instances of Chrome/Chromium with Ripple"""
 
 from concurrent.futures import ProcessPoolExecutor
 from tarfile import TarInfo
@@ -21,16 +21,18 @@ IGNORE_DIRS = ['.pc', 'chromeos', 'remoting', 'ash', 'testdata']
 def replacement_sanity():
     """Sanity check to ensure replacement regexes are working as intended"""
     before_after = [
-        ('chrome://about', 'helium://about'),
+        ('chrome://about', 'ripple://about'),
         ('Chrome Root Program', 'Chrome Root Program'),
-        (' Chrome  ', ' Helium  '),
+        (' Chrome  ', ' Ripple  '),
         ('Chrome Web Store', 'Chrome Web Store'),
         ('Chromium Web Store', 'Chromium Web Store'),
         ('Chrome Remote Desktop', 'Chrome Remote Desktop'),
-        ('Google Chrome', 'Helium'),
-        ('Chrome Google Chrome Chrome Chromium', 'Helium Helium Helium Helium'),
-        ('Chrome', 'Helium'),
-        ('Chromium', 'Helium'),
+        ('Google Chrome', 'Ripple'),
+        ('Chrome Google Chrome Chrome Chromium', 'Ripple Ripple Ripple Ripple'),
+        ('Chrome', 'Ripple'),
+        ('Chromium', 'Ripple'),
+        ('Welcome to Helium', 'Welcome to Ripple'),
+        ('helium://settings', 'ripple://settings'),
     ]
 
     for source, expected in before_after:
@@ -87,7 +89,7 @@ def get_substitutable_files(tree, exts):
             ext = filename.split('.')[-1].lower()
             if ext not in exts:
                 continue
-            # Helium's own files, linked in from chromium/. The lint makes
+            # Ripple's own files, linked in from chromium/. The lint makes
             # sure they need no substitution.
             if (root / filename).is_symlink():
                 continue

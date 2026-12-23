@@ -1,18 +1,18 @@
 [
   {
     "name": "IDS_SETTINGS_PERFORMANCE_MEMORY_SAVER_MODE_SETTING_DESCRIPTION",
-    "source": "Helium frees up memory from inactive tabs. This gives active tabs and other apps more computer resources and keeps Helium fast. Your inactive tabs automatically become active again when you go back to them.",
-    "message": "Helium uvolňuje paměť z neaktivních karet. Aktivní karty a ostatní aplikace tak získají více systémových prostředků a Helium zůstane rychlý. Neaktivní karty se automaticky znovu aktivují, jakmile se na ně vrátíte."
+    "source": "Ripple frees up memory from inactive tabs. This gives active tabs and other apps more computer resources and keeps Ripple fast. Your inactive tabs automatically become active again when you go back to them.",
+    "message": "Ripple uvolňuje paměť z neaktivních karet. Aktivní karty a ostatní aplikace tak získají více systémových prostředků a Ripple zůstane rychlý. Neaktivní karty se automaticky znovu aktivují, jakmile se na ně vrátíte."
   },
   {
     "name": "IDS_SETTINGS_PERFORMANCE_BATTERY_SAVER_MODE_SETTING_DESCRIPTION",
-    "source": "Helium conserves battery power by limiting background activity and visual effects, such as smooth scrolling and video frame rates.",
-    "message": "Helium šetří energii baterie omezením aktivity na pozadí a vizuálních efektů, jako je plynulé posouvání a snímkové frekvence videa."
+    "source": "Ripple conserves battery power by limiting background activity and visual effects, such as smooth scrolling and video frame rates.",
+    "message": "Ripple šetří energii baterie omezením aktivity na pozadí a vizuálních efektů, jako je plynulé posouvání a snímkové frekvence videa."
   },
   {
     "name": "IDS_SETTINGS_PERFORMANCE_PRELOAD_TOGGLE_SUMMARY",
-    "source": "Helium preloads pages which makes browsing and searching faster.",
-    "message": "Helium předem načítá stránky, čímž zrychluje prohlížení a vyhledávání."
+    "source": "Ripple preloads pages which makes browsing and searching faster.",
+    "message": "Ripple předem načítá stránky, čímž zrychluje prohlížení a vyhledávání."
   },
   {
     "name": "IDS_SETTINGS_PERFORMANCE_TAB_DISCARDING_EXCEPTIONS_ADD_DIALOG_HELP",
@@ -31,8 +31,8 @@
   },
   {
     "name": "IDS_IMPORTED_FROM_BOOKMARK_FOLDER",
-    "source": "Imported from <ph name=\"BROWSER_NAME\">$1<ex>Helium</ex></ph>",
-    "message": "Importováno z <ph name=\"BROWSER_NAME\">$1<ex>Helium</ex></ph>"
+    "source": "Imported from <ph name=\"BROWSER_NAME\">$1<ex>Ripple</ex></ph>",
+    "message": "Importováno z <ph name=\"BROWSER_NAME\">$1<ex>Ripple</ex></ph>"
   },
   {
     "name": "IDS_EXTENSIONS_IMPORTER_LOCK_TITLE",
@@ -45,87 +45,87 @@
     "message": "Pro pokračování v importu dat nejprve zavřete prohlížeč, ze kterého importujete."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES",
-    "source": "Helium services",
-    "message": "Služby Helium"
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES",
+    "source": "Ripple services",
+    "message": "Služby Ripple"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_DESCRIPTION",
-    "source": "Manage what Helium services are allowed in your browser",
-    "message": "Spravujte, které služby Helium jsou povoleny ve vašem prohlížeči"
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_DESCRIPTION",
+    "source": "Manage what Ripple services are allowed in your browser",
+    "message": "Spravujte, které služby Ripple jsou povoleny ve vašem prohlížeči"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SCHEMA_NOTICE_TITLE",
-    "source": "Updates to Helium services:",
-    "message": "Aktualizace služeb Helium:"
+    "name": "IDS_SETTINGS_RIPPLE_SCHEMA_NOTICE_TITLE",
+    "source": "Updates to Ripple services:",
+    "message": "Aktualizace služeb Ripple:"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SCHEMA_NOTICE_DESCRIPTION",
+    "name": "IDS_SETTINGS_RIPPLE_SCHEMA_NOTICE_DESCRIPTION",
     "source": "These changes are not active until you dismiss this notice.",
     "message": "Tyto změny nebudou aktivní, dokud toto oznámení nezavřete."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SCHEMA_IGNORE",
+    "name": "IDS_SETTINGS_RIPPLE_SCHEMA_IGNORE",
     "source": "Don't notify me again",
     "message": "Příště mě neupozorňovat"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_TOGGLE",
-    "source": "Allow connecting to Helium services",
-    "message": "Povolit připojení ke službám Helium"
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_TOGGLE",
+    "source": "Allow connecting to Ripple services",
+    "message": "Povolit připojení ke službám Ripple"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_TOGGLE_DESCRIPTION",
-    "source": "When enabled, Helium will be able to connect to anonymous web services to provide additional functionality. When disabled, additional features will not work.",
-    "message": "Když je povoleno, Helium se bude moci připojovat k anonymním webovým službám a poskytovat tak další funkce. Když je zakázáno, další funkce nebudou fungovat."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_TOGGLE_DESCRIPTION",
+    "source": "When enabled, Ripple will be able to connect to anonymous web services to provide additional functionality. When disabled, additional features will not work.",
+    "message": "Když je povoleno, Ripple se bude moci připojovat k anonymním webovým službám a poskytovat tak další funkce. Když je zakázáno, další funkce nebudou fungovat."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_OVERRIDE",
-    "source": "Use your own instance of Helium services",
-    "message": "Použít vlastní instanci služeb Helium"
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_OVERRIDE",
+    "source": "Use your own instance of Ripple services",
+    "message": "Použít vlastní instanci služeb Ripple"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_OVERRIDE_DESCRIPTION",
-    "source": "You can host your own instance of Helium services and use it in your browser instead of the default one. HTTPS only.",
-    "message": "Můžete hostovat vlastní instanci služeb Helium a používat ji ve svém prohlížeči místo výchozí. Pouze HTTPS."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_OVERRIDE_DESCRIPTION",
+    "source": "You can host your own instance of Ripple services and use it in your browser instead of the default one. HTTPS only.",
+    "message": "Můžete hostovat vlastní instanci služeb Ripple a používat ji ve svém prohlížeči místo výchozí. Pouze HTTPS."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_OVERRIDE_DESCRIPTION_WARNING",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_OVERRIDE_DESCRIPTION_WARNING",
     "source": "Do not use this field unless you know exactly what you are doing. Never paste URLs from other people here, they are trying to steal your data. We are not responsible for any damages caused by using a custom server and will not be able to help you.",
     "message": "Toto pole nepoužívejte, pokud přesně nevíte, co děláte. Nikdy sem nevkládejte URL adresy od jiných lidí – pokoušejí se ukrást vaše data. Neneseme odpovědnost za škody způsobené používáním vlastního serveru a nebudeme vám moci pomoci."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_OVERRIDE_ARIA_LABEL",
-    "source": "Custom origin URL for Helium services",
-    "message": "Vlastní URL pro služby Helium"
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_OVERRIDE_ARIA_LABEL",
+    "source": "Custom origin URL for Ripple services",
+    "message": "Vlastní URL pro služby Ripple"
   },
   {
-    "name": "IDS_APPMENU_TOOLTIP_HELIUM_SERVICES_UPDATE",
-    "source": "Helium services have been updated. Please review the changes.",
-    "message": "Služby Helium byly aktualizovány. Zkontrolujte prosím změny."
+    "name": "IDS_APPMENU_TOOLTIP_RIPPLE_SERVICES_UPDATE",
+    "source": "Ripple services have been updated. Please review the changes.",
+    "message": "Služby Ripple byly aktualizovány. Zkontrolujte prosím změny."
   },
   {
-    "name": "IDS_HELIUM_SERVICES_SCHEMA_MENU_ITEM",
-    "source": "Review Helium services updates",
-    "message": "Zkontrolovat aktualizace služeb Helium"
+    "name": "IDS_RIPPLE_SERVICES_SCHEMA_MENU_ITEM",
+    "source": "Review Ripple services updates",
+    "message": "Zkontrolovat aktualizace služeb Ripple"
   },
   {
-    "name": "IDS_APP_MENU_BUTTON_HELIUM_SERVICES_UPDATE",
+    "name": "IDS_APP_MENU_BUTTON_RIPPLE_SERVICES_UPDATE",
     "source": "Services updated",
     "message": "Služby aktualizovány"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_SETUP_PENDING_TEXT",
-    "source": "Helium services are not available until setup is complete to ensure your privacy and consent.",
-    "message": "Služby Helium nejsou dostupné, dokud nebude dokončeno nastavení, aby bylo zajištěno vaše soukromí a váš souhlas."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_SETUP_PENDING_TEXT",
+    "source": "Ripple services are not available until setup is complete to ensure your privacy and consent.",
+    "message": "Služby Ripple nejsou dostupné, dokud nebude dokončeno nastavení, aby bylo zajištěno vaše soukromí a váš souhlas."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_SETUP_PENDING_BUTTON",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_SETUP_PENDING_BUTTON",
     "source": "Complete setup",
     "message": "Dokončit nastavení"
   },
   {
-    "name": "IDS_SEARCH_ENGINE_CHOICE_SETTINGS_SUBTITLE_HELIUM",
+    "name": "IDS_SEARCH_ENGINE_CHOICE_SETTINGS_SUBTITLE_RIPPLE",
     "source": "This list of search engines is shown in random order.",
     "message": "Tento seznam vyhledávačů je zobrazen v náhodném pořadí."
   },
@@ -150,54 +150,54 @@
     "message": "Povolit rychlé kopírování odkazu stránky pomocí Ctrl+Shift+C"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_EXT_PROXY_TOGGLE",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_EXT_PROXY_TOGGLE",
     "source": "Proxy extension downloads and updates",
     "message": "Stahování a aktualizace rozšíření přes proxy"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_EXT_PROXY_TOGGLE_DESCRIPTION",
-    "source": "When enabled, Helium will proxy extension downloads and updates to protect your privacy. When disabled, downloading and updating extensions will not work.",
-    "message": "Když je povoleno, Helium bude stahování a aktualizace rozšíření směrovat přes proxy pro ochranu vašeho soukromí. Když je zakázáno, stahování a aktualizace rozšíření nebudou fungovat."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_EXT_PROXY_TOGGLE_DESCRIPTION",
+    "source": "When enabled, Ripple will proxy extension downloads and updates to protect your privacy. When disabled, downloading and updating extensions will not work.",
+    "message": "Když je povoleno, Ripple bude stahování a aktualizace rozšíření směrovat přes proxy pro ochranu vašeho soukromí. Když je zakázáno, stahování a aktualizace rozšíření nebudou fungovat."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_BANGS_TOGGLE",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_BANGS_TOGGLE",
     "source": "Allow downloading the !bangs list",
     "message": "Povolit stahování seznamu !bangs"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_BANGS_TOGGLE_DESCRIPTION",
-    "source": "Helium will fetch a list of bangs that help you browse the Internet faster, such as !w or !gh. When disabled, bangs will not work.",
-    "message": "Helium stáhne seznam bangs, které vám pomohou rychleji procházet internet, například !w nebo !gh. Když je zakázáno, bangs nebudou fungovat."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_BANGS_TOGGLE_DESCRIPTION",
+    "source": "Ripple will fetch a list of bangs that help you browse the Internet faster, such as !w or !gh. When disabled, bangs will not work.",
+    "message": "Ripple stáhne seznam bangs, které vám pomohou rychleji procházet internet, například !w nebo !gh. Když je zakázáno, bangs nebudou fungovat."
   },
   {
-    "name": "IDS_SETTINGS_LANGUAGES_DICTIONARY_DOWNLOAD_FAILED_HELP_HELIUM",
-    "source": "Please check that Helium services are enabled (including spell check downloads) and make sure that the firewall is not blocking downloads from Helium servers.",
-    "message": "Zkontrolujte prosím, zda jsou povoleny služby Helium (včetně stahování slovníků pro kontrolu pravopisu) a ujistěte se, že firewall neblokuje stahování ze serverů Helium."
+    "name": "IDS_SETTINGS_LANGUAGES_DICTIONARY_DOWNLOAD_FAILED_HELP_RIPPLE",
+    "source": "Please check that Ripple services are enabled (including spell check downloads) and make sure that the firewall is not blocking downloads from Ripple servers.",
+    "message": "Zkontrolujte prosím, zda jsou povoleny služby Ripple (včetně stahování slovníků pro kontrolu pravopisu) a ujistěte se, že firewall neblokuje stahování ze serverů Ripple."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_SPELLCHECK_TOGGLE",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_SPELLCHECK_TOGGLE",
     "source": "Allow downloading dictionary files for spell checking",
     "message": "Povolit stahování slovníků pro kontrolu pravopisu"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_SPELLCHECK_TOGGLE_DESCRIPTION",
-    "source": "Helium will fetch dictionary files used for spell checking when requested. When disabled, spell checking will not work.",
-    "message": "Helium na vyžádání stáhne soubory slovníků pro kontrolu pravopisu. Když je zakázáno, kontrola pravopisu nebude fungovat."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_SPELLCHECK_TOGGLE_DESCRIPTION",
+    "source": "Ripple will fetch dictionary files used for spell checking when requested. When disabled, spell checking will not work.",
+    "message": "Ripple na vyžádání stáhne soubory slovníků pro kontrolu pravopisu. Když je zakázáno, kontrola pravopisu nebude fungovat."
   },
   {
     "name": "IDS_SETTINGS_ABOUT_PAGE_BROWSER_VERSION",
-    "source": "Version <ph name=\"HELIUM_PRODUCT_VERSION\">$1<ex>0.0.0.0</ex></ph> (<ph name=\"PRODUCT_CHANNEL\">$4<ex>Developer Build</ex></ph>, <ph name=\"CHROMIUM_NAME\">$7</ph> <ph name=\"PRODUCT_VERSION\">$2<ex>15.0.865.0</ex></ph><ph name=\"PRODUCT_VERSION_SUFFIX\">$3<ex>-r123456</ex></ph>) <ph name=\"PRODUCT_MODIFIER\">$5</ph> <ph name=\"PRODUCT_VERSION_BITS\">$6</ph>",
-    "message": "Verze <ph name=\"HELIUM_PRODUCT_VERSION\">$1<ex>0.0.0.0</ex></ph> (<ph name=\"PRODUCT_CHANNEL\">$4<ex>Developer Build</ex></ph>, <ph name=\"CHROMIUM_NAME\">$7</ph> <ph name=\"PRODUCT_VERSION\">$2<ex>15.0.865.0</ex></ph><ph name=\"PRODUCT_VERSION_SUFFIX\">$3<ex>-r123456</ex></ph>) <ph name=\"PRODUCT_MODIFIER\">$5</ph> <ph name=\"PRODUCT_VERSION_BITS\">$6</ph>"
+    "source": "Version <ph name=\"RIPPLE_PRODUCT_VERSION\">$1<ex>0.0.0.0</ex></ph> (<ph name=\"PRODUCT_CHANNEL\">$4<ex>Developer Build</ex></ph>, <ph name=\"CHROMIUM_NAME\">$7</ph> <ph name=\"PRODUCT_VERSION\">$2<ex>15.0.865.0</ex></ph><ph name=\"PRODUCT_VERSION_SUFFIX\">$3<ex>-r123456</ex></ph>) <ph name=\"PRODUCT_MODIFIER\">$5</ph> <ph name=\"PRODUCT_VERSION_BITS\">$6</ph>",
+    "message": "Verze <ph name=\"RIPPLE_PRODUCT_VERSION\">$1<ex>0.0.0.0</ex></ph> (<ph name=\"PRODUCT_CHANNEL\">$4<ex>Developer Build</ex></ph>, <ph name=\"CHROMIUM_NAME\">$7</ph> <ph name=\"PRODUCT_VERSION\">$2<ex>15.0.865.0</ex></ph><ph name=\"PRODUCT_VERSION_SUFFIX\">$3<ex>-r123456</ex></ph>) <ph name=\"PRODUCT_MODIFIER\">$5</ph> <ph name=\"PRODUCT_VERSION_BITS\">$6</ph>"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_UBO",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_UBO",
     "source": "Allow downloading filter lists for uBlock Origin",
     "message": "Povolit stahování seznamů filtrů pro uBlock Origin"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_UBO_DESCRIPTION",
-    "source": "Helium will fetch fresh filter lists for uBlock Origin. All requests to lists are proxied to protect your privacy. When disabled, default filter lists will be loaded from local storage, which are only updated along with Helium. Optional filter lists will be requested without proxying.",
-    "message": "Helium bude stahovat aktuální seznamy filtrů pro uBlock Origin. Všechny požadavky na seznamy jsou směrovány přes proxy pro ochranu vašeho soukromí. Když je zakázáno, výchozí seznamy filtrů budou načteny z místního úložiště a aktualizovány pouze spolu s Heliumem. Volitelné seznamy filtrů budou vyžádány bez proxy."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_UBO_DESCRIPTION",
+    "source": "Ripple will fetch fresh filter lists for uBlock Origin. All requests to lists are proxied to protect your privacy. When disabled, default filter lists will be loaded from local storage, which are only updated along with Ripple. Optional filter lists will be requested without proxying.",
+    "message": "Ripple bude stahovat aktuální seznamy filtrů pro uBlock Origin. Všechny požadavky na seznamy jsou směrovány přes proxy pro ochranu vašeho soukromí. Když je zakázáno, výchozí seznamy filtrů budou načteny z místního úložiště a aktualizovány pouze spolu s Rippleem. Volitelné seznamy filtrů budou vyžádány bez proxy."
   },
   {
     "name": "IDS_SETTINGS_NEW_TAB_NEXT_TO_ACTIVE_BUTTON",
@@ -210,9 +210,9 @@
     "message": "Přepínat karty v pořadí naposledy použitých pomocí Ctrl+Tab"
   },
   {
-    "name": "IDS_COMPONENTS_SVC_STATUS_ERROR_HELIUM_SERVICES",
-    "source": "Component updates are disabled. See Helium services in settings.",
-    "message": "Aktualizace komponent jsou vypnuty. Viz služby Helium v nastavení."
+    "name": "IDS_COMPONENTS_SVC_STATUS_ERROR_RIPPLE_SERVICES",
+    "source": "Component updates are disabled. See Ripple services in settings.",
+    "message": "Aktualizace komponent jsou vypnuty. Viz služby Ripple v nastavení."
   },
   {
     "name": "IDS_TAB_CXMENU_HIBERNATE",
@@ -225,22 +225,22 @@
     "message": "Správa oprávnění webů a nastavení obsahu (soubory cookie, vyskakovací okna a další)"
   },
   {
-    "name": "IDS_SETTINGS_ALLOWED_THIRD_PARTY_COOKIES_DESCRIPTION_HELIUM",
+    "name": "IDS_SETTINGS_ALLOWED_THIRD_PARTY_COOKIES_DESCRIPTION_RIPPLE",
     "source": "Affects the sites listed here. Inserting “[*.]” before a domain name creates an exception for the entire domain. For example, adding “[*.]example.com” means that third-party cookies can also be active for second.example.com, because it’s part of example.com.",
     "message": "Ovlivňuje zde uvedené weby. Vložením „[*.]\" před název domény vytvoříte výjimku pro celou doménu. Například přidání „[*.]example.com\" znamená, že soubory cookie třetích stran mohou být aktivní také pro second.example.com, protože je součástí example.com."
   },
   {
-    "name": "IDS_SETTINGS_SUGGEST_PREF_DESC_HELIUM",
-    "source": "When you type in the address bar, Helium sends what you type to your default search engine to get suggestions. This is off in Incognito.",
-    "message": "Když píšete do adresního řádku, Helium odesílá zadaný text vašemu výchozímu vyhledávači, aby získal návrhy. V anonymním režimu je tato funkce vypnutá."
+    "name": "IDS_SETTINGS_SUGGEST_PREF_DESC_RIPPLE",
+    "source": "When you type in the address bar, Ripple sends what you type to your default search engine to get suggestions. This is off in Incognito.",
+    "message": "Když píšete do adresního řádku, Ripple odesílá zadaný text vašemu výchozímu vyhledávači, aby získal návrhy. V anonymním režimu je tato funkce vypnutá."
   },
   {
-    "name": "IDS_SETTINGS_SUGGEST_PREF_HELIUM",
+    "name": "IDS_SETTINGS_SUGGEST_PREF_RIPPLE",
     "source": "Suggestions from the search engine",
     "message": "Návrhy z vyhledávače"
   },
   {
-    "name": "IDS_SETTINGS_AUTO_PIN_NEW_TAB_GROUPS_HELIUM",
+    "name": "IDS_SETTINGS_AUTO_PIN_NEW_TAB_GROUPS_RIPPLE",
     "source": "Automatically pin new tab groups to the bookmarks bar",
     "message": "Automaticky připínat nové skupiny karet na panel záložek"
   },
@@ -260,9 +260,9 @@
     "message": "Hlavní nabídka"
   },
   {
-    "name": "IDS_DOWNLOAD_BUBBLE_INTERRUPTED_SUBPAGE_SUMMARY_HELIUM_SERVICES_DISABLED",
-    "source": "Extension downloads are disabled. Enable this feature in Helium services settings and try again.",
-    "message": "Stahování rozšíření je zakázáno. Povolte tuto funkci v nastavení služeb Helium a zkuste to znovu."
+    "name": "IDS_DOWNLOAD_BUBBLE_INTERRUPTED_SUBPAGE_SUMMARY_RIPPLE_SERVICES_DISABLED",
+    "source": "Extension downloads are disabled. Enable this feature in Ripple services settings and try again.",
+    "message": "Stahování rozšíření je zakázáno. Povolte tuto funkci v nastavení služeb Ripple a zkuste to znovu."
   },
   {
     "name": "IDS_DOWNLOAD_BUBBLE_INTERRUPTED_EXTENSION_DL_DISABLED",
@@ -275,14 +275,14 @@
     "message": "Změnit pozadí"
   },
   {
-    "name": "IDS_NEW_TAB_OTR_SUBTITLE_HELIUM",
-    "source": "Helium will not save anything about your browsing in Incognito, but downloads and bookmarks will stick around. Your browsing won't leave any traces on this device, and other users won't be able to see your activity.",
-    "message": "Helium v režimu inkognito neukládá žádné informace o vašem prohlížení, ale stažené soubory a záložky zůstanou zachovány. Prohlížení nezanechá na tomto zařízení žádné stopy a ostatní uživatelé neuvidí vaši aktivitu."
+    "name": "IDS_NEW_TAB_OTR_SUBTITLE_RIPPLE",
+    "source": "Ripple will not save anything about your browsing in Incognito, but downloads and bookmarks will stick around. Your browsing won't leave any traces on this device, and other users won't be able to see your activity.",
+    "message": "Ripple v režimu inkognito neukládá žádné informace o vašem prohlížení, ale stažené soubory a záložky zůstanou zachovány. Prohlížení nezanechá na tomto zařízení žádné stopy a ostatní uživatelé neuvidí vaši aktivitu."
   },
   {
-    "name": "IDS_EXTENSIONS_INSTALL_LOCATION_HELIUM",
-    "source": "Helium component",
-    "message": "Komponenta Heliumu"
+    "name": "IDS_EXTENSIONS_INSTALL_LOCATION_RIPPLE",
+    "source": "Ripple component",
+    "message": "Komponenta Rippleu"
   },
   {
     "name": "IDS_SETTINGS_BROWSER_LAYOUT",
@@ -366,8 +366,8 @@
   },
   {
     "name": "IDS_SETTINGS_DEFAULT_BROWSER_SECONDARY",
-    "source": "Helium cannot be set as default, because no <ph name=\"DESKTOP_FILENAME\">$1<ex>helium.desktop</ex></ph> file was found in any of: ~/.local/share/applications, /usr/share/applications, /usr/local/share/applications.",
-    "message": "Helium nelze nastavit jako výchozí, protože nebyl nalezen soubor <ph name=\"DESKTOP_FILENAME\">$1<ex>helium.desktop</ex></ph> v žádném z těchto umístění: ~/.local/share/applications, /usr/share/applications, /usr/local/share/applications."
+    "source": "Ripple cannot be set as default, because no <ph name=\"DESKTOP_FILENAME\">$1<ex>ripple.desktop</ex></ph> file was found in any of: ~/.local/share/applications, /usr/share/applications, /usr/local/share/applications.",
+    "message": "Ripple nelze nastavit jako výchozí, protože nebyl nalezen soubor <ph name=\"DESKTOP_FILENAME\">$1<ex>ripple.desktop</ex></ph> v žádném z těchto umístění: ~/.local/share/applications, /usr/share/applications, /usr/local/share/applications."
   },
   {
     "name": "IDS_SETTINGS_CHOOSE_CUSTOM_AVATAR_FILE",
@@ -426,8 +426,8 @@
   },
   {
     "name": "IDS_IMPORT_FULL_DISK_ACCESS_DIALOG_MESSAGE",
-    "source": "Helium needs Full Disk Access to import your Bookmarks from Safari.",
-    "message": "Helium potřebuje úplný přístup k disku k importu vašich záložek ze Safari."
+    "source": "Ripple needs Full Disk Access to import your Bookmarks from Safari.",
+    "message": "Ripple potřebuje úplný přístup k disku k importu vašich záložek ze Safari."
   },
   {
     "name": "IDS_IMPORT_FULL_DISK_ACCESS_DIALOG_LINK",
@@ -440,7 +440,7 @@
     "message": "Otevřít Předvolby systému"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_OVERRIDE_INVALID_ORIGIN",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_OVERRIDE_INVALID_ORIGIN",
     "source": "Invalid origin",
     "message": "Neplatný zdroj"
   },
@@ -675,24 +675,24 @@
     "message": "Otevřena nová karta"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_UPDATE",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_UPDATE",
     "source": "Allow automatic browser updates",
     "message": "Povolit automatické aktualizace prohlížeče"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_UPDATE_DESCRIPTION",
-    "source": "Helium will automatically check for updates and install them. This includes browser and component updates. We recommend keeping this setting enabled to ensure you get the latest features and security updates.",
-    "message": "Helium bude automaticky vyhledávat a instalovat aktualizace. To zahrnuje aktualizace prohlížeče i komponent. Doporučujeme ponechat toto nastavení zapnuté, abyste získali nejnovější funkce a aktualizace zabezpečení."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_UPDATE_DESCRIPTION",
+    "source": "Ripple will automatically check for updates and install them. This includes browser and component updates. We recommend keeping this setting enabled to ensure you get the latest features and security updates.",
+    "message": "Ripple bude automaticky vyhledávat a instalovat aktualizace. To zahrnuje aktualizace prohlížeče i komponent. Doporučujeme ponechat toto nastavení zapnuté, abyste získali nejnovější funkce a aktualizace zabezpečení."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_UPDATE",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_UPDATE",
     "source": "Allow automatic component updates",
     "message": "Povolit automatické aktualizace komponent"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_UPDATE_DESCRIPTION",
-    "source": "Helium will automatically check for component updates and install them. We recommend keeping this setting enabled. On Linux, browser updates are handled by your distro's package manager. Please check for Helium package updates at least every week.",
-    "message": "Helium bude automaticky vyhledávat a instalovat aktualizace komponent. Doporučujeme ponechat toto nastavení zapnuté. V systému Linux zajišťuje aktualizace prohlížeče správce balíčků vaší distribuce. Alespoň jednou týdně zkontrolujte aktualizace balíčku Helium."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_UPDATE_DESCRIPTION",
+    "source": "Ripple will automatically check for component updates and install them. We recommend keeping this setting enabled. On Linux, browser updates are handled by your distro's package manager. Please check for Ripple package updates at least every week.",
+    "message": "Ripple bude automaticky vyhledávat a instalovat aktualizace komponent. Doporučujeme ponechat toto nastavení zapnuté. V systému Linux zajišťuje aktualizace prohlížeče správce balíčků vaší distribuce. Alespoň jednou týdně zkontrolujte aktualizace balíčku Ripple."
   },
   {
     "name": "IDS_TAB_CXMENU_HIBERNATE_OTHER_TABS",
@@ -815,65 +815,65 @@
     "message": "Vynutit kontextovou nabídku pomocí Shift+pravé tlačítko myši"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_CRASH_REPORTING_TITLE",
+    "name": "IDS_SETTINGS_RIPPLE_CRASH_REPORTING_TITLE",
     "source": "Crash reporting",
     "message": "Hlášení o pádech"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_CRASH_REPORTING_DESCRIPTION",
-    "source": "Choose whether Helium can ask to send crash reports or send them automatically. Disabling reports will delete all pending reports.",
-    "message": "Zvolte, zda může Helium žádat o odeslání hlášení o pádech, nebo je odesílat automaticky. Zakázáním hlášení odstraníte všechna čekající hlášení."
+    "name": "IDS_SETTINGS_RIPPLE_CRASH_REPORTING_DESCRIPTION",
+    "source": "Choose whether Ripple can ask to send crash reports or send them automatically. Disabling reports will delete all pending reports.",
+    "message": "Zvolte, zda může Ripple žádat o odeslání hlášení o pádech, nebo je odesílat automaticky. Zakázáním hlášení odstraníte všechna čekající hlášení."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_CRASH_REPORTING_DISABLED",
+    "name": "IDS_SETTINGS_RIPPLE_CRASH_REPORTING_DISABLED",
     "source": "Disabled",
     "message": "Zakázáno"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_CRASH_REPORTING_ASK",
+    "name": "IDS_SETTINGS_RIPPLE_CRASH_REPORTING_ASK",
     "source": "Ask after a crash",
     "message": "Zeptat se po pádu"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_CRASH_REPORTING_AUTOMATIC",
+    "name": "IDS_SETTINGS_RIPPLE_CRASH_REPORTING_AUTOMATIC",
     "source": "Send automatically",
     "message": "Odesílat automaticky"
   },
   {
-    "name": "IDS_HELIUM_CRASH_REPORTING_DIALOG_TITLE",
+    "name": "IDS_RIPPLE_CRASH_REPORTING_DIALOG_TITLE",
     "source": "{COUNT, plural, =1 {Would you like to send a crash report?} other {Would you like to send # crash reports?}}",
     "message": "{COUNT, plural, =1 {Chcete odeslat hlášení o pádu?} few {Chcete odeslat # hlášení o pádech?} many {Chcete odeslat # hlášení o pádech?} other {Chcete odeslat # hlášení o pádech?}}"
   },
   {
-    "name": "IDS_HELIUM_CRASH_REPORTING_DIALOG_DESCRIPTION",
-    "source": "Helium closed unexpectedly. A crash report could help us fix the issue you ran into and prevent it from happening again.",
-    "message": "Helium se neočekávaně zavřel. Hlášení o pádu by nám mohlo pomoci vyřešit problém, na který jste narazil, a zabránit jeho opakování.",
-    "feminine": "Helium se neočekávaně zavřel. Hlášení o pádu by nám mohlo pomoci vyřešit problém, na který jste narazila, a zabránit jeho opakování."
+    "name": "IDS_RIPPLE_CRASH_REPORTING_DIALOG_DESCRIPTION",
+    "source": "Ripple closed unexpectedly. A crash report could help us fix the issue you ran into and prevent it from happening again.",
+    "message": "Ripple se neočekávaně zavřel. Hlášení o pádu by nám mohlo pomoci vyřešit problém, na který jste narazil, a zabránit jeho opakování.",
+    "feminine": "Ripple se neočekávaně zavřel. Hlášení o pádu by nám mohlo pomoci vyřešit problém, na který jste narazila, a zabránit jeho opakování."
   },
   {
-    "name": "IDS_HELIUM_CRASH_REPORTING_DIALOG_PRIVACY",
-    "source": "A crash report may incidentally include some sensitive data present in Helium's memory at the time of crash.",
-    "message": "Hlášení o pádu může náhodně obsahovat některá citlivá data přítomná v paměti Heliumu v okamžiku pádu."
+    "name": "IDS_RIPPLE_CRASH_REPORTING_DIALOG_PRIVACY",
+    "source": "A crash report may incidentally include some sensitive data present in Ripple's memory at the time of crash.",
+    "message": "Hlášení o pádu může náhodně obsahovat některá citlivá data přítomná v paměti Rippleu v okamžiku pádu."
   },
   {
-    "name": "IDS_HELIUM_CRASH_REPORTING_DIALOG_OPTIONAL",
+    "name": "IDS_RIPPLE_CRASH_REPORTING_DIALOG_OPTIONAL",
     "source": "Nothing has been sent yet. Sending a crash report is optional.",
     "message": "Zatím nebylo nic odesláno. Odeslání hlášení o pádu je volitelné."
   },
   {
-    "name": "IDS_HELIUM_CRASH_REPORTING_DIALOG_SEND_REPORT",
+    "name": "IDS_RIPPLE_CRASH_REPORTING_DIALOG_SEND_REPORT",
     "source": "{COUNT, plural, =1 {Send Report} other {Send # Reports}}",
     "message": "{COUNT, plural, =1 {Odeslat hlášení} few {Odeslat # hlášení} many {Odeslat # hlášení} other {Odeslat # hlášení}}"
   },
   {
-    "name": "IDS_HELIUM_CRASH_REPORTING_DIALOG_SEND_REPORT",
+    "name": "IDS_RIPPLE_CRASH_REPORTING_DIALOG_SEND_REPORT",
     "source": "{COUNT, plural, =1 {Send report} other {Send # reports}}",
     "message": "{COUNT, plural, =1 {Odeslat hlášení} few {Odeslat # hlášení} many {Odeslat # hlášení} other {Odeslat # hlášení}}"
   },
   {
     "name": "IDS_CRASH_DISABLED_MESSAGE",
-    "source": "Crash reporting is disabled in Helium settings or by policy.",
-    "message": "Hlášení o pádech je zakázáno v nastavení Heliumu nebo zásadami."
+    "source": "Crash reporting is disabled in Ripple settings or by policy.",
+    "message": "Hlášení o pádech je zakázáno v nastavení Rippleu nebo zásadami."
   },
   {
     "name": "IDS_CRASH_BUG_LINK_LABEL",
@@ -902,8 +902,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PAGE_TITLE",
-    "source": "Helium Setup",
-    "message": "Nastavení Heliumu"
+    "source": "Ripple Setup",
+    "message": "Nastavení Rippleu"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_BUTTON_USE_DEFAULTS",
@@ -917,18 +917,18 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PARTNER_TITLE",
-    "source": "Helium Partner",
-    "message": "Partner Heliumu"
+    "source": "Ripple Partner",
+    "message": "Partner Rippleu"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PARTNER_TOOLTIP",
-    "source": "Paying for this service will support the development of Helium.",
-    "message": "Zaplacením za tuto službu podpoříte vývoj Heliumu."
+    "source": "Paying for this service will support the development of Ripple.",
+    "message": "Zaplacením za tuto službu podpoříte vývoj Rippleu."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_WELCOME_GREETING",
-    "source": "Meet Helium",
-    "message": "Seznamte se s Heliumem"
+    "source": "Meet Ripple",
+    "message": "Seznamte se s Rippleem"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_FINISH_TITLE",
@@ -937,8 +937,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_TITLE",
-    "source": "Helium services",
-    "message": "Služby Heliumu"
+    "source": "Ripple services",
+    "message": "Služby Rippleu"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_SUBTITLE",
@@ -947,13 +947,13 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_CONNECTION_TITLE",
-    "source": "Allow connecting to Helium services",
-    "message": "Povolit připojení ke službám Heliumu"
+    "source": "Allow connecting to Ripple services",
+    "message": "Povolit připojení ke službám Rippleu"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_CONNECTION_DESC",
-    "source": "Helium services provide additional functionality, such as: extension downloads, native !bangs, filter list updates, and browser updates. When disabled, none of these features will work, but Helium will not make any web requests.",
-    "message": "Služby Heliumu poskytují další funkce, jako například: stahování rozšíření, nativní !bangy, aktualizace seznamů filtrů a aktualizace prohlížeče. Když jsou zakázané, žádná z těchto funkcí nebude fungovat, ale Helium nebude provádět žádné webové požadavky."
+    "source": "Ripple services provide additional functionality, such as: extension downloads, native !bangs, filter list updates, and browser updates. When disabled, none of these features will work, but Ripple will not make any web requests.",
+    "message": "Služby Rippleu poskytují další funkce, jako například: stahování rozšíření, nativní !bangy, aktualizace seznamů filtrů a aktualizace prohlížeče. Když jsou zakázané, žádná z těchto funkcí nebude fungovat, ale Ripple nebude provádět žádné webové požadavky."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_BANGS_TITLE",
@@ -962,8 +962,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_BANGS_DESC",
-    "source": "Helium will fetch a list of bangs that help you browse the Internet faster, such as !w or !gh. When disabled, bangs will not work.",
-    "message": "Helium načte seznam bangů, které vám pomohou rychleji procházet internet, jako například !w nebo !gh. Když je zakázáno, bangy nebudou fungovat."
+    "source": "Ripple will fetch a list of bangs that help you browse the Internet faster, such as !w or !gh. When disabled, bangs will not work.",
+    "message": "Ripple načte seznam bangů, které vám pomohou rychleji procházet internet, jako například !w nebo !gh. Když je zakázáno, bangy nebudou fungovat."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_EXTENSIONS_TITLE",
@@ -972,8 +972,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_EXTENSIONS_DESC",
-    "source": "When enabled, Helium will proxy extension downloads and updates to protect your privacy. When disabled, downloading and updating extensions will not work.",
-    "message": "Když je povoleno, Helium bude směrovat stahování a aktualizace rozšíření přes proxy, aby chránil vaše soukromí. Když je zakázáno, stahování a aktualizace rozšíření nebudou fungovat."
+    "source": "When enabled, Ripple will proxy extension downloads and updates to protect your privacy. When disabled, downloading and updating extensions will not work.",
+    "message": "Když je povoleno, Ripple bude směrovat stahování a aktualizace rozšíření přes proxy, aby chránil vaše soukromí. Když je zakázáno, stahování a aktualizace rozšíření nebudou fungovat."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_UBLOCK_TITLE",
@@ -982,8 +982,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_UBLOCK_DESC",
-    "source": "Helium will fetch fresh filter lists for uBlock Origin. All requests to lists are proxied to protect your privacy. When disabled, default filter lists will be loaded from local storage, which are only updated along with Helium. Optional filter lists will be requested without proxying.",
-    "message": "Helium načte aktuální seznamy filtrů pro uBlock Origin. Všechny požadavky na seznamy jsou směrovány přes proxy, aby bylo chráněno vaše soukromí. Když je zakázáno, výchozí seznamy filtrů se načtou z místního úložiště a aktualizují se pouze společně s Heliumem. Volitelné seznamy filtrů budou vyžádány bez použití proxy."
+    "source": "Ripple will fetch fresh filter lists for uBlock Origin. All requests to lists are proxied to protect your privacy. When disabled, default filter lists will be loaded from local storage, which are only updated along with Ripple. Optional filter lists will be requested without proxying.",
+    "message": "Ripple načte aktuální seznamy filtrů pro uBlock Origin. Všechny požadavky na seznamy jsou směrovány přes proxy, aby bylo chráněno vaše soukromí. Když je zakázáno, výchozí seznamy filtrů se načtou z místního úložiště a aktualizují se pouze společně s Rippleem. Volitelné seznamy filtrů budou vyžádány bez použití proxy."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_AUTOUPDATES_TITLE",
@@ -992,8 +992,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_AUTOUPDATES_DESC",
-    "source": "Helium will automatically check for updates and install them. This includes browser and component updates. We recommend keeping this setting enabled to ensure you get the latest features and security updates.",
-    "message": "Helium bude automaticky kontrolovat aktualizace a instalovat je. To zahrnuje aktualizace prohlížeče a komponent. Doporučujeme ponechat toto nastavení povolené, abyste měli vždy nejnovější funkce a bezpečnostní aktualizace."
+    "source": "Ripple will automatically check for updates and install them. This includes browser and component updates. We recommend keeping this setting enabled to ensure you get the latest features and security updates.",
+    "message": "Ripple bude automaticky kontrolovat aktualizace a instalovat je. To zahrnuje aktualizace prohlížeče a komponent. Doporučujeme ponechat toto nastavení povolené, abyste měli vždy nejnovější funkce a bezpečnostní aktualizace."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_AUTOUPDATES_TITLE_LINUX",
@@ -1002,8 +1002,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_AUTOUPDATES_DESC_LINUX",
-    "source": "Helium will automatically check for component updates and install them. We recommend keeping this setting enabled. On Linux, browser updates are handled by your distro's package manager. Please check for Helium package updates at least every week.",
-    "message": "Helium bude automaticky kontrolovat aktualizace komponent a instalovat je. Doporučujeme ponechat toto nastavení povolené. V Linuxu se aktualizace prohlížeče řeší prostřednictvím správce balíčků vaší distribuce. Kontrolujte prosím aktualizace balíčku Helium alespoň jednou týdně."
+    "source": "Ripple will automatically check for component updates and install them. We recommend keeping this setting enabled. On Linux, browser updates are handled by your distro's package manager. Please check for Ripple package updates at least every week.",
+    "message": "Ripple bude automaticky kontrolovat aktualizace komponent a instalovat je. Doporučujeme ponechat toto nastavení povolené. V Linuxu se aktualizace prohlížeče řeší prostřednictvím správce balíčků vaší distribuce. Kontrolujte prosím aktualizace balíčku Ripple alespoň jednou týdně."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_SPELLCHECK_TITLE",
@@ -1012,18 +1012,18 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_SPELLCHECK_DESC",
-    "source": "Helium will fetch dictionary files used for spell checking when requested. When disabled, spell checking will not work.",
-    "message": "Helium načte soubory slovníků používané ke kontrole pravopisu, když jsou vyžádány. Když je zakázáno, kontrola pravopisu nebude fungovat."
+    "source": "Ripple will fetch dictionary files used for spell checking when requested. When disabled, spell checking will not work.",
+    "message": "Ripple načte soubory slovníků používané ke kontrole pravopisu, když jsou vyžádány. Když je zakázáno, kontrola pravopisu nebude fungovat."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_INSTANCE_TITLE",
-    "source": "Use your own instance of Helium services",
-    "message": "Používat vlastní instanci služeb Heliumu"
+    "source": "Use your own instance of Ripple services",
+    "message": "Používat vlastní instanci služeb Rippleu"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_INSTANCE_DESC",
-    "source": "You can host your own instance of Helium services and use it in your browser instead of the pre-hosted server. If you have one, you can set it in Helium settings.",
-    "message": "Můžete hostovat vlastní instanci služeb Heliumu a používat ji v prohlížeči místo předhostovaného serveru. Pokud nějakou máte, můžete ji nastavit v nastavení Heliumu."
+    "source": "You can host your own instance of Ripple services and use it in your browser instead of the pre-hosted server. If you have one, you can set it in Ripple settings.",
+    "message": "Můžete hostovat vlastní instanci služeb Rippleu a používat ji v prohlížeči místo předhostovaného serveru. Pokud nějakou máte, můžete ji nastavit v nastavení Rippleu."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SEARCH_CATEGORIES_PRIVATE",
@@ -1042,8 +1042,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SEARCH_CATEGORIES_CUSTOM",
-    "source": "A custom search engine. Its privacy wasn't verified by Helium.",
-    "message": "Vlastní vyhledávač. Jeho soukromí nebylo ověřeno Heliumem."
+    "source": "A custom search engine. Its privacy wasn't verified by Ripple.",
+    "message": "Vlastní vyhledávač. Jeho soukromí nebylo ověřeno Rippleem."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SEARCH_ENGINES_BING",
@@ -1057,18 +1057,18 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_DEFAULT_BROWSER_TITLE",
-    "source": "Ready to switch to Helium?",
-    "message": "Připraveni přejít na Helium?"
+    "source": "Ready to switch to Ripple?",
+    "message": "Připraveni přejít na Ripple?"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_DEFAULT_BROWSER_YES_DESC",
-    "source": "Make Helium my default browser.",
-    "message": "Nastavit Helium jako můj výchozí prohlížeč."
+    "source": "Make Ripple my default browser.",
+    "message": "Nastavit Ripple jako můj výchozí prohlížeč."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_DEFAULT_BROWSER_NO_DESC",
-    "source": "Just trying Helium for now.",
-    "message": "Zatím jen zkouším Helium."
+    "source": "Just trying Ripple for now.",
+    "message": "Zatím jen zkouším Ripple."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PASSWORD_TITLE",
@@ -1097,8 +1097,8 @@
   },
   {
     "name": "IDS_SETTINGS_NOISE_LINK_DESCRIPTION",
-    "source": "Manage how Helium protects you against fingerprinting",
-    "message": "Spravujte, jak vás Helium chrání proti fingerprintingu"
+    "source": "Manage how Ripple protects you against fingerprinting",
+    "message": "Spravujte, jak vás Ripple chrání proti fingerprintingu"
   },
   {
     "name": "IDS_SETTINGS_NOISE_TOGGLE_DESCRIPTION",
@@ -1107,13 +1107,13 @@
   },
   {
     "name": "IDS_SETTINGS_NOISE_DESCRIPTION",
-    "source": "When fingerprinting protection is enabled, Helium adds noise to certain browser features to make it harder for sites to track and profile you. Each site sees consistent randomized information during your browsing session to reduce the chances of detection.",
-    "message": "Když je ochrana proti fingerprintingu zapnutá, Helium přidává šum do některých funkcí prohlížeče, aby weby hůře sledovaly a profilovaly vaši osobu. Každý web během relace prohlížení vidí konzistentní náhodně upravené informace, což snižuje riziko odhalení."
+    "source": "When fingerprinting protection is enabled, Ripple adds noise to certain browser features to make it harder for sites to track and profile you. Each site sees consistent randomized information during your browsing session to reduce the chances of detection.",
+    "message": "Když je ochrana proti fingerprintingu zapnutá, Ripple přidává šum do některých funkcí prohlížeče, aby weby hůře sledovaly a profilovaly vaši osobu. Každý web během relace prohlížení vidí konzistentní náhodně upravené informace, což snižuje riziko odhalení."
   },
   {
     "name": "IDS_SETTINGS_NOISE_DISCLAIMER",
-    "source": "Fingerprinting cannot be fully prevented, but Helium's analysis defenses make it harder to recover the original fingerprint.",
-    "message": "Fingerprintingu nelze zcela zabránit, ale obranné mechanismy Heliumu ztěžují zjištění původního otisku."
+    "source": "Fingerprinting cannot be fully prevented, but Ripple's analysis defenses make it harder to recover the original fingerprint.",
+    "message": "Fingerprintingu nelze zcela zabránit, ale obranné mechanismy Rippleu ztěžují zjištění původního otisku."
   },
   {
     "name": "IDS_SETTINGS_NOISE_CUSTOM_DESCRIPTION",
@@ -1131,32 +1131,32 @@
     "message": "Výjimky povolující ochranu proti fingerprintingu"
   },
   {
-    "name": "IDS_PAGE_INFO_HELIUM_NOISE_HEADER",
+    "name": "IDS_PAGE_INFO_RIPPLE_NOISE_HEADER",
     "source": "Fingerprinting protection",
     "message": "Ochrana proti fingerprintingu"
   },
   {
-    "name": "IDS_PAGE_INFO_HELIUM_NOISE_TOOLTIP",
+    "name": "IDS_PAGE_INFO_RIPPLE_NOISE_TOOLTIP",
     "source": "Manage fingerprinting protection for this site",
     "message": "Spravovat ochranu proti fingerprintingu pro tento web"
   },
   {
-    "name": "IDS_PAGE_INFO_HELIUM_NOISE_DESCRIPTION",
-    "source": "When fingerprinting protection is enabled, Helium adds noise to certain browser features to make it harder for sites to track and profile you.",
-    "message": "Když je ochrana proti fingerprintingu zapnutá, Helium přidává šum do některých funkcí prohlížeče, aby weby hůře sledovaly a profilovaly vaši osobu."
+    "name": "IDS_PAGE_INFO_RIPPLE_NOISE_DESCRIPTION",
+    "source": "When fingerprinting protection is enabled, Ripple adds noise to certain browser features to make it harder for sites to track and profile you.",
+    "message": "Když je ochrana proti fingerprintingu zapnutá, Ripple přidává šum do některých funkcí prohlížeče, aby weby hůře sledovaly a profilovaly vaši osobu."
   },
   {
-    "name": "IDS_PAGE_INFO_HELIUM_NOISE_BREAKAGE",
+    "name": "IDS_PAGE_INFO_RIPPLE_NOISE_BREAKAGE",
     "source": "Turning off the protection will reduce your privacy, but may fix site features that require fingerprinting.",
     "message": "Vypnutí ochrany sníží vaše soukromí, ale může opravit funkce webu, které fingerprinting vyžadují."
   },
   {
-    "name": "IDS_PAGE_INFO_HELIUM_NOISE_GLOBALLY_DISABLED",
-    "source": "Fingerprinting protection is turned off in Helium settings.",
-    "message": "Ochrana proti fingerprintingu je v nastavení Heliumu vypnutá."
+    "name": "IDS_PAGE_INFO_RIPPLE_NOISE_GLOBALLY_DISABLED",
+    "source": "Fingerprinting protection is turned off in Ripple settings.",
+    "message": "Ochrana proti fingerprintingu je v nastavení Rippleu vypnutá."
   },
   {
-    "name": "IDS_PAGE_INFO_HELIUM_NOISE_SETTINGS_BUTTON",
+    "name": "IDS_PAGE_INFO_RIPPLE_NOISE_SETTINGS_BUTTON",
     "source": "Manage fingerprinting protection",
     "message": "Spravovat ochranu proti fingerprintingu"
   },
@@ -1267,8 +1267,8 @@
   },
   {
     "name": "IDS_SETTINGS_NETWORK_AND_SECURITY_DESCRIPTION",
-    "source": "Manage how Helium connects to sites, what privacy signals are allowed, and more",
-    "message": "Spravujte způsob připojování prohlížeče Helium k webům, povolené signály ochrany soukromí a další možnosti"
+    "source": "Manage how Ripple connects to sites, what privacy signals are allowed, and more",
+    "message": "Spravujte způsob připojování prohlížeče Ripple k webům, povolené signály ochrany soukromí a další možnosti"
   },
   {
     "name": "IDS_SETTINGS_PRIVACY_SIGNALS_SECTION_TITLE",
@@ -1332,23 +1332,23 @@
   },
   {
     "name": "IDS_KEYCHAIN_STARTUP_ERROR",
-    "source": "Helium couldn't access the macOS Keychain. To protect your data, the browser will close. If prompted by macOS, allow access to Helium's encryption key. Quit any other copies of Helium, then reopen it.",
-    "message": "Helium nemá přístup ke Klíčence macOS. Kvůli ochraně vašich dat se prohlížeč zavře. Pokud vás macOS vyzve, povolte přístup k šifrovacímu klíči prohlížeče Helium. Ukončete všechny ostatní spuštěné instance prohlížeče Helium a poté jej znovu otevřete."
+    "source": "Ripple couldn't access the macOS Keychain. To protect your data, the browser will close. If prompted by macOS, allow access to Ripple's encryption key. Quit any other copies of Ripple, then reopen it.",
+    "message": "Ripple nemá přístup ke Klíčence macOS. Kvůli ochraně vašich dat se prohlížeč zavře. Pokud vás macOS vyzve, povolte přístup k šifrovacímu klíči prohlížeče Ripple. Ukončete všechny ostatní spuštěné instance prohlížeče Ripple a poté jej znovu otevřete."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_WELCOME_BODY",
-    "source": "Configure Helium to match your taste and import data from other browsers. Make it feel like home or jump straight to browsing.",
-    "message": "Nastavte si Helium podle svého vkusu a importujte data z jiných prohlížečů. Přizpůsobte si ho, abyste se cítili jako doma, nebo rovnou začněte prohlížet web."
+    "source": "Configure Ripple to match your taste and import data from other browsers. Make it feel like home or jump straight to browsing.",
+    "message": "Nastavte si Ripple podle svého vkusu a importujte data z jiných prohlížečů. Přizpůsobte si ho, abyste se cítili jako doma, nebo rovnou začněte prohlížet web."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_WELCOME_FOOTER",
-    "source": "If you use defaults, Helium services will be automatically enabled.",
-    "message": "Pokud použijete výchozí nastavení, služby Helium se automaticky zapnou."
+    "source": "If you use defaults, Ripple services will be automatically enabled.",
+    "message": "Pokud použijete výchozí nastavení, služby Ripple se automaticky zapnou."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_FINISH_BODY",
-    "source": "The setup is complete, thank you for choosing Helium. Time to enjoy the internet again.",
-    "message": "Nastavení je dokončeno, děkujeme, že jste si vybrali Helium. Je čas si zase užívat internet."
+    "source": "The setup is complete, thank you for choosing Ripple. Time to enjoy the internet again.",
+    "message": "Nastavení je dokončeno, děkujeme, že jste si vybrali Ripple. Je čas si zase užívat internet."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SEARCH_TITLE",
@@ -1362,13 +1362,13 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_DEFAULT_BROWSER_SUBTITLE",
-    "source": "Better privacy, speed, and comfort. All in one click. Wanna make links open in Helium by default?",
-    "message": "Lepší soukromí, rychlost a pohodlí. Vše jediným kliknutím. Chcete, aby se odkazy ve výchozím nastavení otevíraly v prohlížeči Helium?"
+    "source": "Better privacy, speed, and comfort. All in one click. Wanna make links open in Ripple by default?",
+    "message": "Lepší soukromí, rychlost a pohodlí. Vše jediným kliknutím. Chcete, aby se odkazy ve výchozím nastavení otevíraly v prohlížeči Ripple?"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PASSWORD_SUBTITLE",
-    "source": "Helium doesn't have a built-in password manager. Would you like to install one from the Web Store?",
-    "message": "Helium nemá vestavěného správce hesel. Chcete si nějakého nainstalovat z Internetového obchodu?"
+    "source": "Ripple doesn't have a built-in password manager. Would you like to install one from the Web Store?",
+    "message": "Ripple nemá vestavěného správce hesel. Chcete si nějakého nainstalovat z Internetového obchodu?"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PASSWORD_MANAGERS_PROTON_PASS",
@@ -1382,8 +1382,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PASSWORD_MANAGERS_ONE_PASSWORD",
-    "source": "Popular, paid, and closed-source password manager. Offers data storage in Europe or US. May not work correctly with Helium without extra configuration.",
-    "message": "Populární, placený správce hesel s uzavřeným zdrojovým kódem. Nabízí ukládání dat v Evropě nebo USA. Bez dodatečného nastavení nemusí s prohlížečem Helium fungovat správně."
+    "source": "Popular, paid, and closed-source password manager. Offers data storage in Europe or US. May not work correctly with Ripple without extra configuration.",
+    "message": "Populární, placený správce hesel s uzavřeným zdrojovým kódem. Nabízí ukládání dat v Evropě nebo USA. Bez dodatečného nastavení nemusí s prohlížečem Ripple fungovat správně."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PASSWORD_MANAGERS_ICLOUD_PASSWORDS",
@@ -1416,7 +1416,7 @@
     "message": "Přeložit"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_PUSH_SERVER_CUSTOM",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_PUSH_SERVER_CUSTOM",
     "source": "Other",
     "message": "Ostatní"
   },

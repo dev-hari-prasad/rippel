@@ -92,19 +92,19 @@ int CommandIdFromMenuItem(NSMenuItem* item) {
   return NO_COMMAND;
 }
 
-base::flat_set<int>& HeliumManagedMenuCommandIds() {
+base::flat_set<int>& RippleManagedMenuCommandIds() {
   static base::NoDestructor<base::flat_set<int>> command_ids;
   return *command_ids;
 }
 
 bool IsDynamicCloseCommand(int command_id) {
   // AppController swaps Cmd+W/Cmd+Shift+W between Close Tab and Close Window at
-  // runtime based on the active window. Helium can expose these commands for
+  // runtime based on the active window. Ripple can expose these commands for
   // additional shortcuts, but should not rewrite their menu-owned defaults.
   return command_id == IDC_CLOSE_TAB || command_id == IDC_CLOSE_WINDOW;
 }
 
-bool IsMenuCommandHeliumModifiable(
+bool IsMenuCommandRippleModifiable(
     int command_id,
     const std::optional<ui::Accelerator>& accelerator) {
   if (IsDynamicCloseCommand(command_id)) {
@@ -117,7 +117,7 @@ bool IsMenuCommandHeliumModifiable(
     return false;
   }
 
-  if (!HeliumManagedMenuCommandIds().contains(command_id) &&
+  if (!RippleManagedMenuCommandIds().contains(command_id) &&
       (!accelerator.has_value() || *default_accelerator != *accelerator)) {
     return false;
   }
@@ -141,7 +141,7 @@ void AppendMenuItems(
     std::optional<ui::Accelerator> accelerator = AcceleratorFromMenuItem(item);
     if (command_id != NO_COMMAND) {
       const bool user_modifiable =
-          IsMenuCommandHeliumModifiable(command_id, accelerator);
+          IsMenuCommandRippleModifiable(command_id, accelerator);
       const ui::Accelerator* default_accelerator =
           user_modifiable
               ? AcceleratorsCocoa::GetInstance()->GetAcceleratorForCommand(
@@ -175,11 +175,11 @@ bool ShouldManageMenuItem(NSMenuItem* item, int command_id) {
     return false;
   }
 
-  if (HeliumManagedMenuCommandIds().contains(command_id)) {
+  if (RippleManagedMenuCommandIds().contains(command_id)) {
     return true;
   }
 
-  return IsMenuCommandHeliumModifiable(command_id, AcceleratorFromMenuItem(item));
+  return IsMenuCommandRippleModifiable(command_id, AcceleratorFromMenuItem(item));
 }
 
 void ApplyMenuItemAccelerator(
@@ -211,7 +211,7 @@ void UpdateMenuItems(
     const int command_id = CommandIdFromMenuItem(item);
     if (command_id != NO_COMMAND && ShouldManageMenuItem(item, command_id)) {
       ApplyMenuItemAccelerator(item, accelerators_by_command_id, command_id);
-      HeliumManagedMenuCommandIds().insert(command_id);
+      RippleManagedMenuCommandIds().insert(command_id);
     }
 
     if (item.submenu) {

@@ -7,7 +7,7 @@ Reference architecture: [05.1 — Blind Vault & Secret Isolation](file:///Users/
 ---
 
 ## 1. Chromium Native PasswordStore Backend & Blink Policy Layer
-- [x] **Restore Chromium Password Manager in `core/`:** Unapply `helium/core/disable-password-manager.patch` and `helium/ui/remove-autofill-link-to-password-manager.patch` in `core/patches/series` so Chromium's native `PasswordStoreInterface` (`Login Data` + macOS Keychain `OSRipplept` + Passkeys) handles all secret storage.
+- [x] **Restore Chromium Password Manager in `core/`:** Unapply `ripple/core/disable-password-manager.patch` and `ripple/ui/remove-autofill-link-to-password-manager.patch` in `core/patches/series` so Chromium's native `PasswordStoreInterface` (`Login Data` + macOS Keychain `OSRipplept` + Passkeys) handles all secret storage.
 - [x] **Blink Stores Zero Secrets (`~/.ripple/blink-policies.json`):** Blink acts strictly as a **UI layer + agent protection layer**, storing only per-credential agent access policies (`always_allow`, `ask_every_time`, `never`) while delegating credential storage/decryption to Chromium's native store.
 - [ ] **Supported Item Types:**
   - `login` (origin/URL patterns, username, password, TOTP secret)

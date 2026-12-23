@@ -5,7 +5,7 @@
 (() => {
   // On browsers at or above this version, the store's Chrome eligibility check
   // returns its first argument (a server-provided flag, false by default)
-  // instead of checking the user agent. The flag is never set for Helium, so
+  // instead of checking the user agent. The flag is never set for Ripple, so
   // the store shows its Chrome nags unless the argument is forced to true.
   const ELIGIBILITY_VERSION = '142.0.7430.0';
   // Matches the minified check, whose version-gated branch must return its
@@ -59,12 +59,12 @@
             return Reflect.apply(value, this, args);
           };
         } else {
-          console.warn('Helium: unverified Chrome eligibility check: ' +
+          console.warn('Ripple: unverified Chrome eligibility check: ' +
               String(key));
         }
         eligibilityCandidates.set(key, override);
         if (eligibilityCandidates.size > 1) {
-          console.warn('Helium: ambiguous Chrome eligibility check: ' +
+          console.warn('Ripple: ambiguous Chrome eligibility check: ' +
               Array.from(eligibilityCandidates.keys(), String).join(', '));
         }
       } else {

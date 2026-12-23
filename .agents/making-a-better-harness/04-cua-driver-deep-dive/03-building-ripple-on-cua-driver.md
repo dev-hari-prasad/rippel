@@ -30,10 +30,10 @@ Look at the November 2026 **Cua Driver Bench** results (run by Scale on `AgentEn
 
 ## 3. Recommended Hybrid Architecture for Ripple Browser
 
-Build **`orchestrator/`** using **`@trycua/cua-driver` + Helium CDP** in two complementary layers:
+Build **`orchestrator/`** using **`@trycua/cua-driver` + Ripple CDP** in two complementary layers:
 
 1. **In-Browser Primary Layer (`Ripplewright` — Playwright-syntax JS REPL + compact AXTree):**
-   - Connects directly to Ripple Browser (Helium) over our authenticated internal CDP bridge (zero focus steal, locked `1440x900` background agent tabs, Helium Containers).
+   - Connects directly to Ripple Browser (Ripple) over our authenticated internal CDP bridge (zero focus steal, locked `1440x900` background agent tabs, Ripple Containers).
    - Gives Claude Code, OpenCode, Codex, and Antigravity a **Playwright-identical JS REPL** + `snapshot()` (`@e1` refs) + `fill_secret()` (Vault).
 2. **OS / Desktop Fallback Layer (`@trycua/cua-driver` — MIT):**
    - Embedded via `CuaDriver.createConfiguredWithAuthorizationHost(...)` inside `orchestrator/` (using the MIT runtime without `cua-perception`).

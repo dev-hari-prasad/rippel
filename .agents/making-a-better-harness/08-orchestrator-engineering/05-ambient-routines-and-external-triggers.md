@@ -7,7 +7,7 @@ Aside's developer stories highlight two workflows beyond interactive chat: **sch
 ## 1. Scheduled Browser Routines (Low-Noise Monitoring)
 
 Because `orchestrator/` is a persistent daemon decoupled from `agent-ui/`, adding a lightweight cron/interval runner unlocks:
-- **Post-deploy rollout watch:** Open Datadog/Sentry/Grafana in a silent `1440x900` Helium Container every 15–30 min, check error-rate thresholds via `Ripplewright`, and **stay silent unless a threshold trips**.
+- **Post-deploy rollout watch:** Open Datadog/Sentry/Grafana in a silent `1440x900` Ripple Container every 15–30 min, check error-rate thresholds via `Ripplewright`, and **stay silent unless a threshold trips**.
 - **Long CI watcher:** Watch a slow GitHub Actions run, extract the first failing step + diff against the last green run, and prepare a PR comment draft awaiting user review.
 - **Docs / Staging smoke test:** Run a saved `SKILL.md` QA script on `staging` after every deploy and attach screenshots to a local report.
 

@@ -12,7 +12,7 @@ import tempfile
 
 SPARKLE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-# Skip everything Helium doesn't use.
+# Skip everything Ripple doesn't use.
 BUILD_SETTINGS = {
     'SPARKLE_BUILD_UI_BITS': '0',
     'SPARKLE_BUILD_LEGACY_SUUPDATER': '0',

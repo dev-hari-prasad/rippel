@@ -48,7 +48,7 @@ def _new_files():
         yield f'{mount.SOURCES_DIR}/', path, _read_source(path)
 
     for patch in series:
-        if 'helium' not in patch:
+        if 'ripple' not in patch:
             continue
 
         for file in _read_patch(patch):
@@ -137,7 +137,7 @@ def c_all_new_files_have_license_header():
 
 def c_all_new_headers_have_correct_guard():
     for origin, path, text in _new_files():
-        if not path.endswith('.h') or source_rules.HELIUM_LICENSE not in text:
+        if not path.endswith('.h') or source_rules.RIPPLE_LICENSE not in text:
             continue
 
         macro = source_rules.header_guard(path)
@@ -157,7 +157,7 @@ def c_source_grit_files_need_no_name_substitution():
             namesub.replace_grit_message(message)
             assert before == xml.tostring(message, encoding='unicode'), \
                    f"{path}: {message.get('name')} would be changed by name substitution, " \
-                   "write the product name as Helium"
+                   "write the product name as Ripple"
 
 
 def d_no_patch_touches_source_files():
@@ -171,7 +171,7 @@ def d_no_patch_touches_source_files():
 
 def d_no_whitespace_only_changes():
     for patch in series:
-        if 'helium' not in patch:
+        if 'ripple' not in patch:
             continue
 
         for file in _read_patch(patch):

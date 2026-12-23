@@ -43,6 +43,6 @@ export interface ProviderAdapter {
 
 ## 3. Feeding the Same Harness to All 4 Agents
 
-- **Zero duplicate browser logic:** Instead of writing 4 separate browser extensions or 4 separate CDP wrappers, all 4 adapters point at the **same `Ripplewright` CLI/REPL + minimal `Browser MCP`** bound to the thread's Helium Container!
+- **Zero duplicate browser logic:** Instead of writing 4 separate browser extensions or 4 separate CDP wrappers, all 4 adapters point at the **same `Ripplewright` CLI/REPL + minimal `Browser MCP`** bound to the thread's Ripple Container!
 - **Shared `Session Router`:** Handles `git worktree` isolation, JSONL tree history, `Final confirm` gating, and WebSocket broadcast to `agent-ui/`.
 - **Note on Antigravity SDK:** Since `google-antigravity` is Python-native (`pip install google-antigravity`), run the Antigravity adapter as a lightweight Python child worker speaking JSON-lines over stdio to the TypeScript `orchestrator/` (mirroring `cua-driver`'s `createPrivateWorker` pipe pattern).

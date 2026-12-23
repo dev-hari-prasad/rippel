@@ -14,12 +14,23 @@ const env = {
   VITE_RIPPLE_RPC_URL: '/rpc',
 };
 
+// RIPPLE_ORCHESTRATOR=go runs the Go sidecar (orchestrator-go/) instead of
+// the TypeScript one; both serve the same API on 127.0.0.1:4280.
+const useGo = process.env.RIPPLE_ORCHESTRATOR === 'go';
+const orchestrator = useGo
+  ? spawn('go', ['run', './cmd/ripple-orchestrator'], {
+      cwd: path.join(rootDir, 'orchestrator-go'),
+      env,
+      stdio: 'inherit',
+    })
+  : spawn('npm', ['run', 'dev'], {
+      cwd: path.join(rootDir, 'orchestrator'),
+      env,
+      stdio: 'inherit',
+    });
+
 const children = [
-  spawn('npm', ['run', 'dev'], {
-    cwd: path.join(rootDir, 'orchestrator'),
-    env,
-    stdio: 'inherit',
-  }),
+  orchestrator,
   spawn('npm', ['run', 'dev'], {
     cwd: path.join(rootDir, 'agent-ui'),
     env,
@@ -37,4 +48,4 @@ function shutdown() {
 process.on('SIGINT', shutdown);
 process.on('SIGTERM', shutdown);
 
-console.log('Starting Ripple Orchestrator (127.0.0.1:4280) + Agent UI (http://127.0.0.1:4281)...');
+console.log(`Starting Ripple Orchestrator${useGo ? ' [go]' : ''} (127.0.0.1:4280) + Agent UI (http://127.0.0.1:4281)...`);

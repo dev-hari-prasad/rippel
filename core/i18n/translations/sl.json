@@ -1,18 +1,18 @@
 [
   {
     "name": "IDS_SETTINGS_PERFORMANCE_MEMORY_SAVER_MODE_SETTING_DESCRIPTION",
-    "source": "Helium frees up memory from inactive tabs. This gives active tabs and other apps more computer resources and keeps Helium fast. Your inactive tabs automatically become active again when you go back to them.",
-    "message": "Helium sprosti pomnilnik iz neaktivnih zavihkov. S tem aktivni zavihki in druge aplikacije dobijo več računalniških virov, Helium pa ostane hiter. Vaši neaktivni zavihki se samodejno ponovno aktivirajo, ko se vrnete nanje."
+    "source": "Ripple frees up memory from inactive tabs. This gives active tabs and other apps more computer resources and keeps Ripple fast. Your inactive tabs automatically become active again when you go back to them.",
+    "message": "Ripple sprosti pomnilnik iz neaktivnih zavihkov. S tem aktivni zavihki in druge aplikacije dobijo več računalniških virov, Ripple pa ostane hiter. Vaši neaktivni zavihki se samodejno ponovno aktivirajo, ko se vrnete nanje."
   },
   {
     "name": "IDS_SETTINGS_PERFORMANCE_BATTERY_SAVER_MODE_SETTING_DESCRIPTION",
-    "source": "Helium conserves battery power by limiting background activity and visual effects, such as smooth scrolling and video frame rates.",
-    "message": "Helium varčuje z energijo baterije z omejevanjem dejavnosti v ozadju in vizualnih učinkov, kot so gladko drsenje in hitrost sličic videoposnetkov."
+    "source": "Ripple conserves battery power by limiting background activity and visual effects, such as smooth scrolling and video frame rates.",
+    "message": "Ripple varčuje z energijo baterije z omejevanjem dejavnosti v ozadju in vizualnih učinkov, kot so gladko drsenje in hitrost sličic videoposnetkov."
   },
   {
     "name": "IDS_SETTINGS_PERFORMANCE_PRELOAD_TOGGLE_SUMMARY",
-    "source": "Helium preloads pages which makes browsing and searching faster.",
-    "message": "Helium vnaprej naloži strani, kar pospeši brskanje in iskanje."
+    "source": "Ripple preloads pages which makes browsing and searching faster.",
+    "message": "Ripple vnaprej naloži strani, kar pospeši brskanje in iskanje."
   },
   {
     "name": "IDS_SETTINGS_PERFORMANCE_TAB_DISCARDING_EXCEPTIONS_ADD_DIALOG_HELP",
@@ -31,8 +31,8 @@
   },
   {
     "name": "IDS_IMPORTED_FROM_BOOKMARK_FOLDER",
-    "source": "Imported from <ph name=\"BROWSER_NAME\">$1<ex>Helium</ex></ph>",
-    "message": "Uvoženo iz <ph name=\"BROWSER_NAME\">$1<ex>Helium</ex></ph>"
+    "source": "Imported from <ph name=\"BROWSER_NAME\">$1<ex>Ripple</ex></ph>",
+    "message": "Uvoženo iz <ph name=\"BROWSER_NAME\">$1<ex>Ripple</ex></ph>"
   },
   {
     "name": "IDS_EXTENSIONS_IMPORTER_LOCK_TITLE",
@@ -45,87 +45,87 @@
     "message": "Če želite nadaljevati z uvozom podatkov, najprej zaprite brskalnik, iz katerega uvažate."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES",
-    "source": "Helium services",
-    "message": "Storitve Helium"
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES",
+    "source": "Ripple services",
+    "message": "Storitve Ripple"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_DESCRIPTION",
-    "source": "Manage what Helium services are allowed in your browser",
-    "message": "Upravljajte, katere storitve Helium so dovoljene v vašem brskalniku"
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_DESCRIPTION",
+    "source": "Manage what Ripple services are allowed in your browser",
+    "message": "Upravljajte, katere storitve Ripple so dovoljene v vašem brskalniku"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SCHEMA_NOTICE_TITLE",
-    "source": "Updates to Helium services:",
-    "message": "Posodobitve storitev Helium:"
+    "name": "IDS_SETTINGS_RIPPLE_SCHEMA_NOTICE_TITLE",
+    "source": "Updates to Ripple services:",
+    "message": "Posodobitve storitev Ripple:"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SCHEMA_NOTICE_DESCRIPTION",
+    "name": "IDS_SETTINGS_RIPPLE_SCHEMA_NOTICE_DESCRIPTION",
     "source": "These changes are not active until you dismiss this notice.",
     "message": "Te spremembe niso aktivne, dokler ne opustite tega obvestila."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SCHEMA_IGNORE",
+    "name": "IDS_SETTINGS_RIPPLE_SCHEMA_IGNORE",
     "source": "Don't notify me again",
     "message": "Ne obvesti me več"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_TOGGLE",
-    "source": "Allow connecting to Helium services",
-    "message": "Dovoli povezovanje s storitvami Helium"
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_TOGGLE",
+    "source": "Allow connecting to Ripple services",
+    "message": "Dovoli povezovanje s storitvami Ripple"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_TOGGLE_DESCRIPTION",
-    "source": "When enabled, Helium will be able to connect to anonymous web services to provide additional functionality. When disabled, additional features will not work.",
-    "message": "Ko je omogočeno, se bo Helium lahko povezoval z anonimnimi spletnimi storitvami za zagotavljanje dodatne funkcionalnosti. Ko je onemogočeno, dodatne funkcije ne bodo delovale."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_TOGGLE_DESCRIPTION",
+    "source": "When enabled, Ripple will be able to connect to anonymous web services to provide additional functionality. When disabled, additional features will not work.",
+    "message": "Ko je omogočeno, se bo Ripple lahko povezoval z anonimnimi spletnimi storitvami za zagotavljanje dodatne funkcionalnosti. Ko je onemogočeno, dodatne funkcije ne bodo delovale."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_OVERRIDE",
-    "source": "Use your own instance of Helium services",
-    "message": "Uporabite svoj primerek storitev Helium"
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_OVERRIDE",
+    "source": "Use your own instance of Ripple services",
+    "message": "Uporabite svoj primerek storitev Ripple"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_OVERRIDE_DESCRIPTION",
-    "source": "You can host your own instance of Helium services and use it in your browser instead of the default one. HTTPS only.",
-    "message": "Lahko gostite svoj primerek storitev Helium in ga v brskalniku uporabljate namesto privzetega. Samo HTTPS."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_OVERRIDE_DESCRIPTION",
+    "source": "You can host your own instance of Ripple services and use it in your browser instead of the default one. HTTPS only.",
+    "message": "Lahko gostite svoj primerek storitev Ripple in ga v brskalniku uporabljate namesto privzetega. Samo HTTPS."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_OVERRIDE_DESCRIPTION_WARNING",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_OVERRIDE_DESCRIPTION_WARNING",
     "source": "Do not use this field unless you know exactly what you are doing. Never paste URLs from other people here, they are trying to steal your data. We are not responsible for any damages caused by using a custom server and will not be able to help you.",
     "message": "Tega polja ne uporabljajte, razen če natančno veste, kaj počnete. Nikoli ne prilepite URL-jev drugih ljudi tukaj – poskušajo ukrasti vaše podatke. Nismo odgovorni za kakršno koli škodo, ki nastane z uporabo strežnika po meri, in vam ne bomo mogli pomagati."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_OVERRIDE_ARIA_LABEL",
-    "source": "Custom origin URL for Helium services",
-    "message": "URL izvornega naslova po meri za storitve Helium"
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_OVERRIDE_ARIA_LABEL",
+    "source": "Custom origin URL for Ripple services",
+    "message": "URL izvornega naslova po meri za storitve Ripple"
   },
   {
-    "name": "IDS_APPMENU_TOOLTIP_HELIUM_SERVICES_UPDATE",
-    "source": "Helium services have been updated. Please review the changes.",
-    "message": "Storitve Helium so bile posodobljene. Preglejte spremembe."
+    "name": "IDS_APPMENU_TOOLTIP_RIPPLE_SERVICES_UPDATE",
+    "source": "Ripple services have been updated. Please review the changes.",
+    "message": "Storitve Ripple so bile posodobljene. Preglejte spremembe."
   },
   {
-    "name": "IDS_HELIUM_SERVICES_SCHEMA_MENU_ITEM",
-    "source": "Review Helium services updates",
-    "message": "Preglejte posodobitve storitev Helium"
+    "name": "IDS_RIPPLE_SERVICES_SCHEMA_MENU_ITEM",
+    "source": "Review Ripple services updates",
+    "message": "Preglejte posodobitve storitev Ripple"
   },
   {
-    "name": "IDS_APP_MENU_BUTTON_HELIUM_SERVICES_UPDATE",
+    "name": "IDS_APP_MENU_BUTTON_RIPPLE_SERVICES_UPDATE",
     "source": "Services updated",
     "message": "Storitve posodobljene"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_SETUP_PENDING_TEXT",
-    "source": "Helium services are not available until setup is complete to ensure your privacy and consent.",
-    "message": "Storitve Helium niso na voljo, dokler ni nastavitev dokončana, da se zagotovita vaša zasebnost in soglasje."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_SETUP_PENDING_TEXT",
+    "source": "Ripple services are not available until setup is complete to ensure your privacy and consent.",
+    "message": "Storitve Ripple niso na voljo, dokler ni nastavitev dokončana, da se zagotovita vaša zasebnost in soglasje."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_SETUP_PENDING_BUTTON",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_SETUP_PENDING_BUTTON",
     "source": "Complete setup",
     "message": "Dokončaj nastavitev"
   },
   {
-    "name": "IDS_SEARCH_ENGINE_CHOICE_SETTINGS_SUBTITLE_HELIUM",
+    "name": "IDS_SEARCH_ENGINE_CHOICE_SETTINGS_SUBTITLE_RIPPLE",
     "source": "This list of search engines is shown in random order.",
     "message": "Ta seznam iskalnikov je prikazan v naključnem vrstnem redu."
   },
@@ -150,54 +150,54 @@
     "message": "Omogoči hitro kopiranje povezave strani s Ctrl+Shift+C"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_EXT_PROXY_TOGGLE",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_EXT_PROXY_TOGGLE",
     "source": "Proxy extension downloads and updates",
     "message": "Posreduj prenose in posodobitve razširitev"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_EXT_PROXY_TOGGLE_DESCRIPTION",
-    "source": "When enabled, Helium will proxy extension downloads and updates to protect your privacy. When disabled, downloading and updating extensions will not work.",
-    "message": "Ko je omogočeno, bo Helium posredoval prenose in posodobitve razširitev za zaščito vaše zasebnosti. Ko je onemogočeno, prenašanje in posodabljanje razširitev ne bo delovalo."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_EXT_PROXY_TOGGLE_DESCRIPTION",
+    "source": "When enabled, Ripple will proxy extension downloads and updates to protect your privacy. When disabled, downloading and updating extensions will not work.",
+    "message": "Ko je omogočeno, bo Ripple posredoval prenose in posodobitve razširitev za zaščito vaše zasebnosti. Ko je onemogočeno, prenašanje in posodabljanje razširitev ne bo delovalo."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_BANGS_TOGGLE",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_BANGS_TOGGLE",
     "source": "Allow downloading the !bangs list",
     "message": "Dovoli prenašanje seznama ukazov !bangs"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_BANGS_TOGGLE_DESCRIPTION",
-    "source": "Helium will fetch a list of bangs that help you browse the Internet faster, such as !w or !gh. When disabled, bangs will not work.",
-    "message": "Helium bo pridobil seznam ukazov !bangs, ki vam pomagajo hitreje brskati po internetu, na primer !w ali !gh. Ko je onemogočeno, ukazi !bangs ne bodo delovali."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_BANGS_TOGGLE_DESCRIPTION",
+    "source": "Ripple will fetch a list of bangs that help you browse the Internet faster, such as !w or !gh. When disabled, bangs will not work.",
+    "message": "Ripple bo pridobil seznam ukazov !bangs, ki vam pomagajo hitreje brskati po internetu, na primer !w ali !gh. Ko je onemogočeno, ukazi !bangs ne bodo delovali."
   },
   {
-    "name": "IDS_SETTINGS_LANGUAGES_DICTIONARY_DOWNLOAD_FAILED_HELP_HELIUM",
-    "source": "Please check that Helium services are enabled (including spell check downloads) and make sure that the firewall is not blocking downloads from Helium servers.",
-    "message": "Preverite, ali so storitve Helium omogočene (vključno s prenosi črkovalnikov), in se prepričajte, da požarni zid ne blokira prenosov s strežnikov Helium."
+    "name": "IDS_SETTINGS_LANGUAGES_DICTIONARY_DOWNLOAD_FAILED_HELP_RIPPLE",
+    "source": "Please check that Ripple services are enabled (including spell check downloads) and make sure that the firewall is not blocking downloads from Ripple servers.",
+    "message": "Preverite, ali so storitve Ripple omogočene (vključno s prenosi črkovalnikov), in se prepričajte, da požarni zid ne blokira prenosov s strežnikov Ripple."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_SPELLCHECK_TOGGLE",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_SPELLCHECK_TOGGLE",
     "source": "Allow downloading dictionary files for spell checking",
     "message": "Dovoli prenašanje slovarskih datotek za preverjanje črkovanja"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_SPELLCHECK_TOGGLE_DESCRIPTION",
-    "source": "Helium will fetch dictionary files used for spell checking when requested. When disabled, spell checking will not work.",
-    "message": "Helium bo ob zahtevi pridobil slovarske datoteke za preverjanje črkovanja. Ko je onemogočeno, preverjanje črkovanja ne bo delovalo."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_SPELLCHECK_TOGGLE_DESCRIPTION",
+    "source": "Ripple will fetch dictionary files used for spell checking when requested. When disabled, spell checking will not work.",
+    "message": "Ripple bo ob zahtevi pridobil slovarske datoteke za preverjanje črkovanja. Ko je onemogočeno, preverjanje črkovanja ne bo delovalo."
   },
   {
     "name": "IDS_SETTINGS_ABOUT_PAGE_BROWSER_VERSION",
-    "source": "Version <ph name=\"HELIUM_PRODUCT_VERSION\">$1<ex>0.0.0.0</ex></ph> (<ph name=\"PRODUCT_CHANNEL\">$4<ex>Developer Build</ex></ph>, <ph name=\"CHROMIUM_NAME\">$7</ph> <ph name=\"PRODUCT_VERSION\">$2<ex>15.0.865.0</ex></ph><ph name=\"PRODUCT_VERSION_SUFFIX\">$3<ex>-r123456</ex></ph>) <ph name=\"PRODUCT_MODIFIER\">$5</ph> <ph name=\"PRODUCT_VERSION_BITS\">$6</ph>",
-    "message": "Različica <ph name=\"HELIUM_PRODUCT_VERSION\">$1<ex>0.0.0.0</ex></ph> (<ph name=\"PRODUCT_CHANNEL\">$4<ex>Developer Build</ex></ph>, <ph name=\"CHROMIUM_NAME\">$7</ph> <ph name=\"PRODUCT_VERSION\">$2<ex>15.0.865.0</ex></ph><ph name=\"PRODUCT_VERSION_SUFFIX\">$3<ex>-r123456</ex></ph>) <ph name=\"PRODUCT_MODIFIER\">$5</ph> <ph name=\"PRODUCT_VERSION_BITS\">$6</ph>"
+    "source": "Version <ph name=\"RIPPLE_PRODUCT_VERSION\">$1<ex>0.0.0.0</ex></ph> (<ph name=\"PRODUCT_CHANNEL\">$4<ex>Developer Build</ex></ph>, <ph name=\"CHROMIUM_NAME\">$7</ph> <ph name=\"PRODUCT_VERSION\">$2<ex>15.0.865.0</ex></ph><ph name=\"PRODUCT_VERSION_SUFFIX\">$3<ex>-r123456</ex></ph>) <ph name=\"PRODUCT_MODIFIER\">$5</ph> <ph name=\"PRODUCT_VERSION_BITS\">$6</ph>",
+    "message": "Različica <ph name=\"RIPPLE_PRODUCT_VERSION\">$1<ex>0.0.0.0</ex></ph> (<ph name=\"PRODUCT_CHANNEL\">$4<ex>Developer Build</ex></ph>, <ph name=\"CHROMIUM_NAME\">$7</ph> <ph name=\"PRODUCT_VERSION\">$2<ex>15.0.865.0</ex></ph><ph name=\"PRODUCT_VERSION_SUFFIX\">$3<ex>-r123456</ex></ph>) <ph name=\"PRODUCT_MODIFIER\">$5</ph> <ph name=\"PRODUCT_VERSION_BITS\">$6</ph>"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_UBO",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_UBO",
     "source": "Allow downloading filter lists for uBlock Origin",
     "message": "Dovoli prenašanje seznamov filtrov za uBlock Origin"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_UBO_DESCRIPTION",
-    "source": "Helium will fetch fresh filter lists for uBlock Origin. All requests to lists are proxied to protect your privacy. When disabled, default filter lists will be loaded from local storage, which are only updated along with Helium. Optional filter lists will be requested without proxying.",
-    "message": "Helium bo pridobil sveže sezname filtrov za uBlock Origin. Vse zahteve do seznamov so posredovane za zaščito vaše zasebnosti. Ko je onemogočeno, se privzeti seznami filtrov naložijo iz lokalne shrambe in se posodabljajo le skupaj s Helium. Izbirni seznami filtrov bodo zahtevani brez posredovanja."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_UBO_DESCRIPTION",
+    "source": "Ripple will fetch fresh filter lists for uBlock Origin. All requests to lists are proxied to protect your privacy. When disabled, default filter lists will be loaded from local storage, which are only updated along with Ripple. Optional filter lists will be requested without proxying.",
+    "message": "Ripple bo pridobil sveže sezname filtrov za uBlock Origin. Vse zahteve do seznamov so posredovane za zaščito vaše zasebnosti. Ko je onemogočeno, se privzeti seznami filtrov naložijo iz lokalne shrambe in se posodabljajo le skupaj s Ripple. Izbirni seznami filtrov bodo zahtevani brez posredovanja."
   },
   {
     "name": "IDS_SETTINGS_NEW_TAB_NEXT_TO_ACTIVE_BUTTON",
@@ -210,9 +210,9 @@
     "message": "S Ctrl+Tab prehajaj med zavihki po vrstnem redu nedavne uporabe"
   },
   {
-    "name": "IDS_COMPONENTS_SVC_STATUS_ERROR_HELIUM_SERVICES",
-    "source": "Component updates are disabled. See Helium services in settings.",
-    "message": "Posodobitve komponent so onemogočene. Glejte storitve Helium v nastavitvah."
+    "name": "IDS_COMPONENTS_SVC_STATUS_ERROR_RIPPLE_SERVICES",
+    "source": "Component updates are disabled. See Ripple services in settings.",
+    "message": "Posodobitve komponent so onemogočene. Glejte storitve Ripple v nastavitvah."
   },
   {
     "name": "IDS_TAB_CXMENU_HIBERNATE",
@@ -225,22 +225,22 @@
     "message": "Upravljajte dovoljenja za spletna mesta in nastavitve vsebine (piškotki, pojavna okna in drugo)"
   },
   {
-    "name": "IDS_SETTINGS_ALLOWED_THIRD_PARTY_COOKIES_DESCRIPTION_HELIUM",
+    "name": "IDS_SETTINGS_ALLOWED_THIRD_PARTY_COOKIES_DESCRIPTION_RIPPLE",
     "source": "Affects the sites listed here. Inserting “[*.]” before a domain name creates an exception for the entire domain. For example, adding “[*.]example.com” means that third-party cookies can also be active for second.example.com, because it’s part of example.com.",
     "message": "Vpliva na spletna mesta, navedena tukaj. Vstavljanje »[*.]« pred ime domene ustvari izjemo za celotno domeno. Na primer, dodajanje »[*.]example.com« pomeni, da so piškotki tretjih oseb lahko aktivni tudi za second.example.com, ker je del example.com."
   },
   {
-    "name": "IDS_SETTINGS_SUGGEST_PREF_DESC_HELIUM",
-    "source": "When you type in the address bar, Helium sends what you type to your default search engine to get suggestions. This is off in Incognito.",
-    "message": "Ko tipkate v naslovno vrstico, Helium pošlje vaše vnose privzetemu iskalniku za pridobivanje predlogov. V načinu brez beleženja je to izklopljeno."
+    "name": "IDS_SETTINGS_SUGGEST_PREF_DESC_RIPPLE",
+    "source": "When you type in the address bar, Ripple sends what you type to your default search engine to get suggestions. This is off in Incognito.",
+    "message": "Ko tipkate v naslovno vrstico, Ripple pošlje vaše vnose privzetemu iskalniku za pridobivanje predlogov. V načinu brez beleženja je to izklopljeno."
   },
   {
-    "name": "IDS_SETTINGS_SUGGEST_PREF_HELIUM",
+    "name": "IDS_SETTINGS_SUGGEST_PREF_RIPPLE",
     "source": "Suggestions from the search engine",
     "message": "Predlogi iskalnika"
   },
   {
-    "name": "IDS_SETTINGS_AUTO_PIN_NEW_TAB_GROUPS_HELIUM",
+    "name": "IDS_SETTINGS_AUTO_PIN_NEW_TAB_GROUPS_RIPPLE",
     "source": "Automatically pin new tab groups to the bookmarks bar",
     "message": "Samodejno pripni nove skupine zavihkov v vrstico z zaznamki"
   },
@@ -260,9 +260,9 @@
     "message": "Glavni meni"
   },
   {
-    "name": "IDS_DOWNLOAD_BUBBLE_INTERRUPTED_SUBPAGE_SUMMARY_HELIUM_SERVICES_DISABLED",
-    "source": "Extension downloads are disabled. Enable this feature in Helium services settings and try again.",
-    "message": "Prenosi razširitev so onemogočeni. Omogočite to funkcijo v nastavitvah storitev Helium in poskusite znova."
+    "name": "IDS_DOWNLOAD_BUBBLE_INTERRUPTED_SUBPAGE_SUMMARY_RIPPLE_SERVICES_DISABLED",
+    "source": "Extension downloads are disabled. Enable this feature in Ripple services settings and try again.",
+    "message": "Prenosi razširitev so onemogočeni. Omogočite to funkcijo v nastavitvah storitev Ripple in poskusite znova."
   },
   {
     "name": "IDS_DOWNLOAD_BUBBLE_INTERRUPTED_EXTENSION_DL_DISABLED",
@@ -275,14 +275,14 @@
     "message": "Zamenjaj ozadje"
   },
   {
-    "name": "IDS_NEW_TAB_OTR_SUBTITLE_HELIUM",
-    "source": "Helium will not save anything about your browsing in Incognito, but downloads and bookmarks will stick around. Your browsing won't leave any traces on this device, and other users won't be able to see your activity.",
-    "message": "Helium v načinu brez beleženja ne bo shranil ničesar o vašem brskanju, vendar bodo prenosi in zaznamki ostali. Vaše brskanje ne bo pustilo sledi na tej napravi in drugi uporabniki ne bodo mogli videti vaše dejavnosti."
+    "name": "IDS_NEW_TAB_OTR_SUBTITLE_RIPPLE",
+    "source": "Ripple will not save anything about your browsing in Incognito, but downloads and bookmarks will stick around. Your browsing won't leave any traces on this device, and other users won't be able to see your activity.",
+    "message": "Ripple v načinu brez beleženja ne bo shranil ničesar o vašem brskanju, vendar bodo prenosi in zaznamki ostali. Vaše brskanje ne bo pustilo sledi na tej napravi in drugi uporabniki ne bodo mogli videti vaše dejavnosti."
   },
   {
-    "name": "IDS_EXTENSIONS_INSTALL_LOCATION_HELIUM",
-    "source": "Helium component",
-    "message": "Komponenta Helium"
+    "name": "IDS_EXTENSIONS_INSTALL_LOCATION_RIPPLE",
+    "source": "Ripple component",
+    "message": "Komponenta Ripple"
   },
   {
     "name": "IDS_SETTINGS_BROWSER_LAYOUT",
@@ -366,8 +366,8 @@
   },
   {
     "name": "IDS_SETTINGS_DEFAULT_BROWSER_SECONDARY",
-    "source": "Helium cannot be set as default, because no <ph name=\"DESKTOP_FILENAME\">$1<ex>helium.desktop</ex></ph> file was found in any of: ~/.local/share/applications, /usr/share/applications, /usr/local/share/applications.",
-    "message": "Helium ni mogoče nastaviti kot privzeti brskalnik, ker datoteka <ph name=\"DESKTOP_FILENAME\">$1<ex>helium.desktop</ex></ph> ni bila najdena v nobeni od naslednjih map: ~/.local/share/applications, /usr/share/applications, /usr/local/share/applications."
+    "source": "Ripple cannot be set as default, because no <ph name=\"DESKTOP_FILENAME\">$1<ex>ripple.desktop</ex></ph> file was found in any of: ~/.local/share/applications, /usr/share/applications, /usr/local/share/applications.",
+    "message": "Ripple ni mogoče nastaviti kot privzeti brskalnik, ker datoteka <ph name=\"DESKTOP_FILENAME\">$1<ex>ripple.desktop</ex></ph> ni bila najdena v nobeni od naslednjih map: ~/.local/share/applications, /usr/share/applications, /usr/local/share/applications."
   },
   {
     "name": "IDS_SETTINGS_CHOOSE_CUSTOM_AVATAR_FILE",
@@ -416,8 +416,8 @@
   },
   {
     "name": "IDS_IMPORT_FULL_DISK_ACCESS_DIALOG_MESSAGE",
-    "source": "Helium needs Full Disk Access to import your Bookmarks from Safari.",
-    "message": "Helium potrebuje poln dostop do diska za uvoz vaših zaznamkov iz brskalnika Safari."
+    "source": "Ripple needs Full Disk Access to import your Bookmarks from Safari.",
+    "message": "Ripple potrebuje poln dostop do diska za uvoz vaših zaznamkov iz brskalnika Safari."
   },
   {
     "name": "IDS_IMPORT_FULL_DISK_ACCESS_DIALOG_LINK",
@@ -430,7 +430,7 @@
     "message": "Odpri Sistemske nastavitve"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_OVERRIDE_INVALID_ORIGIN",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_OVERRIDE_INVALID_ORIGIN",
     "source": "Invalid origin",
     "message": "Neveljaven izvor"
   },
@@ -675,24 +675,24 @@
     "message": "Odprt je nov zavihek"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_UPDATE",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_UPDATE",
     "source": "Allow automatic browser updates",
     "message": "Dovoli samodejne posodobitve brskalnika"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_UPDATE_DESCRIPTION",
-    "source": "Helium will automatically check for updates and install them. This includes browser and component updates. We recommend keeping this setting enabled to ensure you get the latest features and security updates.",
-    "message": "Helium bo samodejno preverjal, ali so na voljo posodobitve, in jih namestil. To vključuje posodobitve brskalnika in komponent. Priporočamo, da ta nastavitev ostane omogočena, da boste prejeli najnovejše funkcije in varnostne posodobitve."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_UPDATE_DESCRIPTION",
+    "source": "Ripple will automatically check for updates and install them. This includes browser and component updates. We recommend keeping this setting enabled to ensure you get the latest features and security updates.",
+    "message": "Ripple bo samodejno preverjal, ali so na voljo posodobitve, in jih namestil. To vključuje posodobitve brskalnika in komponent. Priporočamo, da ta nastavitev ostane omogočena, da boste prejeli najnovejše funkcije in varnostne posodobitve."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_UPDATE",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_UPDATE",
     "source": "Allow automatic component updates",
     "message": "Dovoli samodejne posodobitve komponent"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_UPDATE_DESCRIPTION",
-    "source": "Helium will automatically check for component updates and install them. We recommend keeping this setting enabled. On Linux, browser updates are handled by your distro's package manager. Please check for Helium package updates at least every week.",
-    "message": "Helium bo samodejno preverjal, ali so na voljo posodobitve komponent, in jih namestil. Priporočamo, da ta nastavitev ostane omogočena. V Linuxu posodobitve brskalnika obravnava upravitelj paketov vaše distribucije. Vsaj enkrat na teden preverite, ali so na voljo posodobitve paketa Helium."
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_UPDATE_DESCRIPTION",
+    "source": "Ripple will automatically check for component updates and install them. We recommend keeping this setting enabled. On Linux, browser updates are handled by your distro's package manager. Please check for Ripple package updates at least every week.",
+    "message": "Ripple bo samodejno preverjal, ali so na voljo posodobitve komponent, in jih namestil. Priporočamo, da ta nastavitev ostane omogočena. V Linuxu posodobitve brskalnika obravnava upravitelj paketov vaše distribucije. Vsaj enkrat na teden preverite, ali so na voljo posodobitve paketa Ripple."
   },
   {
     "name": "IDS_TAB_CXMENU_HIBERNATE_OTHER_TABS",
@@ -815,64 +815,64 @@
     "message": "Vsili priročni meni s Shift+desni klik"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_CRASH_REPORTING_TITLE",
+    "name": "IDS_SETTINGS_RIPPLE_CRASH_REPORTING_TITLE",
     "source": "Crash reporting",
     "message": "Poročanje o zrušitvah"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_CRASH_REPORTING_DESCRIPTION",
-    "source": "Choose whether Helium can ask to send crash reports or send them automatically. Disabling reports will delete all pending reports.",
-    "message": "Izberite, ali lahko Helium prosi za pošiljanje poročil o zrušitvah ali jih pošlje samodejno. Onemogočenje poročil bo izbrisalo vsa poročila, ki čakajo na obdelavo."
+    "name": "IDS_SETTINGS_RIPPLE_CRASH_REPORTING_DESCRIPTION",
+    "source": "Choose whether Ripple can ask to send crash reports or send them automatically. Disabling reports will delete all pending reports.",
+    "message": "Izberite, ali lahko Ripple prosi za pošiljanje poročil o zrušitvah ali jih pošlje samodejno. Onemogočenje poročil bo izbrisalo vsa poročila, ki čakajo na obdelavo."
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_CRASH_REPORTING_DISABLED",
+    "name": "IDS_SETTINGS_RIPPLE_CRASH_REPORTING_DISABLED",
     "source": "Disabled",
     "message": "Onemogočeno"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_CRASH_REPORTING_ASK",
+    "name": "IDS_SETTINGS_RIPPLE_CRASH_REPORTING_ASK",
     "source": "Ask after a crash",
     "message": "Vprašaj po zrušitvi"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_CRASH_REPORTING_AUTOMATIC",
+    "name": "IDS_SETTINGS_RIPPLE_CRASH_REPORTING_AUTOMATIC",
     "source": "Send automatically",
     "message": "Pošlji samodejno"
   },
   {
-    "name": "IDS_HELIUM_CRASH_REPORTING_DIALOG_TITLE",
+    "name": "IDS_RIPPLE_CRASH_REPORTING_DIALOG_TITLE",
     "source": "{COUNT, plural, =1 {Would you like to send a crash report?} other {Would you like to send # crash reports?}}",
     "message": "{COUNT, plural, =1 {Ali želite poslati poročilo o zrušitvi?} one {Ali želite poslati # poročilo o zrušitvi?} two {Ali želite poslati # poročili o zrušitvah?} few {Ali želite poslati # poročila o zrušitvah?} other {Ali želite poslati # poročil o zrušitvah?}}"
   },
   {
-    "name": "IDS_HELIUM_CRASH_REPORTING_DIALOG_DESCRIPTION",
-    "source": "Helium closed unexpectedly. A crash report could help us fix the issue you ran into and prevent it from happening again.",
-    "message": "Helium se je nepričakovano zaprl. Poročilo o zrušitvi bi nam lahko pomagalo odpraviti težavo, na katero ste naleteli, in preprečiti, da se ponovi."
+    "name": "IDS_RIPPLE_CRASH_REPORTING_DIALOG_DESCRIPTION",
+    "source": "Ripple closed unexpectedly. A crash report could help us fix the issue you ran into and prevent it from happening again.",
+    "message": "Ripple se je nepričakovano zaprl. Poročilo o zrušitvi bi nam lahko pomagalo odpraviti težavo, na katero ste naleteli, in preprečiti, da se ponovi."
   },
   {
-    "name": "IDS_HELIUM_CRASH_REPORTING_DIALOG_PRIVACY",
-    "source": "A crash report may incidentally include some sensitive data present in Helium's memory at the time of crash.",
-    "message": "Poročilo o zrušitvi lahko naključno vključuje nekatere občutljive podatke, ki so bili v pomnilniku Helium v času zrušitve."
+    "name": "IDS_RIPPLE_CRASH_REPORTING_DIALOG_PRIVACY",
+    "source": "A crash report may incidentally include some sensitive data present in Ripple's memory at the time of crash.",
+    "message": "Poročilo o zrušitvi lahko naključno vključuje nekatere občutljive podatke, ki so bili v pomnilniku Ripple v času zrušitve."
   },
   {
-    "name": "IDS_HELIUM_CRASH_REPORTING_DIALOG_OPTIONAL",
+    "name": "IDS_RIPPLE_CRASH_REPORTING_DIALOG_OPTIONAL",
     "source": "Nothing has been sent yet. Sending a crash report is optional.",
     "message": "Ničesar še ni bilo poslano. Pošiljanje poročila o zrušitvi je izbirno."
   },
   {
-    "name": "IDS_HELIUM_CRASH_REPORTING_DIALOG_SEND_REPORT",
+    "name": "IDS_RIPPLE_CRASH_REPORTING_DIALOG_SEND_REPORT",
     "source": "{COUNT, plural, =1 {Send Report} other {Send # Reports}}",
     "message": "{COUNT, plural, =1 {Pošlji poročilo} one {Pošlji # poročilo} two {Pošlji # poročili} few {Pošlji # poročila} other {Pošlji # poročil}}"
   },
   {
-    "name": "IDS_HELIUM_CRASH_REPORTING_DIALOG_SEND_REPORT",
+    "name": "IDS_RIPPLE_CRASH_REPORTING_DIALOG_SEND_REPORT",
     "source": "{COUNT, plural, =1 {Send report} other {Send # reports}}",
     "message": "{COUNT, plural, =1 {Pošlji poročilo} one {Pošlji # poročilo} two {Pošlji # poročili} few {Pošlji # poročila} other {Pošlji # poročil}}"
   },
   {
     "name": "IDS_CRASH_DISABLED_MESSAGE",
-    "source": "Crash reporting is disabled in Helium settings or by policy.",
-    "message": "Poročanje o zrušitvah je onemogočeno v nastavitvah Helium ali s pravilnikom."
+    "source": "Crash reporting is disabled in Ripple settings or by policy.",
+    "message": "Poročanje o zrušitvah je onemogočeno v nastavitvah Ripple ali s pravilnikom."
   },
   {
     "name": "IDS_CRASH_BUG_LINK_LABEL",
@@ -901,8 +901,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PAGE_TITLE",
-    "source": "Helium Setup",
-    "message": "Nastavitev Helium"
+    "source": "Ripple Setup",
+    "message": "Nastavitev Ripple"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_BUTTON_USE_DEFAULTS",
@@ -916,18 +916,18 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PARTNER_TITLE",
-    "source": "Helium Partner",
-    "message": "Partner Helium"
+    "source": "Ripple Partner",
+    "message": "Partner Ripple"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PARTNER_TOOLTIP",
-    "source": "Paying for this service will support the development of Helium.",
-    "message": "S plačilom te storitve boste podprli razvoj Helium."
+    "source": "Paying for this service will support the development of Ripple.",
+    "message": "S plačilom te storitve boste podprli razvoj Ripple."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_WELCOME_GREETING",
-    "source": "Meet Helium",
-    "message": "Spoznajte Helium"
+    "source": "Meet Ripple",
+    "message": "Spoznajte Ripple"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_FINISH_TITLE",
@@ -937,8 +937,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_TITLE",
-    "source": "Helium services",
-    "message": "Storitve Helium"
+    "source": "Ripple services",
+    "message": "Storitve Ripple"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_SUBTITLE",
@@ -947,13 +947,13 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_CONNECTION_TITLE",
-    "source": "Allow connecting to Helium services",
-    "message": "Dovoli povezovanje s storitvami Helium"
+    "source": "Allow connecting to Ripple services",
+    "message": "Dovoli povezovanje s storitvami Ripple"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_CONNECTION_DESC",
-    "source": "Helium services provide additional functionality, such as: extension downloads, native !bangs, filter list updates, and browser updates. When disabled, none of these features will work, but Helium will not make any web requests.",
-    "message": "Storitve Helium zagotavljajo dodatne funkcije, kot so: prenosi razširitev, izvorni !bangs, posodobitve seznamov filtrov in posodobitve brskalnika. Ko so onemogočene, nobena od teh funkcij ne bo delovala, vendar Helium ne bo poslal nobenih spletnih zahtev."
+    "source": "Ripple services provide additional functionality, such as: extension downloads, native !bangs, filter list updates, and browser updates. When disabled, none of these features will work, but Ripple will not make any web requests.",
+    "message": "Storitve Ripple zagotavljajo dodatne funkcije, kot so: prenosi razširitev, izvorni !bangs, posodobitve seznamov filtrov in posodobitve brskalnika. Ko so onemogočene, nobena od teh funkcij ne bo delovala, vendar Ripple ne bo poslal nobenih spletnih zahtev."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_BANGS_TITLE",
@@ -962,8 +962,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_BANGS_DESC",
-    "source": "Helium will fetch a list of bangs that help you browse the Internet faster, such as !w or !gh. When disabled, bangs will not work.",
-    "message": "Helium bo pridobil seznam ukazov bang, ki vam pomagajo hitreje brskati po internetu, kot sta !w ali !gh. Ko je onemogočeno, ukazi bang ne bodo delovali."
+    "source": "Ripple will fetch a list of bangs that help you browse the Internet faster, such as !w or !gh. When disabled, bangs will not work.",
+    "message": "Ripple bo pridobil seznam ukazov bang, ki vam pomagajo hitreje brskati po internetu, kot sta !w ali !gh. Ko je onemogočeno, ukazi bang ne bodo delovali."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_EXTENSIONS_TITLE",
@@ -972,8 +972,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_EXTENSIONS_DESC",
-    "source": "When enabled, Helium will proxy extension downloads and updates to protect your privacy. When disabled, downloading and updating extensions will not work.",
-    "message": "Ko je omogočeno, bo Helium prenose in posodobitve razširitev usmerjal prek posrednika, da zaščiti vašo zasebnost. Ko je onemogočeno, prenašanje in posodabljanje razširitev ne bo delovalo."
+    "source": "When enabled, Ripple will proxy extension downloads and updates to protect your privacy. When disabled, downloading and updating extensions will not work.",
+    "message": "Ko je omogočeno, bo Ripple prenose in posodobitve razširitev usmerjal prek posrednika, da zaščiti vašo zasebnost. Ko je onemogočeno, prenašanje in posodabljanje razširitev ne bo delovalo."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_UBLOCK_TITLE",
@@ -982,8 +982,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_UBLOCK_DESC",
-    "source": "Helium will fetch fresh filter lists for uBlock Origin. All requests to lists are proxied to protect your privacy. When disabled, default filter lists will be loaded from local storage, which are only updated along with Helium. Optional filter lists will be requested without proxying.",
-    "message": "Helium bo pridobil sveže sezname filtrov za uBlock Origin. Vse zahteve do seznamov potekajo prek posrednika, da zaščitijo vašo zasebnost. Ko je onemogočeno, bodo iz lokalne shrambe naloženi privzeti seznami filtrov, ki se posodabljajo le skupaj z brskalnikom Helium. Izbirni seznami filtrov bodo zahtevani brez posrednika."
+    "source": "Ripple will fetch fresh filter lists for uBlock Origin. All requests to lists are proxied to protect your privacy. When disabled, default filter lists will be loaded from local storage, which are only updated along with Ripple. Optional filter lists will be requested without proxying.",
+    "message": "Ripple bo pridobil sveže sezname filtrov za uBlock Origin. Vse zahteve do seznamov potekajo prek posrednika, da zaščitijo vašo zasebnost. Ko je onemogočeno, bodo iz lokalne shrambe naloženi privzeti seznami filtrov, ki se posodabljajo le skupaj z brskalnikom Ripple. Izbirni seznami filtrov bodo zahtevani brez posrednika."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_AUTOUPDATES_TITLE",
@@ -992,8 +992,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_AUTOUPDATES_DESC",
-    "source": "Helium will automatically check for updates and install them. This includes browser and component updates. We recommend keeping this setting enabled to ensure you get the latest features and security updates.",
-    "message": "Helium bo samodejno preverjal za posodobitve in jih namestil. To vključuje posodobitve brskalnika in komponent. Priporočamo, da to nastavitev pustite omogočeno, da zagotovite prejemanje najnovejših funkcij in varnostnih posodobitev."
+    "source": "Ripple will automatically check for updates and install them. This includes browser and component updates. We recommend keeping this setting enabled to ensure you get the latest features and security updates.",
+    "message": "Ripple bo samodejno preverjal za posodobitve in jih namestil. To vključuje posodobitve brskalnika in komponent. Priporočamo, da to nastavitev pustite omogočeno, da zagotovite prejemanje najnovejših funkcij in varnostnih posodobitev."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_AUTOUPDATES_TITLE_LINUX",
@@ -1002,8 +1002,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_AUTOUPDATES_DESC_LINUX",
-    "source": "Helium will automatically check for component updates and install them. We recommend keeping this setting enabled. On Linux, browser updates are handled by your distro's package manager. Please check for Helium package updates at least every week.",
-    "message": "Helium bo samodejno preverjal za posodobitve komponent in jih namestil. Priporočamo, da to nastavitev pustite omogočeno. V sistemu Linux posodobitve brskalnika ureja upravitelj paketov vaše distribucije. Vsaj enkrat na teden preverite za posodobitve paketa Helium."
+    "source": "Ripple will automatically check for component updates and install them. We recommend keeping this setting enabled. On Linux, browser updates are handled by your distro's package manager. Please check for Ripple package updates at least every week.",
+    "message": "Ripple bo samodejno preverjal za posodobitve komponent in jih namestil. Priporočamo, da to nastavitev pustite omogočeno. V sistemu Linux posodobitve brskalnika ureja upravitelj paketov vaše distribucije. Vsaj enkrat na teden preverite za posodobitve paketa Ripple."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_SPELLCHECK_TITLE",
@@ -1012,18 +1012,18 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_SPELLCHECK_DESC",
-    "source": "Helium will fetch dictionary files used for spell checking when requested. When disabled, spell checking will not work.",
-    "message": "Helium bo po potrebi pridobil slovarske datoteke za preverjanje črkovanja. Ko je onemogočeno, preverjanje črkovanja ne bo delovalo."
+    "source": "Ripple will fetch dictionary files used for spell checking when requested. When disabled, spell checking will not work.",
+    "message": "Ripple bo po potrebi pridobil slovarske datoteke za preverjanje črkovanja. Ko je onemogočeno, preverjanje črkovanja ne bo delovalo."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_INSTANCE_TITLE",
-    "source": "Use your own instance of Helium services",
-    "message": "Uporabite lasten primerek storitev Helium"
+    "source": "Use your own instance of Ripple services",
+    "message": "Uporabite lasten primerek storitev Ripple"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SERVICES_INSTANCE_DESC",
-    "source": "You can host your own instance of Helium services and use it in your browser instead of the pre-hosted server. If you have one, you can set it in Helium settings.",
-    "message": "Lasten primerek storitev Helium lahko gostite sami in ga v brskalniku uporabite namesto vnaprej gostovanega strežnika. Če ga imate, ga lahko nastavite v nastavitvah Helium."
+    "source": "You can host your own instance of Ripple services and use it in your browser instead of the pre-hosted server. If you have one, you can set it in Ripple settings.",
+    "message": "Lasten primerek storitev Ripple lahko gostite sami in ga v brskalniku uporabite namesto vnaprej gostovanega strežnika. Če ga imate, ga lahko nastavite v nastavitvah Ripple."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SEARCH_CATEGORIES_PRIVATE",
@@ -1042,8 +1042,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SEARCH_CATEGORIES_CUSTOM",
-    "source": "A custom search engine. Its privacy wasn't verified by Helium.",
-    "message": "Iskalnik po meri. Njegove zasebnosti Helium ni preveril."
+    "source": "A custom search engine. Its privacy wasn't verified by Ripple.",
+    "message": "Iskalnik po meri. Njegove zasebnosti Ripple ni preveril."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SEARCH_ENGINES_BING",
@@ -1057,19 +1057,19 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_DEFAULT_BROWSER_TITLE",
-    "source": "Ready to switch to Helium?",
-    "message": "Pripravljeni preiti na Helium?",
-    "feminine": "Pripravljene preiti na Helium?"
+    "source": "Ready to switch to Ripple?",
+    "message": "Pripravljeni preiti na Ripple?",
+    "feminine": "Pripravljene preiti na Ripple?"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_DEFAULT_BROWSER_YES_DESC",
-    "source": "Make Helium my default browser.",
-    "message": "Nastavi Helium kot moj privzeti brskalnik."
+    "source": "Make Ripple my default browser.",
+    "message": "Nastavi Ripple kot moj privzeti brskalnik."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_DEFAULT_BROWSER_NO_DESC",
-    "source": "Just trying Helium for now.",
-    "message": "Za zdaj samo preizkušam Helium."
+    "source": "Just trying Ripple for now.",
+    "message": "Za zdaj samo preizkušam Ripple."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PASSWORD_TITLE",
@@ -1098,8 +1098,8 @@
   },
   {
     "name": "IDS_SETTINGS_NOISE_LINK_DESCRIPTION",
-    "source": "Manage how Helium protects you against fingerprinting",
-    "message": "Upravljajte, kako vas Helium ščiti pred prstnimi odtisi"
+    "source": "Manage how Ripple protects you against fingerprinting",
+    "message": "Upravljajte, kako vas Ripple ščiti pred prstnimi odtisi"
   },
   {
     "name": "IDS_SETTINGS_NOISE_TOGGLE_DESCRIPTION",
@@ -1108,13 +1108,13 @@
   },
   {
     "name": "IDS_SETTINGS_NOISE_DESCRIPTION",
-    "source": "When fingerprinting protection is enabled, Helium adds noise to certain browser features to make it harder for sites to track and profile you. Each site sees consistent randomized information during your browsing session to reduce the chances of detection.",
-    "message": "Ko je zaščita pred prstnimi odtisi vklopljena, Helium določenim funkcijam brskalnika doda šum, da spletnim mestom oteži sledenje in profiliranje. Vsako spletno mesto med sejo brskanja vidi dosledno naključno izbrane podatke, kar zmanjša možnost zaznave."
+    "source": "When fingerprinting protection is enabled, Ripple adds noise to certain browser features to make it harder for sites to track and profile you. Each site sees consistent randomized information during your browsing session to reduce the chances of detection.",
+    "message": "Ko je zaščita pred prstnimi odtisi vklopljena, Ripple določenim funkcijam brskalnika doda šum, da spletnim mestom oteži sledenje in profiliranje. Vsako spletno mesto med sejo brskanja vidi dosledno naključno izbrane podatke, kar zmanjša možnost zaznave."
   },
   {
     "name": "IDS_SETTINGS_NOISE_DISCLAIMER",
-    "source": "Fingerprinting cannot be fully prevented, but Helium's analysis defenses make it harder to recover the original fingerprint.",
-    "message": "Prstnih odtisov ni mogoče povsem preprečiti, vendar Heliumove obrambe pred analizo otežijo obnovitev izvirnega prstnega odtisa."
+    "source": "Fingerprinting cannot be fully prevented, but Ripple's analysis defenses make it harder to recover the original fingerprint.",
+    "message": "Prstnih odtisov ni mogoče povsem preprečiti, vendar Rippleove obrambe pred analizo otežijo obnovitev izvirnega prstnega odtisa."
   },
   {
     "name": "IDS_SETTINGS_NOISE_CUSTOM_DESCRIPTION",
@@ -1132,32 +1132,32 @@
     "message": "Preglasitve, ki dovolijo zaščito pred prstnimi odtisi"
   },
   {
-    "name": "IDS_PAGE_INFO_HELIUM_NOISE_HEADER",
+    "name": "IDS_PAGE_INFO_RIPPLE_NOISE_HEADER",
     "source": "Fingerprinting protection",
     "message": "Zaščita pred prstnimi odtisi"
   },
   {
-    "name": "IDS_PAGE_INFO_HELIUM_NOISE_TOOLTIP",
+    "name": "IDS_PAGE_INFO_RIPPLE_NOISE_TOOLTIP",
     "source": "Manage fingerprinting protection for this site",
     "message": "Upravljanje zaščite pred prstnimi odtisi za to spletno mesto"
   },
   {
-    "name": "IDS_PAGE_INFO_HELIUM_NOISE_DESCRIPTION",
-    "source": "When fingerprinting protection is enabled, Helium adds noise to certain browser features to make it harder for sites to track and profile you.",
-    "message": "Ko je zaščita pred prstnimi odtisi vklopljena, Helium določenim funkcijam brskalnika doda šum, da spletnim mestom oteži sledenje in profiliranje."
+    "name": "IDS_PAGE_INFO_RIPPLE_NOISE_DESCRIPTION",
+    "source": "When fingerprinting protection is enabled, Ripple adds noise to certain browser features to make it harder for sites to track and profile you.",
+    "message": "Ko je zaščita pred prstnimi odtisi vklopljena, Ripple določenim funkcijam brskalnika doda šum, da spletnim mestom oteži sledenje in profiliranje."
   },
   {
-    "name": "IDS_PAGE_INFO_HELIUM_NOISE_BREAKAGE",
+    "name": "IDS_PAGE_INFO_RIPPLE_NOISE_BREAKAGE",
     "source": "Turning off the protection will reduce your privacy, but may fix site features that require fingerprinting.",
     "message": "Izklop zaščite bo zmanjšal vašo zasebnost, lahko pa odpravi težave s funkcijami spletnega mesta, ki potrebujejo prstne odtise."
   },
   {
-    "name": "IDS_PAGE_INFO_HELIUM_NOISE_GLOBALLY_DISABLED",
-    "source": "Fingerprinting protection is turned off in Helium settings.",
-    "message": "Zaščita pred prstnimi odtisi je v nastavitvah Helium izklopljena."
+    "name": "IDS_PAGE_INFO_RIPPLE_NOISE_GLOBALLY_DISABLED",
+    "source": "Fingerprinting protection is turned off in Ripple settings.",
+    "message": "Zaščita pred prstnimi odtisi je v nastavitvah Ripple izklopljena."
   },
   {
-    "name": "IDS_PAGE_INFO_HELIUM_NOISE_SETTINGS_BUTTON",
+    "name": "IDS_PAGE_INFO_RIPPLE_NOISE_SETTINGS_BUTTON",
     "source": "Manage fingerprinting protection",
     "message": "Upravljanje zaščite pred prstnimi odtisi"
   },
@@ -1268,8 +1268,8 @@
   },
   {
     "name": "IDS_SETTINGS_NETWORK_AND_SECURITY_DESCRIPTION",
-    "source": "Manage how Helium connects to sites, what privacy signals are allowed, and more",
-    "message": "Upravljajte, kako se Helium povezuje s spletnimi mesti, kateri signali zasebnosti so dovoljeni in drugo"
+    "source": "Manage how Ripple connects to sites, what privacy signals are allowed, and more",
+    "message": "Upravljajte, kako se Ripple povezuje s spletnimi mesti, kateri signali zasebnosti so dovoljeni in drugo"
   },
   {
     "name": "IDS_SETTINGS_PRIVACY_SIGNALS_SECTION_TITLE",
@@ -1333,23 +1333,23 @@
   },
   {
     "name": "IDS_KEYCHAIN_STARTUP_ERROR",
-    "source": "Helium couldn't access the macOS Keychain. To protect your data, the browser will close. If prompted by macOS, allow access to Helium's encryption key. Quit any other copies of Helium, then reopen it.",
-    "message": "Helium ni mogel dostopati do shrambe ključev macOS. Zaradi zaščite vaših podatkov se bo brskalnik zaprl. Če vas macOS pozove, dovolite dostop do šifrirnega ključa brskalnika Helium. Zaprite vse druge primerke brskalnika Helium in ga nato znova odprite."
+    "source": "Ripple couldn't access the macOS Keychain. To protect your data, the browser will close. If prompted by macOS, allow access to Ripple's encryption key. Quit any other copies of Ripple, then reopen it.",
+    "message": "Ripple ni mogel dostopati do shrambe ključev macOS. Zaradi zaščite vaših podatkov se bo brskalnik zaprl. Če vas macOS pozove, dovolite dostop do šifrirnega ključa brskalnika Ripple. Zaprite vse druge primerke brskalnika Ripple in ga nato znova odprite."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_WELCOME_BODY",
-    "source": "Configure Helium to match your taste and import data from other browsers. Make it feel like home or jump straight to browsing.",
-    "message": "Prilagodite Helium svojemu okusu in uvozite podatke iz drugih brskalnikov. Uredite ga tako, da se boste počutili kot doma, ali pa kar začnite brskati."
+    "source": "Configure Ripple to match your taste and import data from other browsers. Make it feel like home or jump straight to browsing.",
+    "message": "Prilagodite Ripple svojemu okusu in uvozite podatke iz drugih brskalnikov. Uredite ga tako, da se boste počutili kot doma, ali pa kar začnite brskati."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_WELCOME_FOOTER",
-    "source": "If you use defaults, Helium services will be automatically enabled.",
-    "message": "Če uporabite privzete nastavitve, bodo storitve Helium samodejno omogočene."
+    "source": "If you use defaults, Ripple services will be automatically enabled.",
+    "message": "Če uporabite privzete nastavitve, bodo storitve Ripple samodejno omogočene."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_FINISH_BODY",
-    "source": "The setup is complete, thank you for choosing Helium. Time to enjoy the internet again.",
-    "message": "Nastavitev je končana. Hvala, ker ste izbrali Helium. Čas je, da spet uživate v internetu."
+    "source": "The setup is complete, thank you for choosing Ripple. Time to enjoy the internet again.",
+    "message": "Nastavitev je končana. Hvala, ker ste izbrali Ripple. Čas je, da spet uživate v internetu."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_SEARCH_TITLE",
@@ -1363,13 +1363,13 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_DEFAULT_BROWSER_SUBTITLE",
-    "source": "Better privacy, speed, and comfort. All in one click. Wanna make links open in Helium by default?",
-    "message": "Več zasebnosti, hitrosti in udobja. Vse z enim klikom. Želite, da se povezave privzeto odpirajo v brskalniku Helium?"
+    "source": "Better privacy, speed, and comfort. All in one click. Wanna make links open in Ripple by default?",
+    "message": "Več zasebnosti, hitrosti in udobja. Vse z enim klikom. Želite, da se povezave privzeto odpirajo v brskalniku Ripple?"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PASSWORD_SUBTITLE",
-    "source": "Helium doesn't have a built-in password manager. Would you like to install one from the Web Store?",
-    "message": "Helium nima vgrajenega upravitelja gesel. Ga želite namestiti iz spletne trgovine?"
+    "source": "Ripple doesn't have a built-in password manager. Would you like to install one from the Web Store?",
+    "message": "Ripple nima vgrajenega upravitelja gesel. Ga želite namestiti iz spletne trgovine?"
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PASSWORD_MANAGERS_PROTON_PASS",
@@ -1383,8 +1383,8 @@
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PASSWORD_MANAGERS_ONE_PASSWORD",
-    "source": "Popular, paid, and closed-source password manager. Offers data storage in Europe or US. May not work correctly with Helium without extra configuration.",
-    "message": "Priljubljen, plačljiv in zaprtokodni upravitelj gesel. Ponuja shranjevanje podatkov v Evropi ali ZDA. Brez dodatnih nastavitev morda ne bo pravilno deloval v brskalniku Helium."
+    "source": "Popular, paid, and closed-source password manager. Offers data storage in Europe or US. May not work correctly with Ripple without extra configuration.",
+    "message": "Priljubljen, plačljiv in zaprtokodni upravitelj gesel. Ponuja shranjevanje podatkov v Evropi ali ZDA. Brez dodatnih nastavitev morda ne bo pravilno deloval v brskalniku Ripple."
   },
   {
     "name": "IDS_HELIUM_ONBOARDING_PASSWORD_MANAGERS_ICLOUD_PASSWORDS",
@@ -1417,7 +1417,7 @@
     "message": "Prevedi"
   },
   {
-    "name": "IDS_SETTINGS_HELIUM_SERVICES_PUSH_SERVER_CUSTOM",
+    "name": "IDS_SETTINGS_RIPPLE_SERVICES_PUSH_SERVER_CUSTOM",
     "source": "Other",
     "message": "Drugo"
   },

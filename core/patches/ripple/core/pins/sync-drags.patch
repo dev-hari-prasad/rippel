@@ -1,0 +1,18 @@
+--- a/chrome/browser/ui/tabs/BUILD.gn
++++ b/chrome/browser/ui/tabs/BUILD.gn
+@@ -433,6 +433,7 @@ if (!is_android) {
+   source_set("tabs") {
+     sources = [
+       "features.h",
++      "ripple_pins_drag_tracker.h",
+       "ripple_pins_list.h",
+       "ripple_pins_service.h",
+       "ripple_pins_tab_controller.h",
+@@ -508,6 +509,7 @@ if (!is_android) {
+     ]
+ 
+     sources = [
++      "ripple_pins_drag_tracker.cc",
+       "ripple_pins_list.cc",
+       "ripple_pins_service.cc",
+       "ripple_pins_tab_controller.cc",

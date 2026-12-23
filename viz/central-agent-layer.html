@@ -111,7 +111,7 @@ path.draw{animation:draw .7s var(--e-in) forwards}
 <div class="scroll"><div class="canvas" style="height:400px">
   <div class="zone" style="left:20px;top:30px;width:270px;height:340px"><span>Local CLIs &amp; SDKs (BYOS)</span></div>
   <div class="zone" style="left:340px;top:30px;width:340px;height:340px"><span>orchestrator/ (T3-style)</span></div>
-  <div class="zone" style="left:730px;top:30px;width:210px;height:340px"><span>Ripple Browser (Helium)</span></div>
+  <div class="zone" style="left:730px;top:30px;width:210px;height:340px"><span>Ripple Browser (Ripple)</span></div>
 
   <div class="node"      id="claude"   style="left:40px; top:60px; --i:0"><i class="ph ph-terminal"></i><div><span class="t">Claude Code</span><span class="sub">@anthropic-ai/claude-agent-sdk</span></div></div>
   <div class="node"      id="opencode" style="left:40px; top:140px;--i:1"><i class="ph ph-code"></i><div><span class="t">OpenCode</span><span class="sub">@opencode-ai/sdk</span></div></div>
@@ -130,7 +130,7 @@ path.draw{animation:draw .7s var(--e-in) forwards}
 <div class="notes">
   <div class="note ok"><i class="ph-fill ph-check-circle"></i><div><code>orchestrator/</code> runs out-of-process, reusing local <code>claude</code>, <code>opencode</code>, <code>codex</code>, and <code>agy</code> auth.</div></div>
   <div class="note"><i class="ph ph-shuffle"></i><div>Each provider adapter maps SDK deltas into one shared <code>AgentEvent</code> union.</div></div>
-  <div class="note"><i class="ph ph-wrench"></i><div><code>Browser MCP</code> exposes Helium tabs and DOM to all four agents via CDP.</div></div>
+  <div class="note"><i class="ph ph-wrench"></i><div><code>Browser MCP</code> exposes Ripple tabs and DOM to all four agents via CDP.</div></div>
 </div>
 
 <!-- ═════════ EDIT: detailed breakdown ═════════ -->
@@ -158,7 +158,7 @@ path.draw{animation:draw .7s var(--e-in) forwards}
   </div>
 
   <div class="card">
-    <h3><i class="ph ph-browser"></i>3. Ripple Browser (Helium Shell)</h3>
+    <h3><i class="ph ph-browser"></i>3. Ripple Browser (Ripple Shell)</h3>
     <p>Stays a thin, fast, de-googled Chromium workspace with vertical tabs, split view, and containers:</p>
     <ul>
       <li><b>agent-ui/:</b> React/TypeScript side panel &amp; WebUI talking only to <code>Session Router</code> over <code>WS / RPC</code>.</li>
@@ -172,7 +172,7 @@ path.draw{animation:draw .7s var(--e-in) forwards}
 <div class="steps">
   <div class="step"><span class="n">1</span><div><b>Prompt in <code>agent-ui/</code>:</b> User selects a provider (e.g. Claude Code or Codex) and submits a task; UI sends <code>{ threadId, provider, prompt }</code> over WebSocket.</div></div>
   <div class="step"><span class="n">2</span><div><b>Route &amp; isolate:</b> <code>Session Router</code> locks or creates a dedicated <code>git worktree</code> for the thread and dispatches to the matching <code>Provider Adapter</code>.</div></div>
-  <div class="step"><span class="n">3</span><div><b>Browser context via MCP:</b> The active CLI/SDK calls <code>Browser MCP</code> tools; <code>CDP Bridge</code> reads the live Helium tab DOM or console errors and returns them.</div></div>
+  <div class="step"><span class="n">3</span><div><b>Browser context via MCP:</b> The active CLI/SDK calls <code>Browser MCP</code> tools; <code>CDP Bridge</code> reads the live Ripple tab DOM or console errors and returns them.</div></div>
   <div class="step"><span class="n">4</span><div><b>Unified streaming &amp; approvals:</b> Raw SDK events (<code>stream-json</code> / <code>SSE</code> / <code>JSON-RPC</code>) normalize into <code>AgentEvent</code> frames rendered live in the side panel.</div></div>
   <div class="step"><span class="n">5</span><div><b>Seamless provider switching:</b> On the next turn in the same thread, the user can switch from Codex to Claude Code — <code>agent-ui/</code> and <code>Browser MCP</code> don't change.</div></div>
 </div>

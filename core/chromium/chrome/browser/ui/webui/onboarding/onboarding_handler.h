@@ -11,10 +11,12 @@
 #include "base/memory/raw_ptr.h"
 #include "base/memory/weak_ptr.h"
 #include "base/scoped_observation.h"
+#include "base/task/cancelable_task_tracker.h"
 #include "base/values.h"
 #include "build/build_config.h"
 #include "chrome/browser/profiles/profile.h"
 #include "extensions/browser/webstore_install_result.h"
+#include "components/history/core/browser/history_types.h"
 #include "components/prefs/pref_change_registrar.h"
 #include "components/prefs/pref_service.h"
 #include "content/public/browser/web_ui_message_handler.h"
@@ -46,6 +48,17 @@ class OnboardingMessageHandler : public content::WebUIMessageHandler,
 #if BUILDFLAG(IS_MAC)
   void HandleOpenFilesAndFoldersSettings(const base::ListValue& args);
 #endif
+  // Ripple first-run popup (agent-ui/src/onboarding/bridge.ts).
+  void HandleGetTopSites(const base::ListValue& args);
+  void HandleGetAgentClis(const base::ListValue& args);
+  void HandleGetAppIcons(const base::ListValue& args);
+  void HandleGetDefaultBrowserName(const base::ListValue& args);
+  void HandleSetLaunchAtLogin(const base::ListValue& args);
+  void HandleAddToDock(const base::ListValue& args);
+  void HandleFinishOnboarding(const base::ListValue& args);
+  void OnTopSites(std::string callback_id, history::MostVisitedURLList urls);
+  void OnAgentClis(std::string callback_id, base::DictValue clis);
+  void OnAppIcons(std::string callback_id, base::DictValue icons);
   void OnPreferencesChanged();
 
   void DoInstallExtension(const std::string& callback_id,
@@ -68,6 +81,7 @@ class OnboardingMessageHandler : public content::WebUIMessageHandler,
   raw_ptr<Profile> profile_ = nullptr;
   raw_ptr<PrefService> pref_service_ = nullptr;
   PrefChangeRegistrar pref_change_registrar_;
+  base::CancelableTaskTracker history_task_tracker_;
 
   // extensions:ExtensionRegistryObserver:
   base::ScopedObservation<extensions::ExtensionRegistry,

@@ -1,0 +1,711 @@
+--- a/chrome/browser/ui/views/location_bar/icon_label_bubble_view.cc
++++ b/chrome/browser/ui/views/location_bar/icon_label_bubble_view.cc
+@@ -821,7 +821,7 @@
+ 
+   const float layout_radius = static_cast<float>(
+       GetLayoutConstant(LayoutConstant::kLocationBarChildCornerRadius));
+-  return SkPath::RRect(RoundedRectToSkRRect(
++  return gfx::SquircleOrRRectPath(RoundedRectToSkRRect(
+       highlight_bounds, gfx::RoundedCornersF(layout_radius)));
+ }
+ 
+--- a/chrome/browser/ui/views/tabs/common/horizontal_tab_style_views.cc
++++ b/chrome/browser/ui/views/tabs/common/horizontal_tab_style_views.cc
+@@ -167,9 +167,9 @@
+         SkVector(bottom_right_corner_radius, bottom_right_corner_radius),
+         SkVector(bottom_left_corner_radius, bottom_left_corner_radius)};
+ 
+     SkPathBuilder path;
+-    path.addRRect(SkRRect::MakeRectRadii(
+-        SkRect::MakeLTRB(left, top, right, bottom), radii));
++    path.addPath(gfx::SquircleOrRRectPath(SkRRect::MakeRectRadii(
++        SkRect::MakeLTRB(left, top, right, bottom), radii)));
+ 
+     // Convert path to be relative to the tab origin.
+     gfx::PointF origin(delegate_->GetView()->origin());
+@@ -985,9 +985,9 @@
+       SkVector(bottom_right_corner_radius, bottom_right_corner_radius),
+       SkVector(bottom_left_corner_radius, bottom_left_corner_radius)};
+ 
+   SkPathBuilder path;
+-  path.addRRect(SkRRect::MakeRectRadii(
+-      SkRect::MakeLTRB(left, top, right, bottom), radii));
++  path.addPath(gfx::SquircleOrRRectPath(SkRRect::MakeRectRadii(
++      SkRect::MakeLTRB(left, top, right, bottom), radii)));
+ 
+   // Convert path to be relative to the tab origin.
+   gfx::PointF origin(delegate_->GetView()->origin());
+--- a/chrome/browser/ui/views/tabs/common/vertical_tab_style_views.cc
++++ b/chrome/browser/ui/views/tabs/common/vertical_tab_style_views.cc
+@@ -73,29 +73,7 @@
+           : corner_radius;
+ 
+   const SkRect r = gfx::RectFToSkRect(bounds);
+-  const float min_dim = std::min(r.width(), r.height());
+-  if (scaled_corner_radius >= 4.0f && min_dim > 0.0f &&
+-      scaled_corner_radius < min_dim * 0.48f) {
+-    const float p = std::min(scaled_corner_radius * 1.25f, min_dim * 0.5f);
+-    const float c = p * 0.68f;
+-    const float l = r.left();
+-    const float t = r.top();
+-    const float ri = r.right();
+-    const float b = r.bottom();
+-    SkPathBuilder pb;
+-    pb.moveTo(l + p, t);
+-    pb.lineTo(ri - p, t);
+-    pb.cubicTo(ri - p + c, t, ri, t + p - c, ri, t + p);
+-    pb.lineTo(ri, b - p);
+-    pb.cubicTo(ri, b - p + c, ri - p + c, b, ri - p, b);
+-    pb.lineTo(l + p, b);
+-    pb.cubicTo(l + p - c, b, l, b - p + c, l, b - p);
+-    pb.lineTo(l, t + p);
+-    pb.cubicTo(l, t + p - c, l + p - c, t, l + p, t);
+-    pb.close();
+-    return pb.detach();
+-  }
+-  return SkPath::RRect(
++  return gfx::SquircleOrRRectPath(
+       SkRRect::MakeRectXY(r, scaled_corner_radius, scaled_corner_radius));
+ }
+ 
+--- a/chrome/browser/ui/views/toolbar/toolbar_button.cc
++++ b/chrome/browser/ui/views/toolbar/toolbar_button.cc
+@@ -3,6 +3,8 @@
+ // found in the LICENSE file.
+ 
+ #include "chrome/browser/ui/views/toolbar/toolbar_button.h"
++
++#include "ui/gfx/canvas.h"
+ 
+ #include <algorithm>
+ #include <memory>
+@@ -88,7 +90,7 @@
+                                {bottom_right_radius, bottom_right_radius},
+                                {bottom_left_radius, bottom_left_radius}};
+ 
+-    return SkPath::RRect(
++    return gfx::SquircleOrRRectPath(
+         SkRRect::MakeRectRadii(gfx::RectToSkRect(rect), radii));
+   }
+ 
+@@ -166,8 +168,7 @@
+ }
+ 
+ int ToolbarButton::GetRoundedCornerRadius() const {
+-  return ChromeLayoutProvider::Get()->GetCornerRadiusMetric(
+-      views::Emphasis::kHigh, GetTargetSize());
++  return GetToolbarButtonSquircleRadius(GetTargetSize());
+ }
+ 
+ float ToolbarButton::GetCornerRadiusFor(ToolbarButton::Edge edge) const {
+--- a/chrome/browser/ui/views/toolbar/toolbar_icon_container_view.cc
++++ b/chrome/browser/ui/views/toolbar/toolbar_icon_container_view.cc
+@@ -14,6 +14,7 @@
+ #include "chrome/browser/ui/color/chrome_color_id.h"
+ #include "chrome/browser/ui/layout_constants.h"
+ #include "chrome/browser/ui/views/chrome_layout_provider.h"
++#include "chrome/browser/ui/views/toolbar/toolbar_ink_drop_util.h"
+ #include "ui/base/metadata/metadata_impl_macros.h"
+ #include "ui/color/color_provider.h"
+ #include "ui/compositor/layer.h"
+@@ -44,8 +45,7 @@
+   ui::PaintRecorder paint_recorder(context, layer_.size());
+   gfx::Canvas* canvas = paint_recorder.canvas();
+ 
+-  const int radius = ChromeLayoutProvider::Get()->GetCornerRadiusMetric(
+-      views::Emphasis::kHigh, layer_.size());
++  const int radius = GetToolbarButtonSquircleRadius(layer_.size());
+   cc::PaintFlags flags;
+   flags.setAntiAlias(true);
+   flags.setStyle(cc::PaintFlags::kStroke_Style);
+--- a/chrome/browser/ui/views/toolbar/toolbar_ink_drop_util.h
++++ b/chrome/browser/ui/views/toolbar/toolbar_ink_drop_util.h
+@@ -16,7 +16,14 @@
+ class View;
+ }  // namespace views
+ 
++namespace gfx {
++class Size;
++}  // namespace gfx
++
+ inline constexpr float kToolbarInkDropVisibleOpacity = 0.06f;
++
++// Returns a smooth Apple-style squircle corner radius for toolbar buttons.
++int GetToolbarButtonSquircleRadius(const gfx::Size& size);
+ 
+ // Creates insets for a host view so that when insetting from the host view
+ // the resulting mask or inkdrop has the desired inkdrop size.
+--- a/chrome/browser/ui/views/toolbar/toolbar_ink_drop_util.cc
++++ b/chrome/browser/ui/views/toolbar/toolbar_ink_drop_util.cc
+@@ -4,6 +4,10 @@
+ 
+ #include "chrome/browser/ui/views/toolbar/toolbar_ink_drop_util.h"
+ 
++#include <algorithm>
++
++#include "ui/gfx/canvas.h"
++
+ #include "base/functional/bind.h"
+ #include "chrome/browser/themes/theme_properties.h"
+ #include "chrome/browser/ui/color/chrome_color_id.h"
+@@ -40,14 +44,21 @@
+     gfx::Rect rect(view->size());
+     rect.Inset(GetToolbarInkDropInsets(view));
+ 
+-    const int radii = ChromeLayoutProvider::Get()->GetCornerRadiusMetric(
+-        views::Emphasis::kHigh, rect.size());
++    const int radii = GetToolbarButtonSquircleRadius(rect.size());
+ 
+-    return SkPath::RRect(
++    return gfx::SquircleOrRRectPath(
+         SkRRect::MakeRectXY(gfx::RectToSkRect(rect), radii, radii));
+   }
+ };
+ 
+ }  // namespace
++
++int GetToolbarButtonSquircleRadius(const gfx::Size& size) {
++  const int min_dim = std::min(size.width(), size.height());
++  if (min_dim <= 0) {
++    return 0;
++  }
++  // Keep corner radius around ~28% of button size (8px on 28x28) so
+  // SquircleOrRRectPath produces a true squircle rather than a circle.
+  return std::clamp(min_dim * 2 / 7, 6, 9);
++}
+ 
+ gfx::Insets GetToolbarInkDropInsets(const views::View* host_view) {
+--- a/ui/gfx/canvas.cc
++++ b/ui/gfx/canvas.cc
+@@ -44,6 +44,138 @@
+ 
+ namespace {
+ 
++// Emits a G2-continuous Apple-style squircle corner between two orthogonal
++// edges meeting at corner (cx, cy), entering from (cx + dx1*p1, cy + dy1*p1)
++// and exiting to (cx + dx2*p2, cy + dy2*p2).
++// P0, P1, P2 are collinear along the incoming edge => exact zero curvature at
++// the straight-edge join; Q1, Q2, Q3 are collinear along the outgoing edge =>
++// exact zero curvature at exit; both cubics meet at the 45° apex with matching
++// tangents.
++void AddSquircleCorner(SkPathBuilder& pb,
++                       float cx, float cy,
++                       float dx1, float dy1, float p1,
++                       float dx2, float dy2, float p2,
++                       float r) {
++  if (r <= 0.0f) {
++    pb.lineTo(cx, cy);
++    return;
++  }
++  const float a = r * 0.29289322f;  // r * (1 - 1/sqrt(2))
++  const float q1 = std::min(2.0f * a, p1 * 0.85f);
++  const float q2 = std::min(2.0f * a, p2 * 0.85f);
++  const float m1 = 0.5f * (p1 + q1);
++  const float m2 = 0.5f * (p2 + q2);
++  const float ax = cx + (dx1 + dx2) * a;
++  const float ay = cy + (dy1 + dy2) * a;
++
++  pb.lineTo(cx + dx1 * p1, cy + dy1 * p1);
++  pb.cubicTo(cx + dx1 * m1, cy + dy1 * m1,
++             cx + dx1 * q1, cy + dy1 * q1,
++             ax, ay);
++  pb.cubicTo(cx + dx2 * q2, cy + dy2 * q2,
++             cx + dx2 * m2, cy + dy2 * m2,
++             cx + dx2 * p2, cy + dy2 * p2);
++}
++
++bool BuildPerCornerSquircle(const SkRect& r,
++                            float r_ul, float r_ur,
++                            float r_lr, float r_ll,
++                            SkPath* out) {
++  const float w = r.width();
++  const float h = r.height();
++  const float min_dim = std::min(w, h);
++  if (min_dim <= 0.0f) {
++    return false;
++  }
++  const float max_r = std::max({r_ul, r_ur, r_lr, r_ll});
++  if (max_r < 3.0f) {
++    return false;
++  }
++  // Preserve true circles and full pills as exact circular arcs.
++  if (r_ul == r_ur && r_ul == r_lr && r_ul == r_ll &&
++      r_ul >= min_dim * 0.48f) {
++    return false;
++  }
++
++  constexpr float kSmooth = 1.52f;
++  auto lead = [](float rad) { return rad >= 3.0f ? rad * kSmooth : rad; };
++
++  // Compute per-edge lead-in distances and clamp proportionally if adjacent
++  // corners would overlap along an edge.
++  float top_l = lead(r_ul), top_r = lead(r_ur);
++  if (top_l + top_r > w && top_l + top_r > 0.0f) {
++    const float s = w / (top_l + top_r);
++    top_l *= s; top_r *= s;
++  }
++  float bot_l = lead(r_ll), bot_r = lead(r_lr);
++  if (bot_l + bot_r > w && bot_l + bot_r > 0.0f) {
++    const float s = w / (bot_l + bot_r);
++    bot_l *= s; bot_r *= s;
++  }
++  float left_t = lead(r_ul), left_b = lead(r_ll);
++  if (left_t + left_b > h && left_t + left_b > 0.0f) {
++    const float s = h / (left_t + left_b);
++    left_t *= s; left_b *= s;
++  }
++  float right_t = lead(r_ur), right_b = lead(r_lr);
++  if (right_t + right_b > h && right_t + right_b > 0.0f) {
++    const float s = h / (right_t + right_b);
++    right_t *= s; right_b *= s;
++  }
++
++  const float l = r.left(), t = r.top(), ri = r.right(), b = r.bottom();
++  SkPathBuilder pb;
++  pb.moveTo(l + top_l, t);
++  // Top-right corner
++  AddSquircleCorner(pb, ri, t, -1.0f, 0.0f, top_r, 0.0f, 1.0f, right_t, r_ur);
++  // Bottom-right corner
++  AddSquircleCorner(pb, ri, b, 0.0f, -1.0f, right_b, -1.0f, 0.0f, bot_r, r_lr);
++  // Bottom-left corner
++  AddSquircleCorner(pb, l, b, 1.0f, 0.0f, bot_l, 0.0f, -1.0f, left_b, r_ll);
++  // Top-left corner
++  AddSquircleCorner(pb, l, t, 0.0f, 1.0f, left_t, 1.0f, 0.0f, top_l, r_ul);
++  pb.close();
++  *out = pb.detach();
++  return true;
++}
++
++}  // namespace
++
++bool MakeSquirclePath(const SkRect& r, float radius, SkPath* out) {
++  return BuildPerCornerSquircle(r, radius, radius, radius, radius, out);
++}
++
++bool MakeSquirclePathFromRRect(const SkRRect& rrect, SkPath* out) {
++  if (rrect.isRect() || rrect.isEmpty() || rrect.isOval()) {
++    return false;
++  }
++  auto corner_r = [&](SkRRect::Corner c) -> float {
++    const SkVector v = rrect.radii(c);
++    if (std::abs(v.x() - v.y()) > 0.5f) {
++      return -1.0f;
++    }
++    return v.x();
++  };
++  const float ul = corner_r(SkRRect::kUpperLeft_Corner);
++  const float ur = corner_r(SkRRect::kUpperRight_Corner);
++  const float lr = corner_r(SkRRect::kLowerRight_Corner);
++  const float ll = corner_r(SkRRect::kLowerLeft_Corner);
++  if (ul < 0.0f || ur < 0.0f || lr < 0.0f || ll < 0.0f) {
++    return false;
++  }
++  return BuildPerCornerSquircle(rrect.rect(), ul, ur, lr, ll, out);
++}
++
++SkPath SquircleOrRRectPath(const SkRRect& rrect) {
++  SkPath path;
++  if (MakeSquirclePathFromRRect(rrect, &path)) {
++    return path;
++  }
++  return SkPath::RRect(rrect);
++}
++
++namespace {
++
+ // The maximum number of entries in the cache.
+ constexpr size_t kMaxStringWidthCacheSize = 32;
+ 
+@@ -335,27 +467,10 @@
+                            float radius,
+                            const cc::PaintFlags& flags) {
+   const SkRect r = RectFToSkRect(rect);
+-  const float min_dim = std::min(r.width(), r.height());
+-  if (radius >= 4.0f && min_dim > 0.0f && radius < min_dim * 0.48f) {
++  SkPath squircle;
++  if (MakeSquirclePath(r, radius, &squircle)) {
+     // Apple continuous-curvature squircle (4-cubic G2 superellipse).
+-    const float p = std::min(radius * 1.25f, min_dim * 0.5f);
+-    const float c = p * 0.68f;
+-    const float l = r.left();
+-    const float t = r.top();
+-    const float ri = r.right();
+-    const float b = r.bottom();
+-    SkPathBuilder pb;
+-    pb.moveTo(l + p, t);
+-    pb.lineTo(ri - p, t);
+-    pb.cubicTo(ri - p + c, t, ri, t + p - c, ri, t + p);
+-    pb.lineTo(ri, b - p);
+-    pb.cubicTo(ri, b - p + c, ri - p + c, b, ri - p, b);
+-    pb.lineTo(l + p, b);
+-    pb.cubicTo(l + p - c, b, l, b - p + c, l, b - p);
+-    pb.lineTo(l, t + p);
+-    pb.cubicTo(l, t + p - c, l + p - c, t, l + p, t);
+-    pb.close();
+-    canvas_->drawPath(pb.detach(), flags);
++    canvas_->drawPath(squircle, flags);
+     return;
+   }
+   canvas_->drawRoundRect(r, SkFloatToScalar(radius), SkFloatToScalar(radius),
+--- a/ui/gfx/canvas.h
++++ b/ui/gfx/canvas.h
+@@ -22,6 +22,8 @@
+ #include "cc/paint/skottie_color_map.h"
+ #include "cc/paint/skottie_frame_data.h"
+ #include "cc/paint/skottie_text_property_value.h"
++#include "third_party/skia/include/core/SkPath.h"
++#include "third_party/skia/include/core/SkRRect.h"
+ #include "ui/gfx/native_ui_types.h"
+ #include "ui/gfx/platform_font.h"
+ #include "ui/gfx/text_constants.h"
+@@ -56,6 +58,16 @@
+ // source and destination colors are combined. Unless otherwise specified,
+ // the variant that does not take a SkBlendMode uses a transfer mode
+ // of kSrcOver_Mode.
++// Ripple: Apple continuous-curvature squircle. Returns false (and leaves
++// |out| untouched) for tiny radii or pills, where a circular arc is correct.
++COMPONENT_EXPORT(GFX)
++bool MakeSquirclePath(const SkRect& rect, float radius, SkPath* out);
++// Same, for an SkRRect with uniform circular corners.
++COMPONENT_EXPORT(GFX)
++bool MakeSquirclePathFromRRect(const SkRRect& rrect, SkPath* out);
++// Squircle when possible, otherwise the plain rounded-rect path.
++COMPONENT_EXPORT(GFX) SkPath SquircleOrRRectPath(const SkRRect& rrect);
++
+ class COMPONENT_EXPORT(GFX) Canvas {
+  public:
+   enum {
+--- a/ui/views/animation/ink_drop_painted_layer_delegates.cc
++++ b/ui/views/animation/ink_drop_painted_layer_delegates.cc
+@@ -171,13 +171,14 @@
+   // First the fill color.
+   ui::PaintRecorder recorder(context,
+                              gfx::ToCeiledSize(GetPaintedBounds().size()));
+-  recorder.canvas()->sk_canvas()->drawRRect(r_rect, flags);
++  const SkPath r_path = gfx::SquircleOrRRectPath(r_rect);
++  recorder.canvas()->sk_canvas()->drawPath(r_path, flags);
+ 
+   // Now the shadow.
+   flags.setLooper(gfx::CreateShadowDrawLooper(shadows_));
+-  recorder.canvas()->sk_canvas()->clipRRect(r_rect, SkClipOp::kDifference,
+-                                            true);
+-  recorder.canvas()->sk_canvas()->drawRRect(r_rect, flags);
++  recorder.canvas()->sk_canvas()->clipPath(r_path, SkClipOp::kDifference,
++                                           true);
++  recorder.canvas()->sk_canvas()->drawPath(r_path, flags);
+ }
+ 
+ }  // namespace views
+--- a/ui/views/background.cc
++++ b/ui/views/background.cc
+@@ -85,15 +85,8 @@
+     flags.setAntiAlias(true);
+     flags.setStyle(cc::PaintFlags::kFill_Style);
+     flags.setColor(color().ResolveToSkColor(view->GetColorProvider()));
+-    if (radii.upper_left() == radii.upper_right() &&
+-        radii.upper_left() == radii.lower_right() &&
+-        radii.upper_left() == radii.lower_left()) {
+-      // Route uniform rounded backgrounds (omnibox, buttons, pills, cards)
+-      // through Canvas::DrawRoundRect for Apple continuous squircles.
+-      canvas->DrawRoundRect(gfx::RectF(bounds), radii.upper_left(), flags);
+-      return;
+-    }
+-    const SkPath path = SkPath::RRect(gfx::RoundedRectToSkRRect(bounds, radii));
++    const SkPath path =
++        gfx::SquircleOrRRectPath(gfx::RoundedRectToSkRRect(bounds, radii));
+     canvas->DrawPath(path, flags);
+   }
+ 
+--- a/ui/views/bubble/bubble_border.cc
++++ b/ui/views/bubble/bubble_border.cc
+@@ -486,11 +486,26 @@
+ 
+   gfx::ScopedCanvas scoped(canvas);
+   SkRRect r_rect = GetClientRect(view);
+-  canvas->sk_canvas()->clipRRect(r_rect, SkClipOp::kDifference,
+-                                 true /*doAntiAlias*/);
+-  DrawBorderAndShadowImpl(r_rect, &cc::PaintCanvas::drawRRect, canvas,
+-                          view.GetColorProvider(), ShouldDrawStroke(),
+-                          md_shadow_elevation_, shadow_);
++  SkPath squircle;
++  if (gfx::MakeSquirclePathFromRRect(r_rect, &squircle)) {
++    canvas->sk_canvas()->clipPath(squircle, SkClipOp::kDifference,
++                                  true /*doAntiAlias*/);
++    SkRRect outer = r_rect;
++    if (ShouldDrawStroke()) {
++      const SkScalar px = SkFloatToScalar(1.0f / canvas->image_scale());
++      outer.outset(px, px);
++    }
++    canvas->sk_canvas()->drawPath(
++        gfx::SquircleOrRRectPath(outer),
++        GetBorderAndShadowFlags(view.GetColorProvider(), md_shadow_elevation_,
++                                shadow_));
++  } else {
++    canvas->sk_canvas()->clipRRect(r_rect, SkClipOp::kDifference,
++                                   true /*doAntiAlias*/);
++    DrawBorderAndShadowImpl(r_rect, &cc::PaintCanvas::drawRRect, canvas,
++                            view.GetColorProvider(), ShouldDrawStroke(),
++                            md_shadow_elevation_, shadow_);
++  }
+ 
+   if (visible_arrow_) {
+     PaintVisibleArrow(view, canvas);
+@@ -726,8 +741,8 @@
+ 
+ void BubbleBorder::PaintNoShadow(const View& view, gfx::Canvas* canvas) {
+   gfx::ScopedCanvas scoped(canvas);
+-  canvas->sk_canvas()->clipRRect(GetClientRect(view), SkClipOp::kDifference,
+-                                 true /*doAntiAlias*/);
++  canvas->sk_canvas()->clipPath(gfx::SquircleOrRRectPath(GetClientRect(view)),
++                                SkClipOp::kDifference, true /*doAntiAlias*/);
+   canvas->sk_canvas()->drawColor(SkColors::kTransparent, SkBlendMode::kSrc);
+ }
+ 
+@@ -784,8 +799,10 @@
+   gfx::RectF bounds(view->GetLocalBounds());
+   bounds.Inset(gfx::InsetsF(border_->GetInsets()));
+ 
+-  canvas->sk_canvas()->drawRRect(
+-      SkRRect(gfx::RRectF(bounds, border_->rounded_corners())), flags);
++  canvas->sk_canvas()->drawPath(
++      gfx::SquircleOrRRectPath(
++          SkRRect(gfx::RRectF(bounds, border_->rounded_corners()))),
++      flags);
+ }
+ 
+ }  // namespace views
+--- a/ui/views/bubble/bubble_frame_view.cc
++++ b/ui/views/bubble/bubble_frame_view.cc
+@@ -3,6 +3,8 @@
+ // found in the LICENSE file.
+ 
+ #include "ui/views/bubble/bubble_frame_view.h"
++
++#include "ui/gfx/canvas.h"
+ 
+ #include <algorithm>
+ #include <optional>
+@@ -254,8 +256,8 @@
+     return false;
+   }
+ 
+-  *path =
+-      SkPath::RRect(gfx::RoundedRectToSkRRect(gfx::Rect(size), corner_radii));
++  *path = gfx::SquircleOrRRectPath(
++      gfx::RoundedRectToSkRRect(gfx::Rect(size), corner_radii));
+   return true;
+ }
+ 
+@@ -335,7 +337,7 @@
+                     kBorderStrokeSize)};
+ 
+   if (bubble_border_->shadow() == BubbleBorder::NO_SHADOW) {
+-    *window_mask = SkPath::RRect(
++    *window_mask = gfx::SquircleOrRRectPath(
+         gfx::RoundedRectFToSkRRect(gfx::SkRectToRectF(rect), border_radii));
+   } else {
+     static const int kBottomBorderShadowSize = 2;
+--- a/ui/views/animation/ink_drop_host.cc
++++ b/ui/views/animation/ink_drop_host.cc
+@@ -8,11 +8,17 @@
+ #include <variant>
+ 
+ #include "base/check_is_test.h"
++#include "base/i18n/rtl.h"
++#include "third_party/skia/include/core/SkMatrix.h"
++#include "third_party/skia/include/core/SkPath.h"
++#include "third_party/skia/include/core/SkRRect.h"
+ #include "ui/base/metadata/metadata_impl_macros.h"
+ #include "ui/color/color_provider.h"
+ #include "ui/color/color_variant.h"
+ #include "ui/events/event.h"
+ #include "ui/events/scoped_target_handler.h"
++#include "ui/gfx/canvas.h"
+ #include "ui/gfx/color_palette.h"
+ #include "ui/gfx/geometry/size_conversions.h"
++#include "ui/gfx/geometry/skia_conversions.h"
+ #include "ui/views/animation/flood_fill_ink_drop_ripple.h"
+@@ -31,6 +37,29 @@
+ 
+ namespace views {
+ 
++namespace {
++
++// Returns the ink-drop mask path for |host_view|, preserving custom cubic
++// squircle paths from kHighlightPathGeneratorKey that FocusRing::GetHighlightPath
++// would otherwise reject via IsPathUsable() and replace with a 3dp RRect.
++SkPath GetInkDropMaskPath(const View* host_view) {
++  HighlightPathGenerator* path_generator =
++      host_view->GetProperty(kHighlightPathGeneratorKey);
++  if (path_generator) {
++    SkPath path = path_generator->GetHighlightPath(host_view);
++    if (!path.isEmpty()) {
++      if (host_view->GetFlipCanvasOnPaintForRTLUI() && base::i18n::IsRTL()) {
++        const gfx::Point center = host_view->GetLocalBounds().CenterPoint();
++        SkMatrix flip;
++        flip.setScale(-1, 1, center.x(), center.y());
++        path = path.makeTransform(flip);
++      }
++      return path;
++    }
++  }
++  return GetHighlightPath(host_view);
++}
++
++}  // namespace
++
+ // static
+ constexpr gfx::Size InkDropHost::kDefaultSquareInkDropSize;
+@@ -147,11 +176,11 @@ std::unique_ptr<views::InkDropMask> InkD
+   // Attention mask takes precedence.
+   if (in_attention_state_) {
+     return std::make_unique<views::PulsingPathInkDropMask>(
+-        host_view_, GetHighlightPath(host_view_));
++        host_view_, GetInkDropMaskPath(host_view_));
+   }
+ 
+-  return std::make_unique<views::PathInkDropMask>(host_view_->size(),
+-                                                  GetHighlightPath(host_view_));
++  return std::make_unique<views::PathInkDropMask>(
++      host_view_->size(), GetInkDropMaskPath(host_view_));
+ }
+ 
+ void InkDropHost::ToggleAttentionState(bool attention_on) {
+@@ -347,6 +376,14 @@ bool InkDropHost::AddInkDropClip(ui::Lay
+   if (!clipping_data) {
+     return false;
+   }
++
++  // Layer::SetRoundedCornerRadius clips with circular arcs. When the shape
++  // qualifies as an Apple squircle, fall back to InstallInkDropMask so
++  // PathInkDropMask paints the true cubic squircle silhouette.
++  SkPath squircle;
++  if (gfx::MakeSquirclePathFromRRect(SkRRect{*clipping_data}, &squircle)) {
++    return false;
++  }
+ 
+   ink_drop_layer->SetClipRect(gfx::ToEnclosingRect(clipping_data->rect()));
+   auto get_corner_radii =
+--- a/ui/views/controls/focus_ring.cc
++++ b/ui/views/controls/focus_ring.cc
+@@ -73,6 +73,14 @@ SkPath GetHighlightPathInternal(const Vi
+   HighlightPathGenerator* path_generator =
+       view->GetProperty(kHighlightPathGeneratorKey);
+ 
+   if (path_generator) {
++    // Ripple: HighlightPathGenerator::GetHighlightPath returns a cubic squircle
++    // SkPath, for which SkPath::isRRect() is false. Query GetRoundRect() first
++    // so FocusRing preserves the view's exact corner radius instead of falling
++    // back to the 3px default, then OnPaint draws it via SquircleOrRRectPath.
++    if (std::optional<gfx::RRectF> rr = path_generator->GetRoundRect(view);
++        rr.has_value() && !rr->IsEmpty()) {
++      return SkPath::RRect(SkRRect{*rr});
++    }
+     SkPath highlight_path = path_generator->GetHighlightPath(view);
+     // The generated path might be empty or otherwise unusable. If that's the
+     // case we should fall back on the default path.
+@@ -262,16 +270,7 @@
+   paint.setAntiAlias(true);
+   paint.setStyle(cc::PaintFlags::kStroke_Style);
+   auto draw_ring = [&](const cc::PaintFlags& flags) {
+-    if (ring_rect.isSimple() &&
+-        std::abs(ring_rect.getSimpleRadii().x() -
+-                 ring_rect.getSimpleRadii().y()) < 0.01f) {
+-      // Route through Canvas::DrawRoundRect so FocusRing inherits the exact
+-      // same Apple continuous squircle curve as the view's background.
+-      canvas->DrawRoundRect(gfx::SkRectToRectF(ring_rect.rect()),
+-                            ring_rect.getSimpleRadii().x(), flags);
+-    } else {
+-      canvas->sk_canvas()->drawRRect(ring_rect, flags);
+-    }
++    canvas->DrawPath(gfx::SquircleOrRRectPath(ring_rect), flags);
+   };
+   if (!ShouldSetOutsetFocusRing()) {
+     // TODO(crbug.com/40257162): kDrawFocusRingBackgroundOutline should be
+--- a/ui/views/controls/focusable_border.cc
++++ b/ui/views/controls/focusable_border.cc
+@@ -49,8 +49,8 @@
+ 
+   flags.setAntiAlias(true);
+   float corner_radius_px = corner_radius_ * dsf;
+-  const SkPath path = SkPath::RRect(gfx::RectFToSkRect(rect), corner_radius_px,
+-                                    corner_radius_px);
++  const SkPath path = gfx::SquircleOrRRectPath(SkRRect::MakeRectXY(
++      gfx::RectFToSkRect(rect), corner_radius_px, corner_radius_px));
+ 
+   canvas->DrawPath(path, flags);
+ }
+--- a/ui/views/controls/highlight_path_generator.cc
++++ b/ui/views/controls/highlight_path_generator.cc
+@@ -4,6 +4,8 @@
+ 
+ #include "ui/views/controls/highlight_path_generator.h"
+ 
++#include "ui/gfx/canvas.h"
++
+ #include <algorithm>
+ #include <utility>
+ 
+@@ -43,7 +45,7 @@
+   // A rounded rectangle must be supplied if using this default implementation.
+   std::optional<gfx::RRectF> round_rect = GetRoundRect(view);
+   CHECK(round_rect, base::NotFatalUntil::M163);
+-  return SkPath::RRect(SkRRect{*round_rect});
++  return gfx::SquircleOrRRectPath(SkRRect{*round_rect});
+ }
+ 
+ std::optional<gfx::RRectF> HighlightPathGenerator::GetRoundRect(
+--- a/ui/views/controls/menu/menu_item_view.cc
++++ b/ui/views/controls/menu/menu_item_view.cc
+@@ -1416,7 +1416,8 @@
+          SkIntToScalar(background_info.bottom_radius)},
+     };
+     background_rrect.setRectRadii(gfx::RectToSkRect(bounds), radii);
+-    canvas->sk_canvas()->drawRRect(background_rrect, flags);
++    canvas->sk_canvas()->drawPath(gfx::SquircleOrRRectPath(background_rrect),
++                                  flags);
+   }
+   const auto& config = MenuConfig::instance();
+   if (type_ == Type::kHighlighted || is_alerted_ ||
+@@ -1476,13 +1477,15 @@
+       // Draw a plain rect clipped to the background, so the highlight follows
+       // the background's curve.
+       gfx::ScopedCanvas scoped_canvas(canvas);
+-      canvas->sk_canvas()->clipRRect(background_rrect, /*do_anti_alias=*/true);
++      canvas->ClipPath(gfx::SquircleOrRRectPath(background_rrect),
++                       /*do_anti_alias=*/true);
+       canvas->sk_canvas()->drawRect(gfx::RectFToSkRect(highlight_bounds),
+                                     flags);
+     } else {
+       SkRRect rounded_rect;
+       rounded_rect.setRectRadii(gfx::RectFToSkRect(highlight_bounds), radii);
+-      canvas->sk_canvas()->drawRRect(rounded_rect, flags);
++      canvas->sk_canvas()->drawPath(gfx::SquircleOrRRectPath(rounded_rect),
++                                    flags);
+     }
+   } else if (paint_as_selected) {
+     gfx::Rect item_bounds = GetLocalBounds();
+--- a/ui/views/painter.cc
++++ b/ui/views/painter.cc
+@@ -100,8 +100,8 @@
+   flags.setColor(bg_color_);
+   const gfx::RoundedCornersF scaled_radii =
+       gfx::ScaleRoundedCorners(radii_, scale);
+-  const SkPath fill_path =
+-      SkPath::RRect(gfx::RoundedRectFToSkRRect(fill_rect, scaled_radii));
++  const SkPath fill_path = gfx::SquircleOrRRectPath(
++      gfx::RoundedRectFToSkRRect(fill_rect, scaled_radii));
+   canvas->DrawPath(fill_path, flags);
+ 
+   if (stroke_color_ != SK_ColorTRANSPARENT) {
+@@ -118,8 +118,8 @@
+                        stroke_corners.lower_right() - stroke_inset,
+                        stroke_corners.lower_left() - stroke_inset);
+ 
+-    const SkPath stroke_path =
+-        SkPath::RRect(gfx::RoundedRectFToSkRRect(stroke_rect, stroke_corners));
++    const SkPath stroke_path = gfx::SquircleOrRRectPath(
++        gfx::RoundedRectFToSkRRect(stroke_rect, stroke_corners));
+     canvas->DrawPath(stroke_path, flags);
+   }
+ }

@@ -17,8 +17,8 @@ import {getHtml} from './appearance_layout_page.html.js';
 
 type PrefObject<T> = chrome.settingsPrivate.PrefObject<T>;
 
-// This must be kept in sync with the HeliumLayoutType enum in
-// chrome/browser/ui/helium/helium_layout_state_controller.h.
+// This must be kept in sync with the RippleLayoutType enum in
+// chrome/browser/ui/ripple/ripple_layout_state_controller.h.
 enum BrowserLayout {
   CLASSIC = 0,
   COMPACT = 1,
@@ -95,9 +95,9 @@ export class SettingsAppearanceLayoutPageElement extends
     super.connectedCallback();
 
     this.mirrorPrefs({
-      'helium.browser.layout': 'browserLayoutPref_',
-      'helium.browser.zen_mode': 'zenModePref_',
-      'helium.browser.zen_mode_sidebar_pinned': 'zenModeSidebarPinnedPref_',
+      'ripple.browser.layout': 'browserLayoutPref_',
+      'ripple.browser.zen_mode': 'zenModePref_',
+      'ripple.browser.zen_mode_sidebar_pinned': 'zenModeSidebarPinnedPref_',
     });
   }
 

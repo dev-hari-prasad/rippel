@@ -9,7 +9,7 @@
 #include <string>
 
 // Sparkle browser updates. UI thread only.
-namespace helium {
+namespace ripple {
 
 // Starts Sparkle, or shows a pending approval in a newly loaded profile. Checks
 // only run while a profile allows updates.
@@ -21,6 +21,6 @@ std::optional<std::string> GetSparklePendingUpdateVersion();
 // Installs the pending update and relaunches; false if there is none.
 bool RelaunchToInstallSparkleUpdate();
 
-}  // namespace helium
+}  // namespace ripple
 
 #endif  // CHROME_BROWSER_MAC_SPARKLE_GLUE_H_
