@@ -1,29 +1,94 @@
-# Ripple Browser
+# Ripple Browser 🌊
 
-An open-source AI-first browser built on [Helium](https://github.com/imputnet/helium), designed as a browser-native workspace for local coding agents (**Claude Code**, **Antigravity**, **OpenCode**, **Codex**).
+> I wanted to know how browsers work. A normal person would have read a blog post.
 
-## Monorepo Structure
+This is an **experiment**. I'm poking at Chromium to learn how browsers work, and this repo is the crime scene.
+
+It is not a startup. It is not a Chrome killer. Chrome is fine. Chrome doesn't know I exist.
+
+It's not here to impress anyone either. If you're impressed anyway, please look at the code a bit longer. It'll pass.
+
+## What is it, technically?
+
+A browser built on [Helium](https://github.com/imputnet/helium), which is built on Chromium, which is built on the tears of everyone who ever tried to compile Chromium.
+
+On top of that, I'm trying to give coding agents (Claude Code, Antigravity, OpenCode, Codex) a home inside the browser. Mostly to find out what happens.
+
+## What's in the box
 
 ```text
 .
-├── core/               # Chromium patches, custom C++ files, flags (from imputnet/helium via git subtree)
-├── platforms/
-│   └── macos/          # macOS build harness, Sparkle, signing & packaging (from imputnet/helium-macos)
-├── agent-ui/           # Browser-native agent workspace UI (WebUI / extension)
-├── orchestrator/       # Local bridge for Claude Code, Antigravity, OpenCode, and Codex
-└── .github/            # Unified CI/CD workflows (GitHub Actions / Blacksmith)
+├── core/            # Helium's Chromium patches, plus my own C++. Here be dragons.
+├── platforms/macos/ # Turns all of this into a Mac app. In theory.
+├── agent-ui/        # The side panel. The part with buttons.
+├── orchestrator/    # Talks to the coding agents so I don't have to.
+└── .github/         # Makes someone else's computer do the compiling.
 ```
 
-## Updating Upstream Helium (`core/`)
+My own C++ lives in [`core/chromium/chrome/browser/ripple/`](core/chromium/chrome/browser/ripple/). Most of the really clever stuff in `core/` and `platforms/` is Helium's. If something there looks brilliant, that's them. If it looks confused, hi.
 
-`core/` is tracked via `git subtree` from `helium-upstream` (`https://github.com/imputnet/helium.git`):
+## Should I use this as my browser?
+
+No.
+
+## But what if I...
+
+No. It has a password vault that I'm building *to learn how password vaults work*. Read that sentence again, slowly, and keep your real passwords far away from it.
+
+## Things you can run without buying a new hard drive
+
+The side panel:
 
 ```sh
+cd agent-ui
+npm install
+npm run dev
+```
+
+The orchestrator's tests:
+
+```sh
+cd orchestrator
+npm install
+npm test
+```
+
+## Building the whole browser
+
+You'll need a Mac, Xcode, about **100 GB** of free disk space, and nowhere to be.
+
+The steps are in [platforms/macos/docs/building.md](platforms/macos/docs/building.md). I'd rather let [GitHub Actions](.github/workflows/build.yml) suffer through it.
+
+<details>
+<summary>Note to future me: how to pull in new Helium changes</summary>
+
+`core/` is a `git subtree` of Helium. You will forget this. You always forget this.
+
+```sh
+git remote add helium-upstream https://github.com/imputnet/helium.git   # first time only
 git fetch helium-upstream main
 git subtree pull --prefix=core helium-upstream main --squash
 ```
 
-## Building
+</details>
 
-Due to Chromium's ~100 GB disk requirement for full source + build outputs, CI builds are configured in `.github/workflows/build.yml` (GitHub Actions / Blacksmith).
-For local macOS builds (requires ~100+ GB free disk space), see [platforms/macos/docs/building.md](platforms/macos/docs/building.md).
+## FAQ
+
+**Is it finished?**
+Is any browser?
+
+**Is there a roadmap?**
+Learn a thing. Break a thing. Learn why it broke. Repeat. There's also a [`plans/`](plans/) folder, for when I want to feel organized.
+
+**So a browser called Ripple must have nice ripple effects?**
+It ships with a patch called [`disable-ink-ripple-effect.patch`](core/patches/helium/ui/disable-ink-ripple-effect.patch). It does what it says. I'm leaving it.
+
+**The repo is called "rippel" though.**
+Yes.
+
+**Can I contribute?**
+Sure! If you know how browsers work, open an issue and tell me what I got wrong. That's the whole point.
+
+## Thanks
+
+To [Helium](https://github.com/imputnet/helium), [ungoogled-chromium](https://github.com/ungoogled-software/ungoogled-chromium) and Chromium, for doing the hard 99.9%. Their licenses are in [`core/`](core/) and [`platforms/macos/`](platforms/macos/).
